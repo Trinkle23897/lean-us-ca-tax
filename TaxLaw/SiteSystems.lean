@@ -130,7 +130,7 @@ structure Remediation where
   completed : Date
   qualifiedContaminatedPropertyRemediated : Bool
   originalOwner : Bool
-  didNotCauseOrAcquiesceOrRelated : Bool
+  noParticipationAndNoUnrebuttedPresumption : Bool
   written : Notice
   physicalLossFromRemediation : Nat
   structureValueBefore : Nat
@@ -140,7 +140,7 @@ structure Remediation where
 
 def cleaned (s : Remediation) :=
   s.completed.valid && s.completed.stamp ≥ 19950101 && s.qualifiedContaminatedPropertyRemediated &&
-    s.originalOwner && s.didNotCauseOrAcquiesceOrRelated && timely s.written &&
+    s.originalOwner && s.noParticipationAndNoUnrebuttedPresumption && s.written.noticeElapsedDays≤30 && s.written.supportingDocumentsWithinSixMonths &&
     2*s.physicalLossFromRemediation > s.structureValueBefore
 
 def remediation : Article "CA:74.7" :=

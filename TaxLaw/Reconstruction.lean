@@ -119,13 +119,13 @@ structure Contamination where
   filed : Date
   originalOwnerAndQualifiedUnderXIIIA : Bool
   proofOfDesignationByStateOrFederalAgency : Bool
-  responsibleOrRelated : Bool
+  participatedOrPresumptionStands : Bool
   sameUse : Bool
   inCalifornia : Bool
   sameCounty : Bool
-  receivingResolutionOn : Option Date
+  receivingResolutionEffectiveOn : Option Date
   reappraisedOrQualifiedTransfer : Bool
-  claims74_7orSigns63_1or63_2 : Bool
+  received74_7orSigned63_1or63_2 : Bool
   originalUncontaminatedCash : Nat
   originalAdjustedToAcquisition : Nat
   replacementCash : Nat
@@ -133,8 +133,8 @@ structure Contamination where
 def qualified (x : Contamination) :=
   let t := x.acquiredOrCompleted
   x.originalOwnerAndQualifiedUnderXIIIA && x.proofOfDesignationByStateOrFederalAgency &&
-    !x.responsibleOrRelated && x.sameUse && x.inCalifornia && x.reappraisedOrQualifiedTransfer &&
-    !x.claims74_7orSigns63_1or63_2 && (x.sameCounty || x.receivingResolutionOn.any
+    !x.participatedOrPresumptionStands && x.sameUse && x.inCalifornia && x.reappraisedOrQualifiedTransfer &&
+    !x.received74_7orSigned63_1or63_2 && (x.sameCounty || x.receivingResolutionEffectiveOn.any
       (fun d => d.stamp ≥ 19981103 && d.stamp ≤ t.stamp)) && 19950101 ≤ t.stamp &&
     ISO.within x.transferred 60 t && ISO.within t 36 x.filed &&
     100*x.replacementCash ≤ increased x.transferred t*x.originalUncontaminatedCash
@@ -143,7 +143,8 @@ def toxicity : Article "CA:69.4" := ⟨direct qualified (fun x =>
   (x.acquiredOrCompleted,x.originalAdjustedToAcquisition,
    "Assessor determines new original base, adjusts replacement under §§75 ff. and cancels or refunds excess levy."))⟩
 
-theorem related_party (x : Contamination) (h : x.responsibleOrRelated = true) :
+/-- A relationship creates a *rebuttable* presumption under XIII A §2(i)(3). -/
+theorem related_party (x : Contamination) (h : x.participatedOrPresumptionStands = true) :
     qualified x = false := by simp [qualified,h]
 
 def fireSample (locality : Bool) (price : Nat) : Disaster :=

@@ -107,7 +107,9 @@ run_cmd do
     -- 'by decide' also emits helper proofs under the enclosing
     -- theorem's name. All declarations above need axiom checks.
     -- Only direct children of Registered name public applications.
-    if n.getPrefix == `Registered && n.toString.startsWith "Registered.ref" && d.isTheorem then
+    -- Non-routing theorems such as referencesAsPrinted also start
+    -- with "ref". Check the actual type of each citation proof.
+    if n.getPrefix == `Registered && d.isTheorem && d.type.isAppOf ``TaxLaw.Priority.Routed then
       references := references.push n.toString
     if n.getPrefix == `Registered && n.toString.startsWith "Registered.applied_" then
       unless d.isTheorem do throwError "{n} is not a source-specific theorem"
