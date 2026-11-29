@@ -1,5 +1,6 @@
 import TaxLaw.TrustIncome
 import TaxLaw.ResidencyFlow
+import TaxLaw.Investment
 
 namespace TaxLaw.TrustIncome
 open Lean SourceReading
@@ -34,6 +35,38 @@ def ledger (x : Cash) : Distribution :=
    x.discretionaryCurrent + accelerated x,disposable ⟨x.ordinary,0,0,0,x.interestExemptBoth,0⟩,
    x.interestExemptBoth⟩
 
+/-- All trustees (or the decedent) are California residents. The amounts
+    are the taxable interest retained in each jurisdiction. With no other
+    items, §67(e) AGI includes the §642(b) and distribution deductions.
+    Schedule I (1041) line 27 instead starts before the §642(b) deduction. -/
+structure InterestTax where
+  adjusted67e : Int
+  taxable1041 : Nat
+  regularUS : Nat
+  minimumAdded : Nat
+  niit : Nat
+  stateCredit : Nat
+  stateTax : Nat
+  deriving Repr, ToJson, DecidableEq
+
+def kind541 : Kind → California.Fiduciary.Kind
+  | .estate => .estate
+  | .trust _ true => .disability
+  | _ => .trust
+
+def interestTax (k : Kind) (us ca : Nat) : InterestTax :=
+  let agi := (us:Int) - individualDeduction k
+  let normal := regular false agi.toNat 0
+  let filer := if k == .estate then Investment.Subject.estate agi 0 else .trust agi 0 false
+  let state : California.Fiduciary.Return541 := {
+    kind := kind541 k, finalDistribution := false, taxable := ca, esbtSIncome := 0,
+    schedulePIncome := ca, disabilityAGI? := some agi }
+  let raw := California.schedule (California.bands .single) ca
+  ⟨agi, agi.toNat, normal, Alt.estateTax ⟨us,0,0,0,0⟩ - normal, (Investment.due filer us).toNat,
+   min raw.toNat (credit k agi false), (California.Fiduciary.tax541 state).toNat⟩
+
+def InterestTax.federal (x : InterestTax) := x.regularUS + x.minimumAdded + x.niit
+
 structure Result where
   qualifies651 : Bool
   carriedToPrior : Nat
@@ -60,25 +93,14 @@ def calculate (x : Cash) : Except String Result := do
   let kept := x.ordinary-p.taxableK1
   if p.taxableK1 > x.ordinary || p.exemptShare > x.interestExemptBoth then
     throw "Reconcile interest allocated"
-  let agi := kept-individualDeduction x.kind
-  let normal := regular false agi 0
-  let amt := (Alt.estateTax ⟨kept,0,0,0,0⟩)-normal
-  let niit := DRD.ratio 380 10000 (agi-15650)
-  let localCredit := credit x.kind kept false
-  let raw := California.schedule (California.bands .single) kept
-  let ca : California.Fiduciary.Return541 := {
-    kind := .trust,finalDistribution := false,taxable := kept,esbtSIncome := 0,schedulePIncome := kept}
-  -- Replace only the regular credit. Preserve tentative minimum
-  -- and the separate behavioral health tax.
-  let before := California.Fiduciary.tax541 ca + min raw 1
-  let applied := min raw.toNat localCredit
-  let localTax := before.toNat - applied
+  let taxes := interestTax x.kind kept kept
   let h := {California.Examples.worker with
     wages := x.beneficiaryWages,
     taxableInterest := p.taxableK1,taxExemptInterest := p.exemptShare}
   let r ← Personal.calculate (ResidencyFlow.blank h .resident)
-  return ⟨simple book, accelerated x,p,kept,agi,normal,amt,niit,applied,localTax,
-    r.netTax+(normal+amt+niit+localTax:Nat),r⟩
+  return ⟨simple book, accelerated x, p, kept, taxes.taxable1041, taxes.regularUS,
+    taxes.minimumAdded, taxes.niit, taxes.stateCredit, taxes.stateTax,
+    r.netTax+(taxes.federal+taxes.stateTax:Nat),r⟩
 
 def cashTrial (date : Nat) : Cash :=
   ⟨.trust false false,60000,15000,12500,0,date,40000,true,false,120000,true⟩

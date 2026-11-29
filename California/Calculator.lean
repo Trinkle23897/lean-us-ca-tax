@@ -50,7 +50,7 @@ def annual (t : Annual) : Except String Json := do
     return dollars (Enterprise.llc n liable waiver)
   | .pte q n prior paid =>
     return dollars (← required (Enterprise.pte2025 q n prior paid) "2025 PTE election unavailable")
-  | .trust x => return dollars (Fiduciary.tax541 x)
+  | .trust x => return dollars (← Fiduciary.checked541 x)
   | .sale t => return toJson (← Sales.compute t)
   | .property p => return toJson (Property.bill p)
   | .excise d b =>

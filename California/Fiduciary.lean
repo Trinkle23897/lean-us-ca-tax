@@ -52,11 +52,14 @@ inductive Kind where
   deriving FromJson, ToJson, Repr
 
 -- RTC 17733
-def exemption (k : Kind) (finalDistribution : Bool) : Int :=
+def disabilityCredit (agi67e : Int) :=
+  California.exemption {filing := .single, head := {age := 35}} false agi67e
+
+def exemption (k : Kind) (finalDistribution : Bool) (agi67e : Int := 0) : Int :=
   if finalDistribution then 0 else match k with
     | .estate => 10
     | .trust => 1
-    | .disability => 153
+    | .disability => disabilityCredit agi67e
 
 structure Return541 where
   kind : Kind
@@ -67,6 +70,7 @@ structure Return541 where
   creditsAboveTMT : Nat := 0
   creditsBelowTMT : Nat := 0
   solarAgainstAMT : Nat := 0
+  disabilityAGI? : Option Int := none
   deriving ToJson, FromJson, Repr
 
 /-- Ordinary 541 liability. ESBT S income is separately taxed and included in
@@ -75,10 +79,18 @@ structure Return541 where
 def tax541 (x : Return541) :=
   let reg := schedule (bands .single) x.taxable
   let tmt := tentative .mfs x.schedulePIncome none
-  let after := pos (reg - exemption x.kind x.finalDistribution)
+  let after := pos (reg - exemption x.kind x.finalDistribution (x.disabilityAGI?.getD 0))
   let above := aboveMinimum after tmt x.creditsAboveTMT
   pos (after - above - x.creditsBelowTMT) + portion x.esbtSIncome 1230 +
     pos (addAMT reg tmt - x.solarAgainstAMT) + behavioralHealth (x.taxable + x.esbtSIncome)
+
+/-- Standalone filings require federal §67(e) AGI for the disability
+    credit. Joint returns already provide this amount. -/
+def checked541 (x : Return541) : Except String Int :=
+  match x.kind, x.finalDistribution, x.disabilityAGI? with
+  | .disability, false, none =>
+       .error "Provide disabilityAGI under IRC 67(e) to phase out the credit under RTC 17733 and 17054.1."
+  | _, _, _ => .ok (tax541 x)
 
 /-- Distinct from the estate's *income*. Federal tax and the attributable
     allowable state credit must have been determined under the applicable law. -/

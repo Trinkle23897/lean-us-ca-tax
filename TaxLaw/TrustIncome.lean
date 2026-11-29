@@ -21,7 +21,7 @@ def individualDeduction : Kind → Nat
 def credit (x : Kind) (agi : Int) (final : Bool) : Nat :=
   if final then 0 else match x with
   | .estate => 10
-  | .trust _ true => (California.exemption California.Examples.worker false agi).toNat
+  | .trust _ true => (California.Fiduciary.disabilityCredit agi).toNat
   | .trust _ false => 1
   | _ => 0
 

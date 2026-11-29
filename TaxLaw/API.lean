@@ -89,6 +89,7 @@ import TaxLaw.HeldTax
 import TaxLaw.FinancialInstitutions
 import TaxLaw.EndowmentTax
 import California.Calculator
+import TaxLaw.FiduciaryLawCases
 import TaxLaw.RetirementLawCases
 import TaxLaw.MinimumLawCases
 import TaxLaw.DefinitionLawCases
@@ -466,6 +467,7 @@ inductive Task where
   deriving Repr, ToJson, FromJson
 
 inductive TopicResult where
+  | fiduciaryLaw (r : FiduciaryLawCases.Answer)
   | retirementLaw (r : RetirementLawCases.Answer)
   | minimumLaw (r : MinimumLawCases.Answer)
   | definitionLaw (r : DefinitionLawCases.Answer)
@@ -599,6 +601,7 @@ inductive TopicResult where
 
 instance : ToJson TopicResult where
   toJson
+    | .fiduciaryLaw q => toJson q
     | .retirementLaw q => toJson q
     | .minimumLaw q => toJson q
     | .definitionLaw q => toJson q
@@ -1448,7 +1451,7 @@ def evaluateTask (task : Task) : Except String Answer := do
   | .parcelBasis x => return .parcelBasis (← Wealth.parcel x)
   | .llc n a b => return .dollars (California.Enterprise.llc n a b)
   | .investmentTax subject ledger => return .dollars (Investment.due subject (Investment.net ledger))
-  | .trustIncome t => return .dollars (California.Fiduciary.tax541 t)
+  | .trustIncome t => return .dollars (← California.Fiduciary.checked541 t)
   | .stateExcise d b => return .cents (← California.API.required (California.Excise.taxCents d b) "Check date and base")
   | .workdays a here days =>
     return .dollars (← California.API.required (California.Sourcing.wages a here days) "Check workdays")
@@ -1457,6 +1460,7 @@ def evaluateTask (task : Task) : Except String Answer := do
     return .dollars n
 
 inductive Request where
+  | fiduciaryLaw (year : Nat) (unresolved : List String) (task : FiduciaryLawCases.Task)
   | retirementLaw (year : Nat) (unresolved : List String) (task : RetirementLawCases.Task)
   | minimumLaw (year : Nat) (unresolved : List String) (task : MinimumLawCases.Task)
   | definitionLaw (year : Nat) (unresolved : List String) (task : DefinitionLawCases.Task)
@@ -1604,6 +1608,7 @@ theorem safe_topic {α β : Type} (year : Nat) (unresolved : List String)
     byTopic year unresolved f cast x = .error msg := by simp only [byTopic,h]; rfl
 
 def evaluate : Request → Except String Answer
+  | .fiduciaryLaw year pending q => byTopic year pending FiduciaryLawCases.run .fiduciaryLaw q
   | .retirementLaw year pending q => byTopic year pending RetirementLawCases.run .retirementLaw q
   | .minimumLaw year pending q => byTopic year pending MinimumLawCases.run .minimumLaw q
   | .definitionLaw year pending q => byTopic year pending DefinitionLawCases.run .definitionLaw q
@@ -1782,7 +1787,7 @@ def tasks : List (String × Task) :=
    ("llc",.llc 250000 true false),
    ("trust-nii",.investmentTax (.trust 20650 6000 false)
      ⟨[⟨.receipt .interest 10000 .investment,false⟩],0⟩),
-   ("trust",.trustIncome ⟨.trust,false,60000,0,60000,0,0,0⟩),
+   ("trust",.trustIncome {kind:=.trust,finalDistribution:=false,taxable:=60000,esbtSIncome:=0,schedulePIncome:=60000}),
    ("gasoline",.stateExcise ⟨2025,7,1⟩ (.motorFuel .gasoline 100000)),
    ("workdays",.workdays 100000 false ⟨700,1000⟩),
    ("mandate",.mandate 80000 61720 (List.replicate 12 ⟨2,1⟩))]
@@ -9063,73 +9068,7 @@ private def minimumExamples : List (String × Request) :=
    ("minimum-coalasset",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .stateDepletion (.deplete (MinimumLaw.mineOwner true))))),
    ("minimum-otherasset",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .stateDepletion (.deplete (MinimumLaw.mineOwner false)))))]
 
-def samples : List (String × Request) :=
-  openingCases ++ eventsAndClaims ++ expensesAndGains ++ dutiesAndCredits ++
-    financingAndLosses ++ rentalAndHousing ++ taxableStatusAndMinimum ++ assetsAndReceipts ++
-    receiptsAndReorganizations ++
-    fiduciariesAndMethods ++
-    additionalCredits ++
-    exemptFunds ++
-    insuredBenefits ++
-    marketWithholding ++
-    employmentTaxes ++
-    merchantExamples ++
-    parcelExamples ++
-    remedyExamples ++
-    actionExamples ++
-    exciseExamples ++
-    courtExamples ++
-    checkoffExamples ++
-    alcoholExamples ++
-    qualifiedPropertyExamples ++
-    revaluationExamples ++
-    billCollectionExamples ++
-    refundLevyExamples ++
-    exciseRemedyExamples ++
-    fuelChargeExamples ++
-    specialStateExamples ++
-    personalDeductionsExamples ++
-    precedingAnnualCases ++
-    corporateContactExamples ++
-    creditClaimExamples ++
-    accountingAndWordsExamples ++
-    printedAndRestaurantExamples ++
-    localAndBondExamples ++
-    ownerAndRateExamples ++
-    paymentAndCreditExamples ++
-    priorityExamples ++
-    farmExamples ++
-    conditionExamples ++
-    rebuildExamples ++
-    jointClauseExamples ++
-    verifiedBaseExamples ++
-    normsExamples ++
-    sectionExamples ++
-    subclauseExamples ++
-    literalLawExamples ++
-    assessExamples ++
-    issuerExamples ++
-    goodsExamples ++
-    realExamples ++
-    parentExamples ++
-    receiptExamples ++
-    exclusionExamples ++
-    protectedExamples ++
-    financingExamples ++
-    bondExamples ++
-    damageExamples ++
-    carryExamples ++
-    barrierExamples ++
-    subSExamples ++
-    membersExamples ++
-    partnerExitExamples ++
-    assetCharacterExamples ++
-    stockExclusionExamples ++
-    exchangeGainExamples ++
-    replacementExamples ++
-    constructionExamples ++
-    definitionExamples ++
-    minimumExamples ++
+private def retirementExamples : List (String × Request) :=
   [("pay-before-six",.retirementLaw 2025 [] (.deferredWages (RetirementLaw.compensationTerms 14))),
    ("pay-six",.retirementLaw 2025 [] (.deferredWages (RetirementLaw.compensationTerms 15))),
    ("pay-protected",.retirementLaw 2025 [] (.deferredWages (RetirementLaw.protectedFunding))),
@@ -9402,6 +9341,263 @@ def samples : List (String × Request) :=
    ("retirement-waive-late",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .survivor (.lateTerms ⟨100,101,109,true,true,true⟩)))),
    ("retirement-made-whole",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .insider (.insider (RetirementLaw.personalUse true))))),
    ("retirement-all-lost",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .savingsTrust (.pledge ⟨.disqualifyingTransaction,100000,105000,⟨2025,9,5⟩⟩))))]
+
+def samples : List (String × Request) :=
+  openingCases ++ eventsAndClaims ++ expensesAndGains ++ dutiesAndCredits ++
+    financingAndLosses ++ rentalAndHousing ++ taxableStatusAndMinimum ++ assetsAndReceipts ++
+    receiptsAndReorganizations ++
+    fiduciariesAndMethods ++
+    additionalCredits ++
+    exemptFunds ++
+    insuredBenefits ++
+    marketWithholding ++
+    employmentTaxes ++
+    merchantExamples ++
+    parcelExamples ++
+    remedyExamples ++
+    actionExamples ++
+    exciseExamples ++
+    courtExamples ++
+    checkoffExamples ++
+    alcoholExamples ++
+    qualifiedPropertyExamples ++
+    revaluationExamples ++
+    billCollectionExamples ++
+    refundLevyExamples ++
+    exciseRemedyExamples ++
+    fuelChargeExamples ++
+    specialStateExamples ++
+    personalDeductionsExamples ++
+    precedingAnnualCases ++
+    corporateContactExamples ++
+    creditClaimExamples ++
+    accountingAndWordsExamples ++
+    printedAndRestaurantExamples ++
+    localAndBondExamples ++
+    ownerAndRateExamples ++
+    paymentAndCreditExamples ++
+    priorityExamples ++
+    farmExamples ++
+    conditionExamples ++
+    rebuildExamples ++
+    jointClauseExamples ++
+    verifiedBaseExamples ++
+    normsExamples ++
+    sectionExamples ++
+    subclauseExamples ++
+    literalLawExamples ++
+    assessExamples ++
+    issuerExamples ++
+    goodsExamples ++
+    realExamples ++
+    parentExamples ++
+    receiptExamples ++
+    exclusionExamples ++
+    protectedExamples ++
+    financingExamples ++
+    bondExamples ++
+    damageExamples ++
+    carryExamples ++
+    barrierExamples ++
+    subSExamples ++
+    membersExamples ++
+    partnerExitExamples ++
+    assetCharacterExamples ++
+    stockExclusionExamples ++
+    exchangeGainExamples ++
+    replacementExamples ++
+    constructionExamples ++
+    definitionExamples ++
+    minimumExamples ++
+    retirementExamples ++
+  [("interest-trust-ca",.fiduciaryLaw 2025 [] (.interestTransfer (FiduciaryLaw.accountSample true true))),
+   ("interest-trust-nr",.fiduciaryLaw 2025 [] (.interestTransfer (FiduciaryLaw.accountSample false true))),
+   ("interest-no-election",.fiduciaryLaw 2025 [] (.interestTransfer (FiduciaryLaw.accountSample true false))),
+   ("disability-trust-max",.fiduciaryLaw 2025 [] (.interestTransfer (FiduciaryLaw.disabilitySample 252203))),
+   ("disability-trust-next",.fiduciaryLaw 2025 [] (.interestTransfer (FiduciaryLaw.disabilitySample 252204))),
+   ("disability-trust-zero",.fiduciaryLaw 2025 [] (.interestTransfer (FiduciaryLaw.disabilitySample 314704))),
+   ("reversion-exact",.fiduciaryLaw 2025 [] (.ownership (FiduciaryLaw.whoPays 5000 true))),
+   ("reversion-over",.fiduciaryLaw 2025 [] (.ownership (FiduciaryLaw.whoPays 5001 true))),
+   ("reversion-none",.fiduciaryLaw 2025 [] (.ownership (FiduciaryLaw.whoPays 5000 false))),
+   ("fiduciary-taxable-situs",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .taxable (.situs ⟨true,true,10000,90000,⟨0,1⟩,⟨0,1⟩,true⟩)))),
+   ("fiduciary-taxable-seats",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .taxable (.seats (FiduciaryLaw.ftbSeats false))))),
+   ("fiduciary-trustee-seats",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .trustee (.seats (FiduciaryLaw.ftbSeats false))))),
+   ("fiduciary-interest-seats",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .interest (.seats (FiduciaryLaw.ftbSeats false))))),
+   ("fiduciary-credit-amount",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .credit (.amount 252204)))),
+   ("fiduciary-credit-disability",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .credit (.disability FiduciaryLaw.disabilityStart)))),
+   ("fiduciary-credit-allowances",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .credit (.allowances (FiduciaryLaw.taxOfTrust 252204))))),
+   ("fiduciary-estate-frate",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .estate (.fRate ⟨true,70000,45000⟩)))),
+   ("fiduciary-strust-spay",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .sTrust (.sPay (875000,225000))))),
+   ("fiduciary-calendar-year",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .calendar (.year ⟨true,false,false⟩)))),
+   ("fiduciary-simpledni-current",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .simpleDNI (.current (FiduciaryLaw.sameDistribution true))))),
+   ("fiduciary-simpledni-payout",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .simpleDNI (.payout (FiduciaryLaw.sameDistribution true))))),
+   ("fiduciary-simplein-payout",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .simpleIn (.payout (FiduciaryLaw.sameDistribution true))))),
+   ("fiduciary-simplein-yearend",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .simpleIn (.yearEnd (FiduciaryLaw.shortYear ⟨2025,7,1⟩))))),
+   ("fiduciary-tierdni-payout",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .tierDNI (.payout (FiduciaryLaw.sameDistribution false))))),
+   ("fiduciary-tierin-payout",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .tierIn (.payout (FiduciaryLaw.sameDistribution false))))),
+   ("fiduciary-tierin-yearend",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .tierIn (.yearEnd (FiduciaryLaw.shortYear ⟨2025,7,1⟩))))),
+   ("fiduciary-definition-dni",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .definition (.dni ⟨80000,20000,0,0,13000,0⟩)))),
+   ("fiduciary-definition-asset",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .definition (.asset (FiduciaryLaw.distributedAsset false))))),
+   ("fiduciary-special-gift",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .special (.gift ⟨true,false,3,false,false⟩)))),
+   ("fiduciary-special-sixtyfive",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .special (.sixtyFive FiduciaryLaw.regulatoryElection)))),
+   ("fiduciary-special-shares",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .special (.shares ⟨2,true,true⟩)))),
+   ("fiduciary-election-sixtyfive",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .election (.sixtyFive FiduciaryLaw.regulatoryElection)))),
+   ("fiduciary-election-shares",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .election (.shares ⟨2,true,true⟩)))),
+   ("fiduciary-flow-source",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .flow (.source ⟨true,14000,32000,3500,2000⟩)))),
+   ("fiduciary-flow-transfer",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .flow (.transfer (FiduciaryLaw.accountSample false true))))),
+   ("fiduciary-revocable-merger",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .revocable (.merger FiduciaryLaw.executorFree)))),
+   ("fiduciary-revocable-expiry",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .revocable (.expiry (FiduciaryLaw.exampleTwo 14))))),
+   ("fiduciary-revocableca-merger",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .revocableCA (.merger FiduciaryLaw.executorFree)))),
+   ("fiduciary-funeralf-funeral",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .funeralF (.funeral (FiduciaryLaw.daySinceDeath 59))))),
+   ("fiduciary-funeralf-interests",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .funeralF (.interests FiduciaryLaw.twoContracts)))),
+   ("fiduciary-funeralf-cancel",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .funeralF (.cancel (true,some 6000))))),
+   ("fiduciary-funerals-funeral",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .funeralS (.funeral (FiduciaryLaw.daySinceDeath 59))))),
+   ("fiduciary-funerals-interests",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .funeralS (.interests FiduciaryLaw.twoContracts)))),
+   ("fiduciary-recipient-spouse",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .recipient (.spouse (FiduciaryLaw.trustDecree 2019))))),
+   ("fiduciary-exemption-disability",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .exemption (.disability FiduciaryLaw.disabilityStart)))),
+   ("fiduciary-exemption-allowances",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .exemption (.allowances (FiduciaryLaw.taxOfTrust 252204))))),
+   ("fiduciary-exemption-setaside",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .exemption (.setAside (FiduciaryLaw.oldTrustAssets 30))))),
+   ("fiduciary-charity-limit",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .charity (.limit (FiduciaryLaw.charityExample 25000))))),
+   ("fiduciary-charitableca-setaside",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .charitableCA (.setAside (FiduciaryLaw.oldTrustAssets 30))))),
+   ("fiduciary-charitableca-limit",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .charitableCA (.limit (FiduciaryLaw.charityExample 25000))))),
+   ("fiduciary-remainder-business",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .remainder (.business ⟨false,false,true,6000,6000⟩)))),
+   ("fiduciary-unrelated-business",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .unrelated (.business ⟨false,false,true,6000,6000⟩)))),
+   ("fiduciary-delayed-arrears",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .delayed (.arrears (FiduciaryLaw.accumulated false))))),
+   ("fiduciary-thenandnow-amended",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .thenAndNow (.amended ⟨1963,1,1⟩)))),
+   ("fiduciary-noadditional-arrears",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .noAdditional (.arrears (FiduciaryLaw.accumulated false))))),
+   ("fiduciary-unused-carry",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .unused (.carry FiduciaryLaw.oldDomestic)))),
+   ("fiduciary-oldest-years",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .oldest (.years (FiduciaryLaw.thirdTrust 99))))),
+   ("fiduciary-oldest-missing",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .oldest (.missing (1800,[2,4,1]))))),
+   ("fiduciary-partialtax-average",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .partialTax (.average FiduciaryLaw.fiveYears)))),
+   ("fiduciary-partialtax-years",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .partialTax (.years (FiduciaryLaw.thirdTrust 99))))),
+   ("fiduciary-interestyear-advance",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .interestYear (.advance FiduciaryLaw.example3520)))),
+   ("fiduciary-interestyear-charge",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .interestYear (.charge ⟨920,900,[⟨365,700,false⟩]⟩)))),
+   ("fiduciary-attributed-item",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .attributed (.item ⟨.credit,1250,none,true,true⟩)))),
+   ("fiduciary-attributed-split",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .attributed (.split (TaxLaw.TrustIncome.interested 5000))))),
+   ("fiduciary-parties-consent",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .parties (.consent ⟨false,false,false,false,.employee,true⟩)))),
+   ("fiduciary-parties-married",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .parties (.married ⟨false,true,false,false,true⟩)))),
+   ("fiduciary-retained-value",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .retained (.value ⟨⟨5000,100000,false⟩,some ⟨6000,100000,false⟩⟩)))),
+   ("fiduciary-powers-panel",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .powers (.panel (FiduciaryLaw.panelExample 2))))),
+   ("fiduciary-powers-event",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .powers (.event ⟨true,true,false,false,false⟩)))),
+   ("fiduciary-borrowed-control",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .borrowed (.control (FiduciaryLaw.loanExample false))))),
+   ("fiduciary-recover-event",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .recover (.event ⟨true,true,false,false,false⟩)))),
+   ("fiduciary-recover-split",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .recover (.split (TaxLaw.TrustIncome.interested 5000))))),
+   ("fiduciary-enjoy-benefit",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .enjoy (.benefit (FiduciaryLaw.spouseInsurance true))))),
+   ("fiduciary-enjoy-support",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .enjoy (.support FiduciaryLaw.supportOnly)))),
+   ("fiduciary-holder-vest",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .holder (.vest (FiduciaryLaw.competingPower false))))),
+   ("fiduciary-holder-support",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .holder (.support FiduciaryLaw.supportOnly)))),
+   ("fiduciary-holder-split",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .holder (.split (TaxLaw.TrustIncome.interested 5000))))),
+   ("fiduciary-swap-exchange",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .swap (.exchange ⟨true,true,false,9000⟩)))),
+   ("fiduciary-foreigntrust-catchup",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .foreignTrust (.catchup (FiduciaryLaw.offshore false))))),
+   ("fiduciary-foreigntrust-residency",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .foreignTrust (.residency (FiduciaryLaw.arrivingOn 1))))),
+   ("fiduciary-foreigntransfer-outbound",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .foreignTransfer (.outbound (FiduciaryLaw.foreignGain true))))),
+   ("fiduciary-alaska-activenative",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .alaska (.activeNative (FiduciaryLaw.alaskaElection false))))),
+   ("fiduciary-alaska-alaskacash",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .alaska (.alaskaCash FiduciaryLaw.alaskaCash)))),
+   ("fiduciary-alaska-shareloss",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .alaska (.shareLoss (650,[400,300]))))),
+   ("fiduciary-victim-victim",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .victim (.victim (FiduciaryLaw.ally692 false))))),
+   ("fiduciary-victim-years692",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .victim (.years692 (FiduciaryLaw.missing692 false))))),
+   ("fiduciary-victim-relief",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .victim (.relief FiduciaryLaw.decedent)))),
+   ("fiduciary-statededuction-allowances",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .stateDeduction (.allowances (FiduciaryLaw.taxOfTrust 252204))))),
+   ("fiduciary-statededuction-excludej",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .stateDeduction (.excludeJ FiduciaryLaw.subparagraphJ)))),
+   ("fiduciary-noalaska-activenative",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .noAlaska (.activeNative (FiduciaryLaw.alaskaElection false))))),
+   ("fiduciary-noalaska-shareloss",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .noAlaska (.shareLoss (650,[400,300]))))),
+   ("fiduciary-noalaska-excludej",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .noAlaska (.excludeJ FiduciaryLaw.subparagraphJ)))),
+   ("fiduciary-foreignca-outbound",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .foreignCA (.outbound (FiduciaryLaw.foreignGain true))))),
+   ("fiduciary-foreignca-excludej",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .foreignCA (.excludeJ FiduciaryLaw.subparagraphJ)))),
+   ("fiduciary-restrictions-tests",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .restrictions (.tests (.qualified401 false))))),
+   ("fiduciary-restrictions-deal",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .restrictions (.deal (TaxExempt.acquired 25001))))),
+   ("fiduciary-restrictions-notice",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .restrictions (.notice (FiduciaryLaw.pensionNotice 2024))))),
+   ("fiduciary-restrictions-note",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .restrictions (.note (FiduciaryLaw.debtCertificate 100))))),
+   ("fiduciary-restrictions-vote",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .restrictions (.vote (FiduciaryLaw.loanVote 2))))),
+   ("fiduciary-prohibited-notice",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .prohibited (.notice (FiduciaryLaw.pensionNotice 2024))))),
+   ("fiduciary-plantest-tests",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .planTest (.tests (.qualified401 false))))),
+   ("fiduciary-partytest-deal",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .partyTest (.deal (TaxExempt.acquired 25001))))),
+   ("fiduciary-restored-notice",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .restored (.notice (FiduciaryLaw.pensionNotice 2024))))),
+   ("fiduciary-security-note",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .security (.note (FiduciaryLaw.debtCertificate 100))))),
+   ("fiduciary-employer-vote",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .employer (.vote (FiduciaryLaw.loanVote 2))))),
+   ("fiduciary-exemptplan-planreceipts",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .exemptPlan (.planReceipts (FiduciaryLaw.otherTax 2023))))),
+   ("fiduciary-separatetax-planreceipts",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .separateTax (.planReceipts (FiduciaryLaw.otherTax 2023))))),
+   ("fiduciary-pooled-pool",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .pooled (.pool (FiduciaryLaw.pooledFund true))))),
+   ("fiduciary-pooled-fundtax",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .pooled (.fundTax FiduciaryLaw.fundQuarter)))),
+   ("fiduciary-pooled-fundstock",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .pooled (.fundStock (FiduciaryLaw.pooledShares 400))))),
+   ("fiduciary-pooled-percompany",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .pooled (.perCompany (105,[4,2,1]))))),
+   ("fiduciary-declaration-disclose",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .declaration (.disclose (FiduciaryLaw.trustReport true))))),
+   ("fiduciary-applyj-relief",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .applyJ (.relief FiduciaryLaw.decedent)))),
+   ("fiduciary-applyj-excludej",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .applyJ (.excludeJ FiduciaryLaw.subparagraphJ)))),
+   ("fiduciary-applyj-conforms",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .applyJ (.conforms (FiduciaryLaw.adopted 644))))),
+   ("fiduciary-fundca-pool",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .fundCA (.pool (FiduciaryLaw.pooledFund true))))),
+   ("fiduciary-fundca-fundtax",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .fundCA (.fundTax FiduciaryLaw.fundQuarter)))),
+   ("fiduciary-fundca-fundstock",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .fundCA (.fundStock (FiduciaryLaw.pooledShares 400))))),
+   ("fiduciary-fundca-conforms",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .fundCA (.conforms (FiduciaryLaw.adopted 644))))),
+   ("fiduciary-former682-spouse",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .former682 (.spouse (FiduciaryLaw.trustDecree 2019))))),
+   ("fiduciary-earlierca-spouse",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .earlierCA (.spouse (FiduciaryLaw.trustDecree 2019))))),
+   ("fiduciary-estateNR",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .taxable (.situs ⟨true,false,10000,90000,⟨1,1⟩,⟨1,1⟩,true⟩)))),
+   ("fiduciary-future",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .taxable (.seats (FiduciaryLaw.ftbSeats true))))),
+   ("fiduciary-new-interest",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .exemption (.disability ({FiduciaryLaw.disabilityStart with ssaFindingsForAllBeneficiariesAtClose := [true,false]}))))),
+   ("fiduciary-toptier",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .credit (.amount 314704)))),
+   ("fiduciary-estate-cap",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .credit (.allowances ⟨.estate,5000,800,797,false⟩)))),
+   ("fiduciary-ordinaryRate",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .estate (.fRate ⟨false,70000,45000⟩)))),
+   ("fiduciary-charitable",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .calendar (.year ⟨true,false,true⟩)))),
+   ("fiduciary-year-exempt",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .calendar (.year ⟨true,true,false⟩)))),
+   ("fiduciary-principal",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .simpleDNI (.current ({FiduciaryLaw.sameDistribution true with distributedCorpus := true}))))),
+   ("fiduciary-year-before",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .simpleIn (.yearEnd (FiduciaryLaw.shortYear ⟨2025,6,30⟩))))),
+   ("fiduciary-revoked",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .definition (.asset (FiduciaryLaw.distributedAsset true))))),
+   ("fiduciary-estate-four",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .special (.gift ⟨true,false,4,false,false⟩)))),
+   ("fiduciary-too-many",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .special (.sixtyFive ({FiduciaryLaw.regulatoryElection with designated := 401}))))),
+   ("fiduciary-next-66",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .special (.sixtyFive ({FiduciaryLaw.regulatoryElection with nextDay := 66}))))),
+   ("fiduciary-none-us",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .election (.sixtyFive ({FiduciaryLaw.regulatoryElection with timelyFederalElection := false}))))),
+   ("fiduciary-executor",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .revocable (.merger ({FiduciaryLaw.executorFree with executorIfOneConsents := some false}))))),
+   ("fiduciary-late-merger",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .revocable (.merger ({FiduciaryLaw.executorFree with filed8855 := some ⟨2025,10,16⟩}))))),
+   ("fiduciary-next-estate",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .revocable (.expiry (FiduciaryLaw.exampleTwo 15))))),
+   ("fiduciary-earlier-706",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .revocable (.expiry ⟨true,true,true,⟨2024,10,1⟩,some ⟨2025,1,20⟩,none,⟨2025,10,20⟩⟩)))),
+   ("fiduciary-estate-local",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .revocableCA (.merger ({FiduciaryLaw.executorFree with filed8855 := none}))))),
+   ("fiduciary-funeral-end",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .funeralF (.funeral (FiduciaryLaw.daySinceDeath 60))))),
+   ("fiduciary-qft-pool",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .funeralF (.interests ({FiduciaryLaw.twoContracts with bothBasesPerInterest := [(6000,6000)]}))))),
+   ("fiduciary-purchaser",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .funeralS (.funeral ({FiduciaryLaw.daySinceDeath 0 with purchaser := .ownerWithoutElection, federalElectionInForce := false}))))),
+   ("fiduciary-minor-only",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .recipient (.spouse ({FiduciaryLaw.trustDecree 2019 with eligibleStream := 3000}))))),
+   ("fiduciary-us2018",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .former682 (.spouse (FiduciaryLaw.trustDecree 2018))))),
+   ("fiduciary-less-paid",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .charity (.limit (FiduciaryLaw.charityExample 10000))))),
+   ("fiduciary-reserve",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .charity (.limit ⟨0,25000,50000,30000,none,0⟩)))),
+   ("fiduciary-cut-date",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .charitableCA (.setAside (FiduciaryLaw.oldTrustAssets 31))))),
+   ("fiduciary-exempt-ordinary",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .unrelated (.business ⟨true,true,false,6000,6000⟩)))),
+   ("fiduciary-contrary",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .delayed (.arrears (FiduciaryLaw.accumulated true))))),
+   ("fiduciary-unpaid",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .delayed (.arrears ({FiduciaryLaw.accumulated true with history := .trustTaxByResidence true true false}))))),
+   ("fiduciary-cleared",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .delayed (.arrears ({FiduciaryLaw.accumulated true with history := .trustTaxByResidence true false false}))))),
+   ("fiduciary-last-year",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .thenAndNow (.amended ⟨1962,12,31⟩)))),
+   ("fiduciary-ordinary",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .noAdditional (.arrears ({FiduciaryLaw.accumulated false with history := .trustTaxByResidence true false true}))))),
+   ("fiduciary-foreign-age",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .unused (.carry ({FiduciaryLaw.oldDomestic with foreignNow := true}))))),
+   ("fiduciary-not-earlier",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .unused (.carry ({FiduciaryLaw.oldDomestic with preMarch1984AggregationNotDisproved := false}))))),
+   ("fiduciary-actual-income",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .unused (.carry ({FiduciaryLaw.oldDomestic with currentAccountingIncome := 18000}))))),
+   ("fiduciary-year-order",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .oldest (.years ({FiduciaryLaw.thirdTrust 99 with eligibleOldestFirst := (FiduciaryLaw.thirdTrust 99).eligibleOldestFirst.reverse}))))),
+   ("fiduciary-third-positive",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .partialTax (.years (FiduciaryLaw.thirdTrust 100))))),
+   ("fiduciary-below-quarter",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .partialTax (.average ({FiduciaryLaw.fiveYears with amounts := [⟨4,99,10,0⟩,⟨2,701,90,0⟩]}))))),
+   ("fiduciary-interest-room",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .interestYear (.charge ⟨1900,900,[⟨365,700,false⟩]⟩)))),
+   ("fiduciary-new-owner",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .attributed (.item ⟨.deduction,950,some false,true,false⟩)))),
+   ("fiduciary-appointment",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .parties (.consent ⟨false,true,true,true,.family,false⟩)))),
+   ("fiduciary-over-five",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .retained (.value ⟨⟨5001,100000,false⟩,none⟩)))),
+   ("fiduciary-young-descendant",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .retained (.value ⟨⟨5001,100000,true⟩,none⟩)))),
+   ("fiduciary-majority",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .powers (.panel (FiduciaryLaw.panelExample 3))))),
+   ("fiduciary-outside-standard",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .powers (.panel ({FiduciaryLaw.panelExample 3 with onlyIncomeWithAscertainableExternalStandard := true}))))),
+   ("fiduciary-actual-loan",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .borrowed (.control (FiduciaryLaw.loanExample true))))),
+   ("fiduciary-future-done",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .recover (.event ⟨true,true,false,true,false⟩)))),
+   ("fiduciary-ordinary-life",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .enjoy (.benefit (FiduciaryLaw.spouseInsurance false))))),
+   ("fiduciary-grantor-first",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .holder (.vest (FiduciaryLaw.competingPower true))))),
+   ("fiduciary-pooled-income",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .swap (.exchange ⟨true,true,true,9000⟩)))),
+   ("fiduciary-catchup-no-us",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .foreignTrust (.catchup (FiduciaryLaw.offshore true))))),
+   ("fiduciary-late-arrival",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .foreignTrust (.residency (FiduciaryLaw.arrivingOn 2))))),
+   ("fiduciary-owned-transfer",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .foreignTransfer (.outbound (FiduciaryLaw.foreignGain false))))),
+   ("fiduciary-redemption",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .alaska (.activeNative (FiduciaryLaw.alaskaElection true))))),
+   ("fiduciary-vietnam",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .victim (.years692 (FiduciaryLaw.missing692 true))))),
+   ("fiduciary-training",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .victim (.victim (FiduciaryLaw.ally692 true))))),
+   ("fiduciary-noalaska-target",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .noAlaska (.excludeJ ⟨true,646,[]⟩)))),
+   ("fiduciary-foreignca-target",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .foreignCA (.excludeJ ⟨true,684,["c"]⟩)))),
+   ("fiduciary-applyj-target",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .applyJ (.excludeJ ⟨true,692,["d","2"]⟩)))),
+   ("fiduciary-loan-majority",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .restrictions (.vote (FiduciaryLaw.loanVote 3))))),
+   ("fiduciary-registered-debt",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .restrictions (.note (FiduciaryLaw.debtCertificate 101))))),
+   ("fiduciary-later-notice",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .exemptPlan (.planReceipts (FiduciaryLaw.otherTax 2024))))),
+   ("fiduciary-fund-guard",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .pooled (.fundStock (FiduciaryLaw.pooledShares 399))))),
+   ("fiduciary-missing-shares",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .declaration (.disclose (FiduciaryLaw.trustReport false))))),
+   ("fiduciary-fund-adopted",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .fundCA (.conforms (FiduciaryLaw.adopted 584)))))]
 
 def examples : Except String Json := do
   let rows ← samples.mapM fun (key, s) => do

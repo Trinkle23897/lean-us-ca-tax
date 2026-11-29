@@ -72,8 +72,15 @@ structure Increase where
   baseIncomeFlooredAtZero : Nat
   verifiedAdditionalAfterCredits : Nat
 
-def middle (five : List Increase) :=
-  ((five.mergeSort (fun x y => x.baseIncomeFlooredAtZero ≤ y.baseIncomeFlooredAtZero)).drop 1).take 3
+/-- There are five returns. Insert from the right so equal incomes
+    keep their input order and the kernel can evaluate the sort. -/
+def insertReturn (x : Increase) : List Increase → List Increase
+  | [] => [x]
+  | y::ys => if x.baseIncomeFlooredAtZero ≤ y.baseIncomeFlooredAtZero
+      then x::y::ys else y::insertReturn x ys
+
+def incomeOrder (five : List Increase) := five.foldr insertReturn []
+def middle (five : List Increase) := ((incomeOrder five).drop 1).take 3
 
 def added (x : List Allocated) (rows : List Increase) :=
   DRD.ratio 1 3 ((middle rows).map Increase.verifiedAdditionalAfterCredits).sum *

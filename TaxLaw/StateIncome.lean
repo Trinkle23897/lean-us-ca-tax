@@ -124,10 +124,12 @@ def trustTaxes (p : TrustInput) : TrustOutput :=
   let cents := estateRate p.income
   let dollars := nearest cents 100
   let niit := Investment.due (.trust p.agi67e 0 false) p.undistributedInvestmentIncome
-  let state := Fiduciary.tax541 p.state
+  let state := Fiduciary.tax541 {p.state with disabilityAGI? := some p.agi67e}
   ⟨cents,dollars,niit,state,dollars+niit+state⟩
 
 def withTrust (p : TrustInput) : Except String TrustOutput := do
+  if !p.state.disabilityAGI?.all (fun a => a == p.agi67e) then
+    throw "Use the same IRC 67(e) income for NIIT and the California disability trust credit."
   if !p.ordinaryNongrantorNoOtherUSTaxOrCredits || p.state.esbtSIncome != 0 ||
      p.income.electedGainAsInvestmentIncome != 0 then
     throw "Verify adjusted taxable income, allocations, no federal AMT, credits or special income regimes"
@@ -136,7 +138,7 @@ def withTrust (p : TrustInput) : Except String TrustOutput := do
 def trustExample (pref : Bool) : TrustInput :=
   {income := ⟨60000,0,if pref then 60100 else 0,0,0,0⟩, agi67e := 60000,
    undistributedInvestmentIncome := 60100,
-   state := ⟨.trust,false,60100,0,60100,0,0,0⟩, ordinaryNongrantorNoOtherUSTaxOrCredits := true}
+   state := {kind:=.trust,finalDistribution:=false,taxable:=60100,esbtSIncome:=0,schedulePIncome:=60100}, ordinaryNongrantorNoOtherUSTaxOrCredits := true}
 
 theorem unchanged_state_and_niit (p : TrustInput) (g : Gains) :
     (trustTaxes {p with income := g}).state = (trustTaxes p).state ∧
