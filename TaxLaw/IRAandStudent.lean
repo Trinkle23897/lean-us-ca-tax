@@ -26,6 +26,16 @@ structure Effect where
   owner : Personal.Output
   deriving Repr, ToJson
 
+/-- Before the cap and phase-out, §221(e)(1) subtracts the
+    earnings component of qualifying §529(c)(9) distributions
+    from the year's total. A payment may retire principal on one
+    loan while another loan bears all the interest. -/
+def pre529 (v : Interest) : Nat :=
+  if qualifying v then v.interestPaid - v.otherDeductibleOrExcluded127 else 0
+
+def annualInterest (loans : List Interest) : Nat :=
+  (loans.map pre529).sum - (loans.map Interest.earningsFrom529LoanRepayment).sum
+
 def normalDeadline : Date := ⟨2026,4,15⟩
 
 def calculate (x : Adjustments) : Except String Effect := do
@@ -59,7 +69,7 @@ def calculate (x : Adjustments) : Except String Effect := do
     sp := some (ira k)
   let deduction := r.deductible + (sp.map Limit.deductible).getD 0
   let post := {h with
-    iraContributions := deduction, studentLoanInterest := (x.loans.map amount).sum,
+    iraContributions := deduction, studentLoanInterest := annualInterest x.loans,
     retirementContributions := h.retirementContributions + paid x.head + spPaid}
   let loanBase := magi-deduction
   let loan := A.studentLoanDeduction post loanBase

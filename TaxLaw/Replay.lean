@@ -89,7 +89,8 @@ deriving instance DecidableEq for Wealth.GiftTax, Wealth.EstateTax, Wealth.Basis
   MinimumLaw.CompanyAfter, MinimumLawCases.Answer,
   RetirementLaw.RecipientTax, RetirementLaw.QCDReturn, RetirementLaw.SponsorResult, RetirementLawCases.Answer,
   FiduciaryLaw.BothReturns, FiduciaryLaw.OwnerBills, FiduciaryLawCases.Answer,
-  ExpenseLaw.BusinessCredit, ExpenseLaw.AnnualBusiness, ExpenseLaw.BusinessReport, ExpenseLaw.ResearchOwner, ExpenseLawCases.Answer, API.TopicResult, API.Answer
+  ExpenseLaw.BusinessCredit, ExpenseLaw.AnnualBusiness, ExpenseLaw.BusinessReport, ExpenseLaw.ResearchOwner, ExpenseLawCases.Answer,
+  AnnualTaxLaw.CitedYear, AnnualTaxLawCases.Answer, API.TopicResult, API.Answer
 
 /-- The checked equality entails a successful result, never a hidden error. -/
 theorem success {x : API.Request} {r : API.Answer}

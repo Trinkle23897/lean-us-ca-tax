@@ -89,6 +89,7 @@ import TaxLaw.HeldTax
 import TaxLaw.FinancialInstitutions
 import TaxLaw.EndowmentTax
 import California.Calculator
+import TaxLaw.AnnualTaxLawCases
 import TaxLaw.ExpenseLawCases
 import TaxLaw.FiduciaryLawCases
 import TaxLaw.RetirementLawCases
@@ -468,6 +469,7 @@ inductive Task where
   deriving Repr, ToJson, FromJson
 
 inductive TopicResult where
+  | annualTaxLaw (r : AnnualTaxLawCases.Answer)
   | expenseLaw (r : ExpenseLawCases.Answer)
   | fiduciaryLaw (r : FiduciaryLawCases.Answer)
   | retirementLaw (r : RetirementLawCases.Answer)
@@ -603,6 +605,7 @@ inductive TopicResult where
 
 instance : ToJson TopicResult where
   toJson
+    | .annualTaxLaw q => toJson q
     | .expenseLaw q => toJson q
     | .fiduciaryLaw q => toJson q
     | .retirementLaw q => toJson q
@@ -1463,6 +1466,7 @@ def evaluateTask (task : Task) : Except String Answer := do
     return .dollars n
 
 inductive Request where
+  | annualTaxLaw (year : Nat) (unresolved : List String) (task : AnnualTaxLawCases.Task)
   | expenseLaw (year : Nat) (unresolved : List String) (task : ExpenseLawCases.Task)
   | fiduciaryLaw (year : Nat) (unresolved : List String) (task : FiduciaryLawCases.Task)
   | retirementLaw (year : Nat) (unresolved : List String) (task : RetirementLawCases.Task)
@@ -1612,6 +1616,7 @@ theorem safe_topic {α β : Type} (year : Nat) (unresolved : List String)
     byTopic year unresolved f cast x = .error msg := by simp only [byTopic,h]; rfl
 
 def evaluate : Request → Except String Answer
+  | .annualTaxLaw year pending q => byTopic year pending AnnualTaxLawCases.run .annualTaxLaw q
   | .expenseLaw year pending q => byTopic year pending ExpenseLawCases.run .expenseLaw q
   | .fiduciaryLaw year pending q => byTopic year pending FiduciaryLawCases.run .fiduciaryLaw q
   | .retirementLaw year pending q => byTopic year pending RetirementLawCases.run .retirementLaw q
@@ -2233,6 +2238,8 @@ private def receiptsAndReorganizations : List (String × Request) :=
    ("ira-both",.other 2025 [] (.splitIRA (Adjustment.example590 true))),
    ("loan-full-ira",.other 2025 [] (.splitIRA (Adjustment.combined false))),
    ("loan-no-ira",.other 2025 [] (.splitIRA (Adjustment.combined true))),
+   ("school-principal",.other 2025 [] (.splitIRA (AnnualTaxLaw.mutualLoans 800))),
+   ("school-no-distribution",.other 2025 [] (.splitIRA (AnnualTaxLaw.mutualLoans 0))),
    ("hsa-55",.other 2025 [] (.spouseHSA (Medical.two true))),
    ("hsa-54",.other 2025 [] (.spouseHSA (Medical.two false))),
    ("msa-taxable",.other 2025 [] (.archerSavings (Medical.saving false))),
@@ -9537,75 +9544,7 @@ private def fiduciaryExamples : List (String × Request) :=
    ("fiduciary-missing-shares",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .declaration (.disclose (FiduciaryLaw.trustReport false))))),
    ("fiduciary-fund-adopted",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .fundCA (.conforms (FiduciaryLaw.adopted 584)))))]
 
-def samples : List (String × Request) :=
-  openingCases ++ eventsAndClaims ++ expensesAndGains ++ dutiesAndCredits ++
-    financingAndLosses ++ rentalAndHousing ++ taxableStatusAndMinimum ++ assetsAndReceipts ++
-    receiptsAndReorganizations ++
-    fiduciariesAndMethods ++
-    additionalCredits ++
-    exemptFunds ++
-    insuredBenefits ++
-    marketWithholding ++
-    employmentTaxes ++
-    merchantExamples ++
-    parcelExamples ++
-    remedyExamples ++
-    actionExamples ++
-    exciseExamples ++
-    courtExamples ++
-    checkoffExamples ++
-    alcoholExamples ++
-    qualifiedPropertyExamples ++
-    revaluationExamples ++
-    billCollectionExamples ++
-    refundLevyExamples ++
-    exciseRemedyExamples ++
-    fuelChargeExamples ++
-    specialStateExamples ++
-    personalDeductionsExamples ++
-    precedingAnnualCases ++
-    corporateContactExamples ++
-    creditClaimExamples ++
-    accountingAndWordsExamples ++
-    printedAndRestaurantExamples ++
-    localAndBondExamples ++
-    ownerAndRateExamples ++
-    paymentAndCreditExamples ++
-    priorityExamples ++
-    farmExamples ++
-    conditionExamples ++
-    rebuildExamples ++
-    jointClauseExamples ++
-    verifiedBaseExamples ++
-    normsExamples ++
-    sectionExamples ++
-    subclauseExamples ++
-    literalLawExamples ++
-    assessExamples ++
-    issuerExamples ++
-    goodsExamples ++
-    realExamples ++
-    parentExamples ++
-    receiptExamples ++
-    exclusionExamples ++
-    protectedExamples ++
-    financingExamples ++
-    bondExamples ++
-    damageExamples ++
-    carryExamples ++
-    barrierExamples ++
-    subSExamples ++
-    membersExamples ++
-    partnerExitExamples ++
-    assetCharacterExamples ++
-    stockExclusionExamples ++
-    exchangeGainExamples ++
-    replacementExamples ++
-    constructionExamples ++
-    definitionExamples ++
-    minimumExamples ++
-    retirementExamples ++
-    fiduciaryExamples ++
+private def expenseExamples : List (String × Request) :=
   [("shop-ramp",.expenseLaw 2025 [] (.soleAccess (ExpenseLaw.shopAccess 88000))),
    ("shop-new-door",.expenseLaw 2025 [] (.soleAccess (ExpenseLaw.shopAccess 88000 6))),
    ("shop-ada-part",.expenseLaw 2025 [] (.soleAccess (ExpenseLaw.shopAccess 31500))),
@@ -9869,6 +9808,368 @@ def samples : List (String × Request) :=
    ("expense-after-start",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .quarterCredit (.employer (ExpenseLaw.filedQuarter 2026 4))))),
    ("expense-full-credit",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .coordination (.adjusted (.regular,⟨7000,false⟩))))),
    ("expense-s-corp-rate",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .companyOffset (.adjusted (.sCorp,⟨7000,true⟩)))))]
+
+def samples : List (String × Request) :=
+  openingCases ++ eventsAndClaims ++ expensesAndGains ++ dutiesAndCredits ++
+    financingAndLosses ++ rentalAndHousing ++ taxableStatusAndMinimum ++ assetsAndReceipts ++
+    receiptsAndReorganizations ++
+    fiduciariesAndMethods ++
+    additionalCredits ++
+    exemptFunds ++
+    insuredBenefits ++
+    marketWithholding ++
+    employmentTaxes ++
+    merchantExamples ++
+    parcelExamples ++
+    remedyExamples ++
+    actionExamples ++
+    exciseExamples ++
+    courtExamples ++
+    checkoffExamples ++
+    alcoholExamples ++
+    qualifiedPropertyExamples ++
+    revaluationExamples ++
+    billCollectionExamples ++
+    refundLevyExamples ++
+    exciseRemedyExamples ++
+    fuelChargeExamples ++
+    specialStateExamples ++
+    personalDeductionsExamples ++
+    precedingAnnualCases ++
+    corporateContactExamples ++
+    creditClaimExamples ++
+    accountingAndWordsExamples ++
+    printedAndRestaurantExamples ++
+    localAndBondExamples ++
+    ownerAndRateExamples ++
+    paymentAndCreditExamples ++
+    priorityExamples ++
+    farmExamples ++
+    conditionExamples ++
+    rebuildExamples ++
+    jointClauseExamples ++
+    verifiedBaseExamples ++
+    normsExamples ++
+    sectionExamples ++
+    subclauseExamples ++
+    literalLawExamples ++
+    assessExamples ++
+    issuerExamples ++
+    goodsExamples ++
+    realExamples ++
+    parentExamples ++
+    receiptExamples ++
+    exclusionExamples ++
+    protectedExamples ++
+    financingExamples ++
+    bondExamples ++
+    damageExamples ++
+    carryExamples ++
+    barrierExamples ++
+    subSExamples ++
+    membersExamples ++
+    partnerExitExamples ++
+    assetCharacterExamples ++
+    stockExclusionExamples ++
+    exchangeGainExamples ++
+    replacementExamples ++
+    constructionExamples ++
+    definitionExamples ++
+    minimumExamples ++
+    retirementExamples ++
+    fiduciaryExamples ++
+    expenseExamples ++
+  [("utility-qualified",.annualTaxLaw 2025 [] (.homeUtility (AnnualTaxLaw.twoBanks true))),
+   ("utility-unqualified",.annualTaxLaw 2025 [] (.homeUtility (AnnualTaxLaw.twoBanks false))),
+   ("dwelling-89",.annualTaxLaw 2025 [] (.citedRentals (AnnualTaxLaw.challengedRents 89))),
+   ("dwelling-90",.annualTaxLaw 2025 [] (.citedRentals (AnnualTaxLaw.challengedRents 90))),
+   ("cited-loss-89",.annualTaxLaw 2025 [] (.citedRentals (AnnualTaxLaw.challengedRents 89 true))),
+   ("cited-loss-90",.annualTaxLaw 2025 [] (.citedRentals (AnnualTaxLaw.challengedRents 90 true))),
+   ("annual-student-amount",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .student (.amount ⟨true,true,true,true,false,900,300,0⟩)))),
+   ("annual-student-total",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .student (.total (AnnualTaxLaw.loanTwo 800))))),
+   ("annual-student-phased",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .student (.phased (AnnualTaxLaw.payingTwo 800))))),
+   ("annual-studentca-total",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .studentCA (.total (AnnualTaxLaw.loanTwo 800))))),
+   ("annual-park-result",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .park (.result ⟨250,.park true true true⟩)))),
+   ("annual-tsunami-result",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .tsunami (.result ⟨250,.tsunami 20050131 true true true true⟩)))),
+   ("annual-controlled-result",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .controlled (.result ⟨250,.scheduled true true true false true⟩)))),
+   ("annual-licensed-result",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .licensed (.result ⟨250,.licensed 2029 true true true⟩)))),
+   ("annual-withholding-result",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .withholding (.result ⟨250,.withholding true true true⟩)))),
+   ("annual-team-result",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .team (.result ⟨250,.team 2014 true true true true⟩)))),
+   ("annual-teamcompany-result",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .teamCompany (.result ⟨250,.team 2014 true true true true⟩)))),
+   ("annual-loanagency-result",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .loanAgency (.result ⟨250,.loanAgency true true⟩)))),
+   ("annual-fee-result",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .fee (.result ⟨250,.fee true⟩)))),
+   ("annual-companyfee-result",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .companyFee (.result ⟨250,.companyFee true⟩)))),
+   ("annual-medicalrate-result",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .medicalRate (.result ⟨250,.medicalRate 2020 true⟩)))),
+   ("annual-openspace-result",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .openSpace (.result ⟨250,.openSpace false true⟩)))),
+   ("annual-easement-result",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .easement (.result ⟨250,.easement true false⟩)))),
+   ("annual-official-result",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .official (.result ⟨250,.official true true⟩)))),
+   ("annual-services-result",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .services (.result ⟨250,.services true true false⟩)))),
+   ("annual-services-reportlate",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .services (.reportLate (AnnualTaxLaw.serviceFiled 20261016))))),
+   ("annual-servicescompany-result",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .servicesCompany (.result ⟨250,.services true true false⟩)))),
+   ("annual-servicescompany-reportlate",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .servicesCompany (.reportLate (AnnualTaxLaw.serviceFiled 20261016))))),
+   ("annual-spouses-result",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .spouses (.result ⟨250,.spouses true true⟩)))),
+   ("annual-estateyear-result",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .estateYear (.result ⟨250,.estateYear true true 0⟩)))),
+   ("annual-estateyear-periodchoice",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .estateYear (.periodChoice (AccountingYear.estateChange 0))))),
+   ("annual-changeyear-result",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .changeYear (.result ⟨250,.changeYear false true true false⟩)))),
+   ("annual-changeyear-periodchoice",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .changeYear (.periodChoice (AccountingYear.estateChange 0))))),
+   ("annual-outboundtransfer-result",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .outboundTransfer (.result ⟨250,.outboundTransfer true true⟩)))),
+   ("annual-outboundtransfercompany-result",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .outboundTransferCompany (.result ⟨250,.outboundTransfer true true⟩)))),
+   ("annual-lifeexchange-result",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .lifeExchange (.result ⟨250,.lifeExchange true true⟩)))),
+   ("annual-lifeexchangecompany-result",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .lifeExchangeCompany (.result ⟨250,.lifeExchange true true⟩)))),
+   ("annual-redemption-result",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .redemption (.result ⟨250,.redemption true true⟩)))),
+   ("annual-livestock-result",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .livestock (.result ⟨250,.livestock 1997 19970101 true⟩)))),
+   ("annual-debt-interestcap",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .debt (.interestCap AnnualTaxLaw.millionDebt)))),
+   ("annual-debt-residence",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .debt (.residence (.second true true 15 150))))),
+   ("annual-debt-premiums",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .debt (.premiums (AnnualTaxLaw.annualInsurance 2025))))),
+   ("annual-debt-interest",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .debt (.interest (Interest.grossSample 1))))),
+   ("annual-debtbefore-residence",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .debtBefore (.residence (.second true true 15 150))))),
+   ("annual-mortgage-interestcap",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .mortgage (.interestCap AnnualTaxLaw.millionDebt)))),
+   ("annual-mortgage-premiums",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .mortgage (.premiums (AnnualTaxLaw.annualInsurance 2025))))),
+   ("annual-mortgage-interest",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .mortgage (.interest (Interest.grossSample 1))))),
+   ("annual-efficiency-equipment",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .efficiency (.equipment (AnnualTaxLaw.energyLoan true))))),
+   ("annual-efficiency-residence",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .efficiency (.residence (.second true true 15 150))))),
+   ("annual-debtoid-history",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .debtOID (.history (AnnualTaxLaw.bondYears 20250101))))),
+   ("annual-debtdiscount-history",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .debtDiscount (.history (AnnualTaxLaw.bondYears 20250101))))),
+   ("annual-operating-premiumfee",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .operating (.premiumFee (AnnualTaxLaw.bankPayment 30000000000))))),
+   ("annual-operating-officer",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .operating (.officer AnnualTaxLaw.additionalFive)))),
+   ("annual-operating-remuneration",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .operating (.remuneration AnnualTaxLaw.contractEnd)))),
+   ("annual-operating-payment",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .operating (.payment (AnnualTaxLaw.restitution false))))),
+   ("annual-operating-insured",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .operating (.insured AnnualTaxLaw.partialCoverage)))),
+   ("annual-bank-premiumfee",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .bank (.premiumFee (AnnualTaxLaw.bankPayment 30000000000))))),
+   ("annual-bankcorp-premiumfee",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .bankCorp (.premiumFee (AnnualTaxLaw.bankPayment 30000000000))))),
+   ("annual-seniorpay-officer",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .seniorPay (.officer AnnualTaxLaw.additionalFive)))),
+   ("annual-seniorpay-remuneration",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .seniorPay (.remuneration AnnualTaxLaw.contractEnd)))),
+   ("annual-compcompany-remuneration",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .compCompany (.remuneration AnnualTaxLaw.contractEnd)))),
+   ("annual-compcompany-payment",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .compCompany (.payment (AnnualTaxLaw.restitution false))))),
+   ("annual-race-club",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .race (.club ⟨true,true,true,450⟩)))),
+   ("annual-members-club",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .members (.club ⟨true,true,true,450⟩)))),
+   ("annual-court-judgment",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .court (.judgment (true,⟨true,true,false,20000,35000⟩))))),
+   ("annual-profit-judgment",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .profit (.judgment (true,⟨true,true,false,20000,35000⟩))))),
+   ("annual-account-archer",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .account (.archer (Medical.saving false).msa)))),
+   ("annual-account-plan",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .account (.plan ⟨.individual,2850,5700,true,false⟩)))),
+   ("annual-accountca-archer",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .accountCA (.archer (Medical.saving false).msa)))),
+   ("annual-payer-paid",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .payer (.paid (true,2025,2026))))),
+   ("annual-insurance-insured",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .insurance (.insured AnnualTaxLaw.partialCoverage)))),
+   ("annual-insurance-historyrate",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .insurance (.historyRate 2002)))),
+   ("annual-doc-malpractice",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .doc (.malpractice (AnnualTaxLaw.premiumYears false 6))))),
+   ("annual-doc-refunded",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .doc (.refunded (AnnualTaxLaw.returnedPremium false))))),
+   ("annual-doccompany-malpractice",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .docCompany (.malpractice (AnnualTaxLaw.premiumYears true 6))))),
+   ("annual-doccompany-refunded",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .docCompany (.refunded (AnnualTaxLaw.returnedPremium true))))),
+   ("annual-requestproperty-written",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .requestProperty (.written (AnnualTaxLaw.requested 60))))),
+   ("annual-requestproperty-ownermonths",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .requestProperty (.ownerMonths AnnualTaxLaw.written)))),
+   ("annual-reportowner-ownermonths",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .reportOwner (.ownerMonths AnnualTaxLaw.written)))),
+   ("annual-reportowner-monthly",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .reportOwner (.monthly (AnnualTaxLaw.affectedTenancy false 90))))),
+   ("annual-companyowner-ownermonths",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .companyOwner (.ownerMonths AnnualTaxLaw.written)))),
+   ("annual-companyowner-monthly",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .companyOwner (.monthly (AnnualTaxLaw.affectedTenancy true 90))))),
+   ("annual-substandard-hearing",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .substandard (.hearing (AnnualTaxLaw.cited 90))))),
+   ("annual-substandard-monthly",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .substandard (.monthly (AnnualTaxLaw.affectedTenancy false 90))))),
+   ("annual-premises-hearing",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .premises (.hearing (AnnualTaxLaw.cited 90))))),
+   ("annual-premises-monthly",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .premises (.monthly (AnnualTaxLaw.affectedTenancy true 90))))),
+   ("annual-unemployment-refund",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .unemployment (.refund (AnnualTaxLaw.refundFacts false false))))),
+   ("annual-schoolbar-admissions",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .schoolBar (.admissions (AnnualTaxLaw.specifiedSchool false))))),
+   ("annual-proof-acknowledged",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .proof (.acknowledged (Charity.fundGift false))))),
+   ("annual-proof-appraisal",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .proof (.appraisal (AnnualTaxLaw.groupedArtwork 500001))))),
+   ("annual-proof-initialland",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .proof (.initialLand (AnnualTaxLaw.historicLand false))))),
+   ("annual-proof-premiumtax",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .proof (.premiumTax ⟨true,false,false,true,1500⟩)))),
+   ("annual-gift-acknowledged",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .gift (.acknowledged (Charity.fundGift false))))),
+   ("annual-gift-appraisal",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .gift (.appraisal (AnnualTaxLaw.groupedArtwork 500001))))),
+   ("annual-gift-classlimit",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .gift (.classLimit AnnualTaxLaw.publicGift)))),
+   ("annual-gift-companylimit",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .gift (.companyLimit AnnualTaxLaw.nonpublicFarm)))),
+   ("annual-gift-initialland",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .gift (.initialLand (AnnualTaxLaw.historicLand false))))),
+   ("annual-gift-timing",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .gift (.timing (AnnualTaxLaw.boardPayment 15))))),
+   ("annual-gift-partvalue",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .gift (.partValue ⟨false,false,false,false,3000,12000⟩)))),
+   ("annual-gift-present",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .gift (.present ⟨120000,12000,2000,1,none⟩)))),
+   ("annual-gift-debtcost",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .gift (.debtCost ⟨true,25000,2200,1500,500⟩)))),
+   ("annual-gift-foreigngift",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .gift (.foreignGift (true,6600))))),
+   ("annual-gift-lobbying",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .gift (.lobbying ⟨true,true,true,true,true⟩)))),
+   ("annual-gift-science",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .gift (.science (AnnualTaxLaw.researchEquip 2025))))),
+   ("annual-gift-chairs",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .gift (.chairs ⟨true,true,true,6000,1000⟩)))),
+   ("annual-gift-premiumtax",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .gift (.premiumTax ⟨true,false,false,true,1500⟩)))),
+   ("annual-gift-restored",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .gift (.restored (AnnualTaxLaw.saleStatement false))))),
+   ("annual-sunset-sunsetgift",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .sunset (.sunsetGift 20150101)))),
+   ("annual-giftprior-classlimit",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .giftPrior (.classLimit AnnualTaxLaw.publicGift)))),
+   ("annual-giftprior-companylimit",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .giftPrior (.companyLimit AnnualTaxLaw.nonpublicFarm)))),
+   ("annual-giftca-classlimit",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .giftCA (.classLimit AnnualTaxLaw.publicGift)))),
+   ("annual-giftca-sunsetgift",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .giftCA (.sunsetGift 20150101)))),
+   ("annual-giftfirm-companylimit",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .giftFirm (.companyLimit AnnualTaxLaw.nonpublicFarm)))),
+   ("annual-giftfirm-sunsetgift",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .giftFirm (.sunsetGift 20150101)))),
+   ("annual-passtier-initialland",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .passTier (.initialLand (AnnualTaxLaw.historicLand false))))),
+   ("annual-passtier-listing",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .passTier (.listing (⟨2024,1,1⟩,true))))),
+   ("annual-passtier-deed",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .passTier (.deed (AnnualTaxLaw.deedAt 24))))),
+   ("annual-companypayment-listing",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .companyPayment (.listing (⟨2024,1,1⟩,true))))),
+   ("annual-companypayment-deed",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .companyPayment (.deed (AnnualTaxLaw.deedAt 24))))),
+   ("annual-companypayment-timing",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .companyPayment (.timing (AnnualTaxLaw.boardPayment 15))))),
+   ("annual-companypayment-lobbying",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .companyPayment (.lobbying ⟨true,true,true,true,true⟩)))),
+   ("annual-companypayment-acknowledged",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .companyPayment (.acknowledged (Charity.fundGift false))))),
+   ("annual-companypayment-appraisal",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .companyPayment (.appraisal (AnnualTaxLaw.groupedArtwork 500001))))),
+   ("annual-landcompany-landgroup",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .landCompany (.landGroup ((AnnualTaxLaw.historicLand true).land,true))))),
+   ("annual-donee-recipient",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .donee (.recipient (.charity true true true true true true false))))),
+   ("annual-portion-partvalue",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .portion (.partValue ⟨false,false,false,false,3000,12000⟩)))),
+   ("annual-propertyterm-present",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .propertyTerm (.present ⟨120000,12000,2000,1,none⟩)))),
+   ("annual-assumed-debtcost",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .assumed (.debtCost ⟨true,25000,2200,1500,500⟩)))),
+   ("annual-limitedfoundation-foreigngift",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .limitedFoundation (.foreignGift (true,6600))))),
+   ("annual-advocate-lobbying",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .advocate (.lobbying ⟨true,true,true,true,true⟩)))),
+   ("annual-companyscience-science",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .companyScience (.science (AnnualTaxLaw.researchEquip 2025))))),
+   ("annual-computergift-technology",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .computerGift (.technology (AnnualTaxLaw.usedPC 2025))))),
+   ("annual-seating-chairs",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .seating (.chairs ⟨true,true,true,6000,1000⟩)))),
+   ("annual-donorgoal-preserve",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .donorGoal (.preserve (800,true,false,false))))),
+   ("annual-excesspayment-excess",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .excessPayment (.excess ⟨true,true,220000,200000,true,false,false⟩)))),
+   ("annual-fundduty-sponsortax",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .fundDuty (.sponsorTax AnnualTaxLaw.grantToPerson)))),
+   ("annual-advice-advisertax",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .advice (.adviserTax (AnnualTaxLaw.adviceYear false))))),
+   ("annual-donornotice-dinner",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .donorNotice (.dinner (AnnualTaxLaw.dinner 1))))),
+   ("annual-sanction-dinnerevent",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .sanction (.dinnerEvent (AnnualTaxLaw.dinnerEvent 501))))),
+   ("annual-resale-records",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .resale (.records ⟨true,false,5001,true,true,false⟩)))),
+   ("annual-partialbasis-netvalue",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .partialBasis (.netValue ⟨20000,17000,true,true,true,true,2000⟩)))),
+   ("annual-partialbasis-restored",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .partialBasis (.restored (AnnualTaxLaw.saleStatement false))))),
+   ("annual-chapterc-incorporation",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .chapterC (.incorporation (AnnualTaxLaw.chapter382 false true))))),
+   ("annual-companychapter-incorporation",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .companyChapter (.incorporation (AnnualTaxLaw.chapter382 true true))))),
+   ("annual-ownership-incorporation",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .ownership (.incorporation (AnnualTaxLaw.chapter382 false true))))),
+   ("annual-ownership-limit",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .ownership (.limit (AnnualTaxLaw.ownershipShift 200001))))),
+   ("annual-ownership-restructure",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .ownership (.restructure ⟨true,true,499999,300001⟩)))),
+   ("annual-ownershift-incorporation",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .ownerShift (.incorporation (AnnualTaxLaw.chapter382 true true))))),
+   ("annual-ownershift-limit",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .ownerShift (.limit (AnnualTaxLaw.ownershipShift 200001))))),
+   ("annual-ownershift-restructure",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .ownerShift (.restructure ⟨true,true,499999,300001⟩)))),
+   ("annual-newloss-limit",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .newLoss (.limit (AnnualTaxLaw.ownershipShift 200001))))),
+   ("annual-newloss-restructure",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .newLoss (.restructure ⟨true,true,499999,300001⟩)))),
+   ("annual-accounting-basisyear",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .accounting (.basisYear AnnualTaxLaw.ordinary2025)))),
+   ("annual-counted-basisyear",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .counted (.basisYear AnnualTaxLaw.ordinary2025)))),
+   ("annual-boardconsent-periodchoice",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .boardConsent (.periodChoice {AccountingYear.estateChange 0 with company := true})))),
+   ("annual-matched-returnperiod",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .matched (.returnPeriod AnnualTaxLaw.jeopardyReturn)))),
+   ("annual-shortowner-returnperiod",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .shortOwner (.returnPeriod AnnualTaxLaw.jeopardyReturn)))),
+   ("annual-shortowner-personalshare",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .shortOwner (.personalShare (AnnualTaxLaw.personal2025 true))))),
+   ("annual-matchescorp-returnperiod",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .matchesCorp (.returnPeriod (AccountingYear.stateShort true))))),
+   ("annual-shortcorp-returnperiod",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .shortCorp (.returnPeriod (AccountingYear.stateShort true))))),
+   ("annual-annualcorp-minimum",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .annualCorp (.minimum (6,48000,3200))))),
+   ("annual-shortus-returnperiod",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .shortUS (.returnPeriod AnnualTaxLaw.jeopardyReturn)))),
+   ("annual-shortus-personalshare",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .shortUS (.personalShare (AnnualTaxLaw.personal2025 false))))),
+   ("annual-shortus-minimum",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .shortUS (.minimum (6,48000,3200))))),
+   ("annual-farmpayment-options",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .farmPayment (.options ⟨20021231,20020101,true,true⟩)))),
+   ("annual-farmparallel-options",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .farmParallel (.options ⟨20021231,20020101,true,true⟩)))),
+   ("annual-companyfarm-options",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .companyFarm (.options ⟨20021231,20020101,true,true⟩)))),
+   ("annual-paidwhen-correction",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .paidWhen (.correction (AnnualTaxLaw.yearOfPayment 0))))),
+   ("annual-paidparallel-correction",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .paidParallel (.correction (AnnualTaxLaw.yearOfPayment 0))))),
+   ("annual-paycorrection-correction",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .payCorrection (.correction (AnnualTaxLaw.yearOfPayment 0))))),
+   ("annual-changes-catchup",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .changes (.catchup ⟨true,false,-30000,10000,4,true,true⟩)))),
+   ("annual-changes-ceiling",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .changes (.ceiling ⟨3001,750,true,680,2,640⟩)))),
+   ("annual-mark-mark",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .mark (.mark (Accounts.positionCase true false))))),
+   ("annual-election-mark",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .election (.mark (Accounts.positionCase true false))))),
+   ("annual-election-transition",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .election (.transition ⟨.election1997,some 19970901,19980901,2,true,-25000⟩)))),
+   ("annual-markcompany-mark",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .markCompany (.mark (Accounts.positionCase true false))))),
+   ("annual-markcompany-transition",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .markCompany (.transition ⟨.election1997,some 19970901,19980901,2,true,-25000⟩)))),
+   ("annual-changedbooks-daterule",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .changedBooks (.dateRule (AnnualTaxLaw.dateChange none))))),
+   ("annual-changedbooks-cash",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .changedBooks (.cash (AnnualTaxLaw.method2025 0))))),
+   ("annual-changedbooks-farming",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .changedBooks (.farming (AnnualTaxLaw.farmGroup 1))))),
+   ("annual-changedbooks-produce",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .changedBooks (.produce (AnnualTaxLaw.plantCost 1))))),
+   ("annual-changedbooks-supply",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .changedBooks (.supply (.nonIncidental,AnnualTaxLaw.plantCost 0))))),
+   ("annual-groupfarm-daterule",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .groupFarm (.dateRule (AnnualTaxLaw.dateChange (some .farming)))))),
+   ("annual-groupfarm-farming",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .groupFarm (.farming (AnnualTaxLaw.farmGroup 1))))),
+   ("annual-firmcash-daterule",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .firmCash (.dateRule (AnnualTaxLaw.dateChange (some .cash)))))),
+   ("annual-firmcash-cash",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .firmCash (.cash (AnnualTaxLaw.method2025 0))))),
+   ("annual-groupcost-daterule",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .groupCost (.dateRule (AnnualTaxLaw.dateChange (some .uniformCost)))))),
+   ("annual-groupcost-produce",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .groupCost (.produce (AnnualTaxLaw.plantCost 1))))),
+   ("annual-groupstock-daterule",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .groupStock (.dateRule (AnnualTaxLaw.dateChange (some .inventory)))))),
+   ("annual-groupstock-supply",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .groupStock (.supply (.nonIncidental,AnnualTaxLaw.plantCost 0))))),
+   ("annual-groupold-daterule",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .groupOld (.dateRule (AnnualTaxLaw.dateChange (some .suspense)))))),
+   ("annual-limitcash-cash",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .limitCash (.cash (AnnualTaxLaw.method2025 0))))),
+   ("annual-accrual-farming",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .accrual (.farming (AnnualTaxLaw.farmGroup 1))))),
+   ("annual-uniform-produce",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .uniform (.produce (AnnualTaxLaw.plantCost 1))))),
+   ("annual-countstock-supply",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .countStock (.supply (.nonIncidental,AnnualTaxLaw.plantCost 0))))),
+   ("annual-complete-project",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .complete (.project (Alt.firstPeriod true))))),
+   ("annual-complete-manufacturing",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .complete (.manufacturing ⟨true,false,true,false,12⟩)))),
+   ("annual-beforeact-project",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .beforeAct (.project (Alt.firstPeriod true))))),
+   ("annual-longcontract-project",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .longContract (.project (Alt.firstPeriod true))))),
+   ("annual-longcontract-manufacturing",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .longContract (.manufacturing ⟨true,false,true,false,12⟩)))),
+   ("annual-longcontract-former",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .longContract (.former ⟨.act1987,19871014,19870101,19880101,19930101,-3400⟩)))),
+   ("annual-longcontract-entrydate",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .longContract (.entryDate ⟨20190630,20191231,false,false⟩)))),
+   ("annual-building-project",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .building (.project (Alt.firstPeriod true))))),
+   ("annual-building-manufacturing",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .building (.manufacturing ⟨true,false,true,false,12⟩)))),
+   ("annual-building-former",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .building (.former ⟨.act1987,19871014,19870101,19880101,19930101,-3400⟩)))),
+   ("annual-building-entrydate",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .building (.entryDate ⟨20190630,20191231,false,false⟩)))),
+   ("annual-secured-mandate",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .secured (.mandate ⟨true,true,true,false⟩)))),
+   ("annual-noticetime-noticelimit",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .noticeTime (.noticeLimit (AnnualTaxLaw.filingLimit true))))),
+   ("annual-magi-full",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .student (.phased { (AnnualTaxLaw.payingTwo 0) with magi:=85000 })))),
+   ("annual-dependent",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .student (.phased { (AnnualTaxLaw.payingTwo 0) with dependentDeductionAllowedToAnother:=true })))),
+   ("annual-wrong-league",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .team (.result ⟨1200,.team 2025 true true true false⟩)))),
+   ("annual-before-change",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .medicalRate (.result ⟨500,.medicalRate 2021 true⟩)))),
+   ("annual-expiration",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .licensed (.result ⟨400,.licensed 2030 true true true⟩)))),
+   ("annual-prior-approval",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .estateYear (.result ⟨0,.estateYear true true 1⟩)))),
+   ("annual-notify-correct",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .services (.result ⟨12000,.services true true true⟩)))),
+   ("annual-offered-day",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .tsunami (.result ⟨100,.tsunami 20050101 true true true false⟩)))),
+   ("annual-premium-new",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .debt (.premiums (AnnualTaxLaw.annualInsurance 2026))))),
+   ("annual-premium-state",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .mortgage (.premiums (AnnualTaxLaw.annualInsurance 2026))))),
+   ("annual-utility-notice",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .efficiency (.equipment (AnnualTaxLaw.energyLoan false))))),
+   ("annual-one-day-home",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .debtBefore (.residence (.second true true 16 150))))),
+   ("annual-earlier-bond",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .debtOID (.history (AnnualTaxLaw.bondYears 20240101))))),
+   ("annual-small-trade",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .debt (.interest (Interest.grossSample 0))))),
+   ("annual-senior-change",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .seniorPay (.remuneration { AnnualTaxLaw.contractEnd with materiallyChangedSinceCutoff:=true })))),
+   ("annual-ten-billion",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .bank (.premiumFee (AnnualTaxLaw.bankPayment 10000000000))))),
+   ("annual-independent",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .operating (.payment (AnnualTaxLaw.restitution true))))),
+   ("annual-judgment-pending",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .court (.judgment (true,⟨false,true,false,20000,35000⟩))))),
+   ("annual-genetic-only",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .race (.club AnnualTaxLaw.unrestricted)))),
+   ("annual-last-day",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .services (.reportLate (AnnualTaxLaw.serviceFiled 20261015))))),
+   ("annual-msa-exempt",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .accountCA (.archer (Medical.saving true).msa)))),
+   ("annual-premium-next",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .doc (.malpractice (AnnualTaxLaw.premiumYears false 5))))),
+   ("annual-premium-after",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .doc (.malpractice (AnnualTaxLaw.premiumYears false 7))))),
+   ("annual-extra-day",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .requestProperty (.written (AnnualTaxLaw.requested 61))))),
+   ("annual-owner-excused",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .reportOwner (.ownerMonths { AnnualTaxLaw.written with excusedForReasonableCauseWithoutWillfulNeglect:=true })))),
+   ("annual-appeal-waits",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .substandard (.hearing { (AnnualTaxLaw.cited 90) with appeal:=.pending })))),
+   ("annual-natural-event",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .substandard (.hearing { (AnnualTaxLaw.cited 90) with solelyNaturalDisasterNoMoreThanThreeYears:=true })))),
+   ("annual-shorter",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .substandard (.monthly (AnnualTaxLaw.affectedTenancy false 89))))),
+   ("annual-edd",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .unemployment (.refund (AnnualTaxLaw.refundFacts true true))))),
+   ("annual-open-appeal",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .schoolBar (.admissions (AnnualTaxLaw.specifiedSchool true))))),
+   ("annual-report-only",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .gift (.appraisal (AnnualTaxLaw.groupedArtwork 500000))))),
+   ("annual-deed-late",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .passTier (.deed (AnnualTaxLaw.deedAt 25))))),
+   ("annual-preservation-paid",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .gift (.initialLand (AnnualTaxLaw.historicLand true))))),
+   ("annual-preservation-bound",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .passTier (.initialLand (Charity.landSample false))))),
+   ("annual-preservation-over",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .passTier (.initialLand (Charity.landSample true))))),
+   ("annual-prior-listing",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .passTier (.listing (⟨2023,12,31⟩,true))))),
+   ("annual-paid-later",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .companyPayment (.timing (AnnualTaxLaw.boardPayment 16))))),
+   ("annual-remainder",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .portion (.partValue ⟨false,true,false,false,3000,12000⟩)))),
+   ("annual-prescribed",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .propertyTerm (.present ⟨120000,12000,2000,1,some 500⟩)))),
+   ("annual-science-1993",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .companyScience (.science (AnnualTaxLaw.researchEquip 1993))))),
+   ("annual-pc-2003",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .computerGift (.technology (AnnualTaxLaw.usedPC 2003))))),
+   ("annual-bad-seat",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .seating (.chairs ⟨true,true,true,500,600⟩)))),
+   ("annual-annuity-match",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .gift (.premiumTax ⟨true,true,false,true,1500⟩)))),
+   ("annual-benefit-taxed",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .advice (.adviserTax (AnnualTaxLaw.adviceYear true))))),
+   ("annual-grant-to-charity",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .fundDuty (.sponsorTax (Charity.allocationSample false))))),
+   ("annual-corrected",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .excessPayment (.excess ⟨true,false,220000,200000,true,true,true⟩)))),
+   ("annual-dinner-threshold",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .donorNotice (.dinner (AnnualTaxLaw.dinner 0))))),
+   ("annual-dinner-belief",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .donorNotice (.dinner {AnnualTaxLaw.dinner 1 with exclusivelyReligiousOrganization := true, soleIntangibleReligiousBenefitNotOrdinarilySold := true})))),
+   ("annual-dinner-499",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .sanction (.dinnerEvent (AnnualTaxLaw.dinnerEvent 499))))),
+   ("annual-sale-documented",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .gift (.restored (AnnualTaxLaw.saleStatement true))))),
+   ("annual-sale-5000",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .resale (.records ⟨true,false,5000,true,true,true⟩)))),
+   ("annual-ownership-prior",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .chapterC (.incorporation (AnnualTaxLaw.chapter382 false false))))),
+   ("annual-ownership-bound",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .ownerShift (.limit (AnnualTaxLaw.ownershipShift 200000))))),
+   ("annual-ownership-half",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .newLoss (.restructure ⟨true,true,500000,100000⟩)))),
+   ("annual-ownership-interest",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .ownerShift (.limit {AnnualTaxLaw.ownershipShift 200001 with only163jInterest := true})))),
+   ("annual-short-reorganization",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .shortCorp (.returnPeriod (AccountingYear.stateShort false))))),
+   ("annual-estate-second",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .estateYear (.periodChoice (AccountingYear.estateChange 1))))),
+   ("annual-short-benefit",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .shortOwner (.personalShare {AnnualTaxLaw.personal2025 true with alternative443b2 := true})))),
+   ("annual-ceiling-3000",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .changes (.ceiling ⟨3000,750,true,680,2,640⟩)))),
+   ("annual-pay-final",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .paidWhen (.correction (AnnualTaxLaw.yearOfPayment 2))))),
+   ("annual-pay-expired",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .paidWhen (.correction (AnnualTaxLaw.yearOfPayment 3))))),
+   ("annual-farm-earlier",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .farmPayment (.options ⟨19951231,19950503,true,true⟩)))),
+   ("annual-no-state-election",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .election (.mark (Accounts.positionCase false false))))),
+   ("annual-recovered-exception",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .election (.mark (Accounts.positionCase true true true))))),
+   ("annual-marked-exclusive",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .mark (.mark (Accounts.positionCase true true))))),
+   ("annual-transition-late",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .election (.transition ⟨.requiredBy7003,none,20020701,3,true,16000⟩)))),
+   ("annual-account-opening",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .groupOld (.dateRule {AnnualTaxLaw.dateChange (some .suspense) with priorAccountElection := true})))),
+   ("annual-account-expired",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .groupOld (.dateRule {AnnualTaxLaw.dateChange (some .suspense) with priorAccountElection := true, accountEstablished := some 20190701})))),
+   ("annual-method-early",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .changedBooks (.dateRule {AnnualTaxLaw.dateChange none with taxYearStarts := 20171231})))),
+   ("annual-receipts-over",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .limitCash (.cash (AnnualTaxLaw.method2025 1))))),
+   ("annual-cash-shelter",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .firmCash (.cash {AnnualTaxLaw.method2025 0 with prohibitedShelter := true, farming := true})))),
+   ("annual-farmer-twelve",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .groupFarm (.farming {AnnualTaxLaw.farmGroup 1 with harvestMonths := 12})))),
+   ("annual-production-million",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .uniform (.produce {AnnualTaxLaw.plantCost 1 with productionEstimatedCost := 1000000})))),
+   ("annual-ordinary-stock",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .groupStock (.supply (.normal,AnnualTaxLaw.plantCost 0))))),
+   ("annual-contract-calendar",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .complete (.project (Alt.firstPeriod false))))),
+   ("annual-contract-twoyear",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .longContract (.project {Alt.firstPeriod true with estimatedMonths := 24})))),
+   ("annual-contract-long",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .complete (.project {Alt.firstPeriod true with estimatedMonths := 37})))),
+   ("annual-unique-project",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .complete (.manufacturing ⟨true,false,true,true,12⟩)))),
+   ("annual-security-posted",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .secured (.mandate ⟨true,true,true,true⟩)))),
+   ("annual-earlier-contract",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .longContract (.entryDate ⟨20180101,20181231,true,true⟩)))),
+   ("annual-first-contract",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .longContract (.entryDate ⟨20190701,20191231,false,true⟩)))),
+   ("annual-notice-one-day",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .noticeTime (.noticeLimit (AnnualTaxLaw.filingLimit false))))),
+   ("annual-notice-general",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .noticeTime (.noticeLimit {AnnualTaxLaw.filingLimit true with normalLastDay := ⟨2020,1,15⟩}))))]
 
 def examples : Except String Json := do
   let rows ← samples.mapM fun (key, s) => do
