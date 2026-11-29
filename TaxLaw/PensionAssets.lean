@@ -63,7 +63,8 @@ structure Termination where
   deriving Repr, ToJson, FromJson
 def replacement (t : Termination) :=
   t.replacementOtherwiseQualified && 100*t.alsoActiveInReplacement ≥ 95*t.employedActive &&
-    4*t.directReplacementBeforeReversion == t.maximumRevertible-4*t.timelyAmendmentBenefitPV
+    -- Rev. Rul. 2003-85: an eligible larger direct transfer also qualifies.
+    4*t.directReplacementBeforeReversion ≥ t.maximumRevertible-4*t.timelyAmendmentBenefitPV
 def lower (t : Termination) :=
   t.bankruptcyLiquidation || replacement t ||
     (t.proRataBenefitsOtherwiseQualified && 5*t.proRataQualifiedBenefitPV ≥ t.maximumRevertible)

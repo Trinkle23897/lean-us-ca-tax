@@ -83,7 +83,12 @@ structure ESOPSale where
 def fallen (x : ESOPSale) :=
   x.postDispositionCount < x.postSaleTestCount ||
     x.valueHeldAfterBP < (if x.gratuitous664g then 6000 else 3000)
+-- §4978(d)(2)-(3) treat these exchanges as no disposition.
+def continuingSecurity : Departure → Bool
+  | .exchange368 | .cooperativeLiquidation332 => true
+  | _ => false
 def coveredOut (x : ESOPSale) :=
+  if continuingSecurity x.reason then 0 else
   min x.coveredWithinPeriod (x.sharesDisposed-(if reversal x.reason then x.otherBeforeDisposition else 0))
 def involvedSale (x : ESOPSale) :=
   if reversal x.reason || !fallen x || x.sold.stamp ≤ x.obtained.stamp ||

@@ -89,6 +89,7 @@ import TaxLaw.HeldTax
 import TaxLaw.FinancialInstitutions
 import TaxLaw.EndowmentTax
 import California.Calculator
+import TaxLaw.RetirementLawCases
 import TaxLaw.MinimumLawCases
 import TaxLaw.DefinitionLawCases
 import TaxLaw.ConstructionLawCases
@@ -465,6 +466,7 @@ inductive Task where
   deriving Repr, ToJson, FromJson
 
 inductive TopicResult where
+  | retirementLaw (r : RetirementLawCases.Answer)
   | minimumLaw (r : MinimumLawCases.Answer)
   | definitionLaw (r : DefinitionLawCases.Answer)
   | constructionLaw (r : ConstructionLawCases.Answer)
@@ -597,6 +599,7 @@ inductive TopicResult where
 
 instance : ToJson TopicResult where
   toJson
+    | .retirementLaw q => toJson q
     | .minimumLaw q => toJson q
     | .definitionLaw q => toJson q
     | .constructionLaw q => toJson q
@@ -1454,6 +1457,7 @@ def evaluateTask (task : Task) : Except String Answer := do
     return .dollars n
 
 inductive Request where
+  | retirementLaw (year : Nat) (unresolved : List String) (task : RetirementLawCases.Task)
   | minimumLaw (year : Nat) (unresolved : List String) (task : MinimumLawCases.Task)
   | definitionLaw (year : Nat) (unresolved : List String) (task : DefinitionLawCases.Task)
   | constructionLaw (year : Nat) (unresolved : List String) (task : ConstructionLawCases.Task)
@@ -1600,6 +1604,7 @@ theorem safe_topic {α β : Type} (year : Nat) (unresolved : List String)
     byTopic year unresolved f cast x = .error msg := by simp only [byTopic,h]; rfl
 
 def evaluate : Request → Except String Answer
+  | .retirementLaw year pending q => byTopic year pending RetirementLawCases.run .retirementLaw q
   | .minimumLaw year pending q => byTopic year pending MinimumLawCases.run .minimumLaw q
   | .definitionLaw year pending q => byTopic year pending DefinitionLawCases.run .definitionLaw q
   | .constructionLaw year pending q => byTopic year pending ConstructionLawCases.run .constructionLaw q
@@ -8894,72 +8899,7 @@ private def definitionExamples : List (String × Request) :=
    ("define-leave-credit",.definitionLaw 2025 [] (.textDefinition (DefinitionLaw.ask .siteEmployer (.remit {(DefinitionLaw.forThisEmployer 1) with credit:=.s45S})))),
    ("define-no-site-proof",.definitionLaw 2025 [] (.textDefinition (DefinitionLaw.ask .siteEmployer (.remit {(DefinitionLaw.forThisEmployer 1) with quarter:={(DefinitionLaw.twoDates 1) with observations:=[]}}))))]
 
-def samples : List (String × Request) :=
-  openingCases ++ eventsAndClaims ++ expensesAndGains ++ dutiesAndCredits ++
-    financingAndLosses ++ rentalAndHousing ++ taxableStatusAndMinimum ++ assetsAndReceipts ++
-    receiptsAndReorganizations ++
-    fiduciariesAndMethods ++
-    additionalCredits ++
-    exemptFunds ++
-    insuredBenefits ++
-    marketWithholding ++
-    employmentTaxes ++
-    merchantExamples ++
-    parcelExamples ++
-    remedyExamples ++
-    actionExamples ++
-    exciseExamples ++
-    courtExamples ++
-    checkoffExamples ++
-    alcoholExamples ++
-    qualifiedPropertyExamples ++
-    revaluationExamples ++
-    billCollectionExamples ++
-    refundLevyExamples ++
-    exciseRemedyExamples ++
-    fuelChargeExamples ++
-    specialStateExamples ++
-    personalDeductionsExamples ++
-    precedingAnnualCases ++
-    corporateContactExamples ++
-    creditClaimExamples ++
-    accountingAndWordsExamples ++
-    printedAndRestaurantExamples ++
-    localAndBondExamples ++
-    ownerAndRateExamples ++
-    paymentAndCreditExamples ++
-    priorityExamples ++
-    farmExamples ++
-    conditionExamples ++
-    rebuildExamples ++
-    jointClauseExamples ++
-    verifiedBaseExamples ++
-    normsExamples ++
-    sectionExamples ++
-    subclauseExamples ++
-    literalLawExamples ++
-    assessExamples ++
-    issuerExamples ++
-    goodsExamples ++
-    realExamples ++
-    parentExamples ++
-    receiptExamples ++
-    exclusionExamples ++
-    protectedExamples ++
-    financingExamples ++
-    bondExamples ++
-    damageExamples ++
-    carryExamples ++
-    barrierExamples ++
-    subSExamples ++
-    membersExamples ++
-    partnerExitExamples ++
-    assetCharacterExamples ++
-    stockExclusionExamples ++
-    exchangeGainExamples ++
-    replacementExamples ++
-    constructionExamples ++
-    definitionExamples ++
+private def minimumExamples : List (String × Request) :=
   [("options-early",.minimumLaw 2025 [] (.priorExercise (MinimumLaw.saleProceeds 13 1000))),
    ("options-full",.minimumLaw 2025 [] (.priorExercise (MinimumLaw.saleProceeds 14 1000))),
    ("options-half",.minimumLaw 2025 [] (.priorExercise (MinimumLaw.saleProceeds 14 500))),
@@ -9122,6 +9062,346 @@ def samples : List (String × Request) :=
    ("minimum-cheapbarrel",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .petroleum (.marginal 1299)))),
    ("minimum-coalasset",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .stateDepletion (.deplete (MinimumLaw.mineOwner true))))),
    ("minimum-otherasset",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .stateDepletion (.deplete (MinimumLaw.mineOwner false)))))]
+
+def samples : List (String × Request) :=
+  openingCases ++ eventsAndClaims ++ expensesAndGains ++ dutiesAndCredits ++
+    financingAndLosses ++ rentalAndHousing ++ taxableStatusAndMinimum ++ assetsAndReceipts ++
+    receiptsAndReorganizations ++
+    fiduciariesAndMethods ++
+    additionalCredits ++
+    exemptFunds ++
+    insuredBenefits ++
+    marketWithholding ++
+    employmentTaxes ++
+    merchantExamples ++
+    parcelExamples ++
+    remedyExamples ++
+    actionExamples ++
+    exciseExamples ++
+    courtExamples ++
+    checkoffExamples ++
+    alcoholExamples ++
+    qualifiedPropertyExamples ++
+    revaluationExamples ++
+    billCollectionExamples ++
+    refundLevyExamples ++
+    exciseRemedyExamples ++
+    fuelChargeExamples ++
+    specialStateExamples ++
+    personalDeductionsExamples ++
+    precedingAnnualCases ++
+    corporateContactExamples ++
+    creditClaimExamples ++
+    accountingAndWordsExamples ++
+    printedAndRestaurantExamples ++
+    localAndBondExamples ++
+    ownerAndRateExamples ++
+    paymentAndCreditExamples ++
+    priorityExamples ++
+    farmExamples ++
+    conditionExamples ++
+    rebuildExamples ++
+    jointClauseExamples ++
+    verifiedBaseExamples ++
+    normsExamples ++
+    sectionExamples ++
+    subclauseExamples ++
+    literalLawExamples ++
+    assessExamples ++
+    issuerExamples ++
+    goodsExamples ++
+    realExamples ++
+    parentExamples ++
+    receiptExamples ++
+    exclusionExamples ++
+    protectedExamples ++
+    financingExamples ++
+    bondExamples ++
+    damageExamples ++
+    carryExamples ++
+    barrierExamples ++
+    subSExamples ++
+    membersExamples ++
+    partnerExitExamples ++
+    assetCharacterExamples ++
+    stockExclusionExamples ++
+    exchangeGainExamples ++
+    replacementExamples ++
+    constructionExamples ++
+    definitionExamples ++
+    minimumExamples ++
+  [("pay-before-six",.retirementLaw 2025 [] (.deferredWages (RetirementLaw.compensationTerms 14))),
+   ("pay-six",.retirementLaw 2025 [] (.deferredWages (RetirementLaw.compensationTerms 15))),
+   ("pay-protected",.retirementLaw 2025 [] (.deferredWages (RetirementLaw.protectedFunding))),
+   ("inherited-regular",.retirementLaw 2025 [] (.pensionElection (RetirementLaw.inheritChoice .regular))),
+   ("inherited-capital",.retirementLaw 2025 [] (.pensionElection (RetirementLaw.inheritChoice .capitalOnly))),
+   ("inherited-ten",.retirementLaw 2025 [] (.pensionElection (RetirementLaw.inheritChoice .averageOnly))),
+   ("inherited-both",.retirementLaw 2025 [] (.pensionElection (RetirementLaw.inheritChoice .both))),
+   ("ira-amy",.retirementLaw 2025 [] (.charityMinimum (RetirementLaw.amyReturn 0))),
+   ("ira-offset",.retirementLaw 2025 [] (.charityMinimum (RetirementLaw.amyReturn 4000))),
+   ("ira-notice",.retirementLaw 2025 [] (.charityMinimum (RetirementLaw.charityShort false))),
+   ("ira-late",.retirementLaw 2025 [] (.charityMinimum (RetirementLaw.charityShort true))),
+   ("return-qualified",.retirementLaw 2025 [] (.sponsorBooks (RetirementLaw.sponsorM true))),
+   ("return-without",.retirementLaw 2025 [] (.sponsorBooks (RetirementLaw.sponsorM false))),
+   ("retirement-nonqualified-violation",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .nonqualified (.violation (RetirementLaw.failing 14))))),
+   ("retirement-nonqualified-release",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .nonqualified (.release (RetirementLaw.keyOfficer none))))),
+   ("retirement-nonqualified-disability",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .nonqualified (.disability ⟨true,false,12,false,3,false⟩)))),
+   ("retirement-nonqualified-emergency",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .nonqualified (.emergency (RetirementLaw.largeExpense 7000))))),
+   ("retirement-nonqualified-control",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .nonqualified (.control (.shares 4000 4000 3000 false))))),
+   ("retirement-nonqualified-permitted",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .nonqualified (.permitted (RetirementLaw.officerAfter 14))))),
+   ("retirement-nonqualified-choice",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .nonqualified (.choice (RetirementLaw.joinInJanuary 8))))),
+   ("retirement-nonqualified-change",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .nonqualified (.change (RetirementLaw.extendByYears 5))))),
+   ("retirement-nonqualified-location",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .nonqualified (.location (RetirementLaw.reserveFor false))))),
+   ("retirement-nonqualified-financial",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .nonqualified (.financial ⟨some ⟨2025,1,15⟩,some ⟨2025,7,16⟩,false⟩)))),
+   ("retirement-nonqualified-period",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .nonqualified (.period RetirementLaw.planEnding)))),
+   ("retirement-nonqualified-protect",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .nonqualified (.protect (RetirementLaw.beforePeriod true))))),
+   ("retirement-nonqualified-added",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .nonqualified (.added RetirementLaw.employerGrossUp)))),
+   ("retirement-nonqualified-vesting",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .nonqualified (.vesting ⟨2020,some 2023,14500,1800⟩)))),
+   ("retirement-nonqualified-interest",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .nonqualified (.interest (RetirementLaw.exercisedPromise,700))))),
+   ("retirement-nonqualified-total",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .nonqualified (.total (RetirementLaw.deferredOfficer 14))))),
+   ("retirement-state409-total",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .state409 (.total (RetirementLaw.deferredOfficer 14))))),
+   ("retirement-state409-rate",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .state409 (.rate (2013,.property))))),
+   ("retirement-statepayment-matching",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .statePayment (.matching (.averageOnly,.capitalOnly))))),
+   ("retirement-statepayment-special",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .statePayment (.special (RetirementLaw.inheritedPayment 1))))),
+   ("retirement-statepayment-allowance",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .statePayment (.allowance 62000)))),
+   ("retirement-statepayment-historical",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .statePayment (.historical 80000)))),
+   ("retirement-statepayment-average",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .statePayment (.average RetirementLaw.sharedPayment)))),
+   ("retirement-statepayment-pre1974",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .statePayment (.pre1974 20000)))),
+   ("retirement-statepayment-parts",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .statePayment (.parts RetirementLaw.lumpGift)))),
+   ("retirement-statepayment-income",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .statePayment (.income RetirementLaw.lumpGift)))),
+   ("retirement-statepayment-pair",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .statePayment (.pair (RetirementLaw.inheritedCash .both))))),
+   ("retirement-statepayment-cost",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .statePayment (.cost (RetirementLaw.oldCost .trust 1986))))),
+   ("retirement-statepayment-exhaust",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .statePayment (.exhaust (RetirementLaw.oldAccount .trust))))),
+   ("retirement-statepayment-before1974",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .statePayment (.before1974 (RetirementLaw.keoghService,76000))))),
+   ("retirement-stateannuity-cost",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .stateAnnuity (.cost (RetirementLaw.oldCost .annuity 1986))))),
+   ("retirement-stateannuity-exhaust",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .stateAnnuity (.exhaust (RetirementLaw.oldAccount .annuity))))),
+   ("retirement-state408-cost",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .state408 (.cost (RetirementLaw.oldCost .ira 1986))))),
+   ("retirement-state408-exhaust",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .state408 (.exhaust (RetirementLaw.oldAccount .ira))))),
+   ("retirement-state408-accrue",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .state408 (.accrue (RetirementLaw.firstIRA 1977))))),
+   ("retirement-state408-pool",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .state408 (.pool (RetirementLaw.extraAccount 5000))))),
+   ("retirement-state408-copy",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .state408 (.copy ⟨.trusteeI,true,⟨2026,2,2⟩,1⟩)))),
+   ("retirement-statereport-notice",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .stateReport (.notice RetirementLaw.afterDistribution)))),
+   ("retirement-statereport-designate",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .stateReport (.designate RetirementLaw.careProvider)))),
+   ("retirement-compensationlimit-compensation",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .compensationLimit (.compensation (.coverage162l,false,80000))))),
+   ("retirement-act641-carry",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .act641 (.carry (RetirementLaw.coveredAfter false))))),
+   ("retirement-act647-carry",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .act647 (.carry (RetirementLaw.coveredAfter false))))),
+   ("retirement-act647-direct",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .act647 (.direct (RetirementLaw.coveredAfter true,RetirementLaw.publicPay 457))))),
+   ("retirement-annuities-move",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .annuities (.move (RetirementLaw.publicPay 403))))),
+   ("retirement-ageamendment-changelaw",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .ageAmendment (.changeLaw ⟨.ten,117,.elsewhere414v,false⟩)))),
+   ("retirement-ageamendment-index",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .ageAmendment (.index ⟨2025,50,(42,100),(6,100)⟩)))),
+   ("retirement-ageamendment-estimate",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .ageAmendment (.estimate [some 0,some 350,some 3750,none])))),
+   ("retirement-ageamendment-extraroom",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .ageAmendment (.extraRoom (RetirementLaw.ageCap 63))))),
+   ("retirement-ageamendment-simple",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .ageAmendment (.simple (RetirementLaw.growingFirm 2,RetirementLaw.ageCap 63))))),
+   ("retirement-workerira-active",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .workerIRA (.active [.publicAsReservist 90,.eligible457b])))),
+   ("retirement-workerira-pay",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .workerIRA (.pay [(.excludedCombat112,3000),(.pensionOrAnnuity,6000)])))),
+   ("retirement-workerira-category",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .workerIRA (.category (.endowment 210,7000))))),
+   ("retirement-workerira-individual",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .workerIRA (.individual (RetirementLaw.nearIRA true))))),
+   ("retirement-workerira-unused",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .workerIRA (.unused ⟨8000,6200,2500,200⟩)))),
+   ("retirement-workerira-index",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .workerIRA (.index ⟨2025,50,(42,100),(6,100)⟩)))),
+   ("retirement-statefunding-omit",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .stateFunding (.omit RetirementLaw.negotiatedFunding)))),
+   ("retirement-statefunding-funding",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .stateFunding (.funding ⟨false,true,2,true,true⟩)))),
+   ("retirement-jointfund-funding",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .jointFund (.funding ⟨false,true,2,true,true⟩)))),
+   ("retirement-federalthrift-fund",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .federalThrift (.fund RetirementLaw.selectedTSP)))),
+   ("retirement-personalroth-clock",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .personalRoth (.clock (RetirementLaw.homeRoth false))))),
+   ("retirement-personalroth-caps",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .personalRoth (.caps (Retirement.rothExample 151000))))),
+   ("retirement-exciseira-caps",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .exciseIRA (.caps (Retirement.rothExample 151000))))),
+   ("retirement-exciseira-excessira",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .exciseIRA (.excessIRA ⟨6000,7000,3600,400,1000,1500⟩)))),
+   ("retirement-participation-coverage",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .participation (.coverage ⟨20,12,100,42,false,100,40⟩)))),
+   ("retirement-participation-waiting",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .participation (.waiting ⟨24,1,false,true⟩)))),
+   ("retirement-enrolled-autorate",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .enrolled (.autoRate (RetirementLaw.didJoin true))))),
+   ("retirement-keybenefits-officer",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .keyBenefits (.officer ⟨2025,100,230001,true⟩)))),
+   ("retirement-keybenefits-heavy",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .keyBenefits (.heavy (RetirementLaw.pooled 1))))),
+   ("retirement-keybenefits-vested",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .keyBenefits (.vested ⟨true,false,true,false,false,false,4⟩)))),
+   ("retirement-fixedrights-vested",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .fixedRights (.vested ⟨true,false,true,false,false,false,4⟩)))),
+   ("retirement-coordinated-publicplan",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .coordinated (.publicPlan (.recognizedTribeSubdivisionOrAgency true [⟨true,true⟩,⟨true,false⟩]))))),
+   ("retirement-coordinated-samegroup",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .coordinated (.sameGroup (true,.employeesTrust,.government457))))),
+   ("retirement-coordinated-extraroom",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .coordinated (.extraRoom (RetirementLaw.ageCap 63))))),
+   ("retirement-coordinated-highpay",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .coordinated (.highPay (500,155001,true,false))))),
+   ("retirement-yearlylimits-credit",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .yearlyLimits (.credit RetirementLaw.addService)))),
+   ("retirement-yearlylimits-overlap",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .yearlyLimits (.overlap (.school170ElementaryOrSecondary,true))))),
+   ("retirement-yearlylimits-years",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .yearlyLimits (.years (60,59))))),
+   ("retirement-yearlylimits-additions",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .yearlyLimits (.additions (RetirementLaw.seniorPay 63))))),
+   ("retirement-paidtoemployee-group",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .paidToEmployee (.group RetirementLaw.samePensions)))),
+   ("retirement-paidtoemployee-due",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .paidToEmployee (.due (RetirementLaw.oldEmployee 1))))),
+   ("retirement-paidtoemployee-lump",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .paidToEmployee (.lump (RetirementLaw.inherited 1))))),
+   ("retirement-paidtoemployee-nua",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .paidToEmployee (.nua (RetirementLaw.companyStock 80000 false))))),
+   ("retirement-paidtoemployee-special",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .paidToEmployee (.special (RetirementLaw.inheritedPayment 1))))),
+   ("retirement-paidtoemployee-allowance",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .paidToEmployee (.allowance 62000)))),
+   ("retirement-paidtoemployee-historical",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .paidToEmployee (.historical 80000)))),
+   ("retirement-paidtoemployee-average",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .paidToEmployee (.average RetirementLaw.sharedPayment)))),
+   ("retirement-paidtoemployee-pre1974",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .paidToEmployee (.pre1974 20000)))),
+   ("retirement-paidtoemployee-parts",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .paidToEmployee (.parts RetirementLaw.lumpGift)))),
+   ("retirement-paidtoemployee-income",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .paidToEmployee (.income RetirementLaw.lumpGift)))),
+   ("retirement-paidtoemployee-pair",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .paidToEmployee (.pair (RetirementLaw.inheritedCash .both))))),
+   ("retirement-paidtoemployee-additions",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .paidToEmployee (.additions (RetirementLaw.seniorPay 63))))),
+   ("retirement-paidtoemployee-before1974",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .paidToEmployee (.before1974 (RetirementLaw.keoghService,80000))))),
+   ("retirement-employercontribution-deduct",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .employerContribution (.deduct ⟨[120000],31000,4500⟩)))),
+   ("retirement-employerexcess-deduct",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .employerExcess (.deduct ⟨[120000],31000,4500⟩)))),
+   ("retirement-offshoreunit-employment",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .offshoreUnit (.employment (RetirementLaw.unitAt true 95))))),
+   ("retirement-domesticunit-employment",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .domesticUnit (.employment (RetirementLaw.unitAt false 95))))),
+   ("retirement-overseasaccount-deductabroad",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .overseasAccount (.deductAbroad RetirementLaw.earnedAbroad)))),
+   ("retirement-overseasaccount-restrictedwork",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .overseasAccount (.restrictedWork (false,true,true))))),
+   ("retirement-overseasaccount-reserve",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .overseasAccount (.reserve (500,some 600,450))))),
+   ("retirement-deferredpublic-move",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .deferredPublic (.move (RetirementLaw.publicPay 403))))),
+   ("retirement-deferredpublic-eligible457",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .deferredPublic (.eligible457 ((Accounts.planCase 63 12000 false).plan))))),
+   ("retirement-deferredpublic-paid",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .deferredPublic (.paid (false,1000,9000))))),
+   ("retirement-sponsor-entity",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .sponsor (.entity ⟨true,100000,80000,false⟩)))),
+   ("retirement-sponsor-treaty",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .sponsor (.treaty (false,true))))),
+   ("retirement-sponsor-asset",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .sponsor (.asset ⟨true,false,true,true,false,true⟩)))),
+   ("retirement-sponsor-indifferent",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .sponsor (.indifferent (RetirementLaw.overseasPay (some 2025)))))),
+   ("retirement-employeestrust-small",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .employeesTrust (.small (RetirementLaw.growingFirm 3))))),
+   ("retirement-employeestrust-percentages",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .employeesTrust (.percentages .electedWithHigherEmployerContribution)))),
+   ("retirement-employeestrust-simple",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .employeesTrust (.simple (RetirementLaw.growingFirm 2,RetirementLaw.ageCap 63))))),
+   ("retirement-employeestrust-parttime",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .employeesTrust (.partTime ⟨true,0,500,500,false⟩)))),
+   ("retirement-employeestrust-begin",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .employeesTrust (.begin ⟨.private401,2025,none,501,true⟩)))),
+   ("retirement-employeestrust-last",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .employeesTrust (.last (2020,false,2500000))))),
+   ("retirement-employerroth-clock",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .employerRoth (.clock (RetirementLaw.homeRoth true))))),
+   ("retirement-employerroth-begin",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .employerRoth (.begin ⟨.private401,2025,none,501,true⟩)))),
+   ("retirement-missedplan-waiver",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .missedPlan (.waiver (RetirementLaw.madeUpAtEnd false))))),
+   ("retirement-missedplan-charge",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .missedPlan (.charge (RetirementLaw.reducedRMD false))))),
+   ("retirement-missedplan-required",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .missedPlan (.required (RetirementLaw.withdrawAt 74))))),
+   ("retirement-missedplan-last",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .missedPlan (.last (2020,false,2500000))))),
+   ("retirement-welfare-welfare",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .welfare (.welfare (RetirementLaw.refundContract true))))),
+   ("retirement-welfare-facility",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .welfare (.facility ⟨true,true,2020,8,120000⟩)))),
+   ("retirement-welfare-benefitfund",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .welfare (.benefitFund (EmployeePlan.funded false false))))),
+   ("retirement-assetaccounts-limitation",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .assetAccounts (.limitation ⟨10,1000,true,true,true,false,27,false⟩)))),
+   ("retirement-assetaccounts-safes",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .assetAccounts (.safes ⟨2000000,7000000,2018,2021,1000000,1500000,0,true⟩)))),
+   ("retirement-assetaccounts-maximum",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .assetAccounts (.maximum (true,48000000))))),
+   ("retirement-assetaccounts-keyreserve",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .assetAccounts (.keyReserve RetirementLaw.medicalForOfficer)))),
+   ("retirement-assetaccounts-benefitfund",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .assetAccounts (.benefitFund (EmployeePlan.funded false false))))),
+   ("retirement-diverted-welfare",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .diverted (.welfare (RetirementLaw.refundContract true))))),
+   ("retirement-diverted-benefituse",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .diverted (.benefitUse (RetirementLaw.reversionAndBenefit false))))),
+   ("retirement-fringeelections-fringe",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .fringeElections (.fringe (RetirementLaw.historicDiscount false))))),
+   ("retirement-minimumpaid-insured",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .minimumPaid (.insured ⟨true,true,true,true,false,true,false⟩)))),
+   ("retirement-minimumpaid-responsible",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .minimumPaid (.responsible (RetirementLaw.oldGroup 2025))))),
+   ("retirement-minimumpaid-relief",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .minimumPaid (.relief (RetirementLaw.groupDifficulty 4))))),
+   ("retirement-minimumpaid-security",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .minimumPaid (.security (950000,45000,5000))))),
+   ("retirement-minimumpaid-amend",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .minimumPaid (.amend ⟨true,false,true,false,true,false,false,false⟩)))),
+   ("retirement-minimumpaid-owed",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .minimumPaid (.owed (.multi ⟨130000,119000,7300⟩))))),
+   ("retirement-singlefunding-ordinary",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .singleFunding (.ordinary RetirementLaw.normalAccrual)))),
+   ("retirement-singlefunding-balances",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .singleFunding (.balances ⟨120000,8000,35000,42000,41000⟩)))),
+   ("retirement-singlefunding-liquidity",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .singleFunding (.liquidity (RetirementLaw.shortageCase 1))))),
+   ("retirement-severalobligors-owed",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .severalObligors (.owed (.multi ⟨130000,119000,7300⟩))))),
+   ("retirement-csecfunding-liquidity",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .csecFunding (.liquidity (RetirementLaw.shortageCase 1))))),
+   ("retirement-csecfunding-recovery",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .csecFunding (.recovery (RetirementLaw.restoreBasis 7999))))),
+   ("retirement-withheld-accel",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .withheld (.accel (RetirementLaw.paymentAt 5999))))),
+   ("retirement-withheld-eventextra",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .withheld (.eventExtra (RetirementLaw.pensionIncrease 5999))))),
+   ("retirement-withheld-extraforchange",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .withheld (.extraForChange (RetirementLaw.pensionIncrease 7999))))),
+   ("retirement-collectivefunding-outlook",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .collectiveFunding (.outlook (RetirementLaw.firstCritical 6500))))),
+   ("retirement-collectivefunding-surcharge",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .collectiveFunding (.surcharge (RetirementLaw.unionDues 1))))),
+   ("retirement-insolvency-assistance",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .insolvency (.assistance (RetirementLaw.troubleAt 200000))))),
+   ("retirement-insolvency-compareplans",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .insolvency (.comparePlans ⟨true,false,1,true,600000,200000⟩)))),
+   ("retirement-insolvency-sponsornotice",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .insolvency (.sponsorNotice ⟨true,true,false,true,true,none,none⟩)))),
+   ("retirement-insolvency-arrears",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .insolvency (.arrears ⟨true,360000,350000,310000,280000,true⟩)))),
+   ("retirement-unmet-sequence",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .unmet (.sequence ([8000,3500,32000],10000))))),
+   ("retirement-unmet-quarters",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .unmet (.quarters (RetirementLaw.quarterHistory 1))))),
+   ("retirement-unmet-unfunded",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .unmet (.unfunded (EmployeePlan.unionPlan 6500 10000))))),
+   ("retirement-reversion-receipt",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .reversion (.receipt ⟨true,false,false,false,.employerReceived,40000,0⟩)))),
+   ("retirement-reversion-replaceplan",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .reversion (.replacePlan (RetirementLaw.companyM 1000))))),
+   ("retirement-redirection-transferbenefit",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .redirection (.transferBenefit (EmployeePlan.protectBenefits 0))))),
+   ("retirement-esop-allot",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .esop (.allot (.sold (EmployeePlan.employerShares 714 501).independent1042Award))))),
+   ("retirement-esop-payout",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .esop (.payout ⟨true,false,false,2025,1425001,10000,false⟩)))),
+   ("retirement-esop-synthetic",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .esop (.synthetic RetirementLaw.dilution)))),
+   ("retirement-esop-stockyear",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .esop (.stockYear ⟨true,true,1000,60000,10000⟩)))),
+   ("retirement-esop-protectyears",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .esop (.protectYears (.prohibited1042 ⟨2025,8,9⟩,some ⟨2026,10,2⟩))))),
+   ("retirement-forbidden-allot",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .forbidden (.allot (.sold (EmployeePlan.employerShares 714 501).independent1042Award))))),
+   ("retirement-forbidden-stockyear",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .forbidden (.stockYear ⟨true,true,1000,60000,10000⟩)))),
+   ("retirement-forbidden-protectyears",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .forbidden (.protectYears (.prohibited1042 ⟨2025,8,9⟩,some ⟨2026,10,2⟩))))),
+   ("retirement-donated-allot",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .donated (.allot (.bequest true true false 0 17000))))),
+   ("retirement-disposed-employeesale",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .disposed (.employeeSale ((EmployeePlan.employerShares 713 500).sale))))),
+   ("retirement-employerpenalty-remedy",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .employerPenalty (.remedy ⟨.trust401exempt,EmployeePlan.adp true,false⟩)))),
+   ("retirement-survivor-consent",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .survivor (.consent (RetirementLaw.survivor75 true))))),
+   ("retirement-survivor-lateterms",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .survivor (.lateTerms ⟨100,101,108,true,true,true⟩)))),
+   ("retirement-insider-insider",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .insider (.insider (RetirementLaw.personalUse false))))),
+   ("retirement-savingstrust-trustee",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .savingsTrust (.trustee ⟨2025,true,[(2025,2000)],[4,6]⟩)))),
+   ("retirement-savingstrust-notice",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .savingsTrust (.notice RetirementLaw.afterDistribution)))),
+   ("retirement-savingstrust-designate",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .savingsTrust (.designate RetirementLaw.careProvider)))),
+   ("retirement-savingstrust-pool",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .savingsTrust (.pool (RetirementLaw.extraAccount 5000))))),
+   ("retirement-savingstrust-small",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .savingsTrust (.small (RetirementLaw.growingFirm 3))))),
+   ("retirement-savingstrust-percentages",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .savingsTrust (.percentages .electedWithHigherEmployerContribution)))),
+   ("retirement-savingstrust-simple",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .savingsTrust (.simple (RetirementLaw.growingFirm 2,RetirementLaw.ageCap 63))))),
+   ("retirement-savingstrust-required",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .savingsTrust (.required (RetirementLaw.withdrawAt 74))))),
+   ("retirement-savingstrust-split",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .savingsTrust (.split (RetirementLaw.charityPayments 500))))),
+   ("retirement-savingstrust-overall",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .savingsTrust (.overall ⟨60000,54000,5000,1000⟩)))),
+   ("retirement-savingstrust-gift",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .savingsTrust (.gift RetirementLaw.amy)))),
+   ("retirement-savingstrust-pledge",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .savingsTrust (.pledge ⟨.pledge 15000,100000,105000,⟨2025,9,5⟩⟩)))),
+   ("retirement-died",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .nonqualified (.release (RetirementLaw.keyOfficer (some ⟨2025,5,15⟩)))))),
+   ("retirement-paidlots",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .nonqualified (.emergency (RetirementLaw.largeExpense 7001))))),
+   ("retirement-changedcontrol",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .nonqualified (.control (.shares 6000 6000 3500 true))))),
+   ("retirement-thirtyone",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .nonqualified (.choice (RetirementLaw.joinInJanuary 9))))),
+   ("retirement-contingent",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .nonqualified (.choice (RetirementLaw.bonusElection false))))),
+   ("retirement-certain",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .nonqualified (.choice (RetirementLaw.bonusElection true))))),
+   ("retirement-fewer",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .nonqualified (.change (RetirementLaw.extendByYears 4))))),
+   ("retirement-locationok",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .nonqualified (.location (RetirementLaw.reserveFor true))))),
+   ("retirement-reserved",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .nonqualified (.protect (RetirementLaw.beforePeriod false))))),
+   ("retirement-assets",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .nonqualified (.total RetirementLaw.withAssets)))),
+   ("retirement-missingplace",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .nonqualified (.violation {(RetirementLaw.failing 14) with thisFailureWouldAffectParticipant:=false})))),
+   ("retirement-early409",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .state409 (.rate (2012,.failure))))),
+   ("retirement-premium409",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .state409 (.rate (2025,.premiumInterest))))),
+   ("retirement-partPay",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .paidToEmployee (.nua (RetirementLaw.companyStock 79999 false))))),
+   ("retirement-electNUA",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .paidToEmployee (.nua (RetirementLaw.companyStock 80000 true))))),
+   ("retirement-dayLate",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .paidToEmployee (.special (RetirementLaw.inheritedPayment 2))))),
+   ("retirement-annuity1986",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .stateAnnuity (.cost (RetirementLaw.oldCost .annuity 1986))))),
+   ("retirement-annuity1987",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .stateAnnuity (.cost (RetirementLaw.oldCost .annuity 1987))))),
+   ("retirement-employeeBasis",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .stateAnnuity (.exhaust (RetirementLaw.oldAccount .annuity))))),
+   ("retirement-basis1981",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .state408 (.cost (RetirementLaw.oldCost .ira 1981))))),
+   ("retirement-basis1982",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .state408 (.cost (RetirementLaw.oldCost .ira 1982))))),
+   ("retirement-iraCost",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .state408 (.exhaust (RetirementLaw.oldAccount .ira))))),
+   ("retirement-beforeDeferral",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .state408 (.accrue (RetirementLaw.firstIRA 1976))))),
+   ("retirement-reservist",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .workerIRA (.active [.publicAsReservist 91])))),
+   ("retirement-twoPrograms",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .workerIRA (.active [.publicAsVolunteerFirefighter 1800,.sep])))),
+   ("retirement-afterTransfer",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .act647 (.carry (RetirementLaw.coveredAfter true))))),
+   ("retirement-stateTransfer",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .deferredPublic (.move (RetirementLaw.publicPay 457))))),
+   ("retirement-smallGrace",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .savingsTrust (.small (RetirementLaw.growingFirm 2))))),
+   ("retirement-outAge",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .coordinated (.extraRoom (RetirementLaw.ageCap 64))))),
+   ("retirement-omittedC",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .stateFunding (.omit RetirementLaw.otherFunding)))),
+   ("retirement-includedC",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .stateFunding (.omit ⟨413,"c",6⟩)))),
+   ("retirement-iraHome",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .personalRoth (.clock ({RetirementLaw.homeRoth false with firstContributionTaxYear := 2021}))))),
+   ("retirement-rollExcess",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .exciseIRA (.caps Retirement.overage)))),
+   ("retirement-underRatio",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .participation (.coverage ⟨20,12,100,41,false,100,40⟩)))),
+   ("retirement-oldPlan",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .enrolled (.autoRate (RetirementLaw.didJoin false))))),
+   ("retirement-sixty",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .keyBenefits (.heavy (RetirementLaw.pooled 0))))),
+   ("retirement-ordinaryDB",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .fixedRights (.vested ⟨true,false,false,false,false,false,4⟩)))),
+   ("retirement-sources",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .domesticUnit (.employment (RetirementLaw.unitAt false 94))))),
+   ("retirement-rateLimit",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .overseasAccount (.reserve (500,some 601,450))))),
+   ("retirement-stateMoney",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .deferredPublic (.paid (true,1000,9000))))),
+   ("retirement-unknownYear",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .sponsor (.indifferent (RetirementLaw.overseasPay none))))),
+   ("retirement-fiveBP",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .employeesTrust (.begin ⟨.private401,2025,none,500,true⟩)))),
+   ("retirement-noRothDue",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .employerRoth (.begin ⟨.designatedRoth,2025,some 2024,0,true⟩)))),
+   ("retirement-aprilDraw",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .savingsTrust (.required (RetirementLaw.withdrawAt 73))))),
+   ("retirement-tooLittle",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .savingsTrust (.split (RetirementLaw.charityPayments 499))))),
+   ("retirement-advised",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .savingsTrust (.gift ({RetirementLaw.amy with supportingOrganization509OrDAF := true}))))),
+   ("retirement-noticeLate",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .missedPlan (.charge (RetirementLaw.reducedRMD true))))),
+   ("retirement-nextYear",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .missedPlan (.waiver (RetirementLaw.madeUpAtEnd true))))),
+   ("retirement-unbooked",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .welfare (.welfare (RetirementLaw.refundContract false))))),
+   ("retirement-tenPlan",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .assetAccounts (.limitation ⟨10,1000,false,true,true,false,27,false⟩)))),
+   ("retirement-existingReserve",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .diverted (.benefitUse (RetirementLaw.reversionAndBenefit true))))),
+   ("retirement-revoked",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .fringeElections (.fringe (RetirementLaw.historicDiscount true))))),
+   ("retirement-olderPlan",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .minimumPaid (.responsible (RetirementLaw.oldGroup 2024))))),
+   ("retirement-fifth",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .minimumPaid (.relief (RetirementLaw.groupDifficulty 5))))),
+   ("retirement-sameRatio",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .singleFunding (.liquidity (RetirementLaw.shortageCase 0))))),
+   ("retirement-eighty",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .csecFunding (.recovery (RetirementLaw.restoreBasis 8000))))),
+   ("retirement-sixtyAftap",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .withheld (.accel (RetirementLaw.paymentAt 6000))))),
+   ("retirement-notCritical",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .collectiveFunding (.outlook (RetirementLaw.firstCritical 6501))))),
+   ("retirement-newSchedule",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .collectiveFunding (.surcharge (RetirementLaw.unionDues 4))))),
+   ("retirement-belowBasic",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .insolvency (.assistance (RetirementLaw.troubleAt 199999))))),
+   ("retirement-overBasic",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .insolvency (.assistance (RetirementLaw.troubleAt 200001))))),
+   ("retirement-liquidInTime",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .unmet (.quarters (RetirementLaw.quarterHistory 0))))),
+   ("retirement-criticalRelief",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .unmet (.unfunded (EmployeePlan.unionPlan 6500))))),
+   ("retirement-none-plan",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .reversion (.replacePlan ((RetirementLaw.sponsorM false).termination))))),
+   ("retirement-higher",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .redirection (.transferBenefit (EmployeePlan.protectBenefits 1))))),
+   ("retirement-allowed-family",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .esop (.allot (.sold (EmployeePlan.employerShares 714 500).independent1042Award))))),
+   ("retirement-nexts",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .forbidden (.stockYear ⟨true,false,1000,60000,10000⟩)))),
+   ("retirement-without-notice",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .forbidden (.protectYears (.reason409p ⟨2025,8,9⟩,none))))),
+   ("retirement-bequeath",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .donated (.allot (.bequest true false false 501 17000))))),
+   ("retirement-bequeath-limit",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .donated (.allot (.bequest true false false 500 17000))))),
+   ("retirement-retired",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .disposed (.employeeSale ((EmployeePlan.employerShares 714 500).sale))))),
+   ("retirement-esop-reorg",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .disposed (.employeeSale ({(EmployeePlan.employerShares 714 500).sale with reason := .exchange368, otherBeforeDisposition := 0, coveredWithinPeriod := 2000}))))),
+   ("retirement-no-extension",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .employerPenalty (.remedy ⟨.trust401exempt,EmployeePlan.adp false,false⟩)))),
+   ("retirement-other-partner",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .survivor (.consent (RetirementLaw.survivor75 false))))),
+   ("retirement-waive-late",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .survivor (.lateTerms ⟨100,101,109,true,true,true⟩)))),
+   ("retirement-made-whole",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .insider (.insider (RetirementLaw.personalUse true))))),
+   ("retirement-all-lost",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .savingsTrust (.pledge ⟨.disqualifyingTransaction,100000,105000,⟨2025,9,5⟩⟩))))]
 
 def examples : Except String Json := do
   let rows ← samples.mapM fun (key, s) => do
