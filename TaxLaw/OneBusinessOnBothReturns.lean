@@ -16,15 +16,16 @@ structure SoleBusiness where
  deriving Repr, ToJson, FromJson
 
 inductive BusinessCredit where
-  | access | research (esb : Bool)
+  | access | research (esb : Bool) | supportedHire
   deriving Repr, ToJson
 
 def BusinessCredit.code : BusinessCredit → String
   | .access => "17053.42"
   | .research _ => "17052.12"
+  | .supportedHire => "17053.80"
 
 def BusinessCredit.group : BusinessCredit → CreditSet
-  | .research true => .specified
+  | .research true | .supportedHire => .specified
   | _ => .ordinary
 
 structure AnnualBusiness where

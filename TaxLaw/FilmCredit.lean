@@ -56,7 +56,10 @@ def creditPreview (p : Program) (x : Production) :=
   let bonus := if standard && p != .first then 5*min effects n else 0
   let payroll := if p == .third || p == .fourth then
     (if kind == .firstRelocation then 5 else 10)*x.localResidentRemoteWages else 0
-  let awarded := if p == .fourth && !x.diversityAwardByCFC then 96 else 100
+  -- §§ 17053.98.1(g) and 23698.1(g) exempt independent films
+  -- with at most ten million dollars of qualified expenditures.
+  let smallIndependent := kind == .independent && x.qualified ≤ 10000000
+  let awarded := if p == .fourth && !smallIndependent && !x.diversityAwardByCFC then 96 else 100
   DRD.ratio awarded 10000 (n*filmBase p kind + bonus + payroll)
 
 def filmUnder (p : Program) (x : Production) :=
@@ -115,10 +118,13 @@ structure Soundstage where
   qualifyingMaintenanceBP : Nat
   periodAllocatedBeforeFringeTest : Nat
 
-def soundTest (s : Soundstage) :=
+def soundTestIn (taxYear : Nat) (s : Soundstage) :=
   s.allocationDate.valid && s.certifiedPlanReportAndFacility &&
     s.inStageBP ≥ 5000 && s.qualifyingStageWages ≥ 5000000 &&
-    (s.commonOwnershipBP > 5000 || s.leaseYears ≥ 10)
+    (taxYear ≥ 2025 || s.commonOwnershipBP > 5000 || s.leaseYears ≥ 10)
+
+/-- Single-year illustration. Later certificate years use soundTestIn. -/
+def soundTest (s : Soundstage) := soundTestIn s.allocationDate.year s
 def maintenance (payBP amount : Nat) :=
   if 9000 ≤ payBP then amount else if 7500 ≤ payBP then DRD.ratio 1 2 amount else 0
 

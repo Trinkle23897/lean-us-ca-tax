@@ -157893,6 +157893,576 @@ theorem localDecision1447 (g : Option Bool) (x : Question) (answer : Reply) :
    ⟨rfl,rfl,localRule1447.bound.1,complete_effect (program _) g x answer⟩
 end
 section
+open TaxLaw.StateCreditLaw
+def rule512 : TaxLaw.StateCreditLaw.Code := .renter
+def localRule512 : Enrolled Registered.positions512 := ⟨rule512,⟨rfl,by intro h;cases h⟩⟩
+theorem localDecision512 (g : Option Bool) (x : Question) (answer : Reply) :
+    Registered.positions512.model.sectionVersion = ⟨"CA:17053.5@RTC17053.5.20252265","d4beb6ef1c9b628ce8f1aaf8cbe7d5f46420f8f8a799355911d0545a744d6fa0"⟩ ∧ Registered.positions512.model.year = 2025 ∧
+    Registered.positions512.body.map Prod.snd = (rule512).words ∧
+    (consequence ⟨rule512,g,x⟩ = .effect answer ↔ g = some true ∧ (findRule (rule512) x).permits answer) :=
+   ⟨rfl,rfl,localRule512.bound.1,complete_effect (program _) g x answer⟩
+end
+section
+open TaxLaw.StateCreditLaw
+def rule508 : TaxLaw.StateCreditLaw.Code := .transit
+def localRule508 : Enrolled Registered.positions508 := ⟨rule508,⟨rfl,by intro h;cases h⟩⟩
+theorem localDecision508 (g : Option Bool) (x : Question) (answer : Reply) :
+    Registered.positions508.model.sectionVersion = ⟨"CA:17053.12@RTC17053.12.19969549","e3a2b6db41d769f69fb7b1eecda01d2d9048c97ed28595ce458a587c21e120bc"⟩ ∧ Registered.positions508.model.year = 2025 ∧
+    Registered.positions508.body.map Prod.snd = (rule508).words ∧
+    (consequence ⟨rule508,g,x⟩ = .effect answer ↔ g = some true ∧ (findRule (rule508) x).permits answer) :=
+   ⟨rfl,rfl,localRule508.bound.1,complete_effect (program _) g x answer⟩
+end
+section
+open TaxLaw.StateCreditLaw
+def rule1852 : TaxLaw.StateCreditLaw.Code := .fleet
+def localRule1852 : Enrolled Registered.positions1852 := ⟨rule1852,⟨rfl,by intro h;cases h⟩⟩
+theorem localDecision1852 (g : Option Bool) (x : Question) (answer : Reply) :
+    Registered.positions1852.model.sectionVersion = ⟨"CA:23608@RTC23608.200086268","c34ea51f9f1807c3fe68cb2c022b322760fad8bed769495668b1e678e0f10ec5"⟩ ∧ Registered.positions1852.model.year = 2025 ∧
+    Registered.positions1852.body.map Prod.snd = (rule1852).words ∧
+    (consequence ⟨rule1852,g,x⟩ = .effect answer ↔ g = some true ∧ (findRule (rule1852) x).permits answer) :=
+   ⟨rfl,rfl,localRule1852.bound.1,complete_effect (program _) g x answer⟩
+end
+section
+open TaxLaw.StateCreditLaw
+def rule523 : TaxLaw.StateCreditLaw.Code := .fruit
+def localRule523 : Enrolled Registered.positions523 := ⟨rule523,⟨rfl,by intro h;cases h⟩⟩
+theorem localDecision523 (g : Option Bool) (x : Question) (answer : Reply) :
+    Registered.positions523.model.sectionVersion = ⟨"CA:17053.88.5@RTC17053.88.5.20266572","329310920f89a2aeb313e828654fa9f3eb8aba42f6c93d1bff863208d9391653"⟩ ∧ Registered.positions523.model.year = 2025 ∧
+    Registered.positions523.body.map Prod.snd = (rule523).words ∧
+    (consequence ⟨rule523,g,x⟩ = .effect answer ↔ g = some true ∧ (findRule (rule523) x).permits answer) :=
+   ⟨rfl,rfl,localRule523.bound.1,complete_effect (program _) g x answer⟩
+end
+section
+open TaxLaw.StateCreditLaw
+def rule1871 : TaxLaw.StateCreditLaw.Code := .commercialFruit
+def localRule1871 : Enrolled Registered.positions1871 := ⟨rule1871,⟨rfl,by intro h;cases h⟩⟩
+theorem localDecision1871 (g : Option Bool) (x : Question) (answer : Reply) :
+    Registered.positions1871.model.sectionVersion = ⟨"CA:23688.5@RTC23688.5.20266574","494d597fe5f9054e291c6ae4b3618b9bb29a55ba5dcad2f1cce287ef7bdef34e"⟩ ∧ Registered.positions1871.model.year = 2025 ∧
+    Registered.positions1871.body.map Prod.snd = (rule1871).words ∧
+    (consequence ⟨rule1871,g,x⟩ = .effect answer ↔ g = some true ∧ (findRule (rule1871) x).permits answer) :=
+   ⟨rfl,rfl,localRule1871.bound.1,complete_effect (program _) g x answer⟩
+end
+section
+open TaxLaw.StateCreditLaw
+def rule522 : TaxLaw.StateCreditLaw.Code := .college
+def localRule522 : Enrolled Registered.positions522 := ⟨rule522,⟨rfl,by intro h;cases h⟩⟩
+theorem localDecision522 (g : Option Bool) (x : Question) (answer : Reply) :
+    Registered.positions522.model.sectionVersion = ⟨"CA:17053.87@RTC17053.87.20232784","0c9a954dab82c7df714657e87bc61a23580fb2b54e700fcbab248be7240dd93a"⟩ ∧ Registered.positions522.model.year = 2025 ∧
+    Registered.positions522.body.map Prod.snd = (rule522).words ∧
+    (consequence ⟨rule522,g,x⟩ = .effect answer ↔ g = some true ∧ (findRule (rule522) x).permits answer) :=
+   ⟨rfl,rfl,localRule522.bound.1,complete_effect (program _) g x answer⟩
+end
+section
+open TaxLaw.StateCreditLaw
+def rule1870 : TaxLaw.StateCreditLaw.Code := .campus
+def localRule1870 : Enrolled Registered.positions1870 := ⟨rule1870,⟨rfl,by intro h;cases h⟩⟩
+theorem localDecision1870 (g : Option Bool) (x : Question) (answer : Reply) :
+    Registered.positions1870.model.sectionVersion = ⟨"CA:23687@RTC23687.20229764","1b0284cf11ec904b8674096a5e9688c80a8d9b0fd1dc76e27f3c5e1e871b520a"⟩ ∧ Registered.positions1870.model.year = 2025 ∧
+    Registered.positions1870.body.map Prod.snd = (rule1870).words ∧
+    (consequence ⟨rule1870,g,x⟩ = .effect answer ↔ g = some true ∧ (findRule (rule1870) x).permits answer) :=
+   ⟨rfl,rfl,localRule1870.bound.1,complete_effect (program _) g x answer⟩
+end
+section
+open TaxLaw.StateCreditLaw
+def rule218 : TaxLaw.StateCreditLaw.Code := .insurer
+def localRule218 : Enrolled Registered.positions218 := ⟨rule218,⟨rfl,by intro h;cases h⟩⟩
+theorem localDecision218 (g : Option Bool) (x : Question) (answer : Reply) :
+    Registered.positions218.model.sectionVersion = ⟨"CA:12207@RTC12207.20229762","93d56892462207083cd8464a150b4464b3b9e4f7a3970d36db235c631889c92f"⟩ ∧ Registered.positions218.model.year = 2025 ∧
+    Registered.positions218.body.map Prod.snd = (rule218).words ∧
+    (consequence ⟨rule218,g,x⟩ = .effect answer ↔ g = some true ∧ (findRule (rule218) x).permits answer) :=
+   ⟨rfl,rfl,localRule218.bound.1,complete_effect (program _) g x answer⟩
+end
+section
+open TaxLaw.StateCreditLaw
+def rule514 : TaxLaw.StateCreditLaw.Code := .jointVenture
+def localRule514 : Enrolled Registered.positions514 := ⟨rule514,⟨rfl,by intro h;cases h⟩⟩
+theorem localDecision514 (g : Option Bool) (x : Question) (answer : Reply) :
+    Registered.positions514.model.sectionVersion = ⟨"CA:17053.6@RTC17053.6.19914726","e13745c2e3fe8cdb29b2694072bc7119f1c92d68fecbd7bccea4ad7ef7372d6c"⟩ ∧ Registered.positions514.model.year = 2025 ∧
+    Registered.positions514.body.map Prod.snd = (rule514).words ∧
+    (consequence ⟨rule514,g,x⟩ = .effect answer ↔ g = some true ∧ (findRule (rule514) x).permits answer) :=
+   ⟨rfl,rfl,localRule514.bound.1,complete_effect (program _) g x answer⟩
+end
+section
+open TaxLaw.StateCreditLaw
+def rule1858 : TaxLaw.StateCreditLaw.Code := .prisoner
+def localRule1858 : Enrolled Registered.positions1858 := ⟨rule1858,⟨rfl,by intro h;cases h⟩⟩
+theorem localDecision1858 (g : Option Bool) (x : Question) (answer : Reply) :
+    Registered.positions1858.model.sectionVersion = ⟨"CA:23624@RTC23624.200086280","af80dfdbd5eb268c38dc421e04a74af3fafd4271c30cd8af0c57eed227d88158"⟩ ∧ Registered.positions1858.model.year = 2025 ∧
+    Registered.positions1858.body.map Prod.snd = (rule1858).words ∧
+    (consequence ⟨rule1858,g,x⟩ = .effect answer ↔ g = some true ∧ (findRule (rule1858) x).permits answer) :=
+   ⟨rfl,rfl,localRule1858.bound.1,complete_effect (program _) g x answer⟩
+end
+section
+open TaxLaw.StateCreditLaw
+def rule517 : TaxLaw.StateCreditLaw.Code := .unionDues
+def localRule517 : Enrolled Registered.positions517 := ⟨rule517,⟨rfl,by intro h;cases h⟩⟩
+theorem localDecision517 (g : Option Bool) (x : Question) (answer : Reply) :
+    Registered.positions517.model.sectionVersion = ⟨"CA:17053.75@RTC17053.75.20227373","f9b025c847d164965e0a7a37b0e3b04126073a3a9243bc33e7335f3d9bfaea18"⟩ ∧ Registered.positions517.model.year = 2025 ∧
+    Registered.positions517.body.map Prod.snd = (rule517).words ∧
+    (consequence ⟨rule517,g,x⟩ = .effect answer ↔ g = some true ∧ (findRule (rule517) x).permits answer) :=
+   ⟨rfl,rfl,localRule517.bound.1,complete_effect (program _) g x answer⟩
+end
+section
+open TaxLaw.StateCreditLaw
+def rule510 : TaxLaw.StateCreditLaw.Code := .grid
+def localRule510 : Enrolled Registered.positions510 := ⟨rule510,⟨rfl,by intro h;cases h⟩⟩
+theorem localDecision510 (g : Option Bool) (x : Question) (answer : Reply) :
+    Registered.positions510.model.sectionVersion = ⟨"CA:17053.40@RTC17053.40.20262589","1c20f68916bd16f897eef3d5647c7c7829699d7bf878867603db1ac65032a897"⟩ ∧ Registered.positions510.model.year = 2025 ∧
+    Registered.positions510.body.map Prod.snd = (rule510).words ∧
+    (consequence ⟨rule510,g,x⟩ = .effect answer ↔ g = some true ∧ (findRule (rule510) x).permits answer) :=
+   ⟨rfl,rfl,localRule510.bound.1,complete_effect (program _) g x answer⟩
+end
+section
+open TaxLaw.StateCreditLaw
+def rule1864 : TaxLaw.StateCreditLaw.Code := .network
+def localRule1864 : Enrolled Registered.positions1864 := ⟨rule1864,⟨rfl,by intro h;cases h⟩⟩
+theorem localDecision1864 (g : Option Bool) (x : Question) (answer : Reply) :
+    Registered.positions1864.model.sectionVersion = ⟨"CA:23640@RTC23640.202625810","c65f29aea37f5515c1b23bd02c82398acad34f242962288f8886f6fd276a177e"⟩ ∧ Registered.positions1864.model.year = 2025 ∧
+    Registered.positions1864.body.map Prod.snd = (rule1864).words ∧
+    (consequence ⟨rule1864,g,x⟩ = .effect answer ↔ g = some true ∧ (findRule (rule1864) x).permits answer) :=
+   ⟨rfl,rfl,localRule1864.bound.1,complete_effect (program _) g x answer⟩
+end
+section
+open TaxLaw.StateCreditLaw
+def rule520 : TaxLaw.StateCreditLaw.Code := .equity
+def localRule520 : Enrolled Registered.positions520 := ⟨rule520,⟨rfl,by intro h;cases h⟩⟩
+theorem localDecision520 (g : Option Bool) (x : Question) (answer : Reply) :
+    Registered.positions520.model.sectionVersion = ⟨"CA:17053.82@RTC17053.82.20225615","c7462a19f4d6709ac526d19ecd445bccf44088801932950bdbedeb0fe1919e1d"⟩ ∧ Registered.positions520.model.year = 2025 ∧
+    Registered.positions520.body.map Prod.snd = (rule520).words ∧
+    (consequence ⟨rule520,g,x⟩ = .effect answer ↔ g = some true ∧ (findRule (rule520) x).permits answer) :=
+   ⟨rfl,rfl,localRule520.bound.1,complete_effect (program _) g x answer⟩
+end
+section
+open TaxLaw.StateCreditLaw
+def rule1868 : TaxLaw.StateCreditLaw.Code := .license
+def localRule1868 : Enrolled Registered.positions1868 := ⟨rule1868,⟨rfl,by intro h;cases h⟩⟩
+theorem localDecision1868 (g : Option Bool) (x : Question) (answer : Reply) :
+    Registered.positions1868.model.sectionVersion = ⟨"CA:23682@RTC23682.20225617","da03304e32fe9afca651133fe1c49a98a66a078147a69f8126339ac7b1e3a170"⟩ ∧ Registered.positions1868.model.year = 2025 ∧
+    Registered.positions1868.body.map Prod.snd = (rule1868).words ∧
+    (consequence ⟨rule1868,g,x⟩ = .effect answer ↔ g = some true ∧ (findRule (rule1868) x).permits answer) :=
+   ⟨rfl,rfl,localRule1868.bound.1,complete_effect (program _) g x answer⟩
+end
+section
+open TaxLaw.StateCreditLaw
+def rule513 : TaxLaw.StateCreditLaw.Code := .licensedEmployer
+def localRule513 : Enrolled Registered.positions513 := ⟨rule513,⟨rfl,by intro h;cases h⟩⟩
+theorem localDecision513 (g : Option Bool) (x : Question) (answer : Reply) :
+    Registered.positions513.model.sectionVersion = ⟨"CA:17053.64@RTC17053.64.20225614","6f9e374cc781f55e70b95a9ac17d7f721288cffcc760fbbfbf0bf4d5ebadcdcd"⟩ ∧ Registered.positions513.model.year = 2025 ∧
+    Registered.positions513.body.map Prod.snd = (rule513).words ∧
+    (consequence ⟨rule513,g,x⟩ = .effect answer ↔ g = some true ∧ (findRule (rule513) x).permits answer) :=
+   ⟨rfl,rfl,localRule513.bound.1,complete_effect (program _) g x answer⟩
+end
+section
+open TaxLaw.StateCreditLaw
+def rule1867 : TaxLaw.StateCreditLaw.Code := .licensedCompany
+def localRule1867 : Enrolled Registered.positions1867 := ⟨rule1867,⟨rfl,by intro h;cases h⟩⟩
+theorem localDecision1867 (g : Option Bool) (x : Question) (answer : Reply) :
+    Registered.positions1867.model.sectionVersion = ⟨"CA:23664@RTC23664.20225616","20b4bcdea100480d4733e24d574316a1c992718c32539ecd417cdfc95e228240"⟩ ∧ Registered.positions1867.model.year = 2025 ∧
+    Registered.positions1867.body.map Prod.snd = (rule1867).words ∧
+    (consequence ⟨rule1867,g,x⟩ = .effect answer ↔ g = some true ∧ (findRule (rule1867) x).permits answer) :=
+   ⟨rfl,rfl,localRule1867.bound.1,complete_effect (program _) g x answer⟩
+end
+section
+open TaxLaw.StateCreditLaw
+def rule519 : TaxLaw.StateCreditLaw.Code := .homeless
+def localRule519 : Enrolled Registered.positions519 := ⟨rule519,⟨rfl,by intro h;cases h⟩⟩
+theorem localDecision519 (g : Option Bool) (x : Question) (answer : Reply) :
+    Registered.positions519.model.sectionVersion = ⟨"CA:17053.80@RTC17053.80.2023131208","97a11e2c427ef27087b3a338d7d2a3dd18db35bfbb575c9e6a8cbcbbdbdd2021"⟩ ∧ Registered.positions519.model.year = 2025 ∧
+    Registered.positions519.body.map Prod.snd = (rule519).words ∧
+    (consequence ⟨rule519,g,x⟩ = .effect answer ↔ g = some true ∧ (findRule (rule519) x).permits answer) :=
+   ⟨rfl,rfl,localRule519.bound.1,complete_effect (program _) g x answer⟩
+end
+section
+open TaxLaw.StateCreditLaw
+def rule1861 : TaxLaw.StateCreditLaw.Code := .employment
+def localRule1861 : Enrolled Registered.positions1861 := ⟨rule1861,⟨rfl,by intro h;cases h⟩⟩
+theorem localDecision1861 (g : Option Bool) (x : Question) (answer : Reply) :
+    Registered.positions1861.model.sectionVersion = ⟨"CA:23629@RTC23629.20225513","f402fd16189ae3c182d3c6a0a065ae4376ad9121bbe435b8793ece2cec1a1401"⟩ ∧ Registered.positions1861.model.year = 2025 ∧
+    Registered.positions1861.body.map Prod.snd = (rule1861).words ∧
+    (consequence ⟨rule1861,g,x⟩ = .effect answer ↔ g = some true ∧ (findRule (rule1861) x).permits answer) :=
+   ⟨rfl,rfl,localRule1861.bound.1,complete_effect (program _) g x answer⟩
+end
+section
+open TaxLaw.StateCreditLaw
+def rule5947 : TaxLaw.StateCreditLaw.Code := .workOpportunity
+def localRule5947 : Enrolled Registered.positions5947 := ⟨rule5947,⟨rfl,by intro h;cases h⟩⟩
+theorem localDecision5947 (g : Option Bool) (x : Question) (answer : Reply) :
+    Registered.positions5947.model.sectionVersion = ⟨"US:51","150783e1b1f44034c92553bb63e84aec8d4a6eb4ad7050418a1e5dec4602d01f"⟩ ∧ Registered.positions5947.model.year = 2025 ∧
+    Registered.positions5947.body.map Prod.snd = (rule5947).words ∧
+    (consequence ⟨rule5947,g,x⟩ = .effect answer ↔ g = some true ∧ (findRule (rule5947) x).permits answer) :=
+   ⟨rfl,rfl,localRule5947.bound.1,complete_effect (program _) g x answer⟩
+end
+section
+open TaxLaw.StateCreditLaw
+def rule5965 : TaxLaw.StateCreditLaw.Code := .control
+def localRule5965 : Enrolled Registered.positions5965 := ⟨rule5965,⟨rfl,by intro h;cases h⟩⟩
+theorem localDecision5965 (g : Option Bool) (x : Question) (answer : Reply) :
+    Registered.positions5965.model.sectionVersion = ⟨"US:52","4cbe37c5b14b98a22e9bdade7d051745257a83a3a54ac5b8b3518f80742f5fc2"⟩ ∧ Registered.positions5965.model.year = 2025 ∧
+    Registered.positions5965.body.map Prod.snd = (rule5965).words ∧
+    (consequence ⟨rule5965,g,x⟩ = .effect answer ↔ g = some true ∧ (findRule (rule5965) x).permits answer) :=
+   ⟨rfl,rfl,localRule5965.bound.1,complete_effect (program _) g x answer⟩
+end
+section
+open TaxLaw.StateCreditLaw
+def rule5407 : TaxLaw.StateCreditLaw.Code := .component
+def localRule5407 : Enrolled Registered.positions5407 := ⟨rule5407,⟨rfl,by intro h;cases h⟩⟩
+theorem localDecision5407 (g : Option Bool) (x : Question) (answer : Reply) :
+    Registered.positions5407.model.sectionVersion = ⟨"US:1563","2f432f4fac0d5dfb565bddd32feee75e290fd2629ff5bc5d9ba2aacbddd30537"⟩ ∧ Registered.positions5407.model.year = 2025 ∧
+    Registered.positions5407.body.map Prod.snd = (rule5407).words ∧
+    (consequence ⟨rule5407,g,x⟩ = .effect answer ↔ g = some true ∧ (findRule (rule5407) x).permits answer) :=
+   ⟨rfl,rfl,localRule5407.bound.1,complete_effect (program _) g x answer⟩
+end
+section
+open TaxLaw.StateCreditLaw
+def rule518 : TaxLaw.StateCreditLaw.Code := .oldHire
+def localRule518 : Enrolled Registered.positions518 := ⟨rule518,⟨rfl,by intro h;cases h⟩⟩
+theorem localDecision518 (g : Option Bool) (x : Question) (answer : Reply) :
+    Registered.positions518.model.sectionVersion = ⟨"CA:17053.7@RTC17053.7.1989135213.5","b5c9a6090512086b764d20c7237538c882babe5e4bb84247a4419171b88b467a"⟩ ∧ Registered.positions518.model.year = 2025 ∧
+    Registered.positions518.body.map Prod.snd = (rule518).words ∧
+    (consequence ⟨rule518,g,x⟩ = .effect answer ↔ g = some true ∧ (findRule (rule518) x).permits answer) :=
+   ⟨rfl,rfl,localRule518.bound.1,complete_effect (program _) g x answer⟩
+end
+section
+open TaxLaw.StateCreditLaw
+def rule1857 : TaxLaw.StateCreditLaw.Code := .oldFirm
+def localRule1857 : Enrolled Registered.positions1857 := ⟨rule1857,⟨rfl,by intro h;cases h⟩⟩
+theorem localDecision1857 (g : Option Bool) (x : Question) (answer : Reply) :
+    Registered.positions1857.model.sectionVersion = ⟨"CA:23621@RTC23621.200086277","6e0f4d98fd999f1442ca358b85942a51c1f92cf878bc3b804d8f922aae280a10"⟩ ∧ Registered.positions1857.model.year = 2025 ∧
+    Registered.positions1857.body.map Prod.snd = (rule1857).words ∧
+    (consequence ⟨rule1857,g,x⟩ = .effect answer ↔ g = some true ∧ (findRule (rule1857) x).permits answer) :=
+   ⟨rfl,rfl,localRule1857.bound.1,complete_effect (program _) g x answer⟩
+end
+section
+open TaxLaw.StateCreditLaw
+def rule515 : TaxLaw.StateCreditLaw.Code := .small
+def localRule515 : Enrolled Registered.positions515 := ⟨rule515,⟨rfl,by intro h;cases h⟩⟩
+theorem localDecision515 (g : Option Bool) (x : Question) (answer : Reply) :
+    Registered.positions515.model.sectionVersion = ⟨"CA:17053.71@RTC17053.71.20227372","6479e79519e3236bb7b9ca2def277d63405adc83c58cf7f9bb57ddcb57f5d9c0"⟩ ∧ Registered.positions515.model.year = 2025 ∧
+    Registered.positions515.body.map Prod.snd = (rule515).words ∧
+    (consequence ⟨rule515,g,x⟩ = .effect answer ↔ g = some true ∧ (findRule (rule515) x).permits answer) :=
+   ⟨rfl,rfl,localRule515.bound.1,complete_effect (program _) g x answer⟩
+end
+section
+open TaxLaw.StateCreditLaw
+def rule1860 : TaxLaw.StateCreditLaw.Code := .store
+def localRule1860 : Enrolled Registered.positions1860 := ⟨rule1860,⟨rfl,by intro h;cases h⟩⟩
+theorem localDecision1860 (g : Option Bool) (x : Question) (answer : Reply) :
+    Registered.positions1860.model.sectionVersion = ⟨"CA:23628@RTC23628.2023131211","2ea6d1537ea5e82926260eb68b6c3768118d69d8b9994b011b15249a65740111"⟩ ∧ Registered.positions1860.model.year = 2025 ∧
+    Registered.positions1860.body.map Prod.snd = (rule1860).words ∧
+    (consequence ⟨rule1860,g,x⟩ = .effect answer ↔ g = some true ∧ (findRule (rule1860) x).permits answer) :=
+   ⟨rfl,rfl,localRule1860.bound.1,complete_effect (program _) g x answer⟩
+end
+section
+open TaxLaw.StateCreditLaw
+def rule4490 : TaxLaw.StateCreditLaw.Code := .earlySale
+def localRule4490 : Enrolled Registered.positions4490 := ⟨rule4490,⟨rfl,by intro h;cases h⟩⟩
+theorem localDecision4490 (g : Option Bool) (x : Question) (answer : Reply) :
+    Registered.positions4490.model.sectionVersion = ⟨"CA:6902.7@RTC6902.7.2021824","95f1636d04c2b9178c936eed33ac8e82d4b9a0fb8823e471aec928bbcaa0c99e"⟩ ∧ Registered.positions4490.model.year = 2025 ∧
+    Registered.positions4490.body.map Prod.snd = (rule4490).words ∧
+    (consequence ⟨rule4490,g,x⟩ = .effect answer ↔ g = some true ∧ (findRule (rule4490) x).permits answer) :=
+   ⟨rfl,rfl,localRule4490.bound.1,complete_effect (program _) g x answer⟩
+end
+section
+open TaxLaw.StateCreditLaw
+def rule4491 : TaxLaw.StateCreditLaw.Code := .earlyQueue
+def localRule4491 : Enrolled Registered.positions4491 := ⟨rule4491,⟨rfl,by intro h;cases h⟩⟩
+theorem localDecision4491 (g : Option Bool) (x : Question) (answer : Reply) :
+    Registered.positions4491.model.sectionVersion = ⟨"CA:6902.8@RTC6902.8.2020412","e5a97e28a1d25bb8303c1c15a5174c6be8051df24d4f6a1939fb9f7e5c42ed07"⟩ ∧ Registered.positions4491.model.year = 2025 ∧
+    Registered.positions4491.body.map Prod.snd = (rule4491).words ∧
+    (consequence ⟨rule4491,g,x⟩ = .effect answer ↔ g = some true ∧ (findRule (rule4491) x).permits answer) :=
+   ⟨rfl,rfl,localRule4491.bound.1,complete_effect (program _) g x answer⟩
+end
+section
+open TaxLaw.StateCreditLaw
+def rule4492 : TaxLaw.StateCreditLaw.Code := .laterSale
+def localRule4492 : Enrolled Registered.positions4492 := ⟨rule4492,⟨rfl,by intro h;cases h⟩⟩
+theorem localDecision4492 (g : Option Bool) (x : Question) (answer : Reply) :
+    Registered.positions4492.model.sectionVersion = ⟨"CA:6902.9@RTC6902.9.2021825","52c6950f0f64f898fae39c1c035f09bd0be540063ce60ef5e82159de323e5960"⟩ ∧ Registered.positions4492.model.year = 2025 ∧
+    Registered.positions4492.body.map Prod.snd = (rule4492).words ∧
+    (consequence ⟨rule4492,g,x⟩ = .effect answer ↔ g = some true ∧ (findRule (rule4492) x).permits answer) :=
+   ⟨rfl,rfl,localRule4492.bound.1,complete_effect (program _) g x answer⟩
+end
+section
+open TaxLaw.StateCreditLaw
+def rule4483 : TaxLaw.StateCreditLaw.Code := .laterQueue
+def localRule4483 : Enrolled Registered.positions4483 := ⟨rule4483,⟨rfl,by intro h;cases h⟩⟩
+theorem localDecision4483 (g : Option Bool) (x : Question) (answer : Reply) :
+    Registered.positions4483.model.sectionVersion = ⟨"CA:6902.10@RTC6902.10.2021826","3c035be331d2575fe783f0b460f50023470daa8a9fa6811b91f8c60d3fef23a5"⟩ ∧ Registered.positions4483.model.year = 2025 ∧
+    Registered.positions4483.body.map Prod.snd = (rule4483).words ∧
+    (consequence ⟨rule4483,g,x⟩ = .effect answer ↔ g = some true ∧ (findRule (rule4483) x).permits answer) :=
+   ⟨rfl,rfl,localRule4483.bound.1,complete_effect (program _) g x answer⟩
+end
+section
+open TaxLaw.StateCreditLaw
+def rule516 : TaxLaw.StateCreditLaw.Code := .employee
+def localRule516 : Enrolled Registered.positions516 := ⟨rule516,⟨rfl,by intro h;cases h⟩⟩
+theorem localDecision516 (g : Option Bool) (x : Question) (answer : Reply) :
+    Registered.positions516.model.sectionVersion = ⟨"CA:17053.73@RTC17053.73.2023553","2d099b9aca99cb1d3b860895ee4c4bef674d336c576255645b2580dbffe17e90"⟩ ∧ Registered.positions516.model.year = 2025 ∧
+    Registered.positions516.body.map Prod.snd = (rule516).words ∧
+    (consequence ⟨rule516,g,x⟩ = .effect answer ↔ g = some true ∧ (findRule (rule516) x).permits answer) :=
+   ⟨rfl,rfl,localRule516.bound.1,complete_effect (program _) g x answer⟩
+end
+section
+open TaxLaw.StateCreditLaw
+def rule1859 : TaxLaw.StateCreditLaw.Code := .growing
+def localRule1859 : Enrolled Registered.positions1859 := ⟨rule1859,⟨rfl,by intro h;cases h⟩⟩
+theorem localDecision1859 (g : Option Bool) (x : Question) (answer : Reply) :
+    Registered.positions1859.model.sectionVersion = ⟨"CA:23626@RTC23626.20235512","1934869c896f39b679980a6a59337eba363cd81dc067ac5bac46263e0bf64f08"⟩ ∧ Registered.positions1859.model.year = 2025 ∧
+    Registered.positions1859.body.map Prod.snd = (rule1859).words ∧
+    (consequence ⟨rule1859,g,x⟩ = .effect answer ↔ g = some true ∧ (findRule (rule1859) x).permits answer) :=
+   ⟨rfl,rfl,localRule1859.bound.1,complete_effect (program _) g x answer⟩
+end
+section
+open TaxLaw.StateCreditLaw
+def rule540 : TaxLaw.StateCreditLaw.Code := .competes
+def localRule540 : Enrolled Registered.positions540 := ⟨rule540,⟨rfl,by intro h;cases h⟩⟩
+theorem localDecision540 (g : Option Bool) (x : Question) (answer : Reply) :
+    Registered.positions540.model.sectionVersion = ⟨"CA:17059.2@RTC17059.2.2026852","4e6d52ee7f5db3ea3fb0d25b3a4dc62ba27c1cfcb9add55159e32357997cf70b"⟩ ∧ Registered.positions540.model.year = 2025 ∧
+    Registered.positions540.body.map Prod.snd = (rule540).words ∧
+    (consequence ⟨rule540,g,x⟩ = .effect answer ↔ g = some true ∧ (findRule (rule540) x).permits answer) :=
+   ⟨rfl,rfl,localRule540.bound.1,complete_effect (program _) g x answer⟩
+end
+section
+open TaxLaw.StateCreditLaw
+def rule1872 : TaxLaw.StateCreditLaw.Code := .bids
+def localRule1872 : Enrolled Registered.positions1872 := ⟨rule1872,⟨rfl,by intro h;cases h⟩⟩
+theorem localDecision1872 (g : Option Bool) (x : Question) (answer : Reply) :
+    Registered.positions1872.model.sectionVersion = ⟨"CA:23689@RTC23689.2026858","4e50074632441e504b92e15d09c7685798a6f8b203b883adce53697b477b97d7"⟩ ∧ Registered.positions1872.model.year = 2025 ∧
+    Registered.positions1872.body.map Prod.snd = (rule1872).words ∧
+    (consequence ⟨rule1872,g,x⟩ = .effect answer ↔ g = some true ∧ (findRule (rule1872) x).permits answer) :=
+   ⟨rfl,rfl,localRule1872.bound.1,complete_effect (program _) g x answer⟩
+end
+section
+open TaxLaw.StateCreditLaw
+def rule904 : TaxLaw.StateCreditLaw.Code := .committee
+def localRule904 : Enrolled Registered.positions904 := ⟨rule904,⟨rfl,by intro h;cases h⟩⟩
+theorem localDecision904 (g : Option Bool) (x : Question) (answer : Reply) :
+    Registered.positions904.model.sectionVersion = ⟨"CA:18410.2@RTC18410.2.202228146","aa3b38313b70072ba6cad9e760dc94ea72357c344fa8fadf0d791cc610e319df"⟩ ∧ Registered.positions904.model.year = 2025 ∧
+    Registered.positions904.body.map Prod.snd = (rule904).words ∧
+    (consequence ⟨rule904,g,x⟩ = .effect answer ↔ g = some true ∧ (findRule (rule904) x).permits answer) :=
+   ⟨rfl,rfl,localRule904.bound.1,complete_effect (program _) g x answer⟩
+end
+section
+open TaxLaw.StateCreditLaw
+def rule1863 : TaxLaw.StateCreditLaw.Code := .contract
+def localRule1863 : Enrolled Registered.positions1863 := ⟨rule1863,⟨rfl,by intro h;cases h⟩⟩
+theorem localDecision1863 (g : Option Bool) (x : Question) (answer : Reply) :
+    Registered.positions1863.model.sectionVersion = ⟨"CA:23636@RTC23636.201631274","371208d93b70cf5d2bdc0afe312066255bc36f89d1709cc23935c7a3a8d20069"⟩ ∧ Registered.positions1863.model.year = 2025 ∧
+    Registered.positions1863.body.map Prod.snd = (rule1863).words ∧
+    (consequence ⟨rule1863,g,x⟩ = .effect answer ↔ g = some true ∧ (findRule (rule1863) x).permits answer) :=
+   ⟨rfl,rfl,localRule1863.bound.1,complete_effect (program _) g x answer⟩
+end
+section
+open TaxLaw.StateCreditLaw
+def rule5822 : TaxLaw.StateCreditLaw.Code := .investment
+def localRule5822 : Enrolled Registered.positions5822 := ⟨rule5822,⟨rfl,by intro h;cases h⟩⟩
+theorem localDecision5822 (g : Option Bool) (x : Question) (answer : Reply) :
+    Registered.positions5822.model.sectionVersion = ⟨"US:46","2c4bf4e42af455a60757b0e9977183061366fc52ab8c98c5fea826a86853b092"⟩ ∧ Registered.positions5822.model.year = 2025 ∧
+    Registered.positions5822.body.map Prod.snd = (rule5822).words ∧
+    (consequence ⟨rule5822,g,x⟩ = .effect answer ↔ g = some true ∧ (findRule (rule5822) x).permits answer) :=
+   ⟨rfl,rfl,localRule5822.bound.1,complete_effect (program _) g x answer⟩
+end
+section
+open TaxLaw.StateCreditLaw
+def rule5840 : TaxLaw.StateCreditLaw.Code := .preservation
+def localRule5840 : Enrolled Registered.positions5840 := ⟨rule5840,⟨rfl,by intro h;cases h⟩⟩
+theorem localDecision5840 (g : Option Bool) (x : Question) (answer : Reply) :
+    Registered.positions5840.model.sectionVersion = ⟨"US:47","acebc707f4a1fe6c61b444d7ea0565e0f763c62951037db99b09c22945fb4a28"⟩ ∧ Registered.positions5840.model.year = 2025 ∧
+    Registered.positions5840.body.map Prod.snd = (rule5840).words ∧
+    (consequence ⟨rule5840,g,x⟩ = .effect answer ↔ g = some true ∧ (findRule (rule5840) x).permits answer) :=
+   ⟨rfl,rfl,localRule5840.bound.1,complete_effect (program _) g x answer⟩
+end
+section
+open TaxLaw.StateCreditLaw
+def rule5908 : TaxLaw.StateCreditLaw.Code := .disposition
+def localRule5908 : Enrolled Registered.positions5908 := ⟨rule5908,⟨rfl,by intro h;cases h⟩⟩
+theorem localDecision5908 (g : Option Bool) (x : Question) (answer : Reply) :
+    Registered.positions5908.model.sectionVersion = ⟨"US:50","4d45a6dc0f076c9c99944366bf581cad44066cca651a8e1594097f4cf7386da4"⟩ ∧ Registered.positions5908.model.year = 2025 ∧
+    Registered.positions5908.body.map Prod.snd = (rule5908).words ∧
+    (consequence ⟨rule5908,g,x⟩ = .effect answer ↔ g = some true ∧ (findRule (rule5908) x).permits answer) :=
+   ⟨rfl,rfl,localRule5908.bound.1,complete_effect (program _) g x answer⟩
+end
+section
+open TaxLaw.StateCreditLaw
+def rule524 : TaxLaw.StateCreditLaw.Code := .privateSite
+def localRule524 : Enrolled Registered.positions524 := ⟨rule524,⟨rfl,by intro h;cases h⟩⟩
+theorem localDecision524 (g : Option Bool) (x : Question) (answer : Reply) :
+    Registered.positions524.model.sectionVersion = ⟨"CA:17053.91@RTC17053.91.20265151","6f4a4c86f806d30b468b92fa156952c884414da52c251a2068c713652f2cf599"⟩ ∧ Registered.positions524.model.year = 2025 ∧
+    Registered.positions524.body.map Prod.snd = (rule524).words ∧
+    (consequence ⟨rule524,g,x⟩ = .effect answer ↔ g = some true ∧ (findRule (rule524) x).permits answer) :=
+   ⟨rfl,rfl,localRule524.bound.1,complete_effect (program _) g x answer⟩
+end
+section
+open TaxLaw.StateCreditLaw
+def rule1873 : TaxLaw.StateCreditLaw.Code := .publicSite
+def localRule1873 : Enrolled Registered.positions1873 := ⟨rule1873,⟨rfl,by intro h;cases h⟩⟩
+theorem localDecision1873 (g : Option Bool) (x : Question) (answer : Reply) :
+    Registered.positions1873.model.sectionVersion = ⟨"CA:23691@RTC23691.202523184","70c15659adee9764f5558f9efaeaa1fdd5152cfbe786d3b84eaf67084219d234"⟩ ∧ Registered.positions1873.model.year = 2025 ∧
+    Registered.positions1873.body.map Prod.snd = (rule1873).words ∧
+    (consequence ⟨rule1873,g,x⟩ = .effect answer ↔ g = some true ∧ (findRule (rule1873) x).permits answer) :=
+   ⟨rfl,rfl,localRule1873.bound.1,complete_effect (program _) g x answer⟩
+end
+section
+open TaxLaw.StateCreditLaw
+def rule525 : TaxLaw.StateCreditLaw.Code := .laterSite
+def localRule525 : Enrolled Registered.positions525 := ⟨rule525,⟨rfl,by intro h;cases h⟩⟩
+theorem localDecision525 (g : Option Bool) (x : Question) (answer : Reply) :
+    Registered.positions525.model.sectionVersion = ⟨"CA:17053.92@RTC17053.92.20265152","5629a3c5006f94eaa4471f4fc57d56544128433f31ef3a18c52569a1ba810490"⟩ ∧ Registered.positions525.model.year = 2025 ∧
+    Registered.positions525.body.map Prod.snd = (rule525).words ∧
+    (consequence ⟨rule525,g,x⟩ = .effect answer ↔ g = some true ∧ (findRule (rule525) x).permits answer) :=
+   ⟨rfl,rfl,localRule525.bound.1,complete_effect (program _) g x answer⟩
+end
+section
+open TaxLaw.StateCreditLaw
+def rule1874 : TaxLaw.StateCreditLaw.Code := .nextFirm
+def localRule1874 : Enrolled Registered.positions1874 := ⟨rule1874,⟨rfl,by intro h;cases h⟩⟩
+theorem localDecision1874 (g : Option Bool) (x : Question) (answer : Reply) :
+    Registered.positions1874.model.sectionVersion = ⟨"CA:23692@RTC23692.20265153","02713c6b6a9fcf6f3b7fe090fdac38e1d5150fe7d2fbac12b17382c4021cf80d"⟩ ∧ Registered.positions1874.model.year = 2025 ∧
+    Registered.positions1874.body.map Prod.snd = (rule1874).words ∧
+    (consequence ⟨rule1874,g,x⟩ = .effect answer ↔ g = some true ∧ (findRule (rule1874) x).permits answer) :=
+   ⟨rfl,rfl,localRule1874.bound.1,complete_effect (program _) g x answer⟩
+end
+section
+open TaxLaw.StateCreditLaw
+def rule521 : TaxLaw.StateCreditLaw.Code := .first
+def localRule521 : Enrolled Registered.positions521 := ⟨rule521,⟨rfl,by intro h;cases h⟩⟩
+theorem localDecision521 (g : Option Bool) (x : Question) (answer : Reply) :
+    Registered.positions521.model.sectionVersion = ⟨"CA:17053.85@RTC17053.85.20128412","b29a78ddd2f60c94a47e576097f1a1c89fb1fa06d5894b40e18432dd817127d7"⟩ ∧ Registered.positions521.model.year = 2025 ∧
+    Registered.positions521.body.map Prod.snd = (rule521).words ∧
+    (consequence ⟨rule521,g,x⟩ = .effect answer ↔ g = some true ∧ (findRule (rule521) x).permits answer) :=
+   ⟨rfl,rfl,localRule521.bound.1,complete_effect (program _) g x answer⟩
+end
+section
+open TaxLaw.StateCreditLaw
+def rule1869 : TaxLaw.StateCreditLaw.Code := .firstFirm
+def localRule1869 : Enrolled Registered.positions1869 := ⟨rule1869,⟨rfl,by intro h;cases h⟩⟩
+theorem localDecision1869 (g : Option Bool) (x : Question) (answer : Reply) :
+    Registered.positions1869.model.sectionVersion = ⟨"CA:23685@RTC23685.201376188","8838683f4b0b797f2bd03f05945533c03961abe653bf9f3426b6212238081f32"⟩ ∧ Registered.positions1869.model.year = 2025 ∧
+    Registered.positions1869.body.map Prod.snd = (rule1869).words ∧
+    (consequence ⟨rule1869,g,x⟩ = .effect answer ↔ g = some true ∧ (findRule (rule1869) x).permits answer) :=
+   ⟨rfl,rfl,localRule1869.bound.1,complete_effect (program _) g x answer⟩
+end
+section
+open TaxLaw.StateCreditLaw
+def rule526 : TaxLaw.StateCreditLaw.Code := .second
+def localRule526 : Enrolled Registered.positions526 := ⟨rule526,⟨rfl,by intro h;cases h⟩⟩
+theorem localDecision526 (g : Option Bool) (x : Question) (answer : Reply) :
+    Registered.positions526.model.sectionVersion = ⟨"CA:17053.95@RTC17053.95.20263443","e3f46228f593f2ca2deadec577914d4f879559c35a85c3358c7d5d8e6c31289a"⟩ ∧ Registered.positions526.model.year = 2025 ∧
+    Registered.positions526.body.map Prod.snd = (rule526).words ∧
+    (consequence ⟨rule526,g,x⟩ = .effect answer ↔ g = some true ∧ (findRule (rule526) x).permits answer) :=
+   ⟨rfl,rfl,localRule526.bound.1,complete_effect (program _) g x answer⟩
+end
+section
+open TaxLaw.StateCreditLaw
+def rule1875 : TaxLaw.StateCreditLaw.Code := .secondFirm
+def localRule1875 : Enrolled Registered.positions1875 := ⟨rule1875,⟨rfl,by intro h;cases h⟩⟩
+theorem localDecision1875 (g : Option Bool) (x : Question) (answer : Reply) :
+    Registered.positions1875.model.sectionVersion = ⟨"CA:23695@RTC23695.20263448","b454418b2433c5b490538036b15a68d0d22e2362cfa0391c1f16ebdc163096ed"⟩ ∧ Registered.positions1875.model.year = 2025 ∧
+    Registered.positions1875.body.map Prod.snd = (rule1875).words ∧
+    (consequence ⟨rule1875,g,x⟩ = .effect answer ↔ g = some true ∧ (findRule (rule1875) x).permits answer) :=
+   ⟨rfl,rfl,localRule1875.bound.1,complete_effect (program _) g x answer⟩
+end
+section
+open TaxLaw.StateCreditLaw
+def rule529 : TaxLaw.StateCreditLaw.Code := .third
+def localRule529 : Enrolled Registered.positions529 := ⟨rule529,⟨rfl,by intro h;cases h⟩⟩
+theorem localDecision529 (g : Option Bool) (x : Question) (answer : Reply) :
+    Registered.positions529.model.sectionVersion = ⟨"CA:17053.98@RTC17053.98.20263444","888e770bd07af0e9b0d2e9d8d67b4d0c9dbc6c8a3d34559c373b095318b74146"⟩ ∧ Registered.positions529.model.year = 2025 ∧
+    Registered.positions529.body.map Prod.snd = (rule529).words ∧
+    (consequence ⟨rule529,g,x⟩ = .effect answer ↔ g = some true ∧ (findRule (rule529) x).permits answer) :=
+   ⟨rfl,rfl,localRule529.bound.1,complete_effect (program _) g x answer⟩
+end
+section
+open TaxLaw.StateCreditLaw
+def rule1879 : TaxLaw.StateCreditLaw.Code := .thirdFirm
+def localRule1879 : Enrolled Registered.positions1879 := ⟨rule1879,⟨rfl,by intro h;cases h⟩⟩
+theorem localDecision1879 (g : Option Bool) (x : Question) (answer : Reply) :
+    Registered.positions1879.model.sectionVersion = ⟨"CA:23698@RTC23698.20263449","94052d81e0e93c9475fecdc8c41fbd6c803a850c7e3229b510e4b1b2f73dcb10"⟩ ∧ Registered.positions1879.model.year = 2025 ∧
+    Registered.positions1879.body.map Prod.snd = (rule1879).words ∧
+    (consequence ⟨rule1879,g,x⟩ = .effect answer ↔ g = some true ∧ (findRule (rule1879) x).permits answer) :=
+   ⟨rfl,rfl,localRule1879.bound.1,complete_effect (program _) g x answer⟩
+end
+section
+open TaxLaw.StateCreditLaw
+def rule527 : TaxLaw.StateCreditLaw.Code := .fourth
+def localRule527 : Enrolled Registered.positions527 := ⟨rule527,⟨rfl,by intro h;cases h⟩⟩
+theorem localDecision527 (g : Option Bool) (x : Question) (answer : Reply) :
+    Registered.positions527.model.sectionVersion = ⟨"CA:17053.98.1@RTC17053.98.1.20263445","6b660ed668869ded9f255076869a255261d28d3c353344332fb61e65d2f42b7d"⟩ ∧ Registered.positions527.model.year = 2025 ∧
+    Registered.positions527.body.map Prod.snd = (rule527).words ∧
+    (consequence ⟨rule527,g,x⟩ = .effect answer ↔ g = some true ∧ (findRule (rule527) x).permits answer) :=
+   ⟨rfl,rfl,localRule527.bound.1,complete_effect (program _) g x answer⟩
+end
+section
+open TaxLaw.StateCreditLaw
+def rule1877 : TaxLaw.StateCreditLaw.Code := .fourthFirm
+def localRule1877 : Enrolled Registered.positions1877 := ⟨rule1877,⟨rfl,by intro h;cases h⟩⟩
+theorem localDecision1877 (g : Option Bool) (x : Question) (answer : Reply) :
+    Registered.positions1877.model.sectionVersion = ⟨"CA:23698.1@RTC23698.1.202634410","cfe2903d90ee7e9a6b511dcd97d85367fafba4cee94bf9201fd58ea36429d404"⟩ ∧ Registered.positions1877.model.year = 2025 ∧
+    Registered.positions1877.body.map Prod.snd = (rule1877).words ∧
+    (consequence ⟨rule1877,g,x⟩ = .effect answer ↔ g = some true ∧ (findRule (rule1877) x).permits answer) :=
+   ⟨rfl,rfl,localRule1877.bound.1,complete_effect (program _) g x answer⟩
+end
+section
+open TaxLaw.StateCreditLaw
+def rule528 : TaxLaw.StateCreditLaw.Code := .games
+def localRule528 : Enrolled Registered.positions528 := ⟨rule528,⟨rfl,by intro h;cases h⟩⟩
+theorem localDecision528 (g : Option Bool) (x : Question) (answer : Reply) :
+    Registered.positions528.model.sectionVersion = ⟨"CA:17053.98.3@RTC17053.98.3.202635410","9382df977d99e94c195ccb4e8a0c176a1778e1cd5dccbb0ad61a7e34d4caf494"⟩ ∧ Registered.positions528.model.year = 2025 ∧
+    Registered.positions528.body.map Prod.snd = (rule528).words ∧
+    (consequence ⟨rule528,g,x⟩ = .effect answer ↔ g = some true ∧ (findRule (rule528) x).permits answer) :=
+   ⟨rfl,rfl,localRule528.bound.1,complete_effect (program _) g x answer⟩
+end
+section
+open TaxLaw.StateCreditLaw
+def rule1878 : TaxLaw.StateCreditLaw.Code := .sublease
+def localRule1878 : Enrolled Registered.positions1878 := ⟨rule1878,⟨rfl,by intro h;cases h⟩⟩
+theorem localDecision1878 (g : Option Bool) (x : Question) (answer : Reply) :
+    Registered.positions1878.model.sectionVersion = ⟨"CA:23698.3@RTC23698.3.202635411","5232ba22778af7b0df871f1537b7a55a514ccb69d2560df508f3b794b519e905"⟩ ∧ Registered.positions1878.model.year = 2025 ∧
+    Registered.positions1878.body.map Prod.snd = (rule1878).words ∧
+    (consequence ⟨rule1878,g,x⟩ = .effect answer ↔ g = some true ∧ (findRule (rule1878) x).permits answer) :=
+   ⟨rfl,rfl,localRule1878.bound.1,complete_effect (program _) g x answer⟩
+end
+section
+open TaxLaw.StateCreditLaw
+def rule530 : TaxLaw.StateCreditLaw.Code := .construction
+def localRule530 : Enrolled Registered.positions530 := ⟨rule530,⟨rfl,by intro h;cases h⟩⟩
+theorem localDecision530 (g : Option Bool) (x : Question) (answer : Reply) :
+    Registered.positions530.model.sectionVersion = ⟨"CA:17053.99@RTC17053.99.202228145","7be9362552a2d4f23d4dcaf621042ccfcb26b063e220a72004de3c9025123df0"⟩ ∧ Registered.positions530.model.year = 2025 ∧
+    Registered.positions530.body.map Prod.snd = (rule530).words ∧
+    (consequence ⟨rule530,g,x⟩ = .effect answer ↔ g = some true ∧ (findRule (rule530) x).permits answer) :=
+   ⟨rfl,rfl,localRule530.bound.1,complete_effect (program _) g x answer⟩
+end
+section
+open TaxLaw.StateCreditLaw
+def rule1866 : TaxLaw.StateCreditLaw.Code := .affiliate
+def localRule1866 : Enrolled Registered.positions1866 := ⟨rule1866,⟨rfl,by intro h;cases h⟩⟩
+theorem localDecision1866 (g : Option Bool) (x : Question) (answer : Reply) :
+    Registered.positions1866.model.sectionVersion = ⟨"CA:23663@RTC23663.2011296282","02288fe3d260e527469e73da04b7388e250c709b4d44450604ad1c254bdf1412"⟩ ∧ Registered.positions1866.model.year = 2025 ∧
+    Registered.positions1866.body.map Prod.snd = (rule1866).words ∧
+    (consequence ⟨rule1866,g,x⟩ = .effect answer ↔ g = some true ∧ (findRule (rule1866) x).permits answer) :=
+   ⟨rfl,rfl,localRule1866.bound.1,complete_effect (program _) g x answer⟩
+end
+section
+open TaxLaw.StateCreditLaw
+def rule1876 : TaxLaw.StateCreditLaw.Code := .singleLLC
+def localRule1876 : Enrolled Registered.positions1876 := ⟨rule1876,⟨rfl,by intro h;cases h⟩⟩
+theorem localDecision1876 (g : Option Bool) (x : Question) (answer : Reply) :
+    Registered.positions1876.model.sectionVersion = ⟨"CA:23696@RTC23696.20254624","1b9ddfe0682686c4121732840d502b181ba6b986a26f8805d7b9025ca43f1d70"⟩ ∧ Registered.positions1876.model.year = 2025 ∧
+    Registered.positions1876.body.map Prod.snd = (rule1876).words ∧
+    (consequence ⟨rule1876,g,x⟩ = .effect answer ↔ g = some true ∧ (findRule (rule1876) x).permits answer) :=
+   ⟨rfl,rfl,localRule1876.bound.1,complete_effect (program _) g x answer⟩
+end
+section
+open TaxLaw.StateCreditLaw
+def rule4488 : TaxLaw.StateCreditLaw.Code := .stateSales
+def localRule4488 : Enrolled Registered.positions4488 := ⟨rule4488,⟨rfl,by intro h;cases h⟩⟩
+theorem localDecision4488 (g : Option Bool) (x : Question) (answer : Reply) :
+    Registered.positions4488.model.sectionVersion = ⟨"CA:6902.5@RTC6902.5.2024425","a8427241b0d7c0b7ccb9f34fd1b58f8f6c88cd16f41e735dc4f1896f1d03e71d"⟩ ∧ Registered.positions4488.model.year = 2025 ∧
+    Registered.positions4488.body.map Prod.snd = (rule4488).words ∧
+    (consequence ⟨rule4488,g,x⟩ = .effect answer ↔ g = some true ∧ (findRule (rule4488) x).permits answer) :=
+   ⟨rfl,rfl,localRule4488.bound.1,complete_effect (program _) g x answer⟩
+end
+section
 open TaxLaw.RealLaw
 def earlierKey0 : TaxLaw.Evidence.Anchor := ⟨"CA:63.2@RTC63.2.20214272","2eb4d2bffd15ec661fa925de20d8d080165441239b30ad24cf3f885bc1641fa7"⟩
 def earlierText0 : List String := ["(a) Notwithstanding any provision of this chapter, beginning on and after February 16, 2021, a change in ownership shall not include, in whole or in part, any of the following purchases or transfers for which a claim is filed:","(1) The purchase or transfer of real property that is the principal residence of an eligible transferor in the case of a purchase or transfer between parents and their children or between grandparents and their grandchildren, if all of the parents, other than stepparents, of that grandchild or those grandchildren, who qualify as the children of the grandparents, are deceased as of the date of purchase or transfer.","(A) The transfer is required to be of a principal residence of the transferor, and become the principal residence of the transferee within one year of the transfer.","(B) The transferee shall file for the homeowners’ or disabled veterans’ exemption within a year of the transfer, and the exclusion shall be removed on the date an eligible transferee, or a subsequent eligible transferee who files for the homeowners’ or disabled veterans’ exemption within one year, is no longer eligible for either the homeowners’ or disabled veterans’ exemption.","(C) If applicable, as of the lien date immediately following the date the eligible transferee or subsequent eligible transferee no longer qualifies for the exclusion provided by this section, the base year value established as of the change in ownership date to which the exclusion applied, adjusted annually in accordance with paragraph (1) of subdivision (a) of Section 51, shall be enrolled.","(2) The purchase or transfer is of a family farm of an eligible transferor in the case of a purchase or transfer between parents and their children or between grandparents and their grandchildren, if all of the parents, other than stepparents, of that grandchild or those grandchildren, who qualify as the children of the grandparents, are deceased as of the date of purchase or transfer.","(A) This exclusion shall apply separately to the transfer of each legal parcel that makes up a family farm.","(B) For purposes of this section, each legal parcel that makes up a family farm shall be deemed to itself be a family farm, except for a legal parcel containing a family home.","(C) A legal parcel containing a family home as described in subparagraph (B) may qualify separately for exclusion under paragraph (1).","(b) The exclusions provided for in this section shall not be allowed unless a claim for the exclusion sought, pursuant to subdivision (f), is filed with the assessor.","(c) A claim filed under this section is not a public document and is not subject to public inspection, except that a claim shall be available for inspection by the transferee and the transferor or their respective spouse, the transferee’s legal representative, the transferor’s legal representative, the trustee of the transferee’s trust, the trustee of the transferor’s trust, and the executor or administrator of the transferee’s or transferor’s estate.","(d) The new taxable value of the family home or family farm shall be the sum of both of the following:","(1) The taxable value of the family home or family farm as determined in accordance with Section 110.1, with the adjustments permitted by subdivision (b) of Section 2 of Article XIIIA of the California Constitution and subdivision (f) of Section 110.1, determined as of the date immediately prior to the date the principal residence or family farm is purchased or transferred to the transferee.","(2) The applicable of the following amounts:","(A) If the fair market value, as defined in subdivision (a) of Section 110, of the family home or family farm upon purchase by, or transfer to, the transferee is less than the sum of the taxable value described in paragraph (1) plus one million dollars ($1,000,000), then zero dollars ($0).","(B) If the fair market value, as defined in subdivision (a) of Section 110, of the family home or family farm upon purchase by, or transfer to, the transferee is equal to or more than the sum of the taxable value described in paragraph (1) plus one million dollars ($1,000,000), an amount equal to the fair market value of the family home upon purchase by, or transfer to, the transferee, minus the sum of the taxable value described in paragraph (1) and one million dollars ($1,000,000).","(e) As used in this section, the following terms have the following meanings:","(1) “Children” means any of the following:","(A) Any child born of the parent or parents, except a child, as defined in subparagraph (D), who has been adopted by another person or persons.","(B) Any stepchild of the parent or parents and the spouse of that stepchild while the relationship of stepparent and stepchild exists. For purposes of this paragraph, the relationship of stepparent and stepchild shall be deemed to exist until the marriage on which the relationship is based is terminated by divorce, or, if the relationship is terminated by death, until the remarriage of the surviving stepparent.","(C) Any son-in-law or daughter-in-law of the parent or parents. For the purposes of this paragraph, the relationship of parent and son-in-law or daughter-in-law shall be deemed to exist until the marriage on which the relationship is based is terminated by divorce, or, if the relationship is terminated by death, until the remarriage of the surviving son-in-law or daughter-in-law.","(D) Any child adopted by the parent or parents pursuant to statute, other than an individual adopted after reaching 18 years of age.","(E) Any foster child of a state-licensed foster parent, if that child was not, because of a legal barrier, adopted by the foster parent or foster parents before the child aged out of the foster care system. For purposes of this paragraph, the relationship between a foster child and foster parent shall be deemed to exist until terminated by death. However, for purposes of a transfer that occurs on the date of death, the relationship shall be deemed to exist on the date of death.","(2) “Eligible transferee” means a parent, child, grandparent, or grandchild of an eligible transferor.","(3) “Eligible transferor” means a grandparent, parent, grandchild, or child of an eligible transferee.","(4) “Family farm” means any real property under cultivation or which is being used for pasture or grazing, or that is used to produce any agricultural commodity, as that term is defined in Section 51201 of the Government Code as that section read on January 1, 2020.","(5) “Family home” or “principal place of residence” means a dwelling that is eligible for a homeowners’ exemption or a disabled veterans’ exemption as a result of the transferor’s ownership and occupation of the dwelling. “Family home” or “principal residence” includes only that portion of the land underlying the residence that consists of an area of reasonable size that is used as a site for the residence.","(6) “Full cash value” means full cash value, as defined in Section 2 of Article XIIIA of the California Constitution and Section 110.1, with any adjustments authorized by those sections, and the full value of any new construction in progress, determined as of the date immediately prior to the date of a purchase by or transfer to an eligible transferee of real property subject to this section.","(7) “Grandchild” or “grandchildren” means any child or children of the child or children of the grandparent or grandparents.","(8) “Real property” means real property as defined in Section 104. Real property does not include any interest in a legal entity. For purposes of this section, real property includes any of the following:","(A) An interest in a unit or lot within a cooperative housing corporation, as defined in subdivision (i) of Section 61.","(B) A pro rata ownership interest in a mobilehome park, as defined in subdivision (b) of Section 62.1.","(C) A pro rata ownership in a floating home marina, as defined in subdivision (c) of Section 62.5.","(9) “Transfer” includes, and is not limited to, any transfer of the present beneficial ownership of property from an eligible transferor to an eligible transferee through the medium of an inter vivos or testamentary trust.","(f) (1) The State Board of Equalization shall prescribe, after consultation with the California Assessors’ Association, a form for claiming eligibility. Except as provided in paragraph (2), any claim under this section shall be filed as follows:","(A) Within three years after the date of the purchase or transfer of real property for which the claim is filed, or prior to the transfer of the real property to a third party, or an eligible transferee no longer occupies the residence, whichever is earlier.","(B) Notwithstanding subparagraph (A), a claim shall be deemed to be timely filed if it is filed within six months after the date of mailing of a notice of supplemental or escape assessment, issued as a result of the purchase or transfer of real property for which the claim is filed.","(2) In the case in which the real property subject to purchase or transfer has not been transferred to a third party, a claim for exclusion under this section that is filed subsequent to the expiration of the filing periods set forth in paragraph (1) shall be considered by the assessor, subject to both of the following conditions:","(A) Any exclusion granted pursuant to that claim shall apply, commencing with the lien date of the assessment year in which the claim is filed.","(B) Under any exclusion granted pursuant to that claim, the adjusted full cash value of the subject real property in the assessment year described in subparagraph (A) shall be the adjusted base year value of the subject real property in the assessment year in which the excluded purchase or transfer took place, factored to the assessment year described in subparagraph (A) for both of the following:","(i) Inflation as annually determined in accordance with paragraph (1) of subdivision (a) of Section 51.","(ii) Any subsequent new construction occurring with respect to the subject real property.","(g) (1) If the assessor notifies the transferee in writing of potential eligibility for exclusion from change in ownership under this section, a certified claim for exclusion shall be filed with the assessor within 45 days of the date of the notice of potential eligibility. If a certified claim for exclusion is not filed within 45 days, the assessor may send a second notice of potential eligibility for exclusion, notifying the transferee that a certified claim for exclusion has not been received and that reassessment of the property will commence unless a certified claim for exclusion is filed within 60 days of the date of the second notice of potential eligibility. The second notice of potential eligibility shall indicate whether a certified claim for exclusion that is not filed within 60 days will be subject to a processing fee as provided in paragraph (2).","(2) If a certified claim for exclusion is not filed within 60 days of the date of the second notice of potential eligibility and an eligible transferee subsequently files a claim and qualifies for the exclusion, the assessor may, upon authorization by a county board of supervisors, require an eligible transferee to pay a one-time processing fee, collected at the time the claim is submitted, and reimbursed by the assessor if the claim is ineligible. The fee shall be subject to the provisions of Chapter 12.5 (commencing with Section 54985) of Part 1 of Division 2 of Title 5 of the Government Code and shall not exceed the amount of the actual and reasonable costs incurred by the assessor for reassessment work done due to failure to file the claim for exclusion or one hundred seventy-five dollars ($175), whichever is less.","(h) (1) After consultation with the California Assessors’ Association, the board shall, by emergency regulation, adopt regulations and produce claim forms and instructions necessary to implement this section and Section 2.1 of Article XIIIA of the California Constitution.","(2) Any emergency regulation prescribed, adopted, or enforced pursuant to this section shall be adopted in accordance with Chapter 3.5 (commencing with Section 11340) of Part 1 of Division 3 of Title 2 of the Government Code, and, for purposes of that chapter, including Section 11349.6 of the Government Code, the adoption of the regulation is an emergency and shall be considered by the Office of Administrative Law as necessary for the immediate preservation of the public peace, health and safety, and general welfare."]
@@ -160282,6 +160852,63 @@ private def readingsBatch1664 : List (String × Lean.Json) := [(Registered.posit
 (Registered.positions2143.model.sectionVersion.key,Lean.toJson localRule2143.rule),
 (Registered.positions2144.model.sectionVersion.key,Lean.toJson localRule2144.rule),
 (Registered.positions1447.model.sectionVersion.key,Lean.toJson localRule1447.rule),
+(Registered.positions512.model.sectionVersion.key,Lean.toJson localRule512.rule),
+(Registered.positions508.model.sectionVersion.key,Lean.toJson localRule508.rule),
+(Registered.positions1852.model.sectionVersion.key,Lean.toJson localRule1852.rule),
+(Registered.positions523.model.sectionVersion.key,Lean.toJson localRule523.rule),
+(Registered.positions1871.model.sectionVersion.key,Lean.toJson localRule1871.rule),
+(Registered.positions522.model.sectionVersion.key,Lean.toJson localRule522.rule),
+(Registered.positions1870.model.sectionVersion.key,Lean.toJson localRule1870.rule),
+(Registered.positions218.model.sectionVersion.key,Lean.toJson localRule218.rule),
+(Registered.positions514.model.sectionVersion.key,Lean.toJson localRule514.rule),
+(Registered.positions1858.model.sectionVersion.key,Lean.toJson localRule1858.rule),
+(Registered.positions517.model.sectionVersion.key,Lean.toJson localRule517.rule),
+(Registered.positions510.model.sectionVersion.key,Lean.toJson localRule510.rule),
+(Registered.positions1864.model.sectionVersion.key,Lean.toJson localRule1864.rule),
+(Registered.positions520.model.sectionVersion.key,Lean.toJson localRule520.rule),
+(Registered.positions1868.model.sectionVersion.key,Lean.toJson localRule1868.rule),
+(Registered.positions513.model.sectionVersion.key,Lean.toJson localRule513.rule),
+(Registered.positions1867.model.sectionVersion.key,Lean.toJson localRule1867.rule),
+(Registered.positions519.model.sectionVersion.key,Lean.toJson localRule519.rule),
+(Registered.positions1861.model.sectionVersion.key,Lean.toJson localRule1861.rule),
+(Registered.positions5947.model.sectionVersion.key,Lean.toJson localRule5947.rule),
+(Registered.positions5965.model.sectionVersion.key,Lean.toJson localRule5965.rule),
+(Registered.positions5407.model.sectionVersion.key,Lean.toJson localRule5407.rule),
+(Registered.positions518.model.sectionVersion.key,Lean.toJson localRule518.rule),
+(Registered.positions1857.model.sectionVersion.key,Lean.toJson localRule1857.rule),
+(Registered.positions515.model.sectionVersion.key,Lean.toJson localRule515.rule),
+(Registered.positions1860.model.sectionVersion.key,Lean.toJson localRule1860.rule),
+(Registered.positions4490.model.sectionVersion.key,Lean.toJson localRule4490.rule),
+(Registered.positions4491.model.sectionVersion.key,Lean.toJson localRule4491.rule),
+(Registered.positions4492.model.sectionVersion.key,Lean.toJson localRule4492.rule),
+(Registered.positions4483.model.sectionVersion.key,Lean.toJson localRule4483.rule),
+(Registered.positions516.model.sectionVersion.key,Lean.toJson localRule516.rule),
+(Registered.positions1859.model.sectionVersion.key,Lean.toJson localRule1859.rule),
+(Registered.positions540.model.sectionVersion.key,Lean.toJson localRule540.rule),
+(Registered.positions1872.model.sectionVersion.key,Lean.toJson localRule1872.rule),
+(Registered.positions904.model.sectionVersion.key,Lean.toJson localRule904.rule),
+(Registered.positions1863.model.sectionVersion.key,Lean.toJson localRule1863.rule),
+(Registered.positions5822.model.sectionVersion.key,Lean.toJson localRule5822.rule),
+(Registered.positions5840.model.sectionVersion.key,Lean.toJson localRule5840.rule),
+(Registered.positions5908.model.sectionVersion.key,Lean.toJson localRule5908.rule),
+(Registered.positions524.model.sectionVersion.key,Lean.toJson localRule524.rule),
+(Registered.positions1873.model.sectionVersion.key,Lean.toJson localRule1873.rule),
+(Registered.positions525.model.sectionVersion.key,Lean.toJson localRule525.rule),
+(Registered.positions1874.model.sectionVersion.key,Lean.toJson localRule1874.rule),
+(Registered.positions521.model.sectionVersion.key,Lean.toJson localRule521.rule),
+(Registered.positions1869.model.sectionVersion.key,Lean.toJson localRule1869.rule),
+(Registered.positions526.model.sectionVersion.key,Lean.toJson localRule526.rule),
+(Registered.positions1875.model.sectionVersion.key,Lean.toJson localRule1875.rule),
+(Registered.positions529.model.sectionVersion.key,Lean.toJson localRule529.rule)]
+private def readingsBatch1728 : List (String × Lean.Json) := [(Registered.positions1879.model.sectionVersion.key,Lean.toJson localRule1879.rule),
+(Registered.positions527.model.sectionVersion.key,Lean.toJson localRule527.rule),
+(Registered.positions1877.model.sectionVersion.key,Lean.toJson localRule1877.rule),
+(Registered.positions528.model.sectionVersion.key,Lean.toJson localRule528.rule),
+(Registered.positions1878.model.sectionVersion.key,Lean.toJson localRule1878.rule),
+(Registered.positions530.model.sectionVersion.key,Lean.toJson localRule530.rule),
+(Registered.positions1866.model.sectionVersion.key,Lean.toJson localRule1866.rule),
+(Registered.positions1876.model.sectionVersion.key,Lean.toJson localRule1876.rule),
+(Registered.positions4488.model.sectionVersion.key,Lean.toJson localRule4488.rule),
 (earlierKey0.key,Lean.toJson earlierRule0),
 (earlierKey1.key,Lean.toJson earlierRule1),
 (earlierKey2.key,Lean.toJson earlierRule2),
@@ -160329,15 +160956,15 @@ private def readingsBatch1664 : List (String × Lean.Json) := [(Registered.posit
 (earlierKey44.key,Lean.toJson earlierRule44),
 (earlierKey45.key,Lean.toJson earlierRule45),
 (earlierKey46.key,Lean.toJson earlierRule46),
-(earlierKey47.key,Lean.toJson earlierRule47)]
-private def readingsBatch1728 : List (String × Lean.Json) := [(earlierKey48.key,Lean.toJson earlierRule48),
+(earlierKey47.key,Lean.toJson earlierRule47),
+(earlierKey48.key,Lean.toJson earlierRule48),
 (earlierKey49.key,Lean.toJson earlierRule49),
 (earlierKey50.key,Lean.toJson earlierRule50),
 (earlierKey51.key,Lean.toJson earlierRule51),
 (earlierKey52.key,Lean.toJson earlierRule52),
 (earlierKey53.key,Lean.toJson earlierRule53),
-(earlierKey54.key,Lean.toJson earlierRule54),
-(earlierKey55.key,Lean.toJson earlierRule55),
+(earlierKey54.key,Lean.toJson earlierRule54)]
+private def readingsBatch1792 : List (String × Lean.Json) := [(earlierKey55.key,Lean.toJson earlierRule55),
 (earlierKey56.key,Lean.toJson earlierRule56),
 (earlierKey57.key,Lean.toJson earlierRule57),
 (earlierKey58.key,Lean.toJson earlierRule58),
@@ -160353,7 +160980,7 @@ private def readingsBatch1728 : List (String × Lean.Json) := [(earlierKey48.key
 (earlierKey68.key,Lean.toJson earlierRule68),
 (earlierKey69.key,Lean.toJson earlierRule69),
 (earlierKey70.key,Lean.toJson earlierRule70)]
-def localReadings : List (String × Lean.Json) := [readingsBatch0,readingsBatch64,readingsBatch128,readingsBatch192,readingsBatch256,readingsBatch320,readingsBatch384,readingsBatch448,readingsBatch512,readingsBatch576,readingsBatch640,readingsBatch704,readingsBatch768,readingsBatch832,readingsBatch896,readingsBatch960,readingsBatch1024,readingsBatch1088,readingsBatch1152,readingsBatch1216,readingsBatch1280,readingsBatch1344,readingsBatch1408,readingsBatch1472,readingsBatch1536,readingsBatch1600,readingsBatch1664,readingsBatch1728].flatten
+def localReadings : List (String × Lean.Json) := [readingsBatch0,readingsBatch64,readingsBatch128,readingsBatch192,readingsBatch256,readingsBatch320,readingsBatch384,readingsBatch448,readingsBatch512,readingsBatch576,readingsBatch640,readingsBatch704,readingsBatch768,readingsBatch832,readingsBatch896,readingsBatch960,readingsBatch1024,readingsBatch1088,readingsBatch1152,readingsBatch1216,readingsBatch1280,readingsBatch1344,readingsBatch1408,readingsBatch1472,readingsBatch1536,readingsBatch1600,readingsBatch1664,readingsBatch1728,readingsBatch1792].flatten
 open TaxLaw.LiteralLaw
 def salesJudicial : List TaxLaw.LiteralLaw.Code := [localRule4500.rule,localRule4501.rule,localRule4502.rule,localRule4503.rule,localRule4504.rule,localRule4505.rule,localRule4506.rule]
 theorem allJudicialRules (x : Challenge) (r : JudgmentAccount)
@@ -161042,6 +161669,45 @@ theorem focusedTexts : exactExpenses localExpensePages := by
        (TaxLaw.AnnualTaxLaw.Gives .longContract (.project x) (.project r) ↔ TaxLaw.AnnualTaxLaw.Gives previousContract (.project x) (.project r)) ∧
        (TaxLaw.AnnualTaxLaw.Gives .building (.project x) (.project r) ↔ TaxLaw.AnnualTaxLaw.Gives previousContract (.project x) (.project r)) :=
        ⟨rfl,rfl,paired_contract_readings ..⟩
+    end
+section
+open TaxLaw.StateCreditLaw
+def creditPages : Focus → TaxLaw.Paragraphs.Page
+  | .transit => positions508
+  | .fleet => positions1852
+  | .jointVenture => positions514
+  | .prisoner => positions1858
+  | .equity => positions520
+  | .license => positions1868
+  | .committee => positions904
+  | .investment => positions5822
+  | .singleLLC => positions1876
+def ownerPrograms : List TaxLaw.StateCreditLaw.Code := [localRule512.rule,localRule5947.rule,localRule519.rule,localRule1861.rule,localRule5840.rule,localRule524.rule,localRule527.rule,localRule4488.rule]
+theorem checkedCreditText : exactCredits creditPages := by
+       intro r
+       cases r <;> exact ⟨rfl,rfl,rfl⟩
+    def certificateCredits := creditProofs creditPages checkedCreditText
+    def interpretedSections :=
+       TaxLaw.ExpenseLaw.referenceKeys rtcDirectionSource ++
+       TaxLaw.AnnualTaxLaw.expenseKeys localExpensePages ++ creditKeys creditPages
+    theorem shortCreditSections :
+       interpretedSections.length=75 ∧ (interpretedSections.map TaxLaw.Evidence.Anchor.key).Nodup ∧
+       TaxLaw.Whole.complete (creditKeys creditPages) certificateCredits 2025 := by
+       exact ⟨rfl,by decide +kernel,all_credit_versions _ _⟩
+    theorem completeLocalCredit (r : Focus) (g : Option Bool) (x : Facts r.point.2.1)
+          (v : TaxLaw.StateCreditLaw.Reply) :
+       (creditPages r).body.map Prod.snd=r.point.1.words ∧
+       (readCredit r g x=.effect v ↔ g=some true ∧ expected r.point.2.1 x=some v) :=
+       ⟨(checkedCreditText r).2.2,credit_iff ..⟩
+    theorem creditAmountsOnBothForms :
+       ownerPrograms=[.renter,.workOpportunity,.homeless,.employment,.preservation,.privateSite,.fourth,.stateSales] ∧
+       (∀ x y, rentalPair x=.ok y → PostedRent x y) ∧
+       (∀ x y, hiringTrade x=.ok y → PostedSalary x y) ∧
+       (∀ x y, hiredCompany x=.ok y → PostedFirm x y) ∧
+       (∀ x y, homeTax x=.ok y → PostedHome x y) ∧
+       (∀ x y, filmOwner x=.ok y → PostedFilm x y) :=
+       ⟨rfl,shares_on_separate_returns,hire_after_income_tax_limits,
+         same_deductions_on_corporate_returns,applied_preservation,certificate_on_one_channel⟩
     end
 end
 set_option maxRecDepth 40000 in
@@ -187011,6 +187677,221 @@ def entry1528 : Fragment :=
      witness "TaxLaw.AnnualTaxLaw.exact_utility_on_state_return" (@TaxLaw.AnnualTaxLaw.exact_utility_on_state_return),
      witness "TaxLaw.AnnualTaxLaw.rental_overlap_on_state_books" (@TaxLaw.AnnualTaxLaw.rental_overlap_on_state_books),
      witness "TaxLaw.AnnualTaxLaw.paired_contract_readings" (@TaxLaw.AnnualTaxLaw.paired_contract_readings)]⟩
+def entry1529 : Fragment :=
+  ⟨"tenantElection", 2025,
+    [⟨"CA:17053.5@RTC17053.5.20252265", "165bf94768d76d40c12fd82f2d96446c3160c2d8cada74286db07ea2e6324d52"⟩,
+     ⟨"CA:17039@RTC17039.202511963", "5fe910bf4aeec08590c1a21032c59e6090ca6b589ef6b6fe3e2a686940946f60"⟩],
+    [witness "TaxLaw.StateCreditLaw.dwelling_and_exclusions" (@TaxLaw.StateCreditLaw.dwelling_and_exclusions),
+     witness "TaxLaw.StateCreditLaw.annual_amount_before_net_tax" (@TaxLaw.StateCreditLaw.annual_amount_before_net_tax),
+     witness "TaxLaw.StateCreditLaw.index_then_double" (@TaxLaw.StateCreditLaw.index_then_double),
+     witness "TaxLaw.StateCreditLaw.appropriation_controls_enhancement" (@TaxLaw.StateCreditLaw.appropriation_controls_enhancement),
+     witness "TaxLaw.StateCreditLaw.share_per_full_month" (@TaxLaw.StateCreditLaw.share_per_full_month),
+     witness "TaxLaw.StateCreditLaw.exactly_one_credit" (@TaxLaw.StateCreditLaw.exactly_one_credit)]⟩
+def entry1530 : Fragment :=
+  ⟨"fundAndFreight", 2025,
+    [⟨"CA:17053.12@RTC17053.12.19969549", "52ccd5c460971f1f4375f7b6acf2a9c6e266c9ff0183d283e9082022685ae697"⟩,
+     ⟨"CA:23608@RTC23608.200086268", "44ccbc61a3f87860e1f8d8e783e517440b5b0e38f88f77c8b97a8efeb3f270de"⟩,
+     ⟨"CA:17053.88.5@RTC17053.88.5.20266572", "cef357299d485f700edd1ee788570b01c26feae1007a29f300cd698637966d3a"⟩,
+     ⟨"CA:23688.5@RTC23688.5.20266574", "1d5079f93b890e037cd5402536a20ac413207c2280c7e91bd2cf5d987dd36920"⟩,
+     ⟨"CA:17053.87@RTC17053.87.20232784", "39538f62877a7442b924660071c4e599ebda37c4cf6bdfc83b443208fcea5d75"⟩,
+     ⟨"CA:23687@RTC23687.20229764", "caa3406f68a728600357acc0f5d2707d487755d5e7533f469d5a4b6132144842"⟩,
+     ⟨"CA:12207@RTC12207.20229762", "73bd4593a1613b95b1e5c263fbda481e617230063a1f922bfafe168eb8d3336b"⟩],
+    [witness "TaxLaw.StateCreditLaw.conserved" (@TaxLaw.StateCreditLaw.conserved),
+     witness "TaxLaw.StateCreditLaw.missing_on_delivery" (@TaxLaw.StateCreditLaw.missing_on_delivery),
+     witness "TaxLaw.StateCreditLaw.carrier_terms" (@TaxLaw.StateCreditLaw.carrier_terms),
+     witness "TaxLaw.StateCreditLaw.shared_costs" (@TaxLaw.StateCreditLaw.shared_costs),
+     witness "TaxLaw.StateCreditLaw.signed_month_price" (@TaxLaw.StateCreditLaw.signed_month_price),
+     witness "TaxLaw.StateCreditLaw.gift_and_addback" (@TaxLaw.StateCreditLaw.gift_and_addback),
+     witness "TaxLaw.StateCreditLaw.utilization_due" (@TaxLaw.StateCreditLaw.utilization_due),
+     witness "TaxLaw.StateCreditLaw.certificate_and_capacity" (@TaxLaw.StateCreditLaw.certificate_and_capacity),
+     witness "TaxLaw.StateCreditLaw.every_admission_balances" (@TaxLaw.StateCreditLaw.every_admission_balances),
+     witness "TaxLaw.StateCreditLaw.four_destinations" (@TaxLaw.StateCreditLaw.four_destinations),
+     witness "TaxLaw.StateCreditLaw.exchanged_credit" (@TaxLaw.StateCreditLaw.exchanged_credit),
+     witness "TaxLaw.StateCreditLaw.components_bounded" (@TaxLaw.StateCreditLaw.components_bounded)]⟩
+def entry1531 : Fragment :=
+  ⟨"creditMandates", 2025,
+    [⟨"CA:17053.6@RTC17053.6.19914726", "0a57db24996f703fba33cc1ee09a0a2880b4829c6bb7f5b3b7b8d70a9d75efc2"⟩,
+     ⟨"CA:23624@RTC23624.200086280", "c649f478ef9bb66ac9d820ae0c102441640466693f350187cee8e769805b2588"⟩,
+     ⟨"CA:17053.75@RTC17053.75.20227373", "34d10e388727063e18c7b42cbda9bf4911d1b711fc9d1b69324eaa382cc24040"⟩,
+     ⟨"CA:17053.82@RTC17053.82.20225615", "c8a8855a59018bc4551592b48e68987b4b37f828280fa4cbece61252adb01c4c"⟩,
+     ⟨"CA:23682@RTC23682.20225617", "f5e00688dae4af83bab2d36282da0c54345655515d738da9f5bba7e723d43890"⟩,
+     ⟨"CA:17053.40@RTC17053.40.20262589", "144894b351469b8b43733984a23c1c6fd8473c117ba693a8c1edc26aa6360cab"⟩,
+     ⟨"CA:23640@RTC23640.202625810", "df44e993327cff49ce134f7d6016459edbc010b89f8c97470473cc4061d781ae"⟩],
+    [witness "TaxLaw.StateCreditLaw.agreement_or_list" (@TaxLaw.StateCreditLaw.agreement_or_list),
+     witness "TaxLaw.StateCreditLaw.dues_with_appropriation" (@TaxLaw.StateCreditLaw.dues_with_appropriation),
+     witness "TaxLaw.StateCreditLaw.report_and_exclusive_amount" (@TaxLaw.StateCreditLaw.report_and_exclusive_amount),
+     witness "TaxLaw.StateCreditLaw.contingent_approval" (@TaxLaw.StateCreditLaw.contingent_approval),
+     witness "TaxLaw.StateCreditLaw.once_per_participant" (@TaxLaw.StateCreditLaw.once_per_participant)]⟩
+def entry1532 : Fragment :=
+  ⟨"qualifyingEmployment", 2025,
+    [⟨"CA:17053.64@RTC17053.64.20225614", "0ccaabb702d1e490cf9d128c072c224c82842fac37f4cad1def1429b7b318764"⟩,
+     ⟨"CA:23664@RTC23664.20225616", "bc3c5bc29bd2956f6c975314723c832aa1b426e10826b32758c1226cd769255c"⟩,
+     ⟨"CA:17053.80@RTC17053.80.2023131208", "da944d659076d908b4df7858aed46ece198c89467616e3271b87a3e43c5766f1"⟩,
+     ⟨"CA:23629@RTC23629.20225513", "4493469098e1653095bc08deec078ea92210f70cb06d201639bf87ab51f8bfae"⟩],
+    [witness "TaxLaw.StateCreditLaw.compensation_interval" (@TaxLaw.StateCreditLaw.compensation_interval),
+     witness "TaxLaw.StateCreditLaw.calendar_reservation" (@TaxLaw.StateCreditLaw.calendar_reservation),
+     witness "TaxLaw.StateCreditLaw.tentative_and_earned" (@TaxLaw.StateCreditLaw.tentative_and_earned),
+     witness "TaxLaw.StateCreditLaw.within_combined_limit" (@TaxLaw.StateCreditLaw.within_combined_limit),
+     witness "TaxLaw.StateCreditLaw.hours_on_record" (@TaxLaw.StateCreditLaw.hours_on_record),
+     witness "TaxLaw.StateCreditLaw.add_hours_before_tiers" (@TaxLaw.StateCreditLaw.add_hours_before_tiers),
+     witness "TaxLaw.StateCreditLaw.same_worker_crosses_floor" (@TaxLaw.StateCreditLaw.same_worker_crosses_floor)]⟩
+def entry1533 : Fragment :=
+  ⟨"employmentTwoReturns", 2025,
+    [⟨"US:38", "01d154f793616bb06920d5a0abbbf09daf6a365bebc779da4fdbbe85731f7a97"⟩,
+     ⟨"US:51", "131dac0d82ac564132972c5f99191d13487f6e4a1fc02d26f3f3239c1c37f914"⟩,
+     ⟨"US:52", "f13bb44ef855eb65229e33655b478ba9adc5bd53a02f9442d757c0b72cd108c4"⟩,
+     ⟨"US:1563", "a84e8783e7afb392dbefacf93a586c303186d6c6f610efa598b9538255d6991a"⟩,
+     ⟨"US:280C", "9bad051a9ea0bccd1ee569c0ecd5c5483a6d9b10dbf8ed8f8874f551aabc1588"⟩,
+     ⟨"CA:17270@RTC17270.202523140", "bbbe7cb7d5dcedfb9a5724f5da3323a1a8c075e2deb6ce09366bc00d7fbd5379"⟩,
+     ⟨"CA:17053.80@RTC17053.80.2023131208", "da944d659076d908b4df7858aed46ece198c89467616e3271b87a3e43c5766f1"⟩,
+     ⟨"CA:23629@RTC23629.20225513", "4493469098e1653095bc08deec078ea92210f70cb06d201639bf87ab51f8bfae"⟩,
+     ⟨"CA:17053.5@RTC17053.5.20252265", "165bf94768d76d40c12fd82f2d96446c3160c2d8cada74286db07ea2e6324d52"⟩,
+     ⟨"CA:17053.7@RTC17053.7.1989135213.5", "ade32884d486925b69fb6825e4f2779514090c941f01b4563c3336bb4b3ccf22"⟩,
+     ⟨"CA:23621@RTC23621.200086277", "0c5cf2ddda41158b3e59dcb35a8d13c8d541b91cd02a08cbf4ccced37fd5d424"⟩],
+    [witness "TaxLaw.StateCreditLaw.veteran_limits" (@TaxLaw.StateCreditLaw.veteran_limits),
+     witness "TaxLaw.StateCreditLaw.eligible_base" (@TaxLaw.StateCreditLaw.eligible_base),
+     witness "TaxLaw.StateCreditLaw.positive_margin" (@TaxLaw.StateCreditLaw.positive_margin),
+     witness "TaxLaw.StateCreditLaw.residence_only_for_two_groups" (@TaxLaw.StateCreditLaw.residence_only_for_two_groups),
+     witness "TaxLaw.StateCreditLaw.work_opportunity_amount" (@TaxLaw.StateCreditLaw.work_opportunity_amount),
+     witness "TaxLaw.StateCreditLaw.old_wage_caps" (@TaxLaw.StateCreditLaw.old_wage_caps),
+     witness "TaxLaw.StateCreditLaw.unextended_election" (@TaxLaw.StateCreditLaw.unextended_election),
+     witness "TaxLaw.StateCreditLaw.parent_test" (@TaxLaw.StateCreditLaw.parent_test),
+     witness "TaxLaw.StateCreditLaw.identical_owners" (@TaxLaw.StateCreditLaw.identical_owners),
+     witness "TaxLaw.StateCreditLaw.allocate_or_refer" (@TaxLaw.StateCreditLaw.allocate_or_refer),
+     witness "TaxLaw.StateCreditLaw.salaries_reconciled" (@TaxLaw.StateCreditLaw.salaries_reconciled),
+     witness "TaxLaw.StateCreditLaw.supported_credit_limits" (@TaxLaw.StateCreditLaw.supported_credit_limits),
+     witness "TaxLaw.StateCreditLaw.shares_on_separate_returns" (@TaxLaw.StateCreditLaw.shares_on_separate_returns),
+     witness "TaxLaw.StateCreditLaw.verified_wage_entries" (@TaxLaw.StateCreditLaw.verified_wage_entries),
+     witness "TaxLaw.StateCreditLaw.hire_after_income_tax_limits" (@TaxLaw.StateCreditLaw.hire_after_income_tax_limits),
+     witness "TaxLaw.StateCreditLaw.same_deductions_on_corporate_returns" (@TaxLaw.StateCreditLaw.same_deductions_on_corporate_returns)]⟩
+def entry1534 : Fragment :=
+  ⟨"mainStreetElection", 2025,
+    [⟨"CA:17053.71@RTC17053.71.20227372", "b762e561a5c836931f9b250422e2cc70ad436f269696c7b0fb326b4eb2ed2a56"⟩,
+     ⟨"CA:23628@RTC23628.2023131211", "03deae59597133a1d6867b25446ad02c240a9cde44d729dd01be9f72e9fd8fc4"⟩,
+     ⟨"CA:6902.7@RTC6902.7.2021824", "d6bef07a154e40abe022fbfad8bdc3b4fad015bdf0a1f7a88babfb5f18cae2b5"⟩,
+     ⟨"CA:6902.8@RTC6902.8.2020412", "f95b8b833819efb8984dead68d86251d82487d8e7082c94708cae7acdb82fb83"⟩,
+     ⟨"CA:6902.9@RTC6902.9.2021825", "80e1a1996a8ea22d1a262a91a9fa74e54eb65e81a53c890b1e3ad5c90d2f0ee9"⟩,
+     ⟨"CA:6902.10@RTC6902.10.2021826", "96f171a97dde3bc11aae7a58efecfddbce8021c59a288607948cdb47001a57d9"⟩],
+    [witness "TaxLaw.StateCreditLaw.compare_books" (@TaxLaw.StateCreditLaw.compare_books),
+     witness "TaxLaw.StateCreditLaw.reserved_after_offset" (@TaxLaw.StateCreditLaw.reserved_after_offset),
+     witness "TaxLaw.StateCreditLaw.capped_month" (@TaxLaw.StateCreditLaw.capped_month),
+     witness "TaxLaw.StateCreditLaw.remaining_slot" (@TaxLaw.StateCreditLaw.remaining_slot),
+     witness "TaxLaw.StateCreditLaw.two_cutoffs" (@TaxLaw.StateCreditLaw.two_cutoffs),
+     witness "TaxLaw.StateCreditLaw.no_shareholder_double_dip" (@TaxLaw.StateCreditLaw.no_shareholder_double_dip),
+     witness "TaxLaw.StateCreditLaw.revising_sales_choice" (@TaxLaw.StateCreditLaw.revising_sales_choice)]⟩
+def entry1535 : Fragment :=
+  ⟨"zoneApproval", 2025,
+    [⟨"CA:17053.73@RTC17053.73.2023553", "d386ae87501bdf51d43e58de4e48d842bdb2a1c9bddb7fdc622d201148a635f6"⟩,
+     ⟨"CA:23626@RTC23626.20235512", "937d6cbc694fecbc9047bc98e108e2f484fde312d25a624eac5f4f26712ee0d3"⟩,
+     ⟨"CA:17059.2@RTC17059.2.2026852", "9072ee2e6295411acd1be2d713ab2826044c5410f9d168884ffebaa76a06a5b7"⟩,
+     ⟨"CA:23689@RTC23689.2026858", "fa7e1d0c4b249c17dfc57d6fc1db68a42fcc9d997bfd7d06ee2a6b7755fc4e08"⟩,
+     ⟨"CA:18410.2@RTC18410.2.202228146", "a9d120a4cb72e0c0818d75eaaa06a217a2d36ea391759090664caad2d51f5adb"⟩,
+     ⟨"CA:23636@RTC23636.201631274", "e038d4f585ddddefe3573b451a3ff55b9a09eccfd44c1f3f3e91956fce559c9e"⟩],
+    [witness "TaxLaw.StateCreditLaw.grandfathered_or_industrial" (@TaxLaw.StateCreditLaw.grandfathered_or_industrial),
+     witness "TaxLaw.StateCreditLaw.no_geographic_waiver_after_2025" (@TaxLaw.StateCreditLaw.no_geographic_waiver_after_2025),
+     witness "TaxLaw.StateCreditLaw.annual_units" (@TaxLaw.StateCreditLaw.annual_units),
+     witness "TaxLaw.StateCreditLaw.wages_within_band" (@TaxLaw.StateCreditLaw.wages_within_band),
+     witness "TaxLaw.StateCreditLaw.credit_of_net_increase" (@TaxLaw.StateCreditLaw.credit_of_net_increase),
+     witness "TaxLaw.StateCreditLaw.disallow_offset_against_recapture" (@TaxLaw.StateCreditLaw.disallow_offset_against_recapture),
+     witness "TaxLaw.StateCreditLaw.protected_other_credit" (@TaxLaw.StateCreditLaw.protected_other_credit),
+     witness "TaxLaw.StateCreditLaw.received_before_resolution" (@TaxLaw.StateCreditLaw.received_before_resolution),
+     witness "TaxLaw.StateCreditLaw.approve_review_assess" (@TaxLaw.StateCreditLaw.approve_review_assess),
+     witness "TaxLaw.StateCreditLaw.tie_on_return_date" (@TaxLaw.StateCreditLaw.tie_on_return_date),
+     witness "TaxLaw.StateCreditLaw.only_direct_wages" (@TaxLaw.StateCreditLaw.only_direct_wages)]⟩
+def entry1536 : Fragment :=
+  ⟨"historicTaxYears", 2025,
+    [⟨"US:46", "42b933cc86ba4f70d8d1aaf660f923ba3425fb5ec99f342ef09b76fcee8906f7"⟩,
+     ⟨"US:47", "a73f057435226569ee9770e79b39cd7a028c2d733f5d9101326257786ea113ae"⟩,
+     ⟨"US:50", "742ff4ddd857538d9c126f516d5d4db4adbd0e193ada2d67e9480062cd77f18f"⟩,
+     ⟨"CA:17053.91@RTC17053.91.20265151", "fb0ca3b98b5e9fd7d50e96cde819a9b883e8b663a9218fc48817b5bf8ebea64e"⟩,
+     ⟨"CA:23691@RTC23691.202523184", "b73793874901e1a06f74d40e6efa26b0b003966e2b31f0d81dd9a1951a222896"⟩,
+     ⟨"CA:17053.92@RTC17053.92.20265152", "8dba05b9649dd8b3c024f444199e42cf0cf8afdcbee998d26dcdb7380e3ef7fe"⟩,
+     ⟨"CA:23692@RTC23692.20265153", "fb31614dbb502f844060b362df8d74ea6d38951042a0a405198bce3f4a557491"⟩],
+    [witness "TaxLaw.StateCreditLaw.investment_sum" (@TaxLaw.StateCreditLaw.investment_sum),
+     witness "TaxLaw.StateCreditLaw.share_and_basis" (@TaxLaw.StateCreditLaw.share_and_basis),
+     witness "TaxLaw.StateCreditLaw.five_shares" (@TaxLaw.StateCreditLaw.five_shares),
+     witness "TaxLaw.StateCreditLaw.termination_and_basis" (@TaxLaw.StateCreditLaw.termination_and_basis),
+     witness "TaxLaw.StateCreditLaw.past_and_future" (@TaxLaw.StateCreditLaw.past_and_future),
+     witness "TaxLaw.StateCreditLaw.treasury_example_three" (@TaxLaw.StateCreditLaw.treasury_example_three),
+     witness "TaxLaw.StateCreditLaw.owner_and_costs" (@TaxLaw.StateCreditLaw.owner_and_costs),
+     witness "TaxLaw.StateCreditLaw.service_year_allocation" (@TaxLaw.StateCreditLaw.service_year_allocation),
+     witness "TaxLaw.StateCreditLaw.combined_restoration_limit" (@TaxLaw.StateCreditLaw.combined_restoration_limit),
+     witness "TaxLaw.StateCreditLaw.expenses_plus_units" (@TaxLaw.StateCreditLaw.expenses_plus_units),
+     witness "TaxLaw.StateCreditLaw.agreement_controls_credit" (@TaxLaw.StateCreditLaw.agreement_controls_credit),
+     witness "TaxLaw.StateCreditLaw.owner_home_no_us_investment" (@TaxLaw.StateCreditLaw.owner_home_no_us_investment)]⟩
+def entry1537 : Fragment :=
+  ⟨"filmPeriod", 2025,
+    [⟨"CA:17053.85@RTC17053.85.20128412", "610d32382af7f8fa39ff64908d6190d88d56682fc6f8d7dc45a492c53801904a"⟩,
+     ⟨"CA:23685@RTC23685.201376188", "fd924568f5c9a25e700984469f428d4816b621206ff63e8dbae47b837237a3ff"⟩,
+     ⟨"CA:17053.95@RTC17053.95.20263443", "99bca771e4a96799df8b573237828cd386e31b83eef8d4cd4c501df6510c58dc"⟩,
+     ⟨"CA:23695@RTC23695.20263448", "2124638ab0312515ae63ed1e234abf10d76e69d4505ea45340658fd806d954a8"⟩,
+     ⟨"CA:17053.98@RTC17053.98.20263444", "6ccafaa579f5f432e372e3aa1a2f9146bfddd35b29984f54a8968a8192a9b632"⟩,
+     ⟨"CA:23698@RTC23698.20263449", "039b15fa5db13ca367c8b6b31eb568dc09888e8c976a12214ce5da3c4a1c8c17"⟩,
+     ⟨"CA:17053.98.1@RTC17053.98.1.20263445", "0c507eccea23c70b62e52737ea4c089c26113482249f24bcff34fb29c1d67962"⟩,
+     ⟨"CA:23698.1@RTC23698.1.202634410", "41d881b5d543320247355e319c55a0e2a918df9eb36008eaaa026b765d316ddf"⟩,
+     ⟨"CA:17053.99@RTC17053.99.202228145", "32b4a8c7d10bf7e5ca02cc3198647e0e8c17bcc5913d2b742dc786dc7589000c"⟩,
+     ⟨"CA:17053.98.3@RTC17053.98.3.202635410", "5051860410a62a04f7f416a9572b891f44d0d73c798626af3f45049685f5b99c"⟩,
+     ⟨"CA:23698.3@RTC23698.3.202635411", "2873f9042e81d26eecb05634aaf8d495070e38f6ba841c347a3c9858a76ce2e4"⟩],
+    [witness "TaxLaw.StateCreditLaw.no_clock_extension" (@TaxLaw.StateCreditLaw.no_clock_extension),
+     witness "TaxLaw.StateCreditLaw.skip_year_preserves_remainder" (@TaxLaw.StateCreditLaw.skip_year_preserves_remainder),
+     witness "TaxLaw.StateCreditLaw.active_tenth_taxable_year" (@TaxLaw.StateCreditLaw.active_tenth_taxable_year),
+     witness "TaxLaw.StateCreditLaw.alternative_location_test" (@TaxLaw.StateCreditLaw.alternative_location_test),
+     witness "TaxLaw.StateCreditLaw.film_category_and_vintage" (@TaxLaw.StateCreditLaw.film_category_and_vintage),
+     witness "TaxLaw.StateCreditLaw.diversity_and_uplifts" (@TaxLaw.StateCreditLaw.diversity_and_uplifts),
+     witness "TaxLaw.StateCreditLaw.certified_screen_limit" (@TaxLaw.StateCreditLaw.certified_screen_limit),
+     witness "TaxLaw.StateCreditLaw.small_independent_exception" (@TaxLaw.StateCreditLaw.small_independent_exception),
+     witness "TaxLaw.StateCreditLaw.separate_arbitration_carveouts" (@TaxLaw.StateCreditLaw.separate_arbitration_carveouts),
+     witness "TaxLaw.StateCreditLaw.arbitration_does_not_remove_pay_or_skill_duty" (@TaxLaw.StateCreditLaw.arbitration_does_not_remove_pay_or_skill_duty),
+     witness "TaxLaw.StateCreditLaw.project_certifiable" (@TaxLaw.StateCreditLaw.project_certifiable),
+     witness "TaxLaw.StateCreditLaw.maintenance_tiers" (@TaxLaw.StateCreditLaw.maintenance_tiers),
+     witness "TaxLaw.StateCreditLaw.ownership_requirement_changes" (@TaxLaw.StateCreditLaw.ownership_requirement_changes),
+     witness "TaxLaw.StateCreditLaw.displaced_season" (@TaxLaw.StateCreditLaw.displaced_season)]⟩
+def entry1538 : Fragment :=
+  ⟨"filmCreditUses", 2025,
+    [⟨"CA:23696@RTC23696.20254624", "e1688e4b2fcf31aa6849013dd428bc8fb74f82d97c1568dcc6909cb5ed6f78d9"⟩,
+     ⟨"CA:23663@RTC23663.2011296282", "517c4e0af4dcb0d1c5d99f5207c702a3e695e18f2b4b4d02df2934ee2ee100ec"⟩,
+     ⟨"CA:6902.5@RTC6902.5.2024425", "ae355253efcec0acd94caf0acbfe71660728d9404095919044d8c40abbc7a953"⟩,
+     ⟨"CA:17053.98.1@RTC17053.98.1.20263445", "0c507eccea23c70b62e52737ea4c089c26113482249f24bcff34fb29c1d67962"⟩,
+     ⟨"CA:23698.1@RTC23698.1.202634410", "41d881b5d543320247355e319c55a0e2a918df9eb36008eaaa026b765d316ddf"⟩,
+     ⟨"US:47", "a73f057435226569ee9770e79b39cd7a028c2d733f5d9101326257786ea113ae"⟩,
+     ⟨"CA:17053.91@RTC17053.91.20265151", "fb0ca3b98b5e9fd7d50e96cde819a9b883e8b663a9218fc48817b5bf8ebea64e"⟩,
+     ⟨"CA:17053.85@RTC17053.85.20128412", "610d32382af7f8fa39ff64908d6190d88d56682fc6f8d7dc45a492c53801904a"⟩,
+     ⟨"CA:23685@RTC23685.201376188", "fd924568f5c9a25e700984469f428d4816b621206ff63e8dbae47b837237a3ff"⟩,
+     ⟨"CA:17053.95@RTC17053.95.20263443", "99bca771e4a96799df8b573237828cd386e31b83eef8d4cd4c501df6510c58dc"⟩,
+     ⟨"CA:23695@RTC23695.20263448", "2124638ab0312515ae63ed1e234abf10d76e69d4505ea45340658fd806d954a8"⟩,
+     ⟨"CA:17053.98@RTC17053.98.20263444", "6ccafaa579f5f432e372e3aa1a2f9146bfddd35b29984f54a8968a8192a9b632"⟩,
+     ⟨"CA:23698@RTC23698.20263449", "039b15fa5db13ca367c8b6b31eb568dc09888e8c976a12214ce5da3c4a1c8c17"⟩],
+    [witness "TaxLaw.StateCreditLaw.sale_and_disallowance" (@TaxLaw.StateCreditLaw.sale_and_disallowance),
+     witness "TaxLaw.StateCreditLaw.single_owner_override" (@TaxLaw.StateCreditLaw.single_owner_override),
+     witness "TaxLaw.StateCreditLaw.credit_follows_assignee" (@TaxLaw.StateCreditLaw.credit_follows_assignee),
+     witness "TaxLaw.StateCreditLaw.elect_with_certificate" (@TaxLaw.StateCreditLaw.elect_with_certificate),
+     witness "TaxLaw.StateCreditLaw.published_calendar" (@TaxLaw.StateCreditLaw.published_calendar),
+     witness "TaxLaw.StateCreditLaw.only_group_room" (@TaxLaw.StateCreditLaw.only_group_room),
+     witness "TaxLaw.StateCreditLaw.excess_five_years" (@TaxLaw.StateCreditLaw.excess_five_years),
+     witness "TaxLaw.StateCreditLaw.ninety_five" (@TaxLaw.StateCreditLaw.ninety_five),
+     witness "TaxLaw.StateCreditLaw.apply_exactly_two" (@TaxLaw.StateCreditLaw.apply_exactly_two),
+     witness "TaxLaw.StateCreditLaw.no_third_year" (@TaxLaw.StateCreditLaw.no_third_year),
+     witness "TaxLaw.StateCreditLaw.applied_preservation" (@TaxLaw.StateCreditLaw.applied_preservation),
+     witness "TaxLaw.StateCreditLaw.separately_settled" (@TaxLaw.StateCreditLaw.separately_settled),
+     witness "TaxLaw.StateCreditLaw.certificate_on_one_channel" (@TaxLaw.StateCreditLaw.certificate_on_one_channel)]⟩
+def entry1539 : Fragment :=
+  ⟨"appliedCreditMeaning", 2025,
+    [⟨"CA:17053.12@RTC17053.12.19969549", "52ccd5c460971f1f4375f7b6acf2a9c6e266c9ff0183d283e9082022685ae697"⟩,
+     ⟨"CA:23608@RTC23608.200086268", "44ccbc61a3f87860e1f8d8e783e517440b5b0e38f88f77c8b97a8efeb3f270de"⟩,
+     ⟨"CA:17053.6@RTC17053.6.19914726", "0a57db24996f703fba33cc1ee09a0a2880b4829c6bb7f5b3b7b8d70a9d75efc2"⟩,
+     ⟨"CA:23624@RTC23624.200086280", "c649f478ef9bb66ac9d820ae0c102441640466693f350187cee8e769805b2588"⟩,
+     ⟨"CA:17053.82@RTC17053.82.20225615", "c8a8855a59018bc4551592b48e68987b4b37f828280fa4cbece61252adb01c4c"⟩,
+     ⟨"CA:23682@RTC23682.20225617", "f5e00688dae4af83bab2d36282da0c54345655515d738da9f5bba7e723d43890"⟩,
+     ⟨"CA:18410.2@RTC18410.2.202228146", "a9d120a4cb72e0c0818d75eaaa06a217a2d36ea391759090664caad2d51f5adb"⟩,
+     ⟨"US:46", "42b933cc86ba4f70d8d1aaf660f923ba3425fb5ec99f342ef09b76fcee8906f7"⟩,
+     ⟨"CA:23696@RTC23696.20254624", "e1688e4b2fcf31aa6849013dd428bc8fb74f82d97c1568dcc6909cb5ed6f78d9"⟩],
+    [witness "TaxLaw.StateCreditLaw.on_text" (@TaxLaw.StateCreditLaw.on_text),
+     witness "TaxLaw.StateCreditLaw.entered" (@TaxLaw.StateCreditLaw.entered),
+     witness "TaxLaw.StateCreditLaw.answers_each_clause" (@TaxLaw.StateCreditLaw.answers_each_clause),
+     witness "TaxLaw.StateCreditLaw.credit_by_case" (@TaxLaw.StateCreditLaw.credit_by_case),
+     witness "TaxLaw.StateCreditLaw.credit_iff" (@TaxLaw.StateCreditLaw.credit_iff),
+     witness "TaxLaw.StateCreditLaw.for_these_credits" (@TaxLaw.StateCreditLaw.for_these_credits),
+     witness "TaxLaw.StateCreditLaw.all_credit_versions" (@TaxLaw.StateCreditLaw.all_credit_versions)]⟩
 theorem bridge1 :
     Negatives.e28.rule.key = "US:55/d/4/A/iii" ∧
     Negatives.e28.rule.destination.key = "US:59/j" ∧
@@ -187061,5 +187942,5 @@ theorem dated4 :
     Amendments.a965.authority = "/us/pl/119/21/tVII/s70431/c/3" ∧
     Amendments.a965.timing.test = ⟨.stock,.after,⟨2025,7,4⟩⟩ ∧
     (witness "TaxLaw.Rules.issue_gate" (@TaxLaw.Rules.issue_gate)).statement := ⟨rfl,rfl,@TaxLaw.Rules.issue_gate⟩
-def fragments : List Fragment := [entry0,entry1,entry2,entry3,entry4,entry5,entry6,entry7,entry8,entry9,entry10,entry11,entry12,entry13,entry14,entry15,entry16,entry17,entry18,entry19,entry20,entry21,entry22,entry23,entry24,entry25,entry26,entry27,entry28,entry29,entry30,entry31,entry32,entry33,entry34,entry35,entry36,entry37,entry38,entry39,entry40,entry41,entry42,entry43,entry44,entry45,entry46,entry47,entry48,entry49,entry50,entry51,entry52,entry53,entry54,entry55,entry56,entry57,entry58,entry59,entry60,entry61,entry62,entry63,entry64,entry65,entry66,entry67,entry68,entry69,entry70,entry71,entry72,entry73,entry74,entry75,entry76,entry77,entry78,entry79,entry80,entry81,entry82,entry83,entry84,entry85,entry86,entry87,entry88,entry89,entry90,entry91,entry92,entry93,entry94,entry95,entry96,entry97,entry98,entry99,entry100,entry101,entry102,entry103,entry104,entry105,entry106,entry107,entry108,entry109,entry110,entry111,entry112,entry113,entry114,entry115,entry116,entry117,entry118,entry119,entry120,entry121,entry122,entry123,entry124,entry125,entry126,entry127,entry128,entry129,entry130,entry131,entry132,entry133,entry134,entry135,entry136,entry137,entry138,entry139,entry140,entry141,entry142,entry143,entry144,entry145,entry146,entry147,entry148,entry149,entry150,entry151,entry152,entry153,entry154,entry155,entry156,entry157,entry158,entry159,entry160,entry161,entry162,entry163,entry164,entry165,entry166,entry167,entry168,entry169,entry170,entry171,entry172,entry173,entry174,entry175,entry176,entry177,entry178,entry179,entry180,entry181,entry182,entry183,entry184,entry185,entry186,entry187,entry188,entry189,entry190,entry191,entry192,entry193,entry194,entry195,entry196,entry197,entry198,entry199,entry200,entry201,entry202,entry203,entry204,entry205,entry206,entry207,entry208,entry209,entry210,entry211,entry212,entry213,entry214,entry215,entry216,entry217,entry218,entry219,entry220,entry221,entry222,entry223,entry224,entry225,entry226,entry227,entry228,entry229,entry230,entry231,entry232,entry233,entry234,entry235,entry236,entry237,entry238,entry239,entry240,entry241,entry242,entry243,entry244,entry245,entry246,entry247,entry248,entry249,entry250,entry251,entry252,entry253,entry254,entry255,entry256,entry257,entry258,entry259,entry260,entry261,entry262,entry263,entry264,entry265,entry266,entry267,entry268,entry269,entry270,entry271,entry272,entry273,entry274,entry275,entry276,entry277,entry278,entry279,entry280,entry281,entry282,entry283,entry284,entry285,entry286,entry287,entry288,entry289,entry290,entry291,entry292,entry293,entry294,entry295,entry296,entry297,entry298,entry299,entry300,entry301,entry302,entry303,entry304,entry305,entry306,entry307,entry308,entry309,entry310,entry311,entry312,entry313,entry314,entry315,entry316,entry317,entry318,entry319,entry320,entry321,entry322,entry323,entry324,entry325,entry326,entry327,entry328,entry329,entry330,entry331,entry332,entry333,entry334,entry335,entry336,entry337,entry338,entry339,entry340,entry341,entry342,entry343,entry344,entry345,entry346,entry347,entry348,entry349,entry350,entry351,entry352,entry353,entry354,entry355,entry356,entry357,entry358,entry359,entry360,entry361,entry362,entry363,entry364,entry365,entry366,entry367,entry368,entry369,entry370,entry371,entry372,entry373,entry374,entry375,entry376,entry377,entry378,entry379,entry380,entry381,entry382,entry383,entry384,entry385,entry386,entry387,entry388,entry389,entry390,entry391,entry392,entry393,entry394,entry395,entry396,entry397,entry398,entry399,entry400,entry401,entry402,entry403,entry404,entry405,entry406,entry407,entry408,entry409,entry410,entry411,entry412,entry413,entry414,entry415,entry416,entry417,entry418,entry419,entry420,entry421,entry422,entry423,entry424,entry425,entry426,entry427,entry428,entry429,entry430,entry431,entry432,entry433,entry434,entry435,entry436,entry437,entry438,entry439,entry440,entry441,entry442,entry443,entry444,entry445,entry446,entry447,entry448,entry449,entry450,entry451,entry452,entry453,entry454,entry455,entry456,entry457,entry458,entry459,entry460,entry461,entry462,entry463,entry464,entry465,entry466,entry467,entry468,entry469,entry470,entry471,entry472,entry473,entry474,entry475,entry476,entry477,entry478,entry479,entry480,entry481,entry482,entry483,entry484,entry485,entry486,entry487,entry488,entry489,entry490,entry491,entry492,entry493,entry494,entry495,entry496,entry497,entry498,entry499,entry500,entry501,entry502,entry503,entry504,entry505,entry506,entry507,entry508,entry509,entry510,entry511,entry512,entry513,entry514,entry515,entry516,entry517,entry518,entry519,entry520,entry521,entry522,entry523,entry524,entry525,entry526,entry527,entry528,entry529,entry530,entry531,entry532,entry533,entry534,entry535,entry536,entry537,entry538,entry539,entry540,entry541,entry542,entry543,entry544,entry545,entry546,entry547,entry548,entry549,entry550,entry551,entry552,entry553,entry554,entry555,entry556,entry557,entry558,entry559,entry560,entry561,entry562,entry563,entry564,entry565,entry566,entry567,entry568,entry569,entry570,entry571,entry572,entry573,entry574,entry575,entry576,entry577,entry578,entry579,entry580,entry581,entry582,entry583,entry584,entry585,entry586,entry587,entry588,entry589,entry590,entry591,entry592,entry593,entry594,entry595,entry596,entry597,entry598,entry599,entry600,entry601,entry602,entry603,entry604,entry605,entry606,entry607,entry608,entry609,entry610,entry611,entry612,entry613,entry614,entry615,entry616,entry617,entry618,entry619,entry620,entry621,entry622,entry623,entry624,entry625,entry626,entry627,entry628,entry629,entry630,entry631,entry632,entry633,entry634,entry635,entry636,entry637,entry638,entry639,entry640,entry641,entry642,entry643,entry644,entry645,entry646,entry647,entry648,entry649,entry650,entry651,entry652,entry653,entry654,entry655,entry656,entry657,entry658,entry659,entry660,entry661,entry662,entry663,entry664,entry665,entry666,entry667,entry668,entry669,entry670,entry671,entry672,entry673,entry674,entry675,entry676,entry677,entry678,entry679,entry680,entry681,entry682,entry683,entry684,entry685,entry686,entry687,entry688,entry689,entry690,entry691,entry692,entry693,entry694,entry695,entry696,entry697,entry698,entry699,entry700,entry701,entry702,entry703,entry704,entry705,entry706,entry707,entry708,entry709,entry710,entry711,entry712,entry713,entry714,entry715,entry716,entry717,entry718,entry719,entry720,entry721,entry722,entry723,entry724,entry725,entry726,entry727,entry728,entry729,entry730,entry731,entry732,entry733,entry734,entry735,entry736,entry737,entry738,entry739,entry740,entry741,entry742,entry743,entry744,entry745,entry746,entry747,entry748,entry749,entry750,entry751,entry752,entry753,entry754,entry755,entry756,entry757,entry758,entry759,entry760,entry761,entry762,entry763,entry764,entry765,entry766,entry767,entry768,entry769,entry770,entry771,entry772,entry773,entry774,entry775,entry776,entry777,entry778,entry779,entry780,entry781,entry782,entry783,entry784,entry785,entry786,entry787,entry788,entry789,entry790,entry791,entry792,entry793,entry794,entry795,entry796,entry797,entry798,entry799,entry800,entry801,entry802,entry803,entry804,entry805,entry806,entry807,entry808,entry809,entry810,entry811,entry812,entry813,entry814,entry815,entry816,entry817,entry818,entry819,entry820,entry821,entry822,entry823,entry824,entry825,entry826,entry827,entry828,entry829,entry830,entry831,entry832,entry833,entry834,entry835,entry836,entry837,entry838,entry839,entry840,entry841,entry842,entry843,entry844,entry845,entry846,entry847,entry848,entry849,entry850,entry851,entry852,entry853,entry854,entry855,entry856,entry857,entry858,entry859,entry860,entry861,entry862,entry863,entry864,entry865,entry866,entry867,entry868,entry869,entry870,entry871,entry872,entry873,entry874,entry875,entry876,entry877,entry878,entry879,entry880,entry881,entry882,entry883,entry884,entry885,entry886,entry887,entry888,entry889,entry890,entry891,entry892,entry893,entry894,entry895,entry896,entry897,entry898,entry899,entry900,entry901,entry902,entry903,entry904,entry905,entry906,entry907,entry908,entry909,entry910,entry911,entry912,entry913,entry914,entry915,entry916,entry917,entry918,entry919,entry920,entry921,entry922,entry923,entry924,entry925,entry926,entry927,entry928,entry929,entry930,entry931,entry932,entry933,entry934,entry935,entry936,entry937,entry938,entry939,entry940,entry941,entry942,entry943,entry944,entry945,entry946,entry947,entry948,entry949,entry950,entry951,entry952,entry953,entry954,entry955,entry956,entry957,entry958,entry959,entry960,entry961,entry962,entry963,entry964,entry965,entry966,entry967,entry968,entry969,entry970,entry971,entry972,entry973,entry974,entry975,entry976,entry977,entry978,entry979,entry980,entry981,entry982,entry983,entry984,entry985,entry986,entry987,entry988,entry989,entry990,entry991,entry992,entry993,entry994,entry995,entry996,entry997,entry998,entry999,entry1000,entry1001,entry1002,entry1003,entry1004,entry1005,entry1006,entry1007,entry1008,entry1009,entry1010,entry1011,entry1012,entry1013,entry1014,entry1015,entry1016,entry1017,entry1018,entry1019,entry1020,entry1021,entry1022,entry1023,entry1024,entry1025,entry1026,entry1027,entry1028,entry1029,entry1030,entry1031,entry1032,entry1033,entry1034,entry1035,entry1036,entry1037,entry1038,entry1039,entry1040,entry1041,entry1042,entry1043,entry1044,entry1045,entry1046,entry1047,entry1048,entry1049,entry1050,entry1051,entry1052,entry1053,entry1054,entry1055,entry1056,entry1057,entry1058,entry1059,entry1060,entry1061,entry1062,entry1063,entry1064,entry1065,entry1066,entry1067,entry1068,entry1069,entry1070,entry1071,entry1072,entry1073,entry1074,entry1075,entry1076,entry1077,entry1078,entry1079,entry1080,entry1081,entry1082,entry1083,entry1084,entry1085,entry1086,entry1087,entry1088,entry1089,entry1090,entry1091,entry1092,entry1093,entry1094,entry1095,entry1096,entry1097,entry1098,entry1099,entry1100,entry1101,entry1102,entry1103,entry1104,entry1105,entry1106,entry1107,entry1108,entry1109,entry1110,entry1111,entry1112,entry1113,entry1114,entry1115,entry1116,entry1117,entry1118,entry1119,entry1120,entry1121,entry1122,entry1123,entry1124,entry1125,entry1126,entry1127,entry1128,entry1129,entry1130,entry1131,entry1132,entry1133,entry1134,entry1135,entry1136,entry1137,entry1138,entry1139,entry1140,entry1141,entry1142,entry1143,entry1144,entry1145,entry1146,entry1147,entry1148,entry1149,entry1150,entry1151,entry1152,entry1153,entry1154,entry1155,entry1156,entry1157,entry1158,entry1159,entry1160,entry1161,entry1162,entry1163,entry1164,entry1165,entry1166,entry1167,entry1168,entry1169,entry1170,entry1171,entry1172,entry1173,entry1174,entry1175,entry1176,entry1177,entry1178,entry1179,entry1180,entry1181,entry1182,entry1183,entry1184,entry1185,entry1186,entry1187,entry1188,entry1189,entry1190,entry1191,entry1192,entry1193,entry1194,entry1195,entry1196,entry1197,entry1198,entry1199,entry1200,entry1201,entry1202,entry1203,entry1204,entry1205,entry1206,entry1207,entry1208,entry1209,entry1210,entry1211,entry1212,entry1213,entry1214,entry1215,entry1216,entry1217,entry1218,entry1219,entry1220,entry1221,entry1222,entry1223,entry1224,entry1225,entry1226,entry1227,entry1228,entry1229,entry1230,entry1231,entry1232,entry1233,entry1234,entry1235,entry1236,entry1237,entry1238,entry1239,entry1240,entry1241,entry1242,entry1243,entry1244,entry1245,entry1246,entry1247,entry1248,entry1249,entry1250,entry1251,entry1252,entry1253,entry1254,entry1255,entry1256,entry1257,entry1258,entry1259,entry1260,entry1261,entry1262,entry1263,entry1264,entry1265,entry1266,entry1267,entry1268,entry1269,entry1270,entry1271,entry1272,entry1273,entry1274,entry1275,entry1276,entry1277,entry1278,entry1279,entry1280,entry1281,entry1282,entry1283,entry1284,entry1285,entry1286,entry1287,entry1288,entry1289,entry1290,entry1291,entry1292,entry1293,entry1294,entry1295,entry1296,entry1297,entry1298,entry1299,entry1300,entry1301,entry1302,entry1303,entry1304,entry1305,entry1306,entry1307,entry1308,entry1309,entry1310,entry1311,entry1312,entry1313,entry1314,entry1315,entry1316,entry1317,entry1318,entry1319,entry1320,entry1321,entry1322,entry1323,entry1324,entry1325,entry1326,entry1327,entry1328,entry1329,entry1330,entry1331,entry1332,entry1333,entry1334,entry1335,entry1336,entry1337,entry1338,entry1339,entry1340,entry1341,entry1342,entry1343,entry1344,entry1345,entry1346,entry1347,entry1348,entry1349,entry1350,entry1351,entry1352,entry1353,entry1354,entry1355,entry1356,entry1357,entry1358,entry1359,entry1360,entry1361,entry1362,entry1363,entry1364,entry1365,entry1366,entry1367,entry1368,entry1369,entry1370,entry1371,entry1372,entry1373,entry1374,entry1375,entry1376,entry1377,entry1378,entry1379,entry1380,entry1381,entry1382,entry1383,entry1384,entry1385,entry1386,entry1387,entry1388,entry1389,entry1390,entry1391,entry1392,entry1393,entry1394,entry1395,entry1396,entry1397,entry1398,entry1399,entry1400,entry1401,entry1402,entry1403,entry1404,entry1405,entry1406,entry1407,entry1408,entry1409,entry1410,entry1411,entry1412,entry1413,entry1414,entry1415,entry1416,entry1417,entry1418,entry1419,entry1420,entry1421,entry1422,entry1423,entry1424,entry1425,entry1426,entry1427,entry1428,entry1429,entry1430,entry1431,entry1432,entry1433,entry1434,entry1435,entry1436,entry1437,entry1438,entry1439,entry1440,entry1441,entry1442,entry1443,entry1444,entry1445,entry1446,entry1447,entry1448,entry1449,entry1450,entry1451,entry1452,entry1453,entry1454,entry1455,entry1456,entry1457,entry1458,entry1459,entry1460,entry1461,entry1462,entry1463,entry1464,entry1465,entry1466,entry1467,entry1468,entry1469,entry1470,entry1471,entry1472,entry1473,entry1474,entry1475,entry1476,entry1477,entry1478,entry1479,entry1480,entry1481,entry1482,entry1483,entry1484,entry1485,entry1486,entry1487,entry1488,entry1489,entry1490,entry1491,entry1492,entry1493,entry1494,entry1495,entry1496,entry1497,entry1498,entry1499,entry1500,entry1501,entry1502,entry1503,entry1504,entry1505,entry1506,entry1507,entry1508,entry1509,entry1510,entry1511,entry1512,entry1513,entry1514,entry1515,entry1516,entry1517,entry1518,entry1519,entry1520,entry1521,entry1522,entry1523,entry1524,entry1525,entry1526,entry1527,entry1528]
+def fragments : List Fragment := [entry0,entry1,entry2,entry3,entry4,entry5,entry6,entry7,entry8,entry9,entry10,entry11,entry12,entry13,entry14,entry15,entry16,entry17,entry18,entry19,entry20,entry21,entry22,entry23,entry24,entry25,entry26,entry27,entry28,entry29,entry30,entry31,entry32,entry33,entry34,entry35,entry36,entry37,entry38,entry39,entry40,entry41,entry42,entry43,entry44,entry45,entry46,entry47,entry48,entry49,entry50,entry51,entry52,entry53,entry54,entry55,entry56,entry57,entry58,entry59,entry60,entry61,entry62,entry63,entry64,entry65,entry66,entry67,entry68,entry69,entry70,entry71,entry72,entry73,entry74,entry75,entry76,entry77,entry78,entry79,entry80,entry81,entry82,entry83,entry84,entry85,entry86,entry87,entry88,entry89,entry90,entry91,entry92,entry93,entry94,entry95,entry96,entry97,entry98,entry99,entry100,entry101,entry102,entry103,entry104,entry105,entry106,entry107,entry108,entry109,entry110,entry111,entry112,entry113,entry114,entry115,entry116,entry117,entry118,entry119,entry120,entry121,entry122,entry123,entry124,entry125,entry126,entry127,entry128,entry129,entry130,entry131,entry132,entry133,entry134,entry135,entry136,entry137,entry138,entry139,entry140,entry141,entry142,entry143,entry144,entry145,entry146,entry147,entry148,entry149,entry150,entry151,entry152,entry153,entry154,entry155,entry156,entry157,entry158,entry159,entry160,entry161,entry162,entry163,entry164,entry165,entry166,entry167,entry168,entry169,entry170,entry171,entry172,entry173,entry174,entry175,entry176,entry177,entry178,entry179,entry180,entry181,entry182,entry183,entry184,entry185,entry186,entry187,entry188,entry189,entry190,entry191,entry192,entry193,entry194,entry195,entry196,entry197,entry198,entry199,entry200,entry201,entry202,entry203,entry204,entry205,entry206,entry207,entry208,entry209,entry210,entry211,entry212,entry213,entry214,entry215,entry216,entry217,entry218,entry219,entry220,entry221,entry222,entry223,entry224,entry225,entry226,entry227,entry228,entry229,entry230,entry231,entry232,entry233,entry234,entry235,entry236,entry237,entry238,entry239,entry240,entry241,entry242,entry243,entry244,entry245,entry246,entry247,entry248,entry249,entry250,entry251,entry252,entry253,entry254,entry255,entry256,entry257,entry258,entry259,entry260,entry261,entry262,entry263,entry264,entry265,entry266,entry267,entry268,entry269,entry270,entry271,entry272,entry273,entry274,entry275,entry276,entry277,entry278,entry279,entry280,entry281,entry282,entry283,entry284,entry285,entry286,entry287,entry288,entry289,entry290,entry291,entry292,entry293,entry294,entry295,entry296,entry297,entry298,entry299,entry300,entry301,entry302,entry303,entry304,entry305,entry306,entry307,entry308,entry309,entry310,entry311,entry312,entry313,entry314,entry315,entry316,entry317,entry318,entry319,entry320,entry321,entry322,entry323,entry324,entry325,entry326,entry327,entry328,entry329,entry330,entry331,entry332,entry333,entry334,entry335,entry336,entry337,entry338,entry339,entry340,entry341,entry342,entry343,entry344,entry345,entry346,entry347,entry348,entry349,entry350,entry351,entry352,entry353,entry354,entry355,entry356,entry357,entry358,entry359,entry360,entry361,entry362,entry363,entry364,entry365,entry366,entry367,entry368,entry369,entry370,entry371,entry372,entry373,entry374,entry375,entry376,entry377,entry378,entry379,entry380,entry381,entry382,entry383,entry384,entry385,entry386,entry387,entry388,entry389,entry390,entry391,entry392,entry393,entry394,entry395,entry396,entry397,entry398,entry399,entry400,entry401,entry402,entry403,entry404,entry405,entry406,entry407,entry408,entry409,entry410,entry411,entry412,entry413,entry414,entry415,entry416,entry417,entry418,entry419,entry420,entry421,entry422,entry423,entry424,entry425,entry426,entry427,entry428,entry429,entry430,entry431,entry432,entry433,entry434,entry435,entry436,entry437,entry438,entry439,entry440,entry441,entry442,entry443,entry444,entry445,entry446,entry447,entry448,entry449,entry450,entry451,entry452,entry453,entry454,entry455,entry456,entry457,entry458,entry459,entry460,entry461,entry462,entry463,entry464,entry465,entry466,entry467,entry468,entry469,entry470,entry471,entry472,entry473,entry474,entry475,entry476,entry477,entry478,entry479,entry480,entry481,entry482,entry483,entry484,entry485,entry486,entry487,entry488,entry489,entry490,entry491,entry492,entry493,entry494,entry495,entry496,entry497,entry498,entry499,entry500,entry501,entry502,entry503,entry504,entry505,entry506,entry507,entry508,entry509,entry510,entry511,entry512,entry513,entry514,entry515,entry516,entry517,entry518,entry519,entry520,entry521,entry522,entry523,entry524,entry525,entry526,entry527,entry528,entry529,entry530,entry531,entry532,entry533,entry534,entry535,entry536,entry537,entry538,entry539,entry540,entry541,entry542,entry543,entry544,entry545,entry546,entry547,entry548,entry549,entry550,entry551,entry552,entry553,entry554,entry555,entry556,entry557,entry558,entry559,entry560,entry561,entry562,entry563,entry564,entry565,entry566,entry567,entry568,entry569,entry570,entry571,entry572,entry573,entry574,entry575,entry576,entry577,entry578,entry579,entry580,entry581,entry582,entry583,entry584,entry585,entry586,entry587,entry588,entry589,entry590,entry591,entry592,entry593,entry594,entry595,entry596,entry597,entry598,entry599,entry600,entry601,entry602,entry603,entry604,entry605,entry606,entry607,entry608,entry609,entry610,entry611,entry612,entry613,entry614,entry615,entry616,entry617,entry618,entry619,entry620,entry621,entry622,entry623,entry624,entry625,entry626,entry627,entry628,entry629,entry630,entry631,entry632,entry633,entry634,entry635,entry636,entry637,entry638,entry639,entry640,entry641,entry642,entry643,entry644,entry645,entry646,entry647,entry648,entry649,entry650,entry651,entry652,entry653,entry654,entry655,entry656,entry657,entry658,entry659,entry660,entry661,entry662,entry663,entry664,entry665,entry666,entry667,entry668,entry669,entry670,entry671,entry672,entry673,entry674,entry675,entry676,entry677,entry678,entry679,entry680,entry681,entry682,entry683,entry684,entry685,entry686,entry687,entry688,entry689,entry690,entry691,entry692,entry693,entry694,entry695,entry696,entry697,entry698,entry699,entry700,entry701,entry702,entry703,entry704,entry705,entry706,entry707,entry708,entry709,entry710,entry711,entry712,entry713,entry714,entry715,entry716,entry717,entry718,entry719,entry720,entry721,entry722,entry723,entry724,entry725,entry726,entry727,entry728,entry729,entry730,entry731,entry732,entry733,entry734,entry735,entry736,entry737,entry738,entry739,entry740,entry741,entry742,entry743,entry744,entry745,entry746,entry747,entry748,entry749,entry750,entry751,entry752,entry753,entry754,entry755,entry756,entry757,entry758,entry759,entry760,entry761,entry762,entry763,entry764,entry765,entry766,entry767,entry768,entry769,entry770,entry771,entry772,entry773,entry774,entry775,entry776,entry777,entry778,entry779,entry780,entry781,entry782,entry783,entry784,entry785,entry786,entry787,entry788,entry789,entry790,entry791,entry792,entry793,entry794,entry795,entry796,entry797,entry798,entry799,entry800,entry801,entry802,entry803,entry804,entry805,entry806,entry807,entry808,entry809,entry810,entry811,entry812,entry813,entry814,entry815,entry816,entry817,entry818,entry819,entry820,entry821,entry822,entry823,entry824,entry825,entry826,entry827,entry828,entry829,entry830,entry831,entry832,entry833,entry834,entry835,entry836,entry837,entry838,entry839,entry840,entry841,entry842,entry843,entry844,entry845,entry846,entry847,entry848,entry849,entry850,entry851,entry852,entry853,entry854,entry855,entry856,entry857,entry858,entry859,entry860,entry861,entry862,entry863,entry864,entry865,entry866,entry867,entry868,entry869,entry870,entry871,entry872,entry873,entry874,entry875,entry876,entry877,entry878,entry879,entry880,entry881,entry882,entry883,entry884,entry885,entry886,entry887,entry888,entry889,entry890,entry891,entry892,entry893,entry894,entry895,entry896,entry897,entry898,entry899,entry900,entry901,entry902,entry903,entry904,entry905,entry906,entry907,entry908,entry909,entry910,entry911,entry912,entry913,entry914,entry915,entry916,entry917,entry918,entry919,entry920,entry921,entry922,entry923,entry924,entry925,entry926,entry927,entry928,entry929,entry930,entry931,entry932,entry933,entry934,entry935,entry936,entry937,entry938,entry939,entry940,entry941,entry942,entry943,entry944,entry945,entry946,entry947,entry948,entry949,entry950,entry951,entry952,entry953,entry954,entry955,entry956,entry957,entry958,entry959,entry960,entry961,entry962,entry963,entry964,entry965,entry966,entry967,entry968,entry969,entry970,entry971,entry972,entry973,entry974,entry975,entry976,entry977,entry978,entry979,entry980,entry981,entry982,entry983,entry984,entry985,entry986,entry987,entry988,entry989,entry990,entry991,entry992,entry993,entry994,entry995,entry996,entry997,entry998,entry999,entry1000,entry1001,entry1002,entry1003,entry1004,entry1005,entry1006,entry1007,entry1008,entry1009,entry1010,entry1011,entry1012,entry1013,entry1014,entry1015,entry1016,entry1017,entry1018,entry1019,entry1020,entry1021,entry1022,entry1023,entry1024,entry1025,entry1026,entry1027,entry1028,entry1029,entry1030,entry1031,entry1032,entry1033,entry1034,entry1035,entry1036,entry1037,entry1038,entry1039,entry1040,entry1041,entry1042,entry1043,entry1044,entry1045,entry1046,entry1047,entry1048,entry1049,entry1050,entry1051,entry1052,entry1053,entry1054,entry1055,entry1056,entry1057,entry1058,entry1059,entry1060,entry1061,entry1062,entry1063,entry1064,entry1065,entry1066,entry1067,entry1068,entry1069,entry1070,entry1071,entry1072,entry1073,entry1074,entry1075,entry1076,entry1077,entry1078,entry1079,entry1080,entry1081,entry1082,entry1083,entry1084,entry1085,entry1086,entry1087,entry1088,entry1089,entry1090,entry1091,entry1092,entry1093,entry1094,entry1095,entry1096,entry1097,entry1098,entry1099,entry1100,entry1101,entry1102,entry1103,entry1104,entry1105,entry1106,entry1107,entry1108,entry1109,entry1110,entry1111,entry1112,entry1113,entry1114,entry1115,entry1116,entry1117,entry1118,entry1119,entry1120,entry1121,entry1122,entry1123,entry1124,entry1125,entry1126,entry1127,entry1128,entry1129,entry1130,entry1131,entry1132,entry1133,entry1134,entry1135,entry1136,entry1137,entry1138,entry1139,entry1140,entry1141,entry1142,entry1143,entry1144,entry1145,entry1146,entry1147,entry1148,entry1149,entry1150,entry1151,entry1152,entry1153,entry1154,entry1155,entry1156,entry1157,entry1158,entry1159,entry1160,entry1161,entry1162,entry1163,entry1164,entry1165,entry1166,entry1167,entry1168,entry1169,entry1170,entry1171,entry1172,entry1173,entry1174,entry1175,entry1176,entry1177,entry1178,entry1179,entry1180,entry1181,entry1182,entry1183,entry1184,entry1185,entry1186,entry1187,entry1188,entry1189,entry1190,entry1191,entry1192,entry1193,entry1194,entry1195,entry1196,entry1197,entry1198,entry1199,entry1200,entry1201,entry1202,entry1203,entry1204,entry1205,entry1206,entry1207,entry1208,entry1209,entry1210,entry1211,entry1212,entry1213,entry1214,entry1215,entry1216,entry1217,entry1218,entry1219,entry1220,entry1221,entry1222,entry1223,entry1224,entry1225,entry1226,entry1227,entry1228,entry1229,entry1230,entry1231,entry1232,entry1233,entry1234,entry1235,entry1236,entry1237,entry1238,entry1239,entry1240,entry1241,entry1242,entry1243,entry1244,entry1245,entry1246,entry1247,entry1248,entry1249,entry1250,entry1251,entry1252,entry1253,entry1254,entry1255,entry1256,entry1257,entry1258,entry1259,entry1260,entry1261,entry1262,entry1263,entry1264,entry1265,entry1266,entry1267,entry1268,entry1269,entry1270,entry1271,entry1272,entry1273,entry1274,entry1275,entry1276,entry1277,entry1278,entry1279,entry1280,entry1281,entry1282,entry1283,entry1284,entry1285,entry1286,entry1287,entry1288,entry1289,entry1290,entry1291,entry1292,entry1293,entry1294,entry1295,entry1296,entry1297,entry1298,entry1299,entry1300,entry1301,entry1302,entry1303,entry1304,entry1305,entry1306,entry1307,entry1308,entry1309,entry1310,entry1311,entry1312,entry1313,entry1314,entry1315,entry1316,entry1317,entry1318,entry1319,entry1320,entry1321,entry1322,entry1323,entry1324,entry1325,entry1326,entry1327,entry1328,entry1329,entry1330,entry1331,entry1332,entry1333,entry1334,entry1335,entry1336,entry1337,entry1338,entry1339,entry1340,entry1341,entry1342,entry1343,entry1344,entry1345,entry1346,entry1347,entry1348,entry1349,entry1350,entry1351,entry1352,entry1353,entry1354,entry1355,entry1356,entry1357,entry1358,entry1359,entry1360,entry1361,entry1362,entry1363,entry1364,entry1365,entry1366,entry1367,entry1368,entry1369,entry1370,entry1371,entry1372,entry1373,entry1374,entry1375,entry1376,entry1377,entry1378,entry1379,entry1380,entry1381,entry1382,entry1383,entry1384,entry1385,entry1386,entry1387,entry1388,entry1389,entry1390,entry1391,entry1392,entry1393,entry1394,entry1395,entry1396,entry1397,entry1398,entry1399,entry1400,entry1401,entry1402,entry1403,entry1404,entry1405,entry1406,entry1407,entry1408,entry1409,entry1410,entry1411,entry1412,entry1413,entry1414,entry1415,entry1416,entry1417,entry1418,entry1419,entry1420,entry1421,entry1422,entry1423,entry1424,entry1425,entry1426,entry1427,entry1428,entry1429,entry1430,entry1431,entry1432,entry1433,entry1434,entry1435,entry1436,entry1437,entry1438,entry1439,entry1440,entry1441,entry1442,entry1443,entry1444,entry1445,entry1446,entry1447,entry1448,entry1449,entry1450,entry1451,entry1452,entry1453,entry1454,entry1455,entry1456,entry1457,entry1458,entry1459,entry1460,entry1461,entry1462,entry1463,entry1464,entry1465,entry1466,entry1467,entry1468,entry1469,entry1470,entry1471,entry1472,entry1473,entry1474,entry1475,entry1476,entry1477,entry1478,entry1479,entry1480,entry1481,entry1482,entry1483,entry1484,entry1485,entry1486,entry1487,entry1488,entry1489,entry1490,entry1491,entry1492,entry1493,entry1494,entry1495,entry1496,entry1497,entry1498,entry1499,entry1500,entry1501,entry1502,entry1503,entry1504,entry1505,entry1506,entry1507,entry1508,entry1509,entry1510,entry1511,entry1512,entry1513,entry1514,entry1515,entry1516,entry1517,entry1518,entry1519,entry1520,entry1521,entry1522,entry1523,entry1524,entry1525,entry1526,entry1527,entry1528,entry1529,entry1530,entry1531,entry1532,entry1533,entry1534,entry1535,entry1536,entry1537,entry1538,entry1539]
 end Registered

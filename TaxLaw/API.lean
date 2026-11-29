@@ -89,6 +89,7 @@ import TaxLaw.HeldTax
 import TaxLaw.FinancialInstitutions
 import TaxLaw.EndowmentTax
 import California.Calculator
+import TaxLaw.StateCreditLawCases
 import TaxLaw.AnnualTaxLawCases
 import TaxLaw.ExpenseLawCases
 import TaxLaw.FiduciaryLawCases
@@ -469,6 +470,7 @@ inductive Task where
   deriving Repr, ToJson, FromJson
 
 inductive TopicResult where
+  | stateCreditLaw (r : StateCreditLawCases.Answer)
   | annualTaxLaw (r : AnnualTaxLawCases.Answer)
   | expenseLaw (r : ExpenseLawCases.Answer)
   | fiduciaryLaw (r : FiduciaryLawCases.Answer)
@@ -605,6 +607,7 @@ inductive TopicResult where
 
 instance : ToJson TopicResult where
   toJson
+    | .stateCreditLaw q => toJson q
     | .annualTaxLaw q => toJson q
     | .expenseLaw q => toJson q
     | .fiduciaryLaw q => toJson q
@@ -1466,6 +1469,7 @@ def evaluateTask (task : Task) : Except String Answer := do
     return .dollars n
 
 inductive Request where
+  | stateCreditLaw (year : Nat) (unresolved : List String) (task : StateCreditLawCases.Task)
   | annualTaxLaw (year : Nat) (unresolved : List String) (task : AnnualTaxLawCases.Task)
   | expenseLaw (year : Nat) (unresolved : List String) (task : ExpenseLawCases.Task)
   | fiduciaryLaw (year : Nat) (unresolved : List String) (task : FiduciaryLawCases.Task)
@@ -1616,6 +1620,7 @@ theorem safe_topic {α β : Type} (year : Nat) (unresolved : List String)
     byTopic year unresolved f cast x = .error msg := by simp only [byTopic,h]; rfl
 
 def evaluate : Request → Except String Answer
+  | .stateCreditLaw year pending q => byTopic year pending StateCreditLawCases.run .stateCreditLaw q
   | .annualTaxLaw year pending q => byTopic year pending AnnualTaxLawCases.run .annualTaxLaw q
   | .expenseLaw year pending q => byTopic year pending ExpenseLawCases.run .expenseLaw q
   | .fiduciaryLaw year pending q => byTopic year pending FiduciaryLawCases.run .fiduciaryLaw q
@@ -9809,76 +9814,7 @@ private def expenseExamples : List (String × Request) :=
    ("expense-full-credit",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .coordination (.adjusted (.regular,⟨7000,false⟩))))),
    ("expense-s-corp-rate",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .companyOffset (.adjusted (.sCorp,⟨7000,true⟩)))))]
 
-def samples : List (String × Request) :=
-  openingCases ++ eventsAndClaims ++ expensesAndGains ++ dutiesAndCredits ++
-    financingAndLosses ++ rentalAndHousing ++ taxableStatusAndMinimum ++ assetsAndReceipts ++
-    receiptsAndReorganizations ++
-    fiduciariesAndMethods ++
-    additionalCredits ++
-    exemptFunds ++
-    insuredBenefits ++
-    marketWithholding ++
-    employmentTaxes ++
-    merchantExamples ++
-    parcelExamples ++
-    remedyExamples ++
-    actionExamples ++
-    exciseExamples ++
-    courtExamples ++
-    checkoffExamples ++
-    alcoholExamples ++
-    qualifiedPropertyExamples ++
-    revaluationExamples ++
-    billCollectionExamples ++
-    refundLevyExamples ++
-    exciseRemedyExamples ++
-    fuelChargeExamples ++
-    specialStateExamples ++
-    personalDeductionsExamples ++
-    precedingAnnualCases ++
-    corporateContactExamples ++
-    creditClaimExamples ++
-    accountingAndWordsExamples ++
-    printedAndRestaurantExamples ++
-    localAndBondExamples ++
-    ownerAndRateExamples ++
-    paymentAndCreditExamples ++
-    priorityExamples ++
-    farmExamples ++
-    conditionExamples ++
-    rebuildExamples ++
-    jointClauseExamples ++
-    verifiedBaseExamples ++
-    normsExamples ++
-    sectionExamples ++
-    subclauseExamples ++
-    literalLawExamples ++
-    assessExamples ++
-    issuerExamples ++
-    goodsExamples ++
-    realExamples ++
-    parentExamples ++
-    receiptExamples ++
-    exclusionExamples ++
-    protectedExamples ++
-    financingExamples ++
-    bondExamples ++
-    damageExamples ++
-    carryExamples ++
-    barrierExamples ++
-    subSExamples ++
-    membersExamples ++
-    partnerExitExamples ++
-    assetCharacterExamples ++
-    stockExclusionExamples ++
-    exchangeGainExamples ++
-    replacementExamples ++
-    constructionExamples ++
-    definitionExamples ++
-    minimumExamples ++
-    retirementExamples ++
-    fiduciaryExamples ++
-    expenseExamples ++
+private def annualTaxExamples : List (String × Request) :=
   [("utility-qualified",.annualTaxLaw 2025 [] (.homeUtility (AnnualTaxLaw.twoBanks true))),
    ("utility-unqualified",.annualTaxLaw 2025 [] (.homeUtility (AnnualTaxLaw.twoBanks false))),
    ("dwelling-89",.annualTaxLaw 2025 [] (.citedRentals (AnnualTaxLaw.challengedRents 89))),
@@ -10170,6 +10106,348 @@ def samples : List (String × Request) :=
    ("annual-first-contract",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .longContract (.entryDate ⟨20190701,20191231,false,true⟩)))),
    ("annual-notice-one-day",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .noticeTime (.noticeLimit (AnnualTaxLaw.filingLimit false))))),
    ("annual-notice-general",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .noticeTime (.noticeLimit {AnnualTaxLaw.filingLimit true with normalLastDay := ⟨2020,1,15⟩}))))]
+
+def samples : List (String × Request) :=
+  openingCases ++ eventsAndClaims ++ expensesAndGains ++ dutiesAndCredits ++
+    financingAndLosses ++ rentalAndHousing ++ taxableStatusAndMinimum ++ assetsAndReceipts ++
+    receiptsAndReorganizations ++
+    fiduciariesAndMethods ++
+    additionalCredits ++
+    exemptFunds ++
+    insuredBenefits ++
+    marketWithholding ++
+    employmentTaxes ++
+    merchantExamples ++
+    parcelExamples ++
+    remedyExamples ++
+    actionExamples ++
+    exciseExamples ++
+    courtExamples ++
+    checkoffExamples ++
+    alcoholExamples ++
+    qualifiedPropertyExamples ++
+    revaluationExamples ++
+    billCollectionExamples ++
+    refundLevyExamples ++
+    exciseRemedyExamples ++
+    fuelChargeExamples ++
+    specialStateExamples ++
+    personalDeductionsExamples ++
+    precedingAnnualCases ++
+    corporateContactExamples ++
+    creditClaimExamples ++
+    accountingAndWordsExamples ++
+    printedAndRestaurantExamples ++
+    localAndBondExamples ++
+    ownerAndRateExamples ++
+    paymentAndCreditExamples ++
+    priorityExamples ++
+    farmExamples ++
+    conditionExamples ++
+    rebuildExamples ++
+    jointClauseExamples ++
+    verifiedBaseExamples ++
+    normsExamples ++
+    sectionExamples ++
+    subclauseExamples ++
+    literalLawExamples ++
+    assessExamples ++
+    issuerExamples ++
+    goodsExamples ++
+    realExamples ++
+    parentExamples ++
+    receiptExamples ++
+    exclusionExamples ++
+    protectedExamples ++
+    financingExamples ++
+    bondExamples ++
+    damageExamples ++
+    carryExamples ++
+    barrierExamples ++
+    subSExamples ++
+    membersExamples ++
+    partnerExitExamples ++
+    assetCharacterExamples ++
+    stockExclusionExamples ++
+    exchangeGainExamples ++
+    replacementExamples ++
+    constructionExamples ++
+    definitionExamples ++
+    minimumExamples ++
+    retirementExamples ++
+    fiduciaryExamples ++
+    expenseExamples ++
+    annualTaxExamples ++
+  [("rent-first",.stateCreditLaw 2025 [] (.separateRent (StateCreditLaw.rentPair .first))),
+   ("rent-halves",.stateCreditLaw 2025 [] (.separateRent (StateCreditLaw.rentPair .halves))),
+   ("rent-second",.stateCreditLaw 2025 [] (.separateRent (StateCreditLaw.rentPair .second))),
+   ("hire-both",.stateCreditLaw 2025 [] (.supportedHire (StateCreditLaw.doubleHire 95000 28 30))),
+   ("hire-us-late",.stateCreditLaw 2025 [] (.supportedHire (StateCreditLaw.doubleHire 95000 29 30))),
+   ("hire-ca-late",.stateCreditLaw 2025 [] (.supportedHire (StateCreditLaw.doubleHire 95000 28 31))),
+   ("hire-carry",.stateCreditLaw 2025 [] (.supportedHire (StateCreditLaw.doubleHire 60000 28 30))),
+   ("firm-hire",.stateCreditLaw 2025 [] (.hiredCorporation (StateCreditLaw.doubleHire 95000 28 30))),
+   ("home-magi",.stateCreditLaw 2025 [] (.historicHome (StateCreditLaw.homeowner 200000))),
+   ("home-magi-high",.stateCreditLaw 2025 [] (.historicHome (StateCreditLaw.homeowner 200001))),
+   ("owner-film-income",.stateCreditLaw 2025 [] (.productionOwner (StateCreditLaw.screenOwner .income))),
+   ("owner-film-sales",.stateCreditLaw 2025 [] (.productionOwner (StateCreditLaw.screenOwner .sales))),
+   ("owner-film-2025",.stateCreditLaw 2025 [] (.productionOwner (StateCreditLaw.screenOwner (.periodic (some .form2025))))),
+   ("incentive-renter-claim",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .renter (.claim (StateCreditLaw.tenantSingle 53994))))),
+   ("incentive-renter-adjusted",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .renter (.adjusted ⟨2025,52421,300⟩)))),
+   ("incentive-renter-approval",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .renter (.approval ⟨2026,true,1,some false⟩)))),
+   ("incentive-renter-divide",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .renter (.divide (StateCreditLaw.bothRent false))))),
+   ("incentive-transit-freight",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .transit (.freight (StateCreditLaw.shipment true))))),
+   ("incentive-fleet-freight",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .fleet (.freight (StateCreditLaw.shipment true))))),
+   ("incentive-fruit-gift",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .fruit (.gift (StateCreditLaw.foodMonth true false false))))),
+   ("incentive-fruit-report",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .fruit (.report 2030)))),
+   ("incentive-commercialfruit-gift",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .commercialFruit (.gift (StateCreditLaw.foodMonth true false false))))),
+   ("incentive-college-award",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .college (.award (StateCreditLaw.allocatedExample 20000))))),
+   ("incentive-college-fund",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .college (.fund ⟨100,25,20,10,4⟩)))),
+   ("incentive-campus-award",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .campus (.award (StateCreditLaw.allocatedExample 20000))))),
+   ("incentive-insurer-award",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .insurer (.award (StateCreditLaw.allocatedExample 20000))))),
+   ("incentive-jointventure-pay",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .jointVenture (.pay ⟨true,[12550,2340],true⟩)))),
+   ("incentive-prisoner-pay",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .prisoner (.pay ⟨true,[12550,2340],true⟩)))),
+   ("incentive-uniondues-membership",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .unionDues (.membership (StateCreditLaw.duesExample .ordinary true))))),
+   ("incentive-uniondues-exclusive",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .unionDues (.exclusive ⟨2026,true,600,100⟩)))),
+   ("incentive-grid-lines",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .grid (.lines (StateCreditLaw.powerGrid 2025))))),
+   ("incentive-network-lines",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .network (.lines (StateCreditLaw.powerGrid 2025))))),
+   ("incentive-equity-waiver",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .equity (.waiver ⟨2025,true,.fundsContingent,1200,true⟩)))),
+   ("incentive-license-waiver",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .license (.waiver ⟨2025,true,.fundsContingent,1200,true⟩)))),
+   ("incentive-licensedemployer-compensation",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .licensedEmployer (.compensation ⟨2100,true,false,100,230000,17500⟩)))),
+   ("incentive-licensedemployer-reserve",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .licensedEmployer (.reserve (StateCreditLaw.reservedExample false))))),
+   ("incentive-licensedcompany-compensation",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .licensedCompany (.compensation ⟨2100,true,false,100,230000,17500⟩)))),
+   ("incentive-licensedcompany-reserve",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .licensedCompany (.reserve (StateCreditLaw.reservedExample false))))),
+   ("incentive-homeless-service",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .homeless (.service (StateCreditLaw.jobBlock false 30))))),
+   ("incentive-homeless-staff",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .homeless (.staff (StateCreditLaw.oneWorker 60))))),
+   ("incentive-employment-service",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .employment (.service (StateCreditLaw.jobBlock false 30))))),
+   ("incentive-employment-staff",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .employment (.staff (StateCreditLaw.oneWorker 60))))),
+   ("incentive-workopportunity-veteranpay",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .workOpportunity (.veteranPay ⟨181,false,false,false,true,true,.belowFourWeeks,.atLeastSixMonths⟩)))),
+   ("incentive-workopportunity-category",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .workOpportunity (.category (.unemployed 27 true))))),
+   ("incentive-workopportunity-payroll",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .workOpportunity (.payroll ⟨800,false,false,some 800,false,false⟩)))),
+   ("incentive-workopportunity-wotc",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .workOpportunity (.wotc (StateCreditLaw.opportunity 400 28))))),
+   ("incentive-workopportunity-election",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .workOpportunity (.election ⟨⟨2026,4,15⟩,⟨2029,4,15⟩,true⟩)))),
+   ("incentive-control-parent",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .control (.parent (StateCreditLaw.twoCompanies 5001))))),
+   ("incentive-control-sibling",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .control (.sibling ⟨3,7999,5001,0,true⟩)))),
+   ("incentive-control-share",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .control (.share ⟨.integratedPayroll,240000,6000,1800,false⟩)))),
+   ("incentive-component-parent",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .component (.parent (StateCreditLaw.twoCompanies 5001))))),
+   ("incentive-component-sibling",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .component (.sibling ⟨3,7999,5001,0,true⟩)))),
+   ("incentive-component-siblingexternal",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .component (.siblingExternal ⟨3,8000,5001,0,true⟩)))),
+   ("incentive-oldhire-target",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .oldHire (.target (StateCreditLaw.earlierEmployee 1993))))),
+   ("incentive-oldhire-payroll",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .oldHire (.payroll ⟨800,false,false,some 800,false,false⟩)))),
+   ("incentive-oldhire-election",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .oldHire (.election ⟨⟨2026,4,15⟩,⟨2029,4,15⟩,true⟩)))),
+   ("incentive-oldfirm-target",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .oldFirm (.target (StateCreditLaw.earlierEmployee 1993))))),
+   ("incentive-oldfirm-payroll",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .oldFirm (.payroll ⟨800,false,false,some 800,false,false⟩)))),
+   ("incentive-oldfirm-election",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .oldFirm (.election ⟨⟨2026,4,15⟩,⟨2029,4,15⟩,true⟩)))),
+   ("incentive-small-increase",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .small (.increase (StateCreditLaw.shopDecline 70))))),
+   ("incentive-small-month",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .small (.month (.salary 31 5000))))),
+   ("incentive-small-income",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .small (.income (StateCreditLaw.shopDecline 70))))),
+   ("incentive-store-increase",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .store (.increase (StateCreditLaw.shopDecline 70))))),
+   ("incentive-store-month",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .store (.month (.salary 31 5000))))),
+   ("incentive-store-income",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .store (.income (StateCreditLaw.shopDecline 70))))),
+   ("incentive-earlysale-sales",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .earlySale (.sales (StateCreditLaw.salesCarry 2026 true))))),
+   ("incentive-earlyqueue-queue",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .earlyQueue (.queue (StateCreditLaw.queued false))))),
+   ("incentive-latersale-sales",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .laterSale (.sales (StateCreditLaw.salesCarry 2026 true))))),
+   ("incentive-laterqueue-queue",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .laterQueue (.queue (StateCreditLaw.queued true))))),
+   ("incentive-laterqueue-correction",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .laterQueue (.correction ⟨⟨2022,3,30⟩,true,true,16,false,true⟩)))),
+   ("incentive-employee-dates",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .employee (.dates (StateCreditLaw.necDate 450000))))),
+   ("incentive-employee-baseyears",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .employee (.baseYears ⟨2016,false,⟨2,[1999],[52]⟩⟩)))),
+   ("incentive-employee-band",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .employee (.band ⟨.geographic,true,true,6500,1000⟩)))),
+   ("incentive-employee-grow",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .employee (.grow (Incentives.abc 101).jobs)))),
+   ("incentive-employee-exittax",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .employee (.exitTax ⟨.disability true false,35,9000⟩)))),
+   ("incentive-growing-dates",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .growing (.dates (StateCreditLaw.necDate 450000))))),
+   ("incentive-growing-baseyears",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .growing (.baseYears ⟨2016,false,⟨2,[1999],[52]⟩⟩)))),
+   ("incentive-growing-band",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .growing (.band ⟨.geographic,true,true,6500,1000⟩)))),
+   ("incentive-growing-grow",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .growing (.grow (Incentives.abc 101).jobs)))),
+   ("incentive-growing-exittax",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .growing (.exitTax ⟨.disability true false,35,9000⟩)))),
+   ("incentive-competes-budget",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .competes (.budget (StateCreditLaw.competesExample 156000000))))),
+   ("incentive-competes-agreement",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .competes (.agreement ⟨2025,true,true,1000000,200000,90000,true,false,true,3000,40000⟩)))),
+   ("incentive-bids-budget",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .bids (.budget (StateCreditLaw.competesExample 156000000))))),
+   ("incentive-bids-agreement",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .bids (.agreement ⟨2025,true,true,1000000,200000,90000,true,false,true,3000,40000⟩)))),
+   ("incentive-committee-hearing",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .committee (.hearing (StateCreditLaw.meeting true))))),
+   ("incentive-contract-direct",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .contract (.direct ⟨true,8000,2100,false,80000⟩)))),
+   ("incentive-contract-apportioned",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .contract (.apportioned (StateCreditLaw.laborBid 2025))))),
+   ("incentive-investment-sumassets",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .investment (.sumAssets ⟨8000,0,300,400,100,200,500⟩)))),
+   ("incentive-preservation-annual",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .preservation (.annual ⟨Incentives.works false false,2025⟩)))),
+   ("incentive-preservation-sold",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .preservation (.sold ⟨.other,800000,2,2⟩)))),
+   ("incentive-disposition-recapture",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .disposition (.recapture ⟨.other,2,16000,0,false,true⟩)))),
+   ("incentive-disposition-sold",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .disposition (.sold ⟨.other,800000,2,2⟩)))),
+   ("incentive-privatesite-project",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .privateSite (.project (StateCreditLaw.listedSite true false))))),
+   ("incentive-privatesite-partners",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .privateSite (.partners ⟨9000,false,true,6100,2025,2028⟩)))),
+   ("incentive-publicsite-project",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .publicSite (.project (StateCreditLaw.listedSite false false))))),
+   ("incentive-publicsite-partners",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .publicSite (.partners ⟨9000,false,true,6100,2025,2028⟩)))),
+   ("incentive-latersite-project",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .laterSite (.project (StateCreditLaw.listedSite false true))))),
+   ("incentive-latersite-ranking",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .laterSite (.ranking (StateCreditLaw.applicationWindow 28))))),
+   ("incentive-latersite-partners",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .laterSite (.partners ⟨9000,false,true,6100,2025,2028⟩)))),
+   ("incentive-nextfirm-project",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .nextFirm (.project (StateCreditLaw.listedSite false true))))),
+   ("incentive-nextfirm-ranking",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .nextFirm (.ranking (StateCreditLaw.applicationWindow 28))))),
+   ("incentive-nextfirm-partners",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .nextFirm (.partners ⟨9000,false,true,6100,2025,2028⟩)))),
+   ("incentive-first-categoryfilm",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .first (.categoryFilm (StateCreditLaw.producer 3000))))),
+   ("incentive-first-shooting",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .first (.shooting (StateCreditLaw.locationExample 240))))),
+   ("incentive-first-production",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .first (.production (StateCreditLaw.independentAward 10000000))))),
+   ("incentive-first-carryfilm",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .first (.carryFilm { StateCreditLaw.revive 2020 true with firstAllowedYear:=2014 })))),
+   ("incentive-first-transfer",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .first (.transfer ⟨true,true,1,true,42000,42000,true,true⟩)))),
+   ("incentive-firstfirm-categoryfilm",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .firstFirm (.categoryFilm (StateCreditLaw.producer 3000))))),
+   ("incentive-firstfirm-shooting",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .firstFirm (.shooting (StateCreditLaw.locationExample 240))))),
+   ("incentive-firstfirm-production",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .firstFirm (.production (StateCreditLaw.independentAward 10000000))))),
+   ("incentive-firstfirm-carryfilm",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .firstFirm (.carryFilm { StateCreditLaw.revive 2020 true with firstAllowedYear:=2014 })))),
+   ("incentive-firstfirm-transfer",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .firstFirm (.transfer ⟨true,true,1,true,42000,42000,true,true⟩)))),
+   ("incentive-second-categoryfilm",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .second (.categoryFilm (StateCreditLaw.producer 3000))))),
+   ("incentive-second-shooting",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .second (.shooting (StateCreditLaw.locationExample 240))))),
+   ("incentive-second-production",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .second (.production (StateCreditLaw.independentAward 10000000))))),
+   ("incentive-second-carryfilm",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .second (.carryFilm (StateCreditLaw.revive 2026 true))))),
+   ("incentive-second-transfer",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .second (.transfer ⟨true,true,1,true,42000,42000,true,true⟩)))),
+   ("incentive-secondfirm-categoryfilm",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .secondFirm (.categoryFilm (StateCreditLaw.producer 3000))))),
+   ("incentive-secondfirm-shooting",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .secondFirm (.shooting (StateCreditLaw.locationExample 240))))),
+   ("incentive-secondfirm-production",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .secondFirm (.production (StateCreditLaw.independentAward 10000000))))),
+   ("incentive-secondfirm-carryfilm",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .secondFirm (.carryFilm (StateCreditLaw.revive 2026 true))))),
+   ("incentive-secondfirm-transfer",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .secondFirm (.transfer ⟨true,true,1,true,42000,42000,true,true⟩)))),
+   ("incentive-third-categoryfilm",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .third (.categoryFilm (StateCreditLaw.producer 3000))))),
+   ("incentive-third-shooting",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .third (.shooting (StateCreditLaw.locationExample 240))))),
+   ("incentive-third-production",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .third (.production (StateCreditLaw.independentAward 10000000))))),
+   ("incentive-third-carryfilm",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .third (.carryFilm { StateCreditLaw.revive 2030 true with firstAllowedYear:=2020 })))),
+   ("incentive-third-transfer",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .third (.transfer ⟨true,true,1,true,42000,42000,true,true⟩)))),
+   ("incentive-third-studio",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .third (.studio StateCreditLaw.studioCase)))),
+   ("incentive-third-season",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .third (.season (StateCreditLaw.episode 2025 7500))))),
+   ("incentive-thirdfirm-categoryfilm",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .thirdFirm (.categoryFilm (StateCreditLaw.producer 3000))))),
+   ("incentive-thirdfirm-shooting",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .thirdFirm (.shooting (StateCreditLaw.locationExample 240))))),
+   ("incentive-thirdfirm-production",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .thirdFirm (.production (StateCreditLaw.independentAward 10000000))))),
+   ("incentive-thirdfirm-carryfilm",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .thirdFirm (.carryFilm { StateCreditLaw.revive 2030 true with firstAllowedYear:=2020 })))),
+   ("incentive-thirdfirm-transfer",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .thirdFirm (.transfer ⟨true,true,1,true,42000,42000,true,true⟩)))),
+   ("incentive-thirdfirm-studio",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .thirdFirm (.studio StateCreditLaw.studioCase)))),
+   ("incentive-thirdfirm-season",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .thirdFirm (.season (StateCreditLaw.episode 2025 7500))))),
+   ("incentive-fourth-categoryfilm",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .fourth (.categoryFilm (StateCreditLaw.producer 3000))))),
+   ("incentive-fourth-shooting",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .fourth (.shooting (StateCreditLaw.locationExample 240))))),
+   ("incentive-fourth-production",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .fourth (.production (StateCreditLaw.independentAward 10000000))))),
+   ("incentive-fourth-carryfilm",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .fourth (.carryFilm { StateCreditLaw.revive 2034 true with firstAllowedYear:=2025 })))),
+   ("incentive-fourth-transfer",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .fourth (.transfer ⟨true,true,1,true,42000,42000,true,true⟩)))),
+   ("incentive-fourth-stream",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .fourth (.stream (StateCreditLaw.voteExample 3001).election)))),
+   ("incentive-fourth-installments",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .fourth (.installments (StateCreditLaw.voteExample 3001))))),
+   ("incentive-fourthfirm-categoryfilm",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .fourthFirm (.categoryFilm (StateCreditLaw.producer 3000))))),
+   ("incentive-fourthfirm-shooting",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .fourthFirm (.shooting (StateCreditLaw.locationExample 240))))),
+   ("incentive-fourthfirm-production",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .fourthFirm (.production (StateCreditLaw.independentAward 10000000))))),
+   ("incentive-fourthfirm-carryfilm",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .fourthFirm (.carryFilm { StateCreditLaw.revive 2034 true with firstAllowedYear:=2025 })))),
+   ("incentive-fourthfirm-transfer",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .fourthFirm (.transfer ⟨true,true,1,true,42000,42000,true,true⟩)))),
+   ("incentive-fourthfirm-stream",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .fourthFirm (.stream (StateCreditLaw.voteExample 3001).election)))),
+   ("incentive-fourthfirm-installments",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .fourthFirm (.installments (StateCreditLaw.voteExample 3001))))),
+   ("incentive-games-substitution",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .games (.substitution (StateCreditLaw.alternateStage false))))),
+   ("incentive-sublease-substitution",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .sublease (.substitution (StateCreditLaw.alternateStage false))))),
+   ("incentive-construction-workforce",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .construction (.workforce (StateCreditLaw.buildingWork true false))))),
+   ("incentive-affiliate-assign",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .affiliate (.assign (StateCreditLaw.affiliated 2010))))),
+   ("incentive-singlellc-protect",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .singleLLC (.protect ⟨.third,32000,⟨2025,1,1⟩,true,true,true⟩)))),
+   ("incentive-statesales-window",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .stateSales (.window ⟨⟨2025,7,2⟩,⟨2026,3,27⟩,⟨2026,4,15⟩,⟨2026,1,31⟩,true,true⟩)))),
+   ("incentive-statesales-offsets",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .stateSales (.offsets (StateCreditLaw.groupSales false))))),
+   ("incentive-statesales-surplus",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .stateSales (.surplus ⟨true,2031,88000,39000⟩)))),
+   ("incentive-tenant-over",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .renter (.claim (StateCreditLaw.tenantSingle 53995))))),
+   ("incentive-budget-unknown",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .renter (.approval ⟨2026,true,1,none⟩)))),
+   ("incentive-budget-approved",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .renter (.approval ⟨2026,false,1,some true⟩)))),
+   ("incentive-mobile-lot",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .renter (.claim {StateCreditLaw.tenantSingle 35000 with tenant := {StateCreditLaw.lease 12 with place:=.mobileHomeLot true}})))),
+   ("incentive-full-rent",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .renter (.divide {StateCreditLaw.bothRent true with choice:=.first})))),
+   ("incentive-excess-rent",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .renter (.divide {StateCreditLaw.bothRent false with choice:=.first})))),
+   ("incentive-nothing",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .transit (.freight (StateCreditLaw.shipment false))))),
+   ("incentive-distance",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .fleet (.freight {StateCreditLaw.shipment true with receipt := ⟨true,[.amount],true⟩})))),
+   ("incentive-no-sales",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .fruit (.gift (StateCreditLaw.foodMonth false false false))))),
+   ("incentive-other-grade",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .fruit (.gift (StateCreditLaw.foodMonth false false true))))),
+   ("incentive-retail",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .commercialFruit (.gift (StateCreditLaw.foodMonth true true false))))),
+   ("incentive-inactive-report",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .fruit (.report 2031)))),
+   ("incentive-insufficient",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .college (.award (StateCreditLaw.allocatedExample 19999))))),
+   ("incentive-shortfall",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .college (.fund ⟨45,25,20,10,4⟩)))),
+   ("incentive-missing",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .unionDues (.membership (StateCreditLaw.duesExample .unknown true))))),
+   ("incentive-cash",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .unionDues (.membership (StateCreditLaw.duesExample (.specified 1500 90) true))))),
+   ("incentive-unfunded",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .unionDues (.membership (StateCreditLaw.duesExample (.specified 1500 90) false))))),
+   ("incentive-open",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .network (.lines (StateCreditLaw.powerGrid 2026))))),
+   ("incentive-no-agreement",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .prisoner (.pay ⟨false,[200],false⟩)))),
+   ("incentive-pending",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .equity (.waiver ⟨2025,true,.pending,1200,true⟩)))),
+   ("incentive-lists",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .license (.waiver ⟨2028,true,.approved,3000,false⟩)))),
+   ("incentive-hour",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .licensedEmployer (.compensation ⟨2099,true,false,100,230000,17500⟩)))),
+   ("incentive-salary",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .licensedEmployer (.compensation ⟨0,false,true,100,575000,10000⟩)))),
+   ("incentive-excess",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .licensedEmployer (.compensation ⟨2100,true,false,100,577501,0⟩)))),
+   ("incentive-delay",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .licensedCompany (.reserve (StateCreditLaw.reservedExample true))))),
+   ("incentive-group",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .licensedCompany (.reserve {StateCreditLaw.reservedExample false with employer:={Incentives.licensedCase 2475 with groupAlreadyApproved:=249000}})))),
+   ("incentive-pool",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .licensedEmployer (.reserve {StateCreditLaw.reservedExample false with statewidePreviouslyReserved:=19950001})))),
+   ("incentive-day61",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .homeless (.staff (StateCreditLaw.oneWorker 61))))),
+   ("incentive-expired",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .employment (.service {StateCreditLaw.jobBlock false 30 with lastDay:=⟨2025,7,1⟩})))),
+   ("incentive-different",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .employment (.staff {StateCreditLaw.oneWorker 60 with perPerson:=[[StateCreditLaw.jobBlock false 30],[StateCreditLaw.jobBlock true 60]]})))),
+   ("incentive-overlap",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .homeless (.staff {StateCreditLaw.oneWorker 60 with perPerson:=[[StateCreditLaw.jobBlock false 30,StateCreditLaw.jobBlock false 30]]})))),
+   ("incentive-us29",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .workOpportunity (.wotc (StateCreditLaw.opportunity 400 29))))),
+   ("incentive-us119",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .workOpportunity (.wotc (StateCreditLaw.opportunity 119 28))))),
+   ("incentive-us120",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .workOpportunity (.wotc (StateCreditLaw.opportunity 120 28))))),
+   ("incentive-us399",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .workOpportunity (.wotc (StateCreditLaw.opportunity 399 28))))),
+   ("incentive-later-start",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .workOpportunity (.wotc {(StateCreditLaw.opportunity 400 28) with began:=⟨2026,1,1⟩})))),
+   ("incentive-family-year",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .workOpportunity (.wotc {(StateCreditLaw.opportunity 600 28) with began:=⟨2024,1,1⟩,target:=.family true false false,secondFamilyYear:=true})))),
+   ("incentive-rural",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .workOpportunity (.category (.community 39 (.county true true true)))))),
+   ("incentive-summer",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .workOpportunity (.category (.summer 16 (.county true true true) true))))),
+   ("incentive-duty",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .workOpportunity (.veteranPay ⟨200,false,true,true,true,true,.atLeastSixMonths,.atLeastSixMonths⟩)))),
+   ("incentive-margin",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .oldHire (.payroll ⟨800,false,false,some 801,true,true⟩)))),
+   ("incentive-post93",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .oldHire (.target (StateCreditLaw.earlierEmployee 1994))))),
+   ("incentive-related",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .oldFirm (.target {(StateCreditLaw.earlierEmployee 1993) with constructiveCorpOwnershipBP:=5001})))),
+   ("incentive-half",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .control (.parent (StateCreditLaw.twoCompanies 5000))))),
+   ("incentive-beneficiary",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .control (.share ⟨.fiduciaryIncome,250000,200,90,false⟩)))),
+   ("incentive-veteran-only",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .control (.share ⟨.exemptNo521,280000,0,0,true⟩)))),
+   ("incentive-smaller",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .store (.increase (StateCreditLaw.shopDecline 71))))),
+   ("incentive-single",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .small (.increase {StateCreditLaw.shopDecline 70 with receipts:=.newBusiness ⟨2020,1,1⟩ 400 480})))),
+   ("incentive-hourly",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .store (.month (.hourly 201))))),
+   ("incentive-wages",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .small (.income {StateCreditLaw.shopDecline 70 with ledger:=Incentives.smallCarry false})))),
+   ("incentive-jan15",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .earlyQueue (.queue (StateCreditLaw.queued false))))),
+   ("incentive-transfer",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .laterSale (.sales {StateCreditLaw.salesCarry 2026 false with conversionAfterElectionContinuesOperations:=some true})))),
+   ("incentive-first-quarter",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .laterSale (.sales {StateCreditLaw.salesCarry 2022 false with order:=.firstQuarter,separateRequiredPrepayments:=1000})))),
+   ("incentive-may1",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .laterSale (.sales (StateCreditLaw.salesCarry 2027 true))))),
+   ("incentive-mar31",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .laterQueue (.correction ⟨⟨2022,3,31⟩,true,true,15,false,true⟩)))),
+   ("incentive-low-battery",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .employee (.dates (StateCreditLaw.necDate 449999))))),
+   ("incentive-verify",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .growing (.dates {StateCreditLaw.necDate 450000 with providedVerificationOnRequest:=false})))),
+   ("incentive-continuation",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .employee (.dates {StateCreditLaw.necDate 450000 with employeeYear:=2026,annualStatement:=some ⟨2026,3,1⟩})))),
+   ("incentive-pilot",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .growing (.band ⟨.designatedPilot,true,true,3080,1000⟩)))),
+   ("incentive-initial",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .employee (.baseYears ⟨2025,true,⟨2,[2000],[30]⟩⟩)))),
+   ("incentive-fewer",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .growing (.grow (Incentives.abc 99).jobs)))),
+   ("incentive-extra",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .growing (.grow (Incentives.abc 108).jobs)))),
+   ("incentive-replaced",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .employee (.exitTax ⟨.replaced true false,15,9000⟩)))),
+   ("incentive-offered",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .employee (.exitTax ⟨.disability true true,35,9000⟩)))),
+   ("incentive-month36",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .growing (.exitTax ⟨.other,36,9000⟩)))),
+   ("incentive-regular",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .competes (.budget (StateCreditLaw.competesExample 3000000))))),
+   ("incentive-veto",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .committee (.hearing {StateCreditLaw.meeting false with appointedLegislator:=true})))),
+   ("incentive-too-much",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .bids (.agreement ⟨2025,true,true,1000000,200001,90000,true,false,false,0,40000⟩)))),
+   ("incentive-year11",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .contract (.apportioned (StateCreditLaw.laborBid 2026))))),
+   ("incentive-under",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .contract (.direct ⟨true,7999,2100,false,80000⟩)))),
+   ("incentive-exact-basis",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .preservation (.annual ⟨{Incentives.works false false with measuringAdjustedBasis:=140000},2025⟩)))),
+   ("incentive-year5",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .preservation (.annual ⟨Incentives.works false false,2029⟩)))),
+   ("incentive-year6",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .preservation (.annual ⟨Incentives.works false false,2030⟩)))),
+   ("incentive-home",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .preservation (.annual ⟨Incentives.works true true,2025⟩)))),
+   ("incentive-mere-form",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .disposition (.recapture ⟨.mereForm true true,2,16000,0,false,true⟩)))),
+   ("incentive-energy",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .disposition (.recapture ⟨.other,2,16000,2000,true,true⟩)))),
+   ("incentive-deferred",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .disposition (.sold ⟨.deathTransfer,800000,2,2⟩)))),
+   ("incentive-commercial",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .publicSite (.project (StateCreditLaw.listedSite false false))))),
+   ("incentive-walk",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .publicSite (.project {StateCreditLaw.listedSite false false with location:=.denserMixedTransit 2641})))),
+   ("incentive-budget",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .privateSite (.project {StateCreditLaw.listedSite true false with budgetAuthorizesAward:=some false})))),
+   ("incentive-forfeit",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .publicSite (.project {StateCreditLaw.listedSite false false with workBeganInRegulatoryWindow:=false})))),
+   ("incentive-future",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .laterSite (.project (StateCreditLaw.listedSite false true))))),
+   ("incentive-cpa",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .nextFirm (.project {StateCreditLaw.listedSite false true with site:={(StateCreditLaw.listedSite false true).site with caCost:=250001}})))),
+   ("incentive-feb29",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .laterSite (.ranking (StateCreditLaw.applicationWindow 29))))),
+   ("incentive-start181",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .nextFirm (.ranking {StateCreditLaw.applicationWindow 28 with plansStartDaysAfterAward:=181})))),
+   ("incentive-economic",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .laterSite (.partners ⟨9000,true,true,6100,2025,2028⟩)))),
+   ("incentive-one-more",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .fourth (.production (StateCreditLaw.independentAward 10000001))))),
+   ("incentive-outside",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .first (.shooting {StateCreditLaw.locationExample 181 with directObstacle:=.governmentSanction})))),
+   ("incentive-sanction",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .second (.shooting {StateCreditLaw.locationExample 181 with directObstacle:=.governmentSanction})))),
+   ("incentive-hiatus",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .fourth (.shooting {StateCreditLaw.locationExample 240 with earlierSeasonWouldBar:=true,hiatusGreaterThan48Months:=true,noPreviousAllocation:=true})))),
+   ("incentive-skip",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .second (.carryFilm (StateCreditLaw.revive 2026 false))))),
+   ("incentive-resume",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .secondFirm (.carryFilm (StateCreditLaw.revive 2027 true))))),
+   ("incentive-last",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .second (.carryFilm (StateCreditLaw.revive 2031 false))))),
+   ("incentive-again",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .second (.carryFilm (StateCreditLaw.revive 2032 true))))),
+   ("incentive-ten",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .third (.carryFilm {StateCreditLaw.revive 2030 true with firstAllowedYear:=2020})))),
+   ("incentive-studio-only",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .third (.carryFilm {StateCreditLaw.revive 2032 true with firstAllowedYear:=2022,soundstageK:=true})))),
+   ("incentive-new",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .fourth (.carryFilm {StateCreditLaw.revive 2034 false with firstAllowedYear:=2025})))),
+   ("incentive-dual-buyer",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .fourthFirm (.transfer ⟨true,true,2,true,42000,42000,false,true⟩)))),
+   ("incentive-buy",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .fourth (.stream {(StateCreditLaw.voteExample 3001).election with purchasedIndependent:=true})))),
+   ("incentive-round",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .fourthFirm (.installments (StateCreditLaw.voteExample 1))))),
+   ("incentive-prev",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .third (.season (StateCreditLaw.episode 2024 9000))))),
+   ("incentive-low",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .third (.season (StateCreditLaw.episode 2025 7499))))),
+   ("incentive-full",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .thirdFirm (.season (StateCreditLaw.episode 2025 9000))))),
+   ("incentive-next",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .games (.substitution (StateCreditLaw.alternateStage true))))),
+   ("incentive-late",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .games (.substitution {StateCreditLaw.alternateStage false with originalLease:=⟨2026,9,2⟩})))),
+   ("incentive-cease",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .sublease (.substitution {StateCreditLaw.alternateStage true with earnsCreditAndStillClaimsBenefit:=false})))),
+   ("incentive-skill",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .construction (.workforce (StateCreditLaw.buildingWork false true))))),
+   ("incentive-both",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .construction (.workforce (StateCreditLaw.buildingWork true true))))),
+   ("incentive-early",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .affiliate (.assign (StateCreditLaw.affiliated 2009))))),
+   ("incentive-too-late",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .singleLLC (.protect ⟨.third,32000,⟨2025,1,2⟩,true,true,true⟩)))),
+   ("incentive-lifted",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .stateSales (.offsets (StateCreditLaw.groupSales true))))),
+   ("incentive-ends",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .stateSales (.surplus ⟨true,2032,88000,39000⟩))))]
 
 def examples : Except String Json := do
   let rows ← samples.mapM fun (key, s) => do
