@@ -1,0 +1,90 @@
+import TaxLaw.AssetCharacterQuestions
+namespace TaxLaw.AssetCharacterLaw
+open Lean
+set_option maxHeartbeats 6300000
+open ByText (fromRule Deduction pending)
+def findRule : Code → Question → Deduction Reply
+ | .kind,.asset x => fromRule .asset (general false x) _ (exclusions false x)
+ | .specialAssets,.asset x => fromRule .asset (general true x) _ (exclusions true x)
+ | .companyAssets,.asset x => fromRule .asset (general true x) _ (exclusions true x)
+ | .kind,.inventory x => fromRule .inventory (counts false x) _ (checked_twice false x)
+ | .specialAssets,.inventory x => fromRule .inventory (counts true x) _ (checked_twice true x)
+ | .netting,.business x => fromRule .business (some (tradeAsset false x)) _ (eligible_business false x)
+ | .specialAssets,.business x => fromRule .business (some (tradeAsset true x)) _ (eligible_business true x)
+ | .companyAssets,.business x => fromRule .business (some (tradeAsset true x)) _ (eligible_business true x)
+ | .netting,.qualify x => fromRule .qualify (some (tradeRule x)) _ (covered_kinds x)
+ | .netting,.years x => fromRule .years (history x) _ (new_window x)
+ | .patents,.patent x => fromRule .patent (patent x) _ (who_holds x)
+ | .related,.owner x => fromRule .owner (byValue x) _ (ordinary_transfer x)
+ | .ip,.foreignRights x => fromRule .foreignRights (byVote x) _ (voting_power x)
+ | .cancelled,.lease x => fromRule .lease (some (cancellation x)) _ (qualifies_as_exchange x)
+ | .brand,.rights x => fromRule .rights (license x) _ (what_is_retained x)
+ | .exchange,.specialist x => fromRule .specialist (some (barred x)) _ (asymmetric x)
+ | .acreage,.ownerWork x => fromRule .ownerWork (improve false x) _ (attributed_work false x)
+ | .parcel,.ownerWork x => fromRule .ownerWork (improve true x) _ (attributed_work true x)
+ | .acreage,.lots x => fromRule .lots (sixthYear x) _ (all_this_year x)
+ | .acreage,.linked x => fromRule .linked (some (linkedLand x)) _ (one_tract x)
+ | .equipment,.equipment x => fromRule .equipment (some (machinery true x)) _ (additional_limb true x)
+ | .oldMachine,.equipment x => fromRule .equipment (some (machinery false x)) _ (additional_limb false x)
+ | .equipment,.recapture x => fromRule .recapture (some (recapture x)) _ (ordinary_first x)
+ | .equipment,.amortized x => fromRule .amortized (some (treatAsAmortization .us x)) _ (added_references .us x)
+ | .individual,.amortized x => fromRule .amortized (some (treatAsAmortization .personal x)) _ (added_references .personal x)
+ | .corporate,.amortized x => fromRule .amortized (some (treatAsAmortization .business x)) _ (added_references .business x)
+ | .equipment,.collate x => fromRule .collate (some (together .us x)) _ (omit_underwater .us x)
+ | .individual,.collate x => fromRule .collate (some (together .personal x)) _ (omit_underwater .personal x)
+ | .corporate,.collate x => fromRule .collate (some (together .business x)) _ (omit_underwater .business x)
+ | .equipment,.earlier x => fromRule .earlier (received x) _ (after_partnership x)
+ | .realty,.earlier x => fromRule .earlier (received x) _ (after_partnership x)
+ | .realty,.percent x => fromRule .percent (rate false x) _ (full_months false x)
+ | .localDates,.percent x => fromRule .percent (rate true x) _ (full_months true x)
+ | .realty,.real x => fromRule .real (some (real x)) _ (real_cost x)
+ | .realty,.replace x => fromRule .replace (some (award x)) _ (deferred_additional x)
+ | .realty,.except x => fromRule .except (otherReal x) _ (gift_and_exemptions x)
+ | .realty,.duration x => fromRule .duration (heldFrom x) _ (own_clock x)
+ | .realty,.periods x => fromRule .periods (collected x) _ (weighted_components x)
+ | .realty,.improvements x => fromRule .improvements (some (bigEnough x)) _ (beyond_each_test x)
+ | .rehabilitation,.difference x => fromRule .difference (some (localChange x)) _ (omit_or_add x)
+ | .localDates,.day x => fromRule .day (some (replacementDate x)) _ (five_dates x)
+ | .soil,.farm x => fromRule .farm (land false x) _ (through_periods false x)
+ | .shared,.farm x => fromRule .farm (land true x) _ (through_periods true x)
+ | .natural,.depleted x => fromRule .depleted (minerals x) _ (partial_sale x)
+ | .terrain,.wet x => fromRule .wet (wetland x) _ (loss_long_gain_ordinary x)
+ | .across,.shares x => fromRule .shares (foreign false x) _ (taxable_only_once false x)
+ | .acrossCA,.shares x => fromRule .shares (foreign true x) _ (taxable_only_once true x)
+ | .across,.profit x => fromRule .profit (some (included x)) _ (lower_tiers x)
+ | .across,.holding x => fromRule .holding (some (standIn x)) _ (deemed_foreign x)
+ | .across,.supply x => fromRule .supply (some (transfer x)) _ (earnings_spent x)
+ | .across,.swap x => fromRule .swap (some (limitForRedemption x)) _ (capped_by_dividend x)
+ | .defaultCA,.adopt x => fromRule .adopt (calChapter x) _ (precedence x)
+ | .preferred,.rule x => fromRule .rule (some (barredSource .preferred301of110343 x)) _ (this_reference_only .preferred301of110343 x)
+ | .preferredCompany,.rule x => fromRule .rule (some (barredSource .preferred301of110343 x)) _ (this_reference_only .preferred301of110343 x)
+ | .foreignFund,.rule x => fromRule .rule (some (barredSource .partVIofP x)) _ (this_reference_only .partVIofP x)
+ | .foreignFirm,.rule x => fromRule .rule (some (barredSource .partVIofP x)) _ (this_reference_only .partVIofP x)
+ | .smallFirm,.rule x => fromRule .rule (some (barredSource .amendment126aOf114113 x)) _ (this_reference_only .amendment126aOf114113 x)
+ | .reading,.clause x => fromRule .clause (some (number x)) _ (one_less x)
+ | .move,.clause x => fromRule .clause (some (number x)) _ (one_less x)
+ | .legacy,.oldDays x => fromRule .oldDays (addedDays x) _ (earlier_deferral x)
+ | .event,.pipeline x => fromRule .pipeline (namedEvent x) _ (this_disaster x)
+ | .exempt,.interest x => fromRule .interest (localObligation x) _ (principal_and_coupon x)
+ | .exemptBusiness,.interest x => fromRule .interest (localObligation x) _ (principal_and_coupon x)
+ | .discount,.oid x => fromRule .oid (some (oid x)) _ (discount_dates x)
+ | .insufficient,.care x => fromRule .care (continuing false x) _ (held_before_enactment false x)
+ | .belowPersonal,.care x => fromRule .care (continuing true x) _ (held_before_enactment true x)
+ | .belowCorporate,.care x => fromRule .care (continuing true x) _ (held_before_enactment true x)
+ | .insufficient,.loan x => fromRule .loan (gift x) _ (imputed_interest x)
+ | .belowPersonal,.loan x => fromRule .loan (gift x) _ (imputed_interest x)
+ | .insufficient,.timing x => fromRule .timing (some (below x)) _ (original_and_added x)
+ | .belowPersonal,.timing x => fromRule .timing (some (below x)) _ (original_and_added x)
+ | .belowCorporate,.timing x => fromRule .timing (some (below x)) _ (original_and_added x)
+ | _,_ => pending
+def library : ByText.Group Code Question Reply := ⟨Code.words,findRule⟩
+abbrev Given := ByText.Input Code Question
+abbrev program := library.program
+abbrev Enrolled := library.Entry
+abbrev Disposition := SourceReading.Decision Reply
+abbrev consequence := library.apply
+theorem on_text {p : Paragraphs.Page} (c : Enrolled p) (g : Option Bool) (q : Question) (v : Reply) :
+    consequence ⟨c.rule,g,q⟩ = .effect v ↔
+      g = some true ∧ p.body.map Prod.snd = c.rule.words ∧ (findRule c.rule q).permits v :=
+  ByText.full_reading library c g q v
+end TaxLaw.AssetCharacterLaw

@@ -1,0 +1,64 @@
+name = "CaliforniaTax"
+version = "0.1.0"
+defaultTargets = ["TaxLaw", "taxlaw"]
+
+[[lean_lib]]
+name = "TaxCode"
+srcDir = "vendor"
+
+[[lean_lib]]
+name = "LegalProofs"
+srcDir = "vendor"
+
+[[lean_lib]]
+name = "California"
+
+[[lean_exe]]
+name = "taxcalc"
+root = "Run"
+
+[[lean_lib]]
+name = "TaxLaw"
+
+[[lean_exe]]
+name = "taxlaw"
+root = "LawRun"
+
+[[lean_lib]]
+name = "Required"
+
+[[lean_lib]]
+name = "Amendments"
+
+[[lean_lib]]
+name = "Negatives"
+
+[[lean_lib]]
+name = "Incorporated"
+
+[[lean_lib]]
+name = "ClauseChecks"
+
+[[lean_lib]]
+name = "Matched"
+
+[[lean_lib]]
+name = "Listed"
+
+[[lean_lib]]
+name = "Registered"
+
+[[lean_lib]]
+name = "ReplayAll"
+
+[[lean_lib]]
+name = "FirstProof"
+
+[[lean_lib]]
+name = "AgeExamples"
+
+[[lean_lib]]
+name = "TeacherSplit"
+
+[[lean_lib]]
+name = "LawAudit"

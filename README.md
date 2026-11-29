@@ -1,0 +1,55 @@
+# 用 Lean 联算联邦税和加州税
+
+本项目以 2025 纳税年度为主，包含美国《国内税收法典》（Title 26）与加州《税收法典》（RTC）的条文、计算规则、证明和合成算例。加州普通担保房产税算例采用 2025–26 财年。
+
+## 跑一组个人所得税算例
+
+安装 [Lean 4.35.0 和 Lake](https://github.com/leanprover/lean4/releases/tag/v4.35.0)，在仓库根目录运行以下命令。
+
+```sh
+lake build taxlaw
+lake exe taxlaw example salt-december
+lake exe taxlaw example salt-january
+```
+
+两例只改了 3,000 美元加州预估税的付款日。联算结果中的 2025 年净税额如下，单位为美元。[算例定义](TaxLaw/TaxDeduction.lean)
+
+| 付款日 | 联邦 | 加州 | 合计 |
+|---|---:|---:|---:|
+| 2025-12-31 | 12,520 | 4,191 | 16,711 |
+| 2026-01-02 | 13,180 | 4,191 | 17,371 |
+
+`lake exe taxlaw template` 列出算例名称。用 `template NAME` 获取一份完整输入，`calc` 从标准输入读取一行 JSON。[计算入口](LawRun.lean) · [输入类型与算例](TaxLaw/API.lean)
+
+## 复验证明
+
+```sh
+lake build +LawAudit taxlaw > build.log 2>&1
+lake env leanchecker --fresh LawAudit
+```
+
+第一步检查登记的定理及其公理依赖，并将核查结果写入日志。第二步在空环境中用 Lean 内核重新检查。初次编译和复验可能需要数小时。
+
+- [FirstProof.lean](FirstProof.lean)、[AgeExamples.lean](AgeExamples.lean) 和 [TeacherSplit.lean](TeacherSplit.lean) 分别示范赡养费、年龄例外与教师支出怎样影响两地的结果。
+- [联邦个税](vendor/TaxCode/Individual)、[加州税](California)、[联算与专题](TaxLaw) 包含个人、公司、销售与使用税、房产税等模型。
+- [条号与版本](Required.lean)、[条文与模型](Incorporated.lean)、[定理登记](Registered.lean) 和 [算例证明](ReplayAll.lean) 按版本或算例关联。
+- 可以另跑 `lake env lean Election.lean` 和 `lake env lean StockCredit.lean`，分别检查扣除选择和股票利得对抵免的影响。
+
+## 核验范围
+
+本版有 6,284 个合成算例。两部法典收录的 9,284 个有正文版本中，联邦 259 个、加州 852 个可在匹配全文后输入事实，核验至少一项局部法律效果。其余版本的适用条件、例外和效果仍有待逐项落实。**整条法律审定数为 0。** [审定条件](TaxLaw/Whole.lean)
+
+已知有四类结果需要修正。
+
+- 加州 §§69.4、74.7 对受污染房产的减免资格和获批状态判断有误。
+- 联邦 §4980 转入替代退休计划的金额超过最低额时，可能高估税率。
+- 联邦 §4978 重组或清算换股时，可能误报员工持股计划的处置股数。
+- 加州 §17733 合格残疾信托的抵免递减及其收入基数需要修正。
+
+Lean 检查的是给定模型和前提下的推导。实际适用的法条版本、外部事实和法律解释仍需逐项核对。
+
+## 来源与许可
+
+联邦部分沿用 Lexifina 的个税和专题模型。上游源码与许可按版本保留。[个税模型](https://github.com/lexifina/global-law/tree/68189f1a5bfc4d8b157dc93fb5394f178fc2a21d/lean-proofs/TaxCode/Individual) · [专题库](https://github.com/lexifina/global-law/tree/7fbb46ab61a8ea07247584d2f9ae8479569e400a/lean-proofs) · [上游许可](vendor/LICENSE.md)
+
+法条取自联邦与加州公开资料，按条号和版本重新整理。[Title 26](https://uscode.house.gov/download/119-138.html) · [加州税收法典](https://leginfo.legislature.ca.gov/faces/codesTOCSelected.xhtml?tocCode=RTC) · [加州历史库](https://github.com/lexifina/united-states-california-law/tree/81caf62c69c3bdff31132768d8261a18205bb026/rtc) · [历史库许可](vendor/CA_LICENSE.md)

@@ -1,0 +1,213 @@
+import AgeExamples
+import FirstProof
+import Registered
+import Required
+import Incorporated
+import ClauseChecks
+import Amendments
+import ReplayAll
+import Lean
+
+/-! Check definitions as well as theorems. In particular, Registered embeds
+    proofs as structure fields. Extract types directly from the elaborated
+    environment. This is separate from leanchecker --fresh. -/
+open Lean Meta Elab Command
+set_option pp.funBinderTypes true
+set_option pp.maxSteps 100000
+set_option maxRecDepth 50000
+set_option maxHeartbeats 0
+namespace RulesInspect
+-- Read the elaborated expressions at the leaves. Pretty printing
+-- supplies navigation only. Kernel proofs live in SectionRule.
+def prettyField (e : Expr) : MetaM Json := do
+  let v ← Core.betaReduce e
+  return .str ((← ppExpr v).pretty 100)
+
+def inProject (n : Name) :=
+  [`TaxLaw,`California,`TaxCode,`LegalProofs].any (fun root => root.isPrefixOf n)
+def fields (d : Expr) : MetaM (Json × Array Name) := do
+  let law ← whnf d
+  unless law.isAppOfArity ``TaxLaw.Whole.Draft.mk 5 do throwError "Not a draft"
+  let a := law.getAppArgs
+  let spec ← whnf a[2]!
+  unless spec.isAppOfArity ``TaxLaw.Whole.Specification.mk 7 do throwError "No predicates"
+  let fields ← spec.getAppArgs.mapM prettyField
+  let names := (spec.getUsedConstants.filter inProject)
+  let row := #[toJson d.getAppFn.constName!.toString,toJson d.appArg!.constName!.toString] ++ fields
+  return (.arr (row.push (toJson (names.map Name.toString))),names)
+
+partial def readModels (node : Expr) (rows : Array (Json × Array Name) := #[]) : MetaM (Array (Json × Array Name)) := do
+  let node ← whnf node
+  if node.isAppOfArity ``TaxLaw.Whole.Registry.one 1 then
+    return rows.push (← fields node.appArg!)
+  unless node.isAppOfArity ``TaxLaw.Whole.Registry.fork 3 do throwError "Missing registry branch"
+  let args := node.getAppArgs
+  let some n := (← whnf args[0]!).rawNatLit? | throwError "Unresolved registry size"
+  let expected := rows.size+n
+  let rows ← readModels args[1]! rows
+  unless rows.size == expected do throwError "Unexpected leaf sequence"
+  readModels args[2]! rows
+def locations (initial : Array Name) : MetaM (Array Json) := do
+  let env ← getEnv
+  let mut list := initial
+  let mut done := ({} : Std.HashSet Name)
+  let mut found := #[]
+  while !list.isEmpty do
+    let n := list.back!
+    list := list.pop
+    if done.contains n then continue
+    done := done.insert n
+    if !inProject n then continue
+    let some m := env.getModuleIdxFor? n | continue
+    let mod := env.header.moduleNames[m.toNat]!
+    if !inProject mod then continue
+    let decl ← getConstInfo n
+    let some loc ← findDeclarationRanges? n | continue
+    let info? := match decl with
+      | .inductInfo i => some i.ctors
+      | .defnInfo _ => some []
+      | _ => none
+    let some ctors := info? | continue
+    if (← isProjectionFn n) then continue
+    let mut used := decl.getUsedConstantsAsSet
+    for c in ctors do
+      used := used ++ (← getConstInfo c).getUsedConstantsAsSet
+    let deps := used.toList.filter inProject
+    for name in deps do list := list.push name
+    found := found.push <| Json.arr #[toJson n.toString,toJson mod.toString,
+      toJson loc.selectionRange.pos.line,toJson loc.range.endPos.line,toJson (deps.map Name.toString)]
+  return found
+
+def extract (root : Expr) : MetaM Json := do
+  let rows ← readModels root
+  let whereFound ← locations (rows.flatMap (·.2))
+  return .arr #[.arr (rows.map (·.1)),.arr whereFound]
+end RulesInspect
+run_cmd do
+  let env ← getEnv
+  let mut wanted : Std.HashSet String := {}
+  for item in Registered.fragments do
+    for w in item.facts do wanted := wanted.insert w.label
+  let mut axioms : Std.HashSet Name := {}
+  let mut checked := 0
+  let mut entries := #[]
+  let mut applications := #[]
+  let mut references := #[]
+  for (n,d) in env.constants.toList do
+    let some idx := env.getModuleIdxFor? n | continue
+    let m := env.header.moduleNames[idx.toNat]!
+    unless [`TaxLaw, `California, `TaxCode, `LegalProofs, `Registered, `Required, `ClauseChecks, `Matched, `Listed, `Negatives, `Amendments, `Incorporated, `ReplayAll, `AgeExamples, `FirstProof, `TeacherSplit].any
+        (fun root => root.isPrefixOf m) do continue
+    let deps ← collectAxioms n
+    for ax in deps do
+      unless [``Classical.choice, ``Quot.sound, ``propext].contains ax do
+        throwError "{n} depends on {ax}"
+      axioms := axioms.insert ax
+    checked := checked + 1
+    -- 'by decide' also emits helper proofs under the enclosing
+    -- theorem's name. All declarations above need axiom checks.
+    -- Only direct children of Registered name public applications.
+    if n.getPrefix == `Registered && n.toString.startsWith "Registered.ref" && d.isTheorem then
+      references := references.push n.toString
+    if n.getPrefix == `Registered && n.toString.startsWith "Registered.applied_" then
+      unless d.isTheorem do throwError "{n} is not a source-specific theorem"
+      let tp ← liftTermElabM <| Meta.ppExpr d.type
+      applications := applications.push (n.toString, (tp.pretty 95))
+    unless wanted.contains n.toString do continue
+    unless d.isTheorem do throwError "{n} must be a theorem"
+    let tp ← liftTermElabM <| Meta.ppExpr d.type
+    entries := entries.push <| Json.arr #[toJson n.toString, toJson m.toString,
+      toJson (tp.pretty 95), toJson (deps.map toString)]
+  unless entries.size == wanted.size do throwError "Missing named theorem"
+  let items := Registered.fragments.map fun f =>
+    Json.arr #[toJson f.topic, toJson f.year, toJson f.anchors, toJson (f.facts.map (·.label))]
+  let excluded := Negatives.rows.map fun q =>
+    Json.arr #[toJson q.source, toJson q.target, toJson q.words, toJson q.rule.condition, toJson q.rule.unlessText]
+  let dated := Amendments.rows.map fun r =>
+    let t := r.timing
+    Json.arr #[toJson r.anchor, toJson r.authority, toJson t.test.event, toJson t.test.side,
+      toJson t.printedStamp, toJson [t.before, t.current, t.next]]
+  let adoptions := Incorporated.adoptions.map fun a =>
+    Json.arr #[toJson a.source.key, toJson a.source.digest, toJson a.regime,
+      toJson a.words, toJson a.rule.reference.print, toJson (TaxLaw.Incorporation.specified 2025 a.rule.express2015)]
+  let overlaps := Incorporated.overlaps.map fun p =>
+    Json.arr #[toJson p.regime, toJson p.base.source.key, toJson p.denial.source.key,
+      toJson p.denial.target.key, toJson p.address]
+  let proposals := Incorporated.proposals.map fun p =>
+    Json.arr #[toJson p.version.key, toJson p.version.digest, toJson p.law.regime, toJson p.operativeBody]
+  let t := Incorporated.transition
+  let tcja := [Json.arr #[toJson t.source.key, toJson t.source.digest, toJson t.origin, toJson t.words]]
+  let dual := Incorporated.dual.map fun p =>
+    Json.arr #[toJson p.version.key, toJson p.version.digest, toJson p.payer,
+      toJson p.second.digest, toJson p.operativeBody]
+  let levies := Incorporated.levies.map fun p =>
+    Json.arr #[toJson p.version.key, toJson p.version.digest, toJson p.phc, toJson p.bar.source.key,
+      toJson p.operativeBody]
+  let stateTexts := Incorporated.stateTexts.map fun p =>
+    Json.arr #[toJson p.version.key, toJson p.version.digest, toJson p.operativeBody]
+  let tables := Incorporated.tableLaws.map fun p =>
+    Json.arr #[toJson p.version.key, toJson p.version.digest, toJson p.operativeBody]
+  let charges := Incorporated.charges.map fun p =>
+    Json.arr #[toJson p.version.key, toJson p.version.digest, toJson p.operativeBody]
+  let blocks := Incorporated.blocks.map fun p =>
+    Json.arr #[toJson p.version.key, toJson p.version.digest, toJson p.regime, toJson p.operativeBody]
+  let articles := Incorporated.articles.map fun p =>
+    Json.arr #[toJson p.version.key, toJson p.version.digest, toJson p.source.ref, toJson p.body]
+  let states : List (Option Bool) := [none, some true, some false]
+  let mut verdicts : Array String := #[]
+  for a in states do
+    for b in states do
+      for c in states do
+        for d in states do
+          verdicts := verdicts.push <| match TaxLaw.Exclusion.decideEffect a b c d with
+            | .excludedHere => "excludedHere"
+            | .noInference => "noInference"
+            | .unresolved => "unresolved"
+  -- A closed record would need a complete semantic certificate. There
+  -- are no externally attested readings; Required.status is parametric.
+  let signed := TaxLaw.Whole.signed (fun _ _ _ => False)
+  let closed := Required.records.filter (fun k => TaxLaw.Whole.approved signed k 2025)
+  let teacherStudy := Json.mkObj <| [899,900].map fun h =>
+    (toString h, toJson ((List.range 601).map (TaxLaw.TeacherSplit.actual h)))
+  let rows := Registered.positionIndex.map fun p =>
+    let k := p.model.sectionVersion
+    let marked := p.links.map fun a =>
+      let snippet := a.fragment.map fun s => Json.mkObj
+        [("start", toJson s.before.length), ("stop", toJson (s.before.length+s.printed.length)),
+         ("piece", toJson s.piece), ("yearsIfCalendar", toJson s.years)]
+      let group := a.enumerated.map fun s => Json.mkObj
+        [("cue", toJson s.cue), ("words", toJson s.cue.heading), ("bridge", toJson s.cue.connector),
+         ("op", toJson s.op), ("expected", toJson (s.indices a.start))]
+      Json.arr #[toJson a.start, toJson a.stop, toJson a.kind, toJson a.evidence.label, toJson (snippet <|> group)]
+    Json.arr #[toJson k.key,toJson k.digest,toJson p.model.year,toJson p.body.length,
+      toJson (TaxLaw.Paragraphs.allLinked p),toJson marked]
+  for d in Incorporated.drafts do
+    let n := Name.str `ClauseChecks d.sectionVersion.key
+    let some proof := env.find? n | throwError "Missing version theorem {n}"
+    unless proof.isTheorem && proof.type.isAppOf ``TaxLaw.SectionRule.forVersion do
+      throwError "Not a version theorem {n}"
+  let shown ← liftTermElabM <| RulesInspect.extract (mkConst ``Incorporated.registry)
+  let audit := Json.mkObj [
+    ("typedModels",shown),
+    ("positions",toJson rows),
+    ("purposes", toJson Registered.headings),
+    ("localReadings", toJson Registered.localReadings),
+    ("consequences",toJson Registered.conditions),
+    ("applications",toJson applications),
+    ("references",toJson references),
+    ("teacherStudy", teacherStudy),
+    ("groups", toJson (Registered.groups.map fun (name, ks) =>
+      Json.arr #[toJson name,toJson ks,toJson (TaxLaw.Whole.allModelled ks Incorporated.drafts 2025)])),
+    ("bodies", toJson (Required.usBody ++ Required.caBody)),
+    ("records", toJson Required.records), ("closed", toJson closed),
+    ("drafts", toJson (Incorporated.drafts.map (fun d => (d.sectionVersion, d.year)))),
+    ("allModelled", toJson (TaxLaw.Whole.allModelled Required.records Incorporated.drafts 2025)),
+    ("complete", toJson (TaxLaw.Whole.complete Required.records signed 2025)),
+    ("excluded", toJson excluded),
+    ("dates", toJson dated),
+    ("incorporated", toJson [adoptions,overlaps,proposals,tcja,dual,levies,stateTexts,tables,charges,blocks,articles]),
+    ("verdicts", toJson verdicts),
+    ("declarations", toJson checked),
+    ("axioms", toJson (axioms.toList.map toString)),
+    ("entries", toJson entries), ("registered", toJson items)]
+  logInfo m!"{audit.compress}"
