@@ -89,6 +89,7 @@ import TaxLaw.HeldTax
 import TaxLaw.FinancialInstitutions
 import TaxLaw.EndowmentTax
 import California.Calculator
+import TaxLaw.MinimumLawCases
 import TaxLaw.DefinitionLawCases
 import TaxLaw.ConstructionLawCases
 import TaxLaw.ReplacementLawCases
@@ -464,6 +465,7 @@ inductive Task where
   deriving Repr, ToJson, FromJson
 
 inductive TopicResult where
+  | minimumLaw (r : MinimumLawCases.Answer)
   | definitionLaw (r : DefinitionLawCases.Answer)
   | constructionLaw (r : ConstructionLawCases.Answer)
   | replacementLaw (r : ReplacementLawCases.Answer)
@@ -595,6 +597,7 @@ inductive TopicResult where
 
 instance : ToJson TopicResult where
   toJson
+    | .minimumLaw q => toJson q
     | .definitionLaw q => toJson q
     | .constructionLaw q => toJson q
     | .replacementLaw q => toJson q
@@ -1451,6 +1454,7 @@ def evaluateTask (task : Task) : Except String Answer := do
     return .dollars n
 
 inductive Request where
+  | minimumLaw (year : Nat) (unresolved : List String) (task : MinimumLawCases.Task)
   | definitionLaw (year : Nat) (unresolved : List String) (task : DefinitionLawCases.Task)
   | constructionLaw (year : Nat) (unresolved : List String) (task : ConstructionLawCases.Task)
   | replacementLaw (year : Nat) (unresolved : List String) (task : ReplacementLawCases.Task)
@@ -1596,6 +1600,7 @@ theorem safe_topic {α β : Type} (year : Nat) (unresolved : List String)
     byTopic year unresolved f cast x = .error msg := by simp only [byTopic,h]; rfl
 
 def evaluate : Request → Except String Answer
+  | .minimumLaw year pending q => byTopic year pending MinimumLawCases.run .minimumLaw q
   | .definitionLaw year pending q => byTopic year pending DefinitionLawCases.run .definitionLaw q
   | .constructionLaw year pending q => byTopic year pending ConstructionLawCases.run .constructionLaw q
   | .replacementLaw year pending q => byTopic year pending ReplacementLawCases.run .replacementLaw q
@@ -8657,71 +8662,7 @@ private def constructionExamples : List (String × Request) :=
    ("interpret-firm-missing",.constructionLaw 2025 [] (.textConstruction (ConstructionLaw.ask .publicFirm (.firmYear { (ConstructionLaw.powerFirm 2025 false) with earlier := ⟨2024,2025,[],true⟩ })))),
    ("interpret-firm-previous",.constructionLaw 2025 [] (.textConstruction (ConstructionLaw.ask .publicFirm (.firmYear { (ConstructionLaw.powerFirm 2026 false) with earlier := ⟨2025,2026,[(2025,⟨100,89,false,false,false⟩)],true⟩, firstConversion:=false }))))]
 
-def samples : List (String × Request) :=
-  openingCases ++ eventsAndClaims ++ expensesAndGains ++ dutiesAndCredits ++
-    financingAndLosses ++ rentalAndHousing ++ taxableStatusAndMinimum ++ assetsAndReceipts ++
-    receiptsAndReorganizations ++
-    fiduciariesAndMethods ++
-    additionalCredits ++
-    exemptFunds ++
-    insuredBenefits ++
-    marketWithholding ++
-    employmentTaxes ++
-    merchantExamples ++
-    parcelExamples ++
-    remedyExamples ++
-    actionExamples ++
-    exciseExamples ++
-    courtExamples ++
-    checkoffExamples ++
-    alcoholExamples ++
-    qualifiedPropertyExamples ++
-    revaluationExamples ++
-    billCollectionExamples ++
-    refundLevyExamples ++
-    exciseRemedyExamples ++
-    fuelChargeExamples ++
-    specialStateExamples ++
-    personalDeductionsExamples ++
-    precedingAnnualCases ++
-    corporateContactExamples ++
-    creditClaimExamples ++
-    accountingAndWordsExamples ++
-    printedAndRestaurantExamples ++
-    localAndBondExamples ++
-    ownerAndRateExamples ++
-    paymentAndCreditExamples ++
-    priorityExamples ++
-    farmExamples ++
-    conditionExamples ++
-    rebuildExamples ++
-    jointClauseExamples ++
-    verifiedBaseExamples ++
-    normsExamples ++
-    sectionExamples ++
-    subclauseExamples ++
-    literalLawExamples ++
-    assessExamples ++
-    issuerExamples ++
-    goodsExamples ++
-    realExamples ++
-    parentExamples ++
-    receiptExamples ++
-    exclusionExamples ++
-    protectedExamples ++
-    financingExamples ++
-    bondExamples ++
-    damageExamples ++
-    carryExamples ++
-    barrierExamples ++
-    subSExamples ++
-    membersExamples ++
-    partnerExitExamples ++
-    assetCharacterExamples ++
-    stockExclusionExamples ++
-    exchangeGainExamples ++
-    replacementExamples ++
-    constructionExamples ++
+private def definitionExamples : List (String × Request) :=
   [("care-example2",.definitionLaw 2025 [] (.alloc8853 (DefinitionLaw.policySecond 33000))),
    ("care-33480",.definitionLaw 2025 [] (.alloc8853 (DefinitionLaw.policySecond 33480))),
    ("care-higher",.definitionLaw 2025 [] (.alloc8853 (DefinitionLaw.policySecond 39000))),
@@ -8952,6 +8893,235 @@ def samples : List (String × Request) :=
    ("define-nonreported",.definitionLaw 2025 [] (.textDefinition (DefinitionLaw.ask .siteEmployer (.remit {(DefinitionLaw.forThisEmployer 1) with reportedToIRS:=false})))),
    ("define-leave-credit",.definitionLaw 2025 [] (.textDefinition (DefinitionLaw.ask .siteEmployer (.remit {(DefinitionLaw.forThisEmployer 1) with credit:=.s45S})))),
    ("define-no-site-proof",.definitionLaw 2025 [] (.textDefinition (DefinitionLaw.ask .siteEmployer (.remit {(DefinitionLaw.forThisEmployer 1) with quarter:={(DefinitionLaw.twoDates 1) with observations:=[]}}))))]
+
+def samples : List (String × Request) :=
+  openingCases ++ eventsAndClaims ++ expensesAndGains ++ dutiesAndCredits ++
+    financingAndLosses ++ rentalAndHousing ++ taxableStatusAndMinimum ++ assetsAndReceipts ++
+    receiptsAndReorganizations ++
+    fiduciariesAndMethods ++
+    additionalCredits ++
+    exemptFunds ++
+    insuredBenefits ++
+    marketWithholding ++
+    employmentTaxes ++
+    merchantExamples ++
+    parcelExamples ++
+    remedyExamples ++
+    actionExamples ++
+    exciseExamples ++
+    courtExamples ++
+    checkoffExamples ++
+    alcoholExamples ++
+    qualifiedPropertyExamples ++
+    revaluationExamples ++
+    billCollectionExamples ++
+    refundLevyExamples ++
+    exciseRemedyExamples ++
+    fuelChargeExamples ++
+    specialStateExamples ++
+    personalDeductionsExamples ++
+    precedingAnnualCases ++
+    corporateContactExamples ++
+    creditClaimExamples ++
+    accountingAndWordsExamples ++
+    printedAndRestaurantExamples ++
+    localAndBondExamples ++
+    ownerAndRateExamples ++
+    paymentAndCreditExamples ++
+    priorityExamples ++
+    farmExamples ++
+    conditionExamples ++
+    rebuildExamples ++
+    jointClauseExamples ++
+    verifiedBaseExamples ++
+    normsExamples ++
+    sectionExamples ++
+    subclauseExamples ++
+    literalLawExamples ++
+    assessExamples ++
+    issuerExamples ++
+    goodsExamples ++
+    realExamples ++
+    parentExamples ++
+    receiptExamples ++
+    exclusionExamples ++
+    protectedExamples ++
+    financingExamples ++
+    bondExamples ++
+    damageExamples ++
+    carryExamples ++
+    barrierExamples ++
+    subSExamples ++
+    membersExamples ++
+    partnerExitExamples ++
+    assetCharacterExamples ++
+    stockExclusionExamples ++
+    exchangeGainExamples ++
+    replacementExamples ++
+    constructionExamples ++
+    definitionExamples ++
+  [("options-early",.minimumLaw 2025 [] (.priorExercise (MinimumLaw.saleProceeds 13 1000))),
+   ("options-full",.minimumLaw 2025 [] (.priorExercise (MinimumLaw.saleProceeds 14 1000))),
+   ("options-half",.minimumLaw 2025 [] (.priorExercise (MinimumLaw.saleProceeds 14 500))),
+   ("options-kept",.minimumLaw 2025 [] (.priorExercise (MinimumLaw.saleProceeds 14 0))),
+   ("options-split",.minimumLaw 2025 [] (.priorExercise (MinimumLaw.twoDispositions))),
+   ("options-joint",.minimumLaw 2025 [] (.priorExercise (MinimumLaw.jointShares 100000))),
+   ("options-additional",.minimumLaw 2025 [] (.priorExercise (MinimumLaw.jointShares 320000))),
+   ("company-minimum",.minimumLaw 2025 [] (.companyCredits (MinimumLaw.currentLiability 5000000))),
+   ("company-over-cap",.minimumLaw 2025 [] (.companyCredits (MinimumLaw.currentLiability 6000000))),
+   ("company-less-state",.minimumLaw 2025 [] (.companyCredits ({(MinimumLaw.currentLiability 5000000) with californiaPrior := []}))),
+   ("company-beat-credit",.minimumLaw 2025 [] (.companyCredits (MinimumLaw.highPayments))),
+   ("minimum-creditlimit-compare26",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .creditLimit (.compare26 ⟨23000,1200,500,23700,[(.advance24,90)]⟩)))),
+   ("minimum-credit53-carry",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .credit53 (.carry (MinimumLaw.historyOf false))))),
+   ("minimum-credit53-beforeperson",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .credit53 (.beforePerson ⟨500,"D",true,false⟩)))),
+   ("minimum-credit53-beforecompany",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .credit53 (.beforeCompany ⟨500,"B",false,true⟩)))),
+   ("minimum-credit53-only",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .credit53 (.only ⟨false,56,"b",3⟩)))),
+   ("minimum-credit53-prioryear",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .credit53 (.priorYear (MinimumLaw.marchSale 14 1000))))),
+   ("minimum-creditperson-carry",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .creditPerson (.carry (MinimumLaw.historyOf false))))),
+   ("minimum-creditperson-beforeperson",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .creditPerson (.beforePerson ⟨500,"D",true,false⟩)))),
+   ("minimum-creditperson-prioryear",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .creditPerson (.priorYear (MinimumLaw.marchSale 14 1000))))),
+   ("minimum-creditcompany-carry",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .creditCompany (.carry (MinimumLaw.historyOf true))))),
+   ("minimum-creditcompany-beforecompany",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .creditCompany (.beforeCompany ⟨500,"B",false,true⟩)))),
+   ("minimum-asofamt-select",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .asOfAMT (.select ⟨.otherPartVI,false,some false⟩)))),
+   ("minimum-nopersonbooks-exclude",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .noPersonBooks (.exclude (.personalCA,.afsi56A))))),
+   ("minimum-nocompanybooks-exclude",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .noCompanyBooks (.exclude (.corporateCA,.afsi56A))))),
+   ("minimum-nocapitalceiling-exclude",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .noCapitalCeiling (.exclude (.personalCA,.capitalCeiling55b3))))),
+   ("minimum-nocapitalceiling-resident",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .noCapitalCeiling (.resident ⟨.single,100000,-3000,none⟩)))),
+   ("minimum-computed55-charge",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .computed55 (.charge (MinimumLaw.isoAssessment 135000 240000))))),
+   ("minimum-computed55-parameter",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .computed55 (.parameter (2025,.living .single))))),
+   ("minimum-computed55-reduction",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .computed55 (.reduction (2025,.living .mfs,900351))))),
+   ("minimum-computed55-ceiling",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .computed55 (.ceiling (288000,MinimumLaw.onlyGain 260000 180000,MinimumLaw.onlyGain 260000 44000))))),
+   ("minimum-incomebooks-statement",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .incomeBooks (.statement (MinimumLaw.deficit .liability))))),
+   ("minimum-beat-percent",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .beat (.percent (2025,true))))),
+   ("minimum-beat-bill",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .beat (.bill (MinimumLaw.protectedBill 1500 false))))),
+   ("minimum-companystate-stateamount",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .companyState (.stateAmount (MinimumLaw.banking .bank))))),
+   ("minimum-companystate-allowance",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .companyState (.allowance 150001)))),
+   ("minimum-companyproperty-asset",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .companyProperty (.asset MinimumLaw.noBond)))),
+   ("minimum-oldexp-sub",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .oldEXP (.sub .drilling)))),
+   ("minimum-oldexp-stateexceptions",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .oldEXP (.stateExceptions (.corporateCA,.foreignCredit59a))))),
+   ("minimum-decedent-estatetax",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .decedent (.estateTax MinimumLaw.exampleIRD)))),
+   ("minimum-incentive-tranche",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .incentive (.tranche (MinimumLaw.trancheFirst 1))))),
+   ("minimum-incentive-sale",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .incentive (.sale (MinimumLaw.firstPosition 14))))),
+   ("minimum-incentive-extra",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .incentive (.extra (true,[.cashAtExercise,.property83]))))),
+   ("minimum-incentive-disposal",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .incentive (.disposal (MinimumLaw.inBankruptcy true))))),
+   ("minimum-incentive-holding",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .incentive (.holding (MinimumLaw.exampleInterest 1000 10))))),
+   ("minimum-purchase-espp",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .purchase (.espp (MinimumLaw.willowLot false 30))))),
+   ("minimum-purchase-omit",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .purchase (.omit ⟨36,1200,12,false⟩)))),
+   ("minimum-purchase-holding",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .purchase (.holding (MinimumLaw.exampleInterest 1000 10))))),
+   ("minimum-purchase-estatebasis",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .purchase (.estateBasis (MinimumLaw.estateLot 98 5 92))))),
+   ("minimum-employee-holders",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .employee (.holders (MinimumLaw.specialSale true))))),
+   ("minimum-employee-successor",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .employee (.successor (MinimumLaw.successorExample .estate))))),
+   ("minimum-employee-estatebasis",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .employee (.estateBasis (MinimumLaw.estateLot 98 5 92))))),
+   ("minimum-employee-estatetax",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .employee (.estateTax MinimumLaw.exampleIRD)))),
+   ("minimum-employee-sale",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .employee (.sale (MinimumLaw.firstPosition 14))))),
+   ("minimum-employee-espp",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .employee (.espp (MinimumLaw.willowLot false 30))))),
+   ("minimum-optionrules-disposal",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .optionRules (.disposal (MinimumLaw.inBankruptcy true))))),
+   ("minimum-optionrules-holding",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .optionRules (.holding (MinimumLaw.exampleInterest 1000 10))))),
+   ("minimum-optionrules-assume",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .optionRules (.assume (MinimumLaw.changedStrike 40))))),
+   ("minimum-optionrules-related",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .optionRules (.related ⟨.ordinaryGrant,.employer,true,true,[5000,5100]⟩)))),
+   ("minimum-optionrules-amend",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .optionRules (.amend ⟨false,true,true,false,false⟩)))),
+   ("minimum-optionrules-highest",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .optionRules (.highest (120,[126,115]))))),
+   ("minimum-optionrules-series",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .optionRules (.series MinimumLaw.keptDates)))),
+   ("minimum-employer-forms",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .employer (.forms (MinimumLaw.transferToBroker true))))),
+   ("minimum-employer-due",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .employer (.due (.exercise3921,false))))),
+   ("minimum-deferredpart-when",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .deferredPart (.when (MinimumLaw.planAt 2025))))),
+   ("minimum-deferredpart-sale",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .deferredPart (.sale (MinimumLaw.firstPosition 14))))),
+   ("minimum-deferredpart-espp",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .deferredPart (.espp (MinimumLaw.willowLot false 30))))),
+   ("minimum-taxadjust-sale",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .taxAdjust (.sale (MinimumLaw.firstPosition 14))))),
+   ("minimum-taxadjust-prioryear",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .taxAdjust (.priorYear (MinimumLaw.marchSale 14 1000))))),
+   ("minimum-taxadjust-elect",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .taxAdjust (.elect (MinimumLaw.newCosts .circulation 19000))))),
+   ("minimum-more59-applicable",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .more59 (.applicable (MinimumLaw.billion false 1000000000))))),
+   ("minimum-more59-foreign",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .more59 (.foreign (MinimumLaw.after2023 true))))),
+   ("minimum-more59-elect",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .more59 (.elect (MinimumLaw.newCosts .circulation 19000))))),
+   ("minimum-more59-duration",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .more59 (.duration ⟨.domestic174Aa,true,true,false⟩)))),
+   ("minimum-publication-expense",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .publication (.expense (MinimumLaw.printedCirculation false))))),
+   ("minimum-statepub-expense",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .statePub (.expense (MinimumLaw.printedCirculation false))))),
+   ("minimum-tertiary-inject",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .tertiary (.inject (MinimumLaw.valueShown (some 24)))))),
+   ("minimum-statedrill-injectca",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .stateDrill (.injectCA ⟨true,100,20⟩)))),
+   ("minimum-statedrill-dateidc",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .stateDrill (.dateIDC (.oil,⟨2024,1,1⟩))))),
+   ("minimum-abroaddrill-abroad",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .abroadDrill (.abroad (MinimumLaw.foreignCost true false))))),
+   ("minimum-development-abroad",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .development (.abroad (MinimumLaw.foreignCost false false))))),
+   ("minimum-exploration-abroad",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .exploration (.abroad (MinimumLaw.foreignCost false false))))),
+   ("minimum-resource-depleted",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .resource (.depleted ⟨150000,none,6000,some 4000,1000⟩)))),
+   ("minimum-resource-divide",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .resource (.divide (.trust,false))))),
+   ("minimum-depletionbasis-depleted",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .depletionBasis (.depleted ⟨150000,none,6000,some 4000,1000⟩)))),
+   ("minimum-mining-deplete",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .mining (.deplete (MinimumLaw.mineOwner true))))),
+   ("minimum-petroleum-deplete",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .petroleum (.deplete (MinimumLaw.wellOwner 5000000))))),
+   ("minimum-petroleum-marginal",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .petroleum (.marginal 7448)))),
+   ("minimum-statedepletion-deplete",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .stateDepletion (.deplete (MinimumLaw.wellOwner 5000000))))),
+   ("minimum-historic55-allowance",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .historic55 (.allowance 150001)))),
+   ("minimum-before55-charge",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .before55 (.charge (MinimumLaw.isoAssessment 135000 240000))))),
+   ("minimum-before55-parameter",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .before55 (.parameter (2025,.living .single))))),
+   ("minimum-before55-reduction",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .before55 (.reduction (2025,.living .mfs,900351))))),
+   ("minimum-before55-ceiling",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .before55 (.ceiling (288000,MinimumLaw.onlyGain 260000 180000,MinimumLaw.onlyGain 260000 44000))))),
+   ("minimum-before59-applicable",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .before59 (.applicable (MinimumLaw.billion false 1000000000))))),
+   ("minimum-before59-foreign",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .before59 (.foreign (MinimumLaw.after2023 true))))),
+   ("minimum-before59-duration",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .before59 (.duration ⟨.domestic174Aa,true,true,false⟩)))),
+   ("minimum-beforebeat-percent",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .beforeBEAT (.percent (2025,true))))),
+   ("minimum-beforebeat-bill",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .beforeBEAT (.bill (MinimumLaw.protectedBill 1500 false))))),
+   ("minimum-before56-sale",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .before56 (.sale (MinimumLaw.firstPosition 14))))),
+   ("minimum-before56-prioryear",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .before56 (.priorYear (MinimumLaw.marchSale 14 1000))))),
+   ("minimum-beforeoptions-sale",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .beforeOptions (.sale (MinimumLaw.firstPosition 14))))),
+   ("minimum-beforeoptions-holding",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .beforeOptions (.holding (MinimumLaw.exampleInterest 1000 10))))),
+   ("minimum-beforepurchase-holding",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .beforePurchase (.holding (MinimumLaw.exampleInterest 1000 10))))),
+   ("minimum-beforepurchase-omit",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .beforePurchase (.omit ⟨36,1200,12,false⟩)))),
+   ("minimum-oldest59-duration",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .oldest59 (.duration ⟨.domestic174Aa,true,true,false⟩)))),
+   ("minimum-earlierdrill-injectca",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .earlierDrill (.injectCA ⟨true,100,20⟩)))),
+   ("minimum-earlierdrill-dateidc",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .earlierDrill (.dateIDC (.oil,⟨2024,1,1⟩))))),
+   ("minimum-business",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .credit53 (.carry (MinimumLaw.historyOf true))))),
+   ("minimum-standard",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .credit53 (.only ⟨false,56,"b",1⟩)))),
+   ("minimum-noduplicate",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .credit53 (.carry {(MinimumLaw.historyOf false) with history:={(MinimumLaw.historyOf false).history with years:=[⟨2024,10,0,0⟩,⟨2024,20,0,0⟩]}})))),
+   ("minimum-outside",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .asOfAMT (.select ⟨.outsidePartVI,false,none⟩)))),
+   ("minimum-open",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .asOfAMT (.select ⟨.otherPartVI,false,none⟩)))),
+   ("minimum-books-else",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .noPersonBooks (.exclude (.federal,.afsi56A))))),
+   ("minimum-next",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .computed55 (.parameter (2026,.living .single))))),
+   ("minimum-separate",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .computed55 (.reduction (2026,.living .mfs,640201))))),
+   ("minimum-trust",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .computed55 (.reduction (2025,.estateTrust,225300))))),
+   ("minimum-group",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .incomeBooks (.statement (MinimumLaw.deficit .group52))))),
+   ("minimum-world",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .incomeBooks (.statement (MinimumLaw.deficit .worldwide))))),
+   ("minimum-camthigh",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .more59 (.applicable (MinimumLaw.billion false 1000000001))))),
+   ("minimum-camtforeign",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .more59 (.applicable (MinimumLaw.billion true 100000000))))),
+   ("minimum-research",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .more59 (.elect (MinimumLaw.newCosts .researchDomestic 25000))))),
+   ("minimum-drill",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .more59 (.elect (MinimumLaw.newCosts .drilling 60000))))),
+   ("minimum-abroad",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .more59 (.elect (MinimumLaw.newCosts .researchForeign 1000))))),
+   ("minimum-bank",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .beat (.bill (MinimumLaw.protectedBill 1500 true))))),
+   ("minimum-bankrate",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .beat (.percent (2026,true))))),
+   ("minimum-incstate",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .companyState (.stateAmount (MinimumLaw.banking .electingS))))),
+   ("minimum-circulation",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .oldEXP (.sub .circulation)))),
+   ("minimum-regular-sale",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .employee (.holders (MinimumLaw.specialSale false))))),
+   ("minimum-buyer",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .employee (.successor (MinimumLaw.successorExample .other))))),
+   ("minimum-estate1",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .employee (.estateBasis (MinimumLaw.estateLot 110 35 120))))),
+   ("minimum-estate2",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .employee (.estateBasis (MinimumLaw.estateLot 110 35 90))))),
+   ("minimum-estate3",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .employee (.estateBasis (MinimumLaw.estateLot 90 5 120))))),
+   ("minimum-atlimit",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .incentive (.tranche (MinimumLaw.trancheFirst 0))))),
+   ("minimum-one-year",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .incentive (.sale (MinimumLaw.firstPosition 13))))),
+   ("minimum-tenplus",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .incentive (.holding (MinimumLaw.exampleInterest 1001 10))))),
+   ("minimum-earlyloss",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .purchase (.espp (MinimumLaw.willowLot true 18))))),
+   ("minimum-laterloss",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .purchase (.espp (MinimumLaw.willowLot false 18))))),
+   ("minimum-fullweek",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .purchase (.omit ⟨36,1201,12,false⟩)))),
+   ("minimum-below5",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .purchase (.holding (MinimumLaw.exampleInterest 499 0))))),
+   ("minimum-at5",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .purchase (.holding (MinimumLaw.exampleInterest 499 1))))),
+   ("minimum-otherplan",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .optionRules (.disposal (MinimumLaw.inBankruptcy false))))),
+   ("minimum-cheaper",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .optionRules (.assume (MinimumLaw.changedStrike 39))))),
+   ("minimum-upfront",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .optionRules (.amend ⟨true,true,true,false,false⟩)))),
+   ("minimum-again",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .employer (.forms (MinimumLaw.transferToBroker false))))),
+   ("minimum-exception",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .employer (.forms (MinimumLaw.overseasIncentive false))))),
+   ("minimum-one-w2",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .employer (.forms (MinimumLaw.overseasIncentive true))))),
+   ("minimum-e-file",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .employer (.due (.transfer3922,true))))),
+   ("minimum-when-old",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .deferredPart (.when (MinimumLaw.planAt 2024))))),
+   ("minimum-deferred",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .deferredPart (.when ⟨.fundingIII,2025,some false⟩)))),
+   ("minimum-drillmonths",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .more59 (.duration ⟨.drilling263c,true,true,false⟩)))),
+   ("minimum-revoked",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .publication (.expense (MinimumLaw.printedCirculation true))))),
+   ("minimum-twentyfive",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .tertiary (.inject (MinimumLaw.valueShown (some 25)))))),
+   ("minimum-injection263",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .tertiary (.inject {(MinimumLaw.valueShown none) with elected263c:=true})))),
+   ("minimum-geotherm",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .stateDrill (.dateIDC (.geothermal,⟨2025,1,1⟩))))),
+   ("minimum-beforeoil",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .stateDrill (.dateIDC (.oil,⟨2023,12,31⟩))))),
+   ("minimum-drywell",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .abroadDrill (.abroad {(MinimumLaw.foreignCost true true) with nonproductiveWell:=true})))),
+   ("minimum-basis611",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .development (.abroad (MinimumLaw.foreignCost false true))))),
+   ("minimum-lifeinterest",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .resource (.divide (.lifeRemainder,false))))),
+   ("minimum-cheapbarrel",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .petroleum (.marginal 1299)))),
+   ("minimum-coalasset",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .stateDepletion (.deplete (MinimumLaw.mineOwner true))))),
+   ("minimum-otherasset",.minimumLaw 2025 [] (.textMinimum (MinimumLaw.ask .stateDepletion (.deplete (MinimumLaw.mineOwner false)))))]
 
 def examples : Except String Json := do
   let rows ← samples.mapM fun (key, s) => do
