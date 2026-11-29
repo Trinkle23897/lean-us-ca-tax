@@ -89,6 +89,7 @@ import TaxLaw.HeldTax
 import TaxLaw.FinancialInstitutions
 import TaxLaw.EndowmentTax
 import California.Calculator
+import TaxLaw.ExpenseLawCases
 import TaxLaw.FiduciaryLawCases
 import TaxLaw.RetirementLawCases
 import TaxLaw.MinimumLawCases
@@ -467,6 +468,7 @@ inductive Task where
   deriving Repr, ToJson, FromJson
 
 inductive TopicResult where
+  | expenseLaw (r : ExpenseLawCases.Answer)
   | fiduciaryLaw (r : FiduciaryLawCases.Answer)
   | retirementLaw (r : RetirementLawCases.Answer)
   | minimumLaw (r : MinimumLawCases.Answer)
@@ -601,6 +603,7 @@ inductive TopicResult where
 
 instance : ToJson TopicResult where
   toJson
+    | .expenseLaw q => toJson q
     | .fiduciaryLaw q => toJson q
     | .retirementLaw q => toJson q
     | .minimumLaw q => toJson q
@@ -1460,6 +1463,7 @@ def evaluateTask (task : Task) : Except String Answer := do
     return .dollars n
 
 inductive Request where
+  | expenseLaw (year : Nat) (unresolved : List String) (task : ExpenseLawCases.Task)
   | fiduciaryLaw (year : Nat) (unresolved : List String) (task : FiduciaryLawCases.Task)
   | retirementLaw (year : Nat) (unresolved : List String) (task : RetirementLawCases.Task)
   | minimumLaw (year : Nat) (unresolved : List String) (task : MinimumLawCases.Task)
@@ -1608,6 +1612,7 @@ theorem safe_topic {α β : Type} (year : Nat) (unresolved : List String)
     byTopic year unresolved f cast x = .error msg := by simp only [byTopic,h]; rfl
 
 def evaluate : Request → Except String Answer
+  | .expenseLaw year pending q => byTopic year pending ExpenseLawCases.run .expenseLaw q
   | .fiduciaryLaw year pending q => byTopic year pending FiduciaryLawCases.run .fiduciaryLaw q
   | .retirementLaw year pending q => byTopic year pending RetirementLawCases.run .retirementLaw q
   | .minimumLaw year pending q => byTopic year pending MinimumLawCases.run .minimumLaw q
@@ -9342,74 +9347,7 @@ private def retirementExamples : List (String × Request) :=
    ("retirement-made-whole",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .insider (.insider (RetirementLaw.personalUse true))))),
    ("retirement-all-lost",.retirementLaw 2025 [] (.textRetirement (RetirementLaw.ask .savingsTrust (.pledge ⟨.disqualifyingTransaction,100000,105000,⟨2025,9,5⟩⟩))))]
 
-def samples : List (String × Request) :=
-  openingCases ++ eventsAndClaims ++ expensesAndGains ++ dutiesAndCredits ++
-    financingAndLosses ++ rentalAndHousing ++ taxableStatusAndMinimum ++ assetsAndReceipts ++
-    receiptsAndReorganizations ++
-    fiduciariesAndMethods ++
-    additionalCredits ++
-    exemptFunds ++
-    insuredBenefits ++
-    marketWithholding ++
-    employmentTaxes ++
-    merchantExamples ++
-    parcelExamples ++
-    remedyExamples ++
-    actionExamples ++
-    exciseExamples ++
-    courtExamples ++
-    checkoffExamples ++
-    alcoholExamples ++
-    qualifiedPropertyExamples ++
-    revaluationExamples ++
-    billCollectionExamples ++
-    refundLevyExamples ++
-    exciseRemedyExamples ++
-    fuelChargeExamples ++
-    specialStateExamples ++
-    personalDeductionsExamples ++
-    precedingAnnualCases ++
-    corporateContactExamples ++
-    creditClaimExamples ++
-    accountingAndWordsExamples ++
-    printedAndRestaurantExamples ++
-    localAndBondExamples ++
-    ownerAndRateExamples ++
-    paymentAndCreditExamples ++
-    priorityExamples ++
-    farmExamples ++
-    conditionExamples ++
-    rebuildExamples ++
-    jointClauseExamples ++
-    verifiedBaseExamples ++
-    normsExamples ++
-    sectionExamples ++
-    subclauseExamples ++
-    literalLawExamples ++
-    assessExamples ++
-    issuerExamples ++
-    goodsExamples ++
-    realExamples ++
-    parentExamples ++
-    receiptExamples ++
-    exclusionExamples ++
-    protectedExamples ++
-    financingExamples ++
-    bondExamples ++
-    damageExamples ++
-    carryExamples ++
-    barrierExamples ++
-    subSExamples ++
-    membersExamples ++
-    partnerExitExamples ++
-    assetCharacterExamples ++
-    stockExclusionExamples ++
-    exchangeGainExamples ++
-    replacementExamples ++
-    constructionExamples ++
-    definitionExamples ++
-    minimumExamples ++
-    retirementExamples ++
+private def fiduciaryExamples : List (String × Request) :=
   [("interest-trust-ca",.fiduciaryLaw 2025 [] (.interestTransfer (FiduciaryLaw.accountSample true true))),
    ("interest-trust-nr",.fiduciaryLaw 2025 [] (.interestTransfer (FiduciaryLaw.accountSample false true))),
    ("interest-no-election",.fiduciaryLaw 2025 [] (.interestTransfer (FiduciaryLaw.accountSample true false))),
@@ -9598,6 +9536,339 @@ def samples : List (String × Request) :=
    ("fiduciary-fund-guard",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .pooled (.fundStock (FiduciaryLaw.pooledShares 399))))),
    ("fiduciary-missing-shares",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .declaration (.disclose (FiduciaryLaw.trustReport false))))),
    ("fiduciary-fund-adopted",.fiduciaryLaw 2025 [] (.textFiduciary (FiduciaryLaw.ask .fundCA (.conforms (FiduciaryLaw.adopted 584)))))]
+
+def samples : List (String × Request) :=
+  openingCases ++ eventsAndClaims ++ expensesAndGains ++ dutiesAndCredits ++
+    financingAndLosses ++ rentalAndHousing ++ taxableStatusAndMinimum ++ assetsAndReceipts ++
+    receiptsAndReorganizations ++
+    fiduciariesAndMethods ++
+    additionalCredits ++
+    exemptFunds ++
+    insuredBenefits ++
+    marketWithholding ++
+    employmentTaxes ++
+    merchantExamples ++
+    parcelExamples ++
+    remedyExamples ++
+    actionExamples ++
+    exciseExamples ++
+    courtExamples ++
+    checkoffExamples ++
+    alcoholExamples ++
+    qualifiedPropertyExamples ++
+    revaluationExamples ++
+    billCollectionExamples ++
+    refundLevyExamples ++
+    exciseRemedyExamples ++
+    fuelChargeExamples ++
+    specialStateExamples ++
+    personalDeductionsExamples ++
+    precedingAnnualCases ++
+    corporateContactExamples ++
+    creditClaimExamples ++
+    accountingAndWordsExamples ++
+    printedAndRestaurantExamples ++
+    localAndBondExamples ++
+    ownerAndRateExamples ++
+    paymentAndCreditExamples ++
+    priorityExamples ++
+    farmExamples ++
+    conditionExamples ++
+    rebuildExamples ++
+    jointClauseExamples ++
+    verifiedBaseExamples ++
+    normsExamples ++
+    sectionExamples ++
+    subclauseExamples ++
+    literalLawExamples ++
+    assessExamples ++
+    issuerExamples ++
+    goodsExamples ++
+    realExamples ++
+    parentExamples ++
+    receiptExamples ++
+    exclusionExamples ++
+    protectedExamples ++
+    financingExamples ++
+    bondExamples ++
+    damageExamples ++
+    carryExamples ++
+    barrierExamples ++
+    subSExamples ++
+    membersExamples ++
+    partnerExitExamples ++
+    assetCharacterExamples ++
+    stockExclusionExamples ++
+    exchangeGainExamples ++
+    replacementExamples ++
+    constructionExamples ++
+    definitionExamples ++
+    minimumExamples ++
+    retirementExamples ++
+    fiduciaryExamples ++
+  [("shop-ramp",.expenseLaw 2025 [] (.soleAccess (ExpenseLaw.shopAccess 88000))),
+   ("shop-new-door",.expenseLaw 2025 [] (.soleAccess (ExpenseLaw.shopAccess 88000 6))),
+   ("shop-ada-part",.expenseLaw 2025 [] (.soleAccess (ExpenseLaw.shopAccess 31500))),
+   ("shop-ada-zero",.expenseLaw 2025 [] (.soleAccess (ExpenseLaw.shopAccess 21000))),
+   ("sole-research",.expenseLaw 2025 [] (.soleResearch (ExpenseLaw.ownerLab false true))),
+   ("sole-research-gap",.expenseLaw 2025 [] (.soleResearch (ExpenseLaw.ownerLab true true))),
+   ("sole-research-full",.expenseLaw 2025 [] (.soleResearch (ExpenseLaw.ownerLab false false))),
+   ("sole-research-two",.expenseLaw 2025 [] (.soleResearch (ExpenseLaw.ownerLab false true .twoYears))),
+   ("expense-casulfur-reference",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .caSulfur (.reference (ExpenseLaw.questionAt ExpenseLaw.Express.caSulfur))))),
+   ("expense-cafilmcost-reference",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .caFilmCost (.reference (ExpenseLaw.questionAt ExpenseLaw.Express.caFilmCost))))),
+   ("expense-camsarollover-reference",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .caMsaRollover (.reference (ExpenseLaw.questionAt ExpenseLaw.Express.caMsaRollover))))),
+   ("expense-cahealth-reference",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .caHealth (.reference (ExpenseLaw.questionAt ExpenseLaw.Express.caHealth))))),
+   ("expense-canonitemizedgift-reference",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .caNonitemizedGift (.reference (ExpenseLaw.questionAt ExpenseLaw.Express.caNonitemizedGift))))),
+   ("expense-cacleanvehicle-reference",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .caCleanVehicle (.reference (ExpenseLaw.questionAt ExpenseLaw.Express.caCleanVehicle))))),
+   ("expense-caenergybuilding-reference",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .caEnergyBuilding (.reference (ExpenseLaw.questionAt ExpenseLaw.Express.caEnergyBuilding))))),
+   ("expense-carefinery-reference",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .caRefinery (.reference (ExpenseLaw.questionAt ExpenseLaw.Express.caRefinery))))),
+   ("expense-casafetyequipment-reference",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .caSafetyEquipment (.reference (ExpenseLaw.questionAt ExpenseLaw.Express.caSafetyEquipment))))),
+   ("expense-cafoodgift-reference",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .caFoodGift (.reference (ExpenseLaw.questionAt ExpenseLaw.Express.caFoodGift))))),
+   ("expense-cadisastercost-reference",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .caDisasterCost (.reference (ExpenseLaw.questionAt ExpenseLaw.Express.caDisasterCost))))),
+   ("expense-cainterestcarry-reference",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .caInterestCarry (.reference (ExpenseLaw.questionAt ExpenseLaw.Express.caInterestCarry))))),
+   ("expense-carealestateearnings-reference",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .caRealEstateEarnings (.reference (ExpenseLaw.questionAt ExpenseLaw.Express.caRealEstateEarnings))))),
+   ("expense-cabonddeferred-reference",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .caBondDeferred (.reference (ExpenseLaw.questionAt ExpenseLaw.Express.caBondDeferred))))),
+   ("expense-caforeignstate-reference",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .caForeignState (.reference (ExpenseLaw.questionAt ExpenseLaw.Express.caForeignState))))),
+   ("expense-caaid-reference",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .caAid (.reference (ExpenseLaw.questionAt ExpenseLaw.Express.caAid))))),
+   ("expense-careacquisition-reference",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .caReacquisition (.reference (ExpenseLaw.questionAt ExpenseLaw.Express.caReacquisition))))),
+   ("expense-caparachute-reference",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .caParachute (.reference (ExpenseLaw.questionAt ExpenseLaw.Express.caParachute))))),
+   ("expense-caintangibleexclusion-reference",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .caIntangibleExclusion (.reference (ExpenseLaw.questionAt ExpenseLaw.Express.caIntangibleExclusion))))),
+   ("expense-cagoodwill-reference",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .caGoodwill (.reference (ExpenseLaw.questionAt ExpenseLaw.Express.caGoodwill))))),
+   ("expense-calease-reference",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .caLease (.reference (ExpenseLaw.questionAt ExpenseLaw.Express.caLease))))),
+   ("expense-caemployee-reference",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .caEmployee (.reference (ExpenseLaw.questionAt ExpenseLaw.Express.caEmployee))))),
+   ("expense-cainsurance-reference",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .caInsurance (.reference (ExpenseLaw.questionAt ExpenseLaw.Express.caInsurance))))),
+   ("expense-carelatedloss-reference",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .caRelatedLoss (.reference (ExpenseLaw.questionAt ExpenseLaw.Express.caRelatedLoss))))),
+   ("expense-cahybrid-reference",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .caHybrid (.reference (ExpenseLaw.questionAt ExpenseLaw.Express.caHybrid))))),
+   ("expense-capoliticalcost-reference",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .caPoliticalCost (.reference (ExpenseLaw.questionAt ExpenseLaw.Express.caPoliticalCost))))),
+   ("expense-camembertrade-reference",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .caMemberTrade (.reference (ExpenseLaw.questionAt ExpenseLaw.Express.caMemberTrade))))),
+   ("expense-cameals-reference",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .caMeals (.reference (ExpenseLaw.questionAt ExpenseLaw.Express.caMeals))))),
+   ("expense-capreferredsource-reference",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .caPreferredSource (.reference (ExpenseLaw.questionAt ExpenseLaw.Express.caPreferredSource))))),
+   ("expense-cacorprealestate-reference",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .caCorpRealEstate (.reference (ExpenseLaw.questionAt ExpenseLaw.Express.caCorpRealEstate))))),
+   ("expense-cacorpcarry-reference",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .caCorpCarry (.reference (ExpenseLaw.questionAt ExpenseLaw.Express.caCorpCarry))))),
+   ("expense-careceiptmethod-reference",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .caReceiptMethod (.reference (ExpenseLaw.questionAt ExpenseLaw.Express.caReceiptMethod))))),
+   ("expense-cautilitysale-reference",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .caUtilitySale (.reference (ExpenseLaw.questionAt ExpenseLaw.Express.caUtilitySale))))),
+   ("expense-caadvancerent-reference",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .caAdvanceRent (.reference (ExpenseLaw.questionAt ExpenseLaw.Express.caAdvanceRent))))),
+   ("expense-caresourcecost-reference",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .caResourceCost (.reference (ExpenseLaw.questionAt ExpenseLaw.Express.caResourceCost))))),
+   ("expense-caleasedproperty-reference",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .caLeasedProperty (.reference (ExpenseLaw.questionAt ExpenseLaw.Express.caLeasedProperty))))),
+   ("expense-cainventory-reference",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .caInventory (.reference (ExpenseLaw.questionAt ExpenseLaw.Express.caInventory))))),
+   ("expense-cadeferredpayments-reference",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .caDeferredPayments (.reference (ExpenseLaw.questionAt ExpenseLaw.Express.caDeferredPayments))))),
+   ("expense-caremictransactions-reference",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .caRemicTransactions (.reference (ExpenseLaw.questionAt ExpenseLaw.Express.caRemicTransactions))))),
+   ("expense-qualifiedbusiness-bands",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .qualifiedBusiness (.bands (ExpenseLaw.separate199A 2025))))),
+   ("expense-qualifiedbusiness-qualified",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .qualifiedBusiness (.qualified (ExpenseLaw.qbiGrouped true))))),
+   ("expense-qualifiedbusiness-qitem",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .qualifiedBusiness (.qItem ⟨.deductibleTip224,true,true,1000⟩)))),
+   ("expense-qualifiedbusiness-bases",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .qualifiedBusiness (.bases (ExpenseLaw.lateWages 60))))),
+   ("expense-qualifiedbusiness-service",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .qualifiedBusiness (.service (.single,222300,80000))))),
+   ("expense-caqualifiedbusiness-reference",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .caQualifiedBusiness (.reference (ExpenseLaw.questionAt ExpenseLaw.Express.caQualifiedBusiness))))),
+   ("expense-caqualifiedbusiness-qualified",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .caQualifiedBusiness (.qualified (ExpenseLaw.qbiGrouped true))))),
+   ("expense-expense-cap",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .expense (.cap 205000)))),
+   ("expense-expense-annual",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .expense (.annual (ExpenseLaw.excessAbove 23000))))),
+   ("expense-expense-object",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .expense (.object (.suv,47000))))),
+   ("expense-expense-vehicle",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .expense (.vehicle (ExpenseLaw.cargo 71))))),
+   ("expense-expense-purchase",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .expense (.purchase (ExpenseLaw.leases 1501))))),
+   ("expense-caowner-cap",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .caOwner (.cap 205000)))),
+   ("expense-caowner-annual",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .caOwner (.annual (ExpenseLaw.excessAbove 23000))))),
+   ("expense-caowner-object",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .caOwner (.object (.suv,47000))))),
+   ("expense-cacompany-cap",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .caCompany (.cap 205000)))),
+   ("expense-cacompany-annual",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .caCompany (.annual (ExpenseLaw.excessAbove 23000))))),
+   ("expense-cacompany-object",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .caCompany (.object (.suv,47000))))),
+   ("expense-cacompany-firstyear",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .caCompany (.firstYear ⟨true,20250701,6,12000,3000⟩)))),
+   ("expense-blockedextensions-object",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .blockedExtensions (.object (.suv,47000))))),
+   ("expense-gaspipe-alaska",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .gasPipe (.alaska (ExpenseLaw.pipeSize 1))))),
+   ("expense-optionproperty-option",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .optionProperty (.option (ExpenseLaw.ownLastPayment 20000))))),
+   ("expense-ordinarydepreciation-leased",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .ordinaryDepreciation (.leased (250000,true))))),
+   ("expense-ordinarydepreciation-allocation",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .ordinaryDepreciation (.allocation (ExpenseLaw.trusteeShare (some 3000)))))),
+   ("expense-acquiredlease-leased",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .acquiredLease (.leased (250000,true))))),
+   ("expense-holder-allocation",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .holder (.allocation (ExpenseLaw.trusteeShare (some 3000)))))),
+   ("expense-tangiblecost-aged",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .tangibleCost (.aged (ExpenseLaw.rebuilding 3))))),
+   ("expense-bindingagreement-agreement",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .bindingAgreement (.agreement (ExpenseLaw.changeRates 2026))))),
+   ("expense-changemethod-straight",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .changeMethod (.straight (true,false))))),
+   ("expense-reduction-salvage",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .reduction (.salvage (ExpenseLaw.writeDown 1000))))),
+   ("expense-building-housing",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .building (.housing (ExpenseLaw.housingPart 80000))))),
+   ("expense-incomeforecast-forecast",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .incomeForecast (.forecast .procedure)))),
+   ("expense-companydepreciation-vine",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .companyDepreciation (.vine (ExpenseLaw.vineyardIn 1997))))),
+   ("expense-companydepreciation-forecast",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .companyDepreciation (.forecast .procedure)))),
+   ("expense-companydepreciation-aged",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .companyDepreciation (.aged (ExpenseLaw.rebuilding 3))))),
+   ("expense-propertyuse-car",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .propertyUse (.car (ExpenseLaw.autoUse 5200))))),
+   ("expense-propertyuse-classify",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .propertyUse (.classify (ExpenseLaw.rating false))))),
+   ("expense-propertyuse-listed",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .propertyUse (.listed (ExpenseLaw.airplane 2500))))),
+   ("expense-recovery-rate",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .recovery (.rate (ExpenseLaw.sameMachine 20))))),
+   ("expense-recovery-quarter",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .recovery (.quarter (100000,40000))))),
+   ("expense-recovery-space",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .recovery (.space (ExpenseLaw.chemicalArea 95))))),
+   ("expense-recovery-plant",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .recovery (.plant (ExpenseLaw.usedFactory true))))),
+   ("expense-recovery-later",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .recovery (.later (ExpenseLaw.newUse 5))))),
+   ("expense-recovery-alaska",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .recovery (.alaska (ExpenseLaw.pipeSize 1))))),
+   ("expense-recovery-option",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .recovery (.option (ExpenseLaw.ownLastPayment 20000))))),
+   ("expense-recovery-car",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .recovery (.car (ExpenseLaw.autoUse 5200))))),
+   ("expense-automod-revise",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .autoMod (.revise (.recoveryPeriod,true))))),
+   ("expense-automod-car",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .autoMod (.car (ExpenseLaw.autoUse 5200))))),
+   ("expense-automod-classify",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .autoMod (.classify (ExpenseLaw.rating false))))),
+   ("expense-pollutioncost-site",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .pollutionCost (.site (ExpenseLaw.plantIn true))))),
+   ("expense-pollutioncost-month",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .pollutionCost (.month (ExpenseLaw.filedIn 8))))),
+   ("expense-carecovery-rate",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .caRecovery (.rate (ExpenseLaw.sameMachine 20))))),
+   ("expense-carecovery-vine",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .caRecovery (.vine (ExpenseLaw.vineyardIn 1997))))),
+   ("expense-carecovery-point",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .caRecovery (.point (ExpenseLaw.sub168 ["e","6","A"]))))),
+   ("expense-carecovery-site",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .caRecovery (.site (ExpenseLaw.plantIn true))))),
+   ("expense-carecovery-month",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .caRecovery (.month (ExpenseLaw.filedIn 8))))),
+   ("expense-localcontrol-site",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .localControl (.site (ExpenseLaw.plantIn true))))),
+   ("expense-localcontrol-month",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .localControl (.month (ExpenseLaw.filedIn 8))))),
+   ("expense-forestexpense-trees",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .forestExpense (.trees (ExpenseLaw.woodlot true))))),
+   ("expense-residentforest-trees",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .residentForest (.trees (ExpenseLaw.woodlot true))))),
+   ("expense-firmforest-trees",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .firmForest (.trees (ExpenseLaw.woodlot true))))),
+   ("expense-sites-cleanup",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .sites (.cleanup (ExpenseLaw.cleanupIn 2004))))),
+   ("expense-cacleanup-cleanup",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .caCleanup (.cleanup (ExpenseLaw.cleanupIn 2004))))),
+   ("expense-cacleanupcorp-cleanup",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .caCleanupCorp (.cleanup (ExpenseLaw.cleanupIn 2004))))),
+   ("expense-soilandwater-farm",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .soilAndWater (.farm (ExpenseLaw.conserve none))))),
+   ("expense-soilandwater-district",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .soilAndWater (.district (ExpenseLaw.drain 6000))))),
+   ("expense-soilandwater-finalyear",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .soilAndWater (.finalYear (ExpenseLaw.lastYears true))))),
+   ("expense-caconservation-reference",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .caConservation (.reference (ExpenseLaw.questionAt ExpenseLaw.Express.caConservation))))),
+   ("expense-caconservation-farm",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .caConservation (.farm (ExpenseLaw.conserve none))))),
+   ("expense-caconservation-district",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .caConservation (.district (ExpenseLaw.drain 6000))))),
+   ("expense-caconservation-finalyear",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .caConservation (.finalYear (ExpenseLaw.lastYears true))))),
+   ("expense-tilled-material",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .tilled (.material (ExpenseLaw.liming true))))),
+   ("expense-landimprovement-material",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .landImprovement (.material (ExpenseLaw.liming true))))),
+   ("expense-caaccess-balance",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .caAccess (.balance ⟨125,80,110⟩)))),
+   ("expense-caaccess-access",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .caAccess (.access (ExpenseLaw.doorway 5 30))))),
+   ("expense-caaccess-week",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .caAccess (.week (30,20))))),
+   ("expense-cacorpaccess-access",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .caCorpAccess (.access (ExpenseLaw.doorway 5 30))))),
+   ("expense-cacorpaccess-week",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .caCorpAccess (.week (30,20))))),
+   ("expense-cacorpaccess-balance",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .caCorpAccess (.balance ⟨125,80,110⟩)))),
+   ("expense-generalbusiness-limit",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .generalBusiness (.limit (ExpenseLaw.buckets false))))),
+   ("expense-generalbusiness-cutoff",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .generalBusiness (.cutoff (true,true))))),
+   ("expense-generalbusiness-size",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .generalBusiness (.size (ExpenseLaw.ownerAverage 50000000))))),
+   ("expense-barriercost-remove",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .barrierCost (.remove (ExpenseLaw.renovate 5000))))),
+   ("expense-accessibility-access",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .accessibility (.access (ExpenseLaw.doorway 5 30))))),
+   ("expense-accessibility-week",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .accessibility (.week (30,20))))),
+   ("expense-accessibility-remove",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .accessibility (.remove (ExpenseLaw.renovate 5000))))),
+   ("expense-barriercorp-remove",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .barrierCorp (.remove (ExpenseLaw.renovate 5000))))),
+   ("expense-internationalresearch-schedule",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .internationalResearch (.schedule (ExpenseLaw.projectYear 2025 true none))))),
+   ("expense-homeresearch-schedule",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .homeResearch (.schedule (ExpenseLaw.projectYear 2025 false none))))),
+   ("expense-priorapproach-schedule",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .priorApproach (.schedule (ExpenseLaw.projectYear 2025 true none))))),
+   ("expense-priorapproach-car",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .priorApproach (.car (ExpenseLaw.autoUse 5200))))),
+   ("expense-pretcja-schedule",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .preTCJA (.schedule (ExpenseLaw.projectYear 2025 true none))))),
+   ("expense-createresearch-query",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .createResearch (.query (ExpenseLaw.softwareIn .otherUnitedStates))))),
+   ("expense-createresearch-cost",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .createResearch (.cost (ExpenseLaw.researchCost .california))))),
+   ("expense-createresearch-asc",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .createResearch (.asc (ExpenseLaw.labHistory false))))),
+   ("expense-createresearch-regular",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .createResearch (.regular ⟨60000,2200,200000⟩)))),
+   ("expense-createresearch-fixed",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .createResearch (.fixed (ExpenseLaw.experience 5))))),
+   ("expense-createresearch-basic",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .createResearch (.basic (ExpenseLaw.grossBasic true))))),
+   ("expense-createresearch-payroll",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .createResearch (.payroll (ExpenseLaw.payrollOption false))))),
+   ("expense-postproductionequipment-studio",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .postproductionEquipment (.studio (ExpenseLaw.editing 99))))),
+   ("expense-personresearch-query",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .personResearch (.query (ExpenseLaw.softwareIn .otherUnitedStates))))),
+   ("expense-personresearch-cost",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .personResearch (.cost (ExpenseLaw.researchCost .california))))),
+   ("expense-personresearch-asc",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .personResearch (.asc (ExpenseLaw.labHistory false))))),
+   ("expense-personresearch-regular",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .personResearch (.regular ⟨60000,2200,200000⟩)))),
+   ("expense-personresearch-balance",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .personResearch (.balance ⟨125,80,110⟩)))),
+   ("expense-personresearch-basic",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .personResearch (.basic (ExpenseLaw.grossBasic true))))),
+   ("expense-personresearch-payroll",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .personResearch (.payroll (ExpenseLaw.payrollOption false))))),
+   ("expense-personresearch-fixed",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .personResearch (.fixed (ExpenseLaw.experience 5))))),
+   ("expense-personresearch-studio",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .personResearch (.studio (ExpenseLaw.editing 99))))),
+   ("expense-companyresearch-query",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .companyResearch (.query (ExpenseLaw.softwareIn .otherUnitedStates))))),
+   ("expense-companyresearch-cost",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .companyResearch (.cost (ExpenseLaw.researchCost .california))))),
+   ("expense-companyresearch-asc",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .companyResearch (.asc (ExpenseLaw.labHistory false))))),
+   ("expense-companyresearch-regular",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .companyResearch (.regular ⟨60000,2200,200000⟩)))),
+   ("expense-companyresearch-balance",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .companyResearch (.balance ⟨125,80,110⟩)))),
+   ("expense-companyresearch-basic",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .companyResearch (.basic (ExpenseLaw.grossBasic true))))),
+   ("expense-companyresearch-payroll",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .companyResearch (.payroll (ExpenseLaw.payrollOption false))))),
+   ("expense-companyresearch-fixed",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .companyResearch (.fixed (ExpenseLaw.experience 5))))),
+   ("expense-companyresearch-studio",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .companyResearch (.studio (ExpenseLaw.editing 99))))),
+   ("expense-quartercredit-employer",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .quarterCredit (.employer (ExpenseLaw.filedQuarter 2026 3))))),
+   ("expense-coordination-adjusted",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .coordination (.adjusted (.regular,⟨7000,true⟩))))),
+   ("expense-stateoffset-adjusted",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .stateOffset (.adjusted (.regular,⟨7000,true⟩))))),
+   ("expense-companyoffset-adjusted",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .companyOffset (.adjusted (.regular,⟨7000,true⟩))))),
+   ("expense-earlier199a-service",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .earlier199A (.service (.single,222300,80000))))),
+   ("expense-mandatorycosts-schedule",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .mandatoryCosts (.schedule (ExpenseLaw.projectYear 2024 false none))))),
+   ("expense-electivecosts-schedule",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .electiveCosts (.schedule (ExpenseLaw.projectYear 2025 true none))))),
+   ("expense-expanded",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .qualifiedBusiness (.bands (ExpenseLaw.separate199A 2026))))),
+   ("expense-individual-columns",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .qualifiedBusiness (.qualified (ExpenseLaw.qbiGrouped false))))),
+   ("expense-wages-too-late",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .qualifiedBusiness (.bases (ExpenseLaw.lateWages 61))))),
+   ("expense-cargo-bed",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .expense (.vehicle (ExpenseLaw.cargo 72))))),
+   ("expense-lease-cost",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .expense (.purchase (ExpenseLaw.leases 1500))))),
+   ("expense-qualified-building",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .expense (.object (.expansionRealProperty,150000))))),
+   ("expense-purchases-ceiling",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .caOwner (.cap 225000)))),
+   ("expense-building-ca",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .blockedExtensions (.object (.expansionRealProperty,150000))))),
+   ("expense-old-rate",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .recovery (.rate (ExpenseLaw.sameMachine 19))))),
+   ("expense-transition",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .recovery (.rate {ExpenseLaw.sameMachine 20 with election := .transition})))),
+   ("expense-late-quarter",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .recovery (.quarter (100000,40001))))),
+   ("expense-sparse",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .recovery (.space (ExpenseLaw.chemicalArea 94))))),
+   ("expense-lease-control",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .recovery (.space {ExpenseLaw.chemicalArea 95 with use:=.commonPTE 4999 5000 true})))),
+   ("expense-late-plant",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .recovery (.plant (ExpenseLaw.usedFactory false))))),
+   ("expense-prior-operation",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .recovery (.plant {ExpenseLaw.usedFactory true with asset := {(ExpenseLaw.usedFactory true).asset with usedInRestrictedPeriodByAnyoneOrPreviouslyByBuyer:=true}})))),
+   ("expense-ten-years",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .recovery (.later (ExpenseLaw.newUse 6))))),
+   ("expense-earlier-use",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .recovery (.later {ExpenseLaw.newUse 5 with events := (ExpenseLaw.newUse 5).events ++ [(⟨2031,7,1⟩,.lossOfConsolidationOrControl)]})))),
+   ("expense-small-pipe",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .recovery (.alaska (ExpenseLaw.pipeSize 0))))),
+   ("expense-smaller-payment",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .recovery (.option (ExpenseLaw.ownLastPayment 19999))))),
+   ("expense-default-trust",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .ordinaryDepreciation (.allocation (ExpenseLaw.trusteeShare none))))),
+   ("expense-estate",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .ordinaryDepreciation (.allocation {ExpenseLaw.trusteeShare none with owner := .estate 7000})))),
+   ("expense-life-tenant",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .holder (.allocation {ExpenseLaw.trusteeShare none with owner := .lifeTenantRemainder})))),
+   ("expense-short-lived",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .tangibleCost (.aged (ExpenseLaw.rebuilding 2))))),
+   ("expense-present-notice",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .bindingAgreement (.agreement (ExpenseLaw.changeRates 2025))))),
+   ("expense-contrary",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .changeMethod (.straight (true,true))))),
+   ("expense-too-much",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .reduction (.salvage (ExpenseLaw.writeDown 1001))))),
+   ("expense-housing-under",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .building (.housing (ExpenseLaw.housingPart 79999))))),
+   ("expense-new-housing",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .building (.housing {ExpenseLaw.housingPart 80000 with newBuilding := true})))),
+   ("expense-before-vine",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .caRecovery (.vine (ExpenseLaw.vineyardIn 1996))))),
+   ("expense-ads-amendment",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .caRecovery (.point (ExpenseLaw.sub168 ["g","3","B"]))))),
+   ("expense-termination",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .caRecovery (.point (ExpenseLaw.sub168 ["i","15","D"]))))),
+   ("expense-net-tax",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .caRecovery (.point {ExpenseLaw.sub168 ["i","3"] with taxWording:=true})))),
+   ("expense-geological",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .incomeForecast (.forecast .geological)))),
+   ("expense-corporate-ads",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .companyDepreciation (.vine {ExpenseLaw.vineyardIn 1997 with election263A:=true, writtenIndependentCertificate:=true})))),
+   ("expense-truck",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .propertyUse (.classify (ExpenseLaw.rating true))))),
+   ("expense-half-auto",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .propertyUse (.car (ExpenseLaw.autoUse 5000))))),
+   ("expense-below-quarter",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .propertyUse (.listed (ExpenseLaw.airplane 2499))))),
+   ("expense-repeat-use",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .propertyUse (.listed {ExpenseLaw.airplane 2500 with earlierYearAlreadyFailed:=true})))),
+   ("expense-lessor",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .propertyUse (.listed {ExpenseLaw.airplane 2499 with regularDealerLeasingIt:=true})))),
+   ("expense-local-period",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .autoMod (.revise (.recoveryPeriod,false))))),
+   ("expense-investment-rule",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .autoMod (.revise (.investmentCredit,true))))),
+   ("expense-van-auto",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .autoMod (.car {ExpenseLaw.autoUse 10000 with truckOrVan:=true})))),
+   ("expense-other-state",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .pollutionCost (.site (ExpenseLaw.plantIn false))))),
+   ("expense-water-new",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .pollutionCost (.site {ExpenseLaw.plantIn true with controlsAirRatherThanWater:=false})))),
+   ("expense-old-site",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .pollutionCost (.site {ExpenseLaw.plantIn true with plantOperationYear:=1975})))),
+   ("expense-late-notice",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .pollutionCost (.month (ExpenseLaw.filedIn 9))))),
+   ("expense-external",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .caRecovery (.site (ExpenseLaw.plantIn false))))),
+   ("expense-wrong-board",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .localControl (.site {ExpenseLaw.plantIn true with stateCertificate:=some .waterResourcesControlBoard})))),
+   ("expense-timber-trust",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .forestExpense (.trees {ExpenseLaw.woodlot true with trust:=true})))),
+   ("expense-timber-separated",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .forestExpense (.trees {ExpenseLaw.woodlot true with marriedSeparate:=true})))),
+   ("expense-outside-ca",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .residentForest (.trees (ExpenseLaw.woodlot false))))),
+   ("expense-expired",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .sites (.cleanup (ExpenseLaw.cleanupIn 2012))))),
+   ("expense-older",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .caCleanup (.cleanup (ExpenseLaw.cleanupIn 2003))))),
+   ("expense-no-election",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .caCleanup (.cleanup {ExpenseLaw.cleanupIn 2003 with federalElection:=false})))),
+   ("expense-state-plan",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .soilAndWater (.farm (ExpenseLaw.conserve (some false)))))),
+   ("expense-drain-low",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .soilAndWater (.district (ExpenseLaw.drain 555))))),
+   ("expense-drain-high",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .soilAndWater (.district (ExpenseLaw.drain 556))))),
+   ("expense-sale",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .soilAndWater (.finalYear (ExpenseLaw.lastYears false))))),
+   ("expense-revoked",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .tilled (.material {ExpenseLaw.liming true with revokedWithConsent:=true})))),
+   ("expense-without-deadline",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .landImprovement (.material (ExpenseLaw.liming false))))),
+   ("expense-new-door",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .accessibility (.access (ExpenseLaw.doorway 6 30))))),
+   ("expense-large-employer",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .accessibility (.access (ExpenseLaw.doorway 5 31))))),
+   ("expense-other-aid",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .accessibility (.access ExpenseLaw.otherAid)))),
+   ("expense-short-week",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .accessibility (.week (30,19))))),
+   ("expense-limit-door",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .caAccess (.access (ExpenseLaw.doorway 6 30))))),
+   ("expense-corporate-cap",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .generalBusiness (.limit (ExpenseLaw.buckets true))))),
+   ("expense-alone",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .generalBusiness (.cutoff (true,false))))),
+   ("expense-owner-over",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .generalBusiness (.size (ExpenseLaw.ownerAverage 50000001))))),
+   ("expense-renovated",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .barrierCorp (.remove (ExpenseLaw.renovate 125))))),
+   ("expense-state-standard",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .barrierCorp (.remove {ExpenseLaw.renovate 125 with stateStandard:= some false})))),
+   ("expense-foreign-disposed",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .internationalResearch (.schedule {ExpenseLaw.projectYear 2025 true none with statusAfterDisposition:=true})))),
+   ("expense-defer-home",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .homeResearch (.schedule (ExpenseLaw.projectYear 2025 false (some 60)))))),
+   ("expense-too-short",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .homeResearch (.schedule (ExpenseLaw.projectYear 2025 false (some 59)))))),
+   ("expense-retro-defer",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .homeResearch (.schedule {ExpenseLaw.projectYear 2025 false (some 60) with deferralElectedFrom:=2026})))),
+   ("expense-style",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .createResearch (.query {ExpenseLaw.softwareIn .california with styleTasteCosmeticOrSeasonal:=true})))),
+   ("expense-own-software",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .createResearch (.query {ExpenseLaw.softwareIn .california with useInQualifiedResearchOrEligibleProduction:=false})))),
+   ("expense-prior-gap",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .createResearch (.asc (ExpenseLaw.labHistory true))))),
+   ("expense-mature",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .createResearch (.fixed (ExpenseLaw.experience 10))))),
+   ("expense-early-business",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .createResearch (.fixed (ExpenseLaw.experience 4))))),
+   ("expense-basic-investigation",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .createResearch (.basic (ExpenseLaw.grossBasic false))))),
+   ("expense-partnership",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .createResearch (.payroll (ExpenseLaw.payrollOption true))))),
+   ("expense-not-small",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .createResearch (.payroll {ExpenseLaw.payrollOption true with aggregatedReceipts:=5000000})))),
+   ("expense-sixth-election",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .createResearch (.payroll {ExpenseLaw.payrollOption false with earlierElectionYears:=5})))),
+   ("expense-editing-half",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .postproductionEquipment (.studio (ExpenseLaw.editing 100))))),
+   ("expense-editing-convert",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .postproductionEquipment (.studio {ExpenseLaw.editing 99 with removedOrConvertedWithinYear:=true})))),
+   ("expense-cal-gap",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .personResearch (.asc (ExpenseLaw.labHistory true))))),
+   ("expense-old-asc",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .personResearch (.asc {ExpenseLaw.labHistory false with electedFrom:=2024})))),
+   ("expense-no-sales",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .personResearch (.regular ⟨60000,300,0⟩)))),
+   ("expense-after-start",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .quarterCredit (.employer (ExpenseLaw.filedQuarter 2026 4))))),
+   ("expense-full-credit",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .coordination (.adjusted (.regular,⟨7000,false⟩))))),
+   ("expense-s-corp-rate",.expenseLaw 2025 [] (.textExpense (ExpenseLaw.ask .companyOffset (.adjusted (.sCorp,⟨7000,true⟩)))))]
 
 def examples : Except String Json := do
   let rows ← samples.mapM fun (key, s) => do

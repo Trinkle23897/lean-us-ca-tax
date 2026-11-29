@@ -10,6 +10,7 @@ inductive AccessKind where
   | barrier (facilityInService : Date)
   | interpreterOrAuralMeans | readerBrailleOrVisualMeans | adaptiveEquipment
   | other
+  | similarServiceModificationMaterialOrEquipment
   deriving Repr, FromJson, ToJson
 
 structure AccessExpense where
