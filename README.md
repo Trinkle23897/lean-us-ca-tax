@@ -37,37 +37,46 @@ lake env leanchecker --fresh LawAudit
 
 ## 更多联算示例
 
-### 投资公司和个人股东
+### 平台代收与买方申报
 
-单身加州全年居民，工资 120,000 美元，收到普通股息 10,000 美元和资本利得分红 500 美元。投资公司披露其中 7,800 美元具备合格股息资格。保留股东自己在除息窗口内的持有期和风险降低日测试。[IRS Publication 550](https://www.irs.gov/publications/p550) · [FTB Schedule CA](https://www.ftb.ca.gov/forms/2025/2025-540-ca-instructions.html)
+`TaxLaw.RetailTransactionsLaw.checkout` 将单笔普通网购的代收判断与 2025 年两地个人所得税联算。平台及关联方累计交付额恰为 500,000 美元、仅凭销售额判断征管联系时，检验成交前和成交后的门槛。三种演算均为洛杉矶市 2,000 美元的同一笔州外购买。
 
-| 算例 | 股东合格股息 | 股东联邦税 | 股东加州税 | 股东合计 |
-|---|---:|---:|---:|---:|
-| `fund-owner-day60` | 0 | 20,342 | 7,891 | 28,233 |
-| `fund-owner-day61` | 7,800 | 19,640 | 7,891 | 27,531 |
+```sh
+lake exe taxlaw example market-crosses
+lake exe taxlaw example market-duty
+lake exe taxlaw example market-receipt
+```
 
-另行计算投资公司本身的联邦税 10,500 美元和加州税 4,420 美元。此入口限定一笔持仓、两地年度分配相同、给定公司收入调整额及无其他特殊项目。[投资人分配的条件](TaxLaw/CompanyAndShareholder.lean)
+具有代收义务但尚无付款时，Form 540 第 91 行为 195 美元。取得全额付款的合格凭证后，该行为零。联邦及加州所得税净额合计均为 18,511 美元。[平台和个人联算](TaxLaw/MarketplaceOnBothForms.lean)
 
-### 免税资格、业务亏损和计税年度
+### 汽车销售和使用
 
-`charity-independent` 的盈利业务净赚 20,000 美元，另一项亏损 6,000 美元。按独立业务分别计算，无关业务两地税款合计 5,670 美元。作为同一项业务运行 `charity-together`，合计 3,879 美元。业务归属与费用分配须核实。2025 年加州免税资格使用 §23701 的修订前文本。[IRS §512](https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title26-section512&num=0&edition=prelim) · [FTB 109](https://www.ftb.ca.gov/forms/2025/2025-109-booklet.html)
+```sh
+lake exe taxlaw example truck-first-sale
+lake exe taxlaw example truck-lighter
+lake exe taxlaw example heavy-passenger
+lake exe taxlaw example transaction-initial-exact
+```
 
-两处联邦与州的直接效果有差异。
+独立经销商首次出售重型卡车，现金 90,000 美元，旧车抵价 10,000 美元。另列联邦与加州税款。首次零售的重量为 33,001 磅，年度牵引使用的应税总重为 79,000 磅。六条轮胎已在原价中，按制造商的应税处分记录抵免 75.60 美元。联邦零售净税 11,924.40 美元，加州及地方销售税 9,750 美元。2025 年 7 月开始使用，全年公路税 550 美元。各项义务合计 22,224.40 美元。[车辆联算](TaxLaw/VehicleInBothTaxSystems.lean) · [加州 §6012](https://cdtfa.ca.gov/lawguides/vol1/sutl/6012.html)
 
-- `office-newsletter` 在联邦适用简报基金例外，加州按政治机构扣除额计算。旧版 `committeeTax` 输入可设置 `newsletter` 为 `true`。省略时按一般政治组织计算。[IRS 1120-POL](https://www.irs.gov/instructions/i1120pol)
-- 首次选择逐年确认债券增值时，`entityIncome-bondincreases-issued` 直接计 390 美元，`entityIncome-bondgrowthca-issued` 按州条文计当年 80 美元。加州会计方法变更的调整另行核定。[联邦 §454](https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title26-section454&num=0&edition=prelim) · [加州 §24674](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=24674.)
+`Registered.marketplaceAndVehicles` 关联平台条款、联邦车辆和轮胎条款、加州售价与销售总收入规则。证明确实返回的结果同时满足相应的逐条判断和联算恒等式。
 
-`Registered.entitiesAndInvestor` 将普通无关业务及投资公司的两地联算关联到所用条文和历史版本。`Registered.entityCaseCoverage` 对本批 148 个局部解释证明所有分支，并核对历批 282 个版本键互不重复。加州个人所得税第 10 部分及公司税第 11 部分分别有 445 / 445 和 592 / 592 个版本可以按条查询局部效果。
+- 轮胎单独计税按十磅整段向下取整，参考 IRS 拟议规则。联算只接受无余数的超额载重。重型车发票的精确单位为万分之一美分，最终金额四舍五入至美分。[IRS Publication 510](https://www.irs.gov/publications/p510) · [IRS 公报 2016-16](https://www.irs.gov/irb/2016-16_IRB)
+- 公路税分别计算法条与 2025 年 Form 2290 说明下的暂缓。预计里程恰好等于 5,000 英里或合格农用的 7,500 英里，且最终金额有差异时，联算返回待核实。实际里程的免税及退款另行计算。[IRC §4483](https://uscode.house.gov/us/usc/119-118/t26/s4483/) · [Form 2290 说明](https://www.irs.gov/pub/irs-prior/i2290--2025.pdf)
+- 加州居家支持服务税的情景以另经核实的联邦批准为前提。`§6276.1` 的估值仅在独立确定适用依据时计算。其所引用的 `§6276` 已废止。州外车辆推定按日期选择 `§6247` 和 `§6248` 的版本。[CDTFA §6276](https://www.cdtfa.ca.gov/lawguides/vol1/sutl/6276.html) · [CDTFA §6248](https://www.cdtfa.ca.gov/lawguides/vol1/sutl/6248.html)
+
+`Registered.retailCaseCoverage` 为 100 个条文版本验证所选解释与程序对全部输入一致，历批 382 个版本互不重复。另有 3 个历史版本支持查询。2026 年的车辆推定新规则和单独计算的移动房屋估价公式未计入这 100 个版本。
 
 ## 核验范围
 
-本版有 9,207 个合成算例。表中统计已匹配全文、可输入事实核验至少一项局部法律效果的条文版本。同号的不同版本分别计数。
+本版有 9,396 个合成算例。表中统计已匹配全文、可输入事实核验至少一项局部法律效果的条文版本。同号的不同版本分别计数。
 
 | 法典 | 可核验局部效果 | 有正文的版本 | 覆盖率 |
 |---|---:|---:|---:|
-| 联邦 | 566 | 1,900 | 29.79% |
-| 加州 | 1,490 | 7,384 | 20.18% |
-| 合计 | 2,056 | 9,284 | 22.15% |
+| 联邦 | 576 | 1,900 | 30.32% |
+| 加州 | 1,583 | 7,384 | 21.44% |
+| 合计 | 2,159 | 9,284 | 23.26% |
 
 **整条法律审定数为 0。** 各条适用条件、例外和法律效果的完整性仍须逐项核查。[审定条件](TaxLaw/Whole.lean)
 

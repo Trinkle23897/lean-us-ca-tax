@@ -89,6 +89,7 @@ import TaxLaw.HeldTax
 import TaxLaw.FinancialInstitutions
 import TaxLaw.EndowmentTax
 import California.Calculator
+import TaxLaw.RetailTransactionsLawCases
 import TaxLaw.EntityIncomeLawCases
 import TaxLaw.CompanyGroupLawCases
 import TaxLaw.StateCreditLawCases
@@ -472,6 +473,7 @@ inductive Task where
   deriving Repr, ToJson, FromJson
 
 inductive TopicResult where
+  | retailTransactionsLaw (r : RetailTransactionsLawCases.Answer)
   | entityIncomeLaw (r : EntityIncomeLawCases.Answer)
   | companyGroupLaw (r : CompanyGroupLawCases.Answer)
   | stateCreditLaw (r : StateCreditLawCases.Answer)
@@ -611,6 +613,7 @@ inductive TopicResult where
 
 instance : ToJson TopicResult where
   toJson
+    | .retailTransactionsLaw q => toJson q
     | .entityIncomeLaw q => toJson q
     | .companyGroupLaw q => toJson q
     | .stateCreditLaw q => toJson q
@@ -1475,6 +1478,7 @@ def evaluateTask (task : Task) : Except String Answer := do
     return .dollars n
 
 inductive Request where
+  | retailTransactionsLaw (year : Nat) (unresolved : List String) (task : RetailTransactionsLawCases.Task)
   | entityIncomeLaw (year : Nat) (unresolved : List String) (task : EntityIncomeLawCases.Task)
   | companyGroupLaw (year : Nat) (unresolved : List String) (task : CompanyGroupLawCases.Task)
   | stateCreditLaw (year : Nat) (unresolved : List String) (task : StateCreditLawCases.Task)
@@ -1628,6 +1632,7 @@ theorem safe_topic {α β : Type} (year : Nat) (unresolved : List String)
     byTopic year unresolved f cast x = .error msg := by simp only [byTopic,h]; rfl
 
 def evaluate : Request → Except String Answer
+  | .retailTransactionsLaw year pending q => byTopic year pending RetailTransactionsLawCases.run .retailTransactionsLaw q
   | .entityIncomeLaw year pending q => byTopic year pending EntityIncomeLawCases.run .entityIncomeLaw q
   | .companyGroupLaw year pending q => byTopic year pending CompanyGroupLawCases.run .companyGroupLaw q
   | .stateCreditLaw year pending q => byTopic year pending StateCreditLawCases.run .stateCreditLaw q
@@ -10714,79 +10719,7 @@ private def groupTaxExamples : List (String × Request) :=
    ("groupfiling-commuter-service",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .rideExpense (.rides (CompanyGroupLaw.travelExample 481 (.provideBusOrVan true false)))))),
    ("groupfiling-private-commuter",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .rideExpense (.rides (CompanyGroupLaw.travelExample 481 .privateBus)))))]
 
-def samples : List (String × Request) :=
-  openingCases ++ eventsAndClaims ++ expensesAndGains ++ dutiesAndCredits ++
-    financingAndLosses ++ rentalAndHousing ++ taxableStatusAndMinimum ++ assetsAndReceipts ++
-    receiptsAndReorganizations ++
-    fiduciariesAndMethods ++
-    additionalCredits ++
-    exemptFunds ++
-    insuredBenefits ++
-    marketWithholding ++
-    employmentTaxes ++
-    merchantExamples ++
-    parcelExamples ++
-    remedyExamples ++
-    actionExamples ++
-    exciseExamples ++
-    courtExamples ++
-    checkoffExamples ++
-    alcoholExamples ++
-    qualifiedPropertyExamples ++
-    revaluationExamples ++
-    billCollectionExamples ++
-    refundLevyExamples ++
-    exciseRemedyExamples ++
-    fuelChargeExamples ++
-    specialStateExamples ++
-    personalDeductionsExamples ++
-    precedingAnnualCases ++
-    corporateContactExamples ++
-    creditClaimExamples ++
-    accountingAndWordsExamples ++
-    printedAndRestaurantExamples ++
-    localAndBondExamples ++
-    ownerAndRateExamples ++
-    paymentAndCreditExamples ++
-    priorityExamples ++
-    farmExamples ++
-    conditionExamples ++
-    rebuildExamples ++
-    jointClauseExamples ++
-    verifiedBaseExamples ++
-    normsExamples ++
-    sectionExamples ++
-    subclauseExamples ++
-    literalLawExamples ++
-    assessExamples ++
-    issuerExamples ++
-    goodsExamples ++
-    realExamples ++
-    parentExamples ++
-    receiptExamples ++
-    exclusionExamples ++
-    protectedExamples ++
-    financingExamples ++
-    bondExamples ++
-    damageExamples ++
-    carryExamples ++
-    barrierExamples ++
-    subSExamples ++
-    membersExamples ++
-    partnerExitExamples ++
-    assetCharacterExamples ++
-    stockExclusionExamples ++
-    exchangeGainExamples ++
-    replacementExamples ++
-    constructionExamples ++
-    definitionExamples ++
-    minimumExamples ++
-    retirementExamples ++
-    fiduciaryExamples ++
-    expenseExamples ++
-    annualTaxExamples ++
-    stateCreditExamples ++
-    groupTaxExamples ++
+private def entityTaxExamples : List (String × Request) :=
   [("charity-independent",.entityIncomeLaw 2025 [] (.exemptGroups (EntityIncomeLaw.bothSilos false))),
    ("charity-together",.entityIncomeLaw 2025 [] (.exemptGroups (EntityIncomeLaw.bothSilos true))),
    ("church-tenant",.entityIncomeLaw 2025 [] (.exemptGroups (EntityIncomeLaw.rentalReturn true))),
@@ -11148,6 +11081,270 @@ def samples : List (String × Request) :=
    ("entityIncome-in-cash",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .startupContribution (.lateCash ⟨true,true,false,true,false,false,18000⟩)))),
    ("entityIncome-excess-growth",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .dailyResidual (.quarter ⟨7000,20000,90,180000,5000,400,false⟩)))),
    ("entityIncome-retain-amt",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .olderReference (.retainOld .inflationActAMTreference))))]
+
+def samples : List (String × Request) :=
+  openingCases ++ eventsAndClaims ++ expensesAndGains ++ dutiesAndCredits ++
+    financingAndLosses ++ rentalAndHousing ++ taxableStatusAndMinimum ++ assetsAndReceipts ++
+    receiptsAndReorganizations ++
+    fiduciariesAndMethods ++
+    additionalCredits ++
+    exemptFunds ++
+    insuredBenefits ++
+    marketWithholding ++
+    employmentTaxes ++
+    merchantExamples ++
+    parcelExamples ++
+    remedyExamples ++
+    actionExamples ++
+    exciseExamples ++
+    courtExamples ++
+    checkoffExamples ++
+    alcoholExamples ++
+    qualifiedPropertyExamples ++
+    revaluationExamples ++
+    billCollectionExamples ++
+    refundLevyExamples ++
+    exciseRemedyExamples ++
+    fuelChargeExamples ++
+    specialStateExamples ++
+    personalDeductionsExamples ++
+    precedingAnnualCases ++
+    corporateContactExamples ++
+    creditClaimExamples ++
+    accountingAndWordsExamples ++
+    printedAndRestaurantExamples ++
+    localAndBondExamples ++
+    ownerAndRateExamples ++
+    paymentAndCreditExamples ++
+    priorityExamples ++
+    farmExamples ++
+    conditionExamples ++
+    rebuildExamples ++
+    jointClauseExamples ++
+    verifiedBaseExamples ++
+    normsExamples ++
+    sectionExamples ++
+    subclauseExamples ++
+    literalLawExamples ++
+    assessExamples ++
+    issuerExamples ++
+    goodsExamples ++
+    realExamples ++
+    parentExamples ++
+    receiptExamples ++
+    exclusionExamples ++
+    protectedExamples ++
+    financingExamples ++
+    bondExamples ++
+    damageExamples ++
+    carryExamples ++
+    barrierExamples ++
+    subSExamples ++
+    membersExamples ++
+    partnerExitExamples ++
+    assetCharacterExamples ++
+    stockExclusionExamples ++
+    exchangeGainExamples ++
+    replacementExamples ++
+    constructionExamples ++
+    definitionExamples ++
+    minimumExamples ++
+    retirementExamples ++
+    fiduciaryExamples ++
+    expenseExamples ++
+    annualTaxExamples ++
+    stateCreditExamples ++
+    groupTaxExamples ++
+    entityTaxExamples ++
+  [("market-crosses",.retailTransactionsLaw 2025 [] (.platformBuyer (RetailTransactionsLaw.onlineShopper 0 0))),
+   ("market-duty",.retailTransactionsLaw 2025 [] (.platformBuyer (RetailTransactionsLaw.onlineShopper 1 0))),
+   ("market-receipt",.retailTransactionsLaw 2025 [] (.platformBuyer (RetailTransactionsLaw.onlineShopper 1 19500))),
+   ("truck-first-sale",.retailTransactionsLaw 2025 [] (.truckExcise (RetailTransactionsLaw.deliveryTruck 33001))),
+   ("truck-lighter",.retailTransactionsLaw 2025 [] (.truckExcise (RetailTransactionsLaw.deliveryTruck 33000))),
+   ("heavy-passenger",.retailTransactionsLaw 2025 [] (.passengerCar (RetailTransactionsLaw.cityPassenger 224))),
+   ("efficient-passenger",.retailTransactionsLaw 2025 [] (.passengerCar (RetailTransactionsLaw.cityPassenger 225))),
+   ("transaction-project-caption",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .project (.caption ())))),
+   ("transaction-marketact-caption",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .marketAct (.caption ())))),
+   ("transaction-certifiedsystems-certification",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .certifiedSystems (.certification ⟨true,true,true,true,true,false,true⟩)))),
+   ("transaction-delegates-delegation",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .delegates (.delegation false)))),
+   ("transaction-ownlaw-force",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .ownLaw (.force (true,false))))),
+   ("transaction-tojoin-tosign",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .toJoin (.toSign (RetailTransactionsLaw.agreement true))))),
+   ("transaction-accord-force",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .accord (.force (true,false))))),
+   ("transaction-party-force",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .party (.force (true,false))))),
+   ("transaction-twoactivities-covered",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .twoActivities (.covered RetailTransactionsLaw.app)))),
+   ("transaction-ads-advertise",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .ads (.advertise ⟨true,true,false⟩)))),
+   ("transaction-fees-feescope",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .fees (.feeScope ⟨⟨2025,6,27⟩,.electronics,false⟩)))),
+   ("transaction-delivery-courier",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .delivery (.courier (RetailTransactionsLaw.radius 396000 false))))),
+   ("transaction-carbroker-rental",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .carBroker (.rental ⟨true,true,true,false⟩)))),
+   ("transaction-markettest-counted",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .marketTest (.counted (RetailTransactionsLaw.listing true false))))),
+   ("transaction-marketretailer-collect",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .marketRetailer (.collect (RetailTransactionsLaw.listing true false))))),
+   ("transaction-marketdealer-collect",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .marketDealer (.collect (RetailTransactionsLaw.listing true false))))),
+   ("transaction-sellerandmarket-volume",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .sellerAndMarket (.volume (RetailTransactionsLaw.splitSales 0))))),
+   ("transaction-ownoutlet-independent",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .ownOutlet (.independent (true,false,true))))),
+   ("transaction-transferred-errorshift",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .transferred (.errorShift (RetailTransactionsLaw.listing true true))))),
+   ("transaction-transferred-collect",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .transferred (.collect (RetailTransactionsLaw.listing true false))))),
+   ("transaction-oldallowance-relief",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .oldAllowance (.relief (RetailTransactionsLaw.errorFile 2022 false))))),
+   ("transaction-marketcommencement-inforce",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .marketCommencement (.inForce ⟨⟨2019,10,1⟩,true,true⟩)))),
+   ("transaction-receiptspresumed-resaleburden",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .receiptsPresumed (.resaleBurden (RetailTransactionsLaw.dutyRecord false false))))),
+   ("transaction-deliverypresumed-resaleburden",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .deliveryPresumed (.resaleBurden (RetailTransactionsLaw.dutyRecord false false))))),
+   ("transaction-salecredential-document",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .saleCredential (.document (TaxLaw.Conditional.ordinaryDoc true))))),
+   ("transaction-usecredential-document",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .useCredential (.document (TaxLaw.Conditional.ordinaryDoc true))))),
+   ("transaction-saledocument-document",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .saleDocument (.document (TaxLaw.Conditional.ordinaryDoc true))))),
+   ("transaction-usedocument-document",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .useDocument (.document (TaxLaw.Conditional.ordinaryDoc true))))),
+   ("transaction-leasesale-lessor",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .leaseSale (.lessor ⟨true,false,false,true,true⟩)))),
+   ("transaction-leasepurchase-lessor",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .leasePurchase (.lessor ⟨true,false,false,true,true⟩)))),
+   ("transaction-carauction-auction",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .carAuction (.auction (RetailTransactionsLaw.atAuction true))))),
+   ("transaction-misused-falseresale",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .misused (.falseResale ⟨false,true,true,false,80000⟩)))),
+   ("transaction-changed-firstuse",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .changed (.firstUse RetailTransactionsLaw.borrowed)))),
+   ("transaction-changed-rentalbase",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .changed (.rentalBase (RetailTransactionsLaw.onRental 121))))),
+   ("transaction-stored-firstuse",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .stored (.firstUse RetailTransactionsLaw.borrowed)))),
+   ("transaction-stored-rentalbase",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .stored (.rentalBase (RetailTransactionsLaw.onRental 121))))),
+   ("transaction-mixsale-stock",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .mixSale (.stock (RetailTransactionsLaw.inventory true))))),
+   ("transaction-mixpurchase-stock",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .mixPurchase (.stock (RetailTransactionsLaw.inventory true))))),
+   ("transaction-excise-fuelexcise",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .excise (.fuelExcise (TaxLaw.JointCondition.fuelRefund 51 true))))),
+   ("transaction-earlierelectronics-feebefore",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .earlierElectronics (.feeBefore (⟨⟨2025,6,26⟩,.electronics,false⟩,true))))),
+   ("transaction-carried-brought",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .carried (.brought true)))),
+   ("transaction-nonlocal-external",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .nonLocal (.external (RetailTransactionsLaw.atWarehouse true))))),
+   ("transaction-yearinstate-entitystate",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .yearInState (.entityState RetailTransactionsLaw.buyerPartnership)))),
+   ("transaction-yearinstate-arrival",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .yearInState (.arrival (RetailTransactionsLaw.outsideCar true))))),
+   ("transaction-olderdelivery-external",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .olderDelivery (.external (RetailTransactionsLaw.atWarehouse false))))),
+   ("transaction-priorresident-entitystate",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .priorResident (.entityState RetailTransactionsLaw.buyerPartnership)))),
+   ("transaction-priorresident-arrival",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .priorResident (.arrival (RetailTransactionsLaw.outsideCar false))))),
+   ("transaction-serviceman-orders",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .serviceman (.orders (RetailTransactionsLaw.transferOrder false))))),
+   ("transaction-mustapply-permitplaces",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .mustApply (.permitPlaces (RetailTransactionsLaw.twoLocations true))))),
+   ("transaction-misusenotice-permitplaces",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .misuseNotice (.permitPlaces (RetailTransactionsLaw.twoLocations true))))),
+   ("transaction-mustissue-permitplaces",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .mustIssue (.permitPlaces (RetailTransactionsLaw.twoLocations true))))),
+   ("transaction-reissue-permitplaces",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .reissue (.permitPlaces (RetailTransactionsLaw.twoLocations true))))),
+   ("transaction-renewal-permitplaces",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .renewal (.permitPlaces (RetailTransactionsLaw.twoLocations true))))),
+   ("transaction-municipallist-localapplication",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .municipalList (.localApplication (RetailTransactionsLaw.town false))))),
+   ("transaction-localnumber-localapplication",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .localNumber (.localApplication (RetailTransactionsLaw.town false))))),
+   ("transaction-suspension-cancelpermit",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .suspension (.cancelPermit ⟨true,⟨2025,4,1⟩,⟨2025,4,11⟩⟩)))),
+   ("transaction-refuse-refusal",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .refuse (.refusal (RetailTransactionsLaw.denial 2))))),
+   ("transaction-unlicensed-withoutlicense",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .unlicensed (.withoutLicense ⟨true,true,false,true⟩)))),
+   ("transaction-ultimate-permittransfer",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .ultimate (.permitTransfer (TaxLaw.Permits.predecessor 7999))))),
+   ("transaction-inactiveseller-inactive",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .inactiveSeller (.inactive ⟨false,true,true,true,350000,⟨2025,10,19⟩⟩)))),
+   ("transaction-marketplace-venue",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .marketPlace (.venue (RetailTransactionsLaw.tradeMeet true))))),
+   ("transaction-tradeshow-venue",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .tradeShow (.venue (RetailTransactionsLaw.tradeMeet false))))),
+   ("transaction-verifiedvendor-forms",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .verifiedVendor (.forms ⟨true,true,false,true⟩)))),
+   ("transaction-foodtruck-catering",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .foodTruck (.catering (RetailTransactionsLaw.supplier 2))))),
+   ("transaction-feedsale-hay",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .feedSale (.hay ⟨true,false,true,true,false⟩)))),
+   ("transaction-flowers-florist",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .flowers (.florist ⟨true,false,true,true⟩)))),
+   ("transaction-supportcategories-provider",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .supportCategories (.provider (RetailTransactionsLaw.hypotheticalCare false))))),
+   ("transaction-providertax-provider",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .providerTax (.provider (RetailTransactionsLaw.hypotheticalCare false))))),
+   ("transaction-collectatsource-homecare",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .collectAtSource (.homeCare (RetailTransactionsLaw.departmentVendor true))))),
+   ("transaction-plansales-homecare",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .planSales (.homeCare (RetailTransactionsLaw.departmentVendor true))))),
+   ("transaction-stateprovider-homecare",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .stateProvider (.homeCare (RetailTransactionsLaw.departmentVendor true))))),
+   ("transaction-supportinactive-homecare",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .supportInactive (.homeCare (RetailTransactionsLaw.departmentVendor true))))),
+   ("transaction-defaultassessment-homecare",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .defaultAssessment (.homeCare (RetailTransactionsLaw.departmentVendor true))))),
+   ("transaction-keeprecords-homecare",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .keepRecords (.homeCare (RetailTransactionsLaw.departmentVendor true))))),
+   ("transaction-mayexamine-homecare",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .mayExamine (.homeCare (RetailTransactionsLaw.departmentVendor true))))),
+   ("transaction-supportprepayment-approvaldates",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .supportPrepayment (.approvalDates RetailTransactionsLaw.hypotheticalApproval)))),
+   ("transaction-mustapprove-approvaldates",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .mustApprove (.approvalDates RetailTransactionsLaw.hypotheticalApproval)))),
+   ("transaction-ceases-approvaldates",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .ceases (.approvalDates RetailTransactionsLaw.hypotheticalApproval)))),
+   ("transaction-quality-qualityfund",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .quality (.qualityFund (80000,2000))))),
+   ("transaction-dieselsold-dieselrate",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .dieselSold (.dieselRate (RetailTransactionsLaw.cropDiesel true .deliverFinishedProcessedFood))))),
+   ("transaction-dieselused-dieselrate",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .dieselUsed (.dieselRate (RetailTransactionsLaw.cropDiesel false .deliverFinishedProcessedFood))))),
+   ("transaction-qualifiedagriculture-farmfuel",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .qualifiedAgriculture (.farmFuel (RetailTransactionsLaw.cropDiesel true .deliverFarmProduct))))),
+   ("transaction-certifieddiesel-dieselcertificate",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .certifiedDiesel (.dieselCertificate RetailTransactionsLaw.reimbursedDiesel)))),
+   ("transaction-emissions-labelduty",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .emissions (.labelDuty (.installEmissions false false))))),
+   ("transaction-definitions-construction",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .definitions (.construction ⟨true,false⟩)))),
+   ("transaction-motorvehicle-motor",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .motorVehicle (.motor ⟨false,true⟩)))),
+   ("transaction-watercraft-boat",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .watercraft (.boat (RetailTransactionsLaw.sailCraft 96))))),
+   ("transaction-aircraft-plane",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .aircraft (.plane ⟨true,false⟩)))),
+   ("transaction-notified-noticingdealer",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .notified (.noticingDealer RetailTransactionsLaw.dealerTransfer)))),
+   ("transaction-guide-valuation",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .guide (.valuation RetailTransactionsLaw.guideExample)))),
+   ("transaction-endoflease-leasebuyout",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .endOfLease (.leaseBuyout ⟨true,true,10,false,false⟩)))),
+   ("transaction-autosold-saleonly",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .autoSold (.saleOnly RetailTransactionsLaw.privateVehicle)))),
+   ("transaction-boatsold-saleonly",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .boatSold (.saleOnly (RetailTransactionsLaw.privateBoat true))))),
+   ("transaction-commercialseller-retainpermit",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .commercialSeller (.retainPermit {RetailTransactionsLaw.privateVehicle with sellerInBusinessOfThisKind := true})))),
+   ("transaction-privateparty-related",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .privateParty (.related ((TaxLaw.VehicleFlow.car 17).related))))),
+   ("transaction-usedue-duenow",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .useDue (.dueNow ⟨.aircraft,some ⟨2025,7,1⟩⟩)))),
+   ("transaction-vehiclefiled-route",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .vehicleFiled (.route (RetailTransactionsLaw.unpaid .home true))))),
+   ("transaction-trailerfiled-route",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .trailerFiled (.route (RetailTransactionsLaw.unpaid (.vehicle false false true) false))))),
+   ("transaction-vesselfiled-route",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .vesselFiled (.route (RetailTransactionsLaw.unpaid (.vessel true) true))))),
+   ("transaction-dealerfiling-dealerpay",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .dealerFiling (.dealerPay (TaxLaw.Registration.dealerCase false))))),
+   ("transaction-certificatetoregister-clearance",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .certificateToRegister (.clearance ⟨.coach18001point8,true,true,true,false⟩)))),
+   ("transaction-bodyexclusion-design",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .bodyExclusion (.design (.machinery (RetailTransactionsLaw.crane false)))))),
+   ("transaction-bodyexclusion-attachment",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .bodyExclusion (.attachment (.insulation 35000))))),
+   ("transaction-tirerate-tireexcise",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .tireRate (.tireExcise (RetailTransactionsLaw.singleWide false))))),
+   ("transaction-highwayrubber-tirespecs",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .highwayRubber (.tireSpecs ((RetailTransactionsLaw.singleWide true).spec))))),
+   ("transaction-publicservice-servicesale",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .publicService (.serviceSale {RetailTransactionsLaw.singleWide false with service := .coastGuard, soldForExclusiveUse := true})))),
+   ("transaction-heavysale-firsttruck",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .heavySale (.firstTruck (RetailTransactionsLaw.equippedTruck 33001))))),
+   ("transaction-heavysale-addedparts",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .heavySale (.addedParts (RetailTransactionsLaw.partsAfterSale 10 0))))),
+   ("transaction-heavybase-firstparty",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .heavyBase (.firstParty RetailTransactionsLaw.directTruckSale)))),
+   ("transaction-heavybase-rebuilt",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .heavyBase (.rebuilt ⟨true,7500000,10000000,true,true⟩)))),
+   ("transaction-roaduse-highway",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .roadUse (.highway (RetailTransactionsLaw.hauler 4999 5001 0))))),
+   ("transaction-roaduse-period",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .roadUse (.period (RetailTransactionsLaw.octoberLoss true))))),
+   ("transaction-loadandperiod-weight",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .loadAndPeriod (.weight RetailTransactionsLaw.carried)))),
+   ("transaction-loadandperiod-period",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .loadAndPeriod (.period (RetailTransactionsLaw.octoberLoss true))))),
+   ("transaction-roadrelief-specialuse",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .roadRelief (.specialUse (RetailTransactionsLaw.timberTruck true))))),
+   ("transaction-roadrelief-highway",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .roadRelief (.highway (RetailTransactionsLaw.hauler 4999 5001 0))))),
+   ("transaction-roadrelief-successor",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .roadRelief (.successor ⟨true,true,true⟩)))),
+   ("transaction-fueleconomy-guzzler",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .fuelEconomy (.guzzler (RetailTransactionsLaw.automobile 224))))),
+   ("transaction-fueleconomy-advance",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .fuelEconomy (.advance (11,false))))),
+   ("transaction-no-privacy",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .toJoin (.toSign (RetailTransactionsLaw.agreement false))))),
+   ("transaction-private-claim",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .party (.force (false,true))))),
+   ("transaction-farther",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .delivery (.courier (RetailTransactionsLaw.radius 396001 false))))),
+   ("transaction-delivery-election",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .delivery (.courier (RetailTransactionsLaw.radius 396000 true))))),
+   ("transaction-related-car",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .carBroker (.rental ⟨true,true,true,true⟩)))),
+   ("transaction-excluded-fee",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .fees (.feeScope ⟨⟨2025,10,6⟩,.part21_1,true⟩)))),
+   ("transaction-factual-error",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .marketRetailer (.collect (RetailTransactionsLaw.listing true true))))),
+   ("transaction-same-error",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .transferred (.errorShift (RetailTransactionsLaw.listing false true))))),
+   ("transaction-first-cent",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .sellerAndMarket (.volume (RetailTransactionsLaw.splitSales 1))))),
+   ("transaction-seller-liable",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .oldAllowance (.relief (RetailTransactionsLaw.errorFile 2022 true))))),
+   ("transaction-no-relief",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .oldAllowance (.relief (RetailTransactionsLaw.errorFile 2025 false))))),
+   ("transaction-resold",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .receiptsPresumed (.resaleBurden (RetailTransactionsLaw.dutyRecord false true))))),
+   ("transaction-no-state-sales",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .saleCredential (.document {TaxLaw.Conditional.ordinaryDoc true with permit:=.noneRequiredNoSalesHere true})))),
+   ("transaction-no-description",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .useDocument (.document {TaxLaw.Conditional.ordinaryDoc true with identifiesGoods:=false})))),
+   ("transaction-auction-no-proof",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .carAuction (.auction (RetailTransactionsLaw.atAuction false))))),
+   ("transaction-internal",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .mixPurchase (.stock (RetailTransactionsLaw.inventory false))))),
+   ("transaction-excise-even",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .excise (.fuelExcise (TaxLaw.JointCondition.fuelRefund 50 true))))),
+   ("transaction-election-nextday",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .stored (.rentalBase (RetailTransactionsLaw.onRental 122))))),
+   ("transaction-special-use",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .stored (.firstUse {RetailTransactionsLaw.borrowed with use:=.onlyMTELease true 30000 none})))),
+   ("transaction-repair-trip",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .priorResident (.arrival (TaxLaw.SalesAct.repairTrip 30 (some true)))))),
+   ("transaction-late-repair",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .priorResident (.arrival (TaxLaw.SalesAct.repairTrip 31 none))))),
+   ("transaction-intent",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .serviceman (.orders (RetailTransactionsLaw.transferOrder true))))),
+   ("transaction-controls",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .yearInState (.entityState ⟨.closeCorpOrLLC,false,1,true,true⟩)))),
+   ("transaction-no-notice",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .mustIssue (.permitPlaces (RetailTransactionsLaw.twoLocations false))))),
+   ("transaction-incomplete",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .municipalList (.localApplication (RetailTransactionsLaw.town true))))),
+   ("transaction-day-nine",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .suspension (.cancelPermit ⟨true,⟨2025,4,1⟩,⟨2025,4,10⟩⟩)))),
+   ("transaction-appeal-late",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .refuse (.refusal (RetailTransactionsLaw.denial 3))))),
+   ("transaction-retained-control",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .ultimate (.permitTransfer (TaxLaw.Permits.predecessor 8000))))),
+   ("transaction-fourth-demand",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .foodTruck (.catering (RetailTransactionsLaw.supplier 3))))),
+   ("transaction-own-flowers",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .flowers (.florist ⟨true,true,true,true⟩)))),
+   ("transaction-no-approval",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .providerTax (.provider {RetailTransactionsLaw.hypotheticalCare true with approval:=none})))),
+   ("transaction-may-collect",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .providerTax (.provider (RetailTransactionsLaw.hypotheticalCare true))))),
+   ("transaction-county-provider",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .stateProvider (.homeCare (RetailTransactionsLaw.departmentVendor false))))),
+   ("transaction-market-food-fuel",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .qualifiedAgriculture (.farmFuel (RetailTransactionsLaw.cropDiesel true .deliverFinishedProcessedFood))))),
+   ("transaction-farm-tax-rate",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .dieselSold (.dieselRate (RetailTransactionsLaw.cropDiesel true .deliverFarmProduct))))),
+   ("transaction-boat-plus-inch",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .watercraft (.boat (RetailTransactionsLaw.sailCraft 97))))),
+   ("transaction-lease-after-day-ten",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .endOfLease (.leaseBuyout ⟨true,true,11,false,true⟩)))),
+   ("transaction-contrary-resale",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .endOfLease (.leaseBuyout ⟨true,true,10,true,true⟩)))),
+   ("transaction-dead-reference",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .guide (.valuation {RetailTransactionsLaw.guideExample with appliesFor6276 := false})))),
+   ("transaction-car-adult",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .privateParty (.related ((TaxLaw.VehicleFlow.car 18).related))))),
+   ("transaction-only-collateral",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .privateParty (.related (RetailTransactionsLaw.trustTransfer false))))),
+   ("transaction-other-collateral",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .privateParty (.related (RetailTransactionsLaw.trustTransfer true))))),
+   ("transaction-sale-no-broker",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .boatSold (.saleOnly (RetailTransactionsLaw.privateBoat false))))),
+   ("transaction-approved-exemption",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .dealerFiling (.dealerPay (TaxLaw.Registration.dealerCase true))))),
+   ("transaction-clearance-conduct",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .certificateToRegister (.clearance ⟨.vehicle6272,true,true,false,true⟩)))),
+   ("transaction-can-haul",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .bodyExclusion (.design (.machinery (RetailTransactionsLaw.crane true)))))),
+   ("transaction-r-below-35",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .bodyExclusion (.attachment (.insulation 34999))))),
+   ("transaction-steering-tire",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .tireRate (.tireExcise (RetailTransactionsLaw.singleWide true))))),
+   ("transaction-outlet-paid",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .tireRate (.tireExcise {RetailTransactionsLaw.singleWide true with event := .sale true})))),
+   ("transaction-load-limit",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .heavySale (.firstTruck (RetailTransactionsLaw.equippedTruck 33000))))),
+   ("transaction-six-months",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .heavySale (.addedParts (RetailTransactionsLaw.partsAfterSale 10 100))))),
+   ("transaction-six-months-passed",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .heavySale (.addedParts (RetailTransactionsLaw.partsAfterSale 11 100))))),
+   ("transaction-lease-supply",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .heavyBase (.firstParty {RetailTransactionsLaw.directTruckSale with kind:= .sale false (some 12)})))),
+   ("transaction-lease-commences",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .heavyBase (.firstParty {RetailTransactionsLaw.directTruckSale with kind:= .grantLease 12, price:= {cash:=0,costToLessorAndAddedParts:=10000000}})))),
+   ("transaction-starts-taxable",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .heavyBase (.rebuilt ⟨true,7500000,10000000,true,false⟩)))),
+   ("transaction-initial-exact",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .roadRelief (.highway (RetailTransactionsLaw.hauler 5000 5000 0))))),
+   ("transaction-actual-exact",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .roadRelief (.highway (RetailTransactionsLaw.hauler 8000 5000 55000))))),
+   ("transaction-ending-quarter",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .loadAndPeriod (.period ⟨⟨2029,7,1⟩,none⟩)))),
+   ("transaction-eligibility-blood",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .roadRelief (.specialUse (RetailTransactionsLaw.bloodCollection 80))))),
+   ("transaction-below-blood",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .roadRelief (.specialUse (RetailTransactionsLaw.bloodCollection 79))))),
+   ("transaction-tribal-road-use",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .roadRelief (.specialUse {byGovernment := .tribal (.subdivision (some true) (some true)) (.customary true) true})))),
+   ("transaction-mpg-next",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .fuelEconomy (.guzzler (RetailTransactionsLaw.automobile 225))))),
+   ("transaction-emergency-sale",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .fuelEconomy (.guzzler {RetailTransactionsLaw.automobile 124 with soldForThatUse := true, actualUse := .ambulanceOrAmbulanceHearse}))))]
 
 def examples : Except String Json := do
   let rows ← samples.mapM fun (key, s) => do
