@@ -37,42 +37,39 @@ lake env leanchecker --fresh LawAudit
 
 ## 更多联算示例
 
-### 公司、业主和雇员
+### 投资公司和个人股东
 
-两家符合算例前提的境内 C 公司，扣州税前分别盈利 200,000 美元和亏损 80,000 美元。在联邦和加州，成为同一集团的条件不同。模型按表决权、股票价值、优先股条款及申报选择判断联邦合并申报，另按控制权、业务一体化和销售地计算加州税。州税扣除发生在本年度，联邦应税所得也随之变化。[IRC §1504](https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title26-section1504&num=0&edition=prelim) · [FTB 1061](https://www.ftb.ca.gov/forms/2025/2025-1061-publication.pdf)
+单身加州全年居民，工资 120,000 美元，收到普通股息 10,000 美元和资本利得分红 500 美元。投资公司披露其中 7,800 美元具备合格股息资格。保留股东自己在除息窗口内的持有期和风险降低日测试。[IRS Publication 550](https://www.irs.gov/publications/p550) · [FTB Schedule CA](https://www.ftb.ca.gov/forms/2025/2025-540-ca-instructions.html)
 
-| 算例 | 合并计算的范围 | 联邦所得税 | 加州税 | 合计 |
-|---|---|---:|---:|---:|
-| `both-groups` | 两地均合并 | 23,808 | 6,630 | 30,438 |
-| `state-group-only` | 只在加州合并 | 40,886 | 6,630 | 47,516 |
-| `us-group-only` | 只在联邦合并 | 21,814 | 16,123 | 37,937 |
-| `two-separate` | 两地分别计算每家公司 | 38,782 | 16,123 | 54,905 |
-| `group-throwback` | 合并，部分销售额归回发货州 | 23,474 | 8,221 | 31,695 |
+| 算例 | 股东合格股息 | 股东联邦税 | 股东加州税 | 股东合计 |
+|---|---:|---:|---:|---:|
+| `fund-owner-day60` | 0 | 20,342 | 7,891 | 28,233 |
+| `fund-owner-day61` | 7,800 | 19,640 | 7,891 | 27,531 |
 
-`group-month-60` 和 `group-month-61` 检验退出后再次加入原母公司集团的限制。算例假定双方均全年在加州纳税，只有普通经营损益和对外货物销售。股权分类、经营一体化、费用归属及纳税地需逐项确定。
+另行计算投资公司本身的联邦税 10,500 美元和加州税 4,420 美元。此入口限定一笔持仓、两地年度分配相同、给定公司收入调整额及无其他特殊项目。[投资人分配的条件](TaxLaw/CompanyAndShareholder.lean)
 
-**上市公司回购**　`issuer-threshold` 的年度计入回购额为 1,000,000 美元，回购消费税为零。增加一美元运行 `issuer-extra-dollar`，消费税为 10,000.01 美元。净额扣除本年发行的 20,000 美元股份后，`issuer-new-shares` 的消费税为 9,800.01 美元。所得税分别为联邦 18,485、加州 8,575 美元。消费税使用取整前的美分值，并与所得税分列。[IRS Form 7208](https://www.irs.gov/instructions/i7208)
+### 免税资格、业务亏损和计税年度
 
-**个人联算**　`hire-both` 计算独资业主申请两项雇用抵免后的税额，联邦含自雇税合计 14,152 美元，加州 187 美元。州抵免预约晚一天运行 `hire-ca-late`，加州税增至 2,487 美元。`rent-halves` 计算同住配偶分开申报时平分加州租客抵免的结果。[FTB 3831](https://www.ftb.ca.gov/forms/2025/2025-3831.pdf) · [FTB 540](https://www.ftb.ca.gov/forms/2025/2025-540-booklet.html)
+`charity-independent` 的盈利业务净赚 20,000 美元，另一项亏损 6,000 美元。按独立业务分别计算，无关业务两地税款合计 5,670 美元。作为同一项业务运行 `charity-together`，合计 3,879 美元。业务归属与费用分配须核实。2025 年加州免税资格使用 §23701 的修订前文本。[IRS §512](https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title26-section512&num=0&edition=prelim) · [FTB 109](https://www.ftb.ca.gov/forms/2025/2025-109-booklet.html)
 
-`Registered.companiesOnBothReturns` 将计税入口与逐条规则关联。`Registered.shortCompanySections` 检查新增 59 项规则的普通情形、例外和不适用情形，并核对历批共 134 个版本键互不重复。证明以模型列出的事实及所引用条款的适用性为前提。
+两处联邦与州的直接效果有差异。
+
+- `office-newsletter` 在联邦适用简报基金例外，加州按政治机构扣除额计算。旧版 `committeeTax` 输入可设置 `newsletter` 为 `true`。省略时按一般政治组织计算。[IRS 1120-POL](https://www.irs.gov/instructions/i1120pol)
+- 首次选择逐年确认债券增值时，`entityIncome-bondincreases-issued` 直接计 390 美元，`entityIncome-bondgrowthca-issued` 按州条文计当年 80 美元。加州会计方法变更的调整另行核定。[联邦 §454](https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title26-section454&num=0&edition=prelim) · [加州 §24674](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=24674.)
+
+`Registered.entitiesAndInvestor` 将普通无关业务及投资公司的两地联算关联到所用条文和历史版本。`Registered.entityCaseCoverage` 对本批 148 个局部解释证明所有分支，并核对历批 282 个版本键互不重复。加州个人所得税第 10 部分及公司税第 11 部分分别有 445 / 445 和 592 / 592 个版本可以按条查询局部效果。
 
 ## 核验范围
 
-本版有 8,846 个合成算例。表中统计已匹配全文、可输入事实核验至少一项局部法律效果的条文版本。同号的不同版本分别计数。
+本版有 9,207 个合成算例。表中统计已匹配全文、可输入事实核验至少一项局部法律效果的条文版本。同号的不同版本分别计数。
 
 | 法典 | 可核验局部效果 | 有正文的版本 | 覆盖率 |
 |---|---:|---:|---:|
-| 联邦 | 501 | 1,900 | 26.37% |
-| 加州 | 1,390 | 7,384 | 18.82% |
-| 合计 | 1,891 | 9,284 | 20.37% |
+| 联邦 | 566 | 1,900 | 29.79% |
+| 加州 | 1,490 | 7,384 | 20.18% |
+| 合计 | 2,056 | 9,284 | 22.15% |
 
 **整条法律审定数为 0。** 各条适用条件、例外和法律效果的完整性仍须逐项核查。[审定条件](TaxLaw/Whole.lean)
-
-本次核验发现以下待修正项。
-
-- 加州 §24674(a) 折价债券增值项目直接计入当年增值。旧计算函数还会套用联邦 §454(a) 首次选择时的往年补计额。会计方法变更的过渡调整须另行核实。
-- 联邦 §527(g) 简报专用基金的 100 美元扣除应为 0。当前政治机构算例以一般政治组织为前提，将简报基金作为一般组织录入时可能少计联邦所得税。
 
 Lean 检查的是给定模型和前提下的推导。实际适用的法条版本、外部事实和法律解释仍需逐项核对。
 

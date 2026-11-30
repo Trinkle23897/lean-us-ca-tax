@@ -89,6 +89,7 @@ import TaxLaw.HeldTax
 import TaxLaw.FinancialInstitutions
 import TaxLaw.EndowmentTax
 import California.Calculator
+import TaxLaw.EntityIncomeLawCases
 import TaxLaw.CompanyGroupLawCases
 import TaxLaw.StateCreditLawCases
 import TaxLaw.AnnualTaxLawCases
@@ -471,6 +472,7 @@ inductive Task where
   deriving Repr, ToJson, FromJson
 
 inductive TopicResult where
+  | entityIncomeLaw (r : EntityIncomeLawCases.Answer)
   | companyGroupLaw (r : CompanyGroupLawCases.Answer)
   | stateCreditLaw (r : StateCreditLawCases.Answer)
   | annualTaxLaw (r : AnnualTaxLawCases.Answer)
@@ -609,6 +611,7 @@ inductive TopicResult where
 
 instance : ToJson TopicResult where
   toJson
+    | .entityIncomeLaw q => toJson q
     | .companyGroupLaw q => toJson q
     | .stateCreditLaw q => toJson q
     | .annualTaxLaw q => toJson q
@@ -1472,6 +1475,7 @@ def evaluateTask (task : Task) : Except String Answer := do
     return .dollars n
 
 inductive Request where
+  | entityIncomeLaw (year : Nat) (unresolved : List String) (task : EntityIncomeLawCases.Task)
   | companyGroupLaw (year : Nat) (unresolved : List String) (task : CompanyGroupLawCases.Task)
   | stateCreditLaw (year : Nat) (unresolved : List String) (task : StateCreditLawCases.Task)
   | annualTaxLaw (year : Nat) (unresolved : List String) (task : AnnualTaxLawCases.Task)
@@ -1624,6 +1628,7 @@ theorem safe_topic {α β : Type} (year : Nat) (unresolved : List String)
     byTopic year unresolved f cast x = .error msg := by simp only [byTopic,h]; rfl
 
 def evaluate : Request → Except String Answer
+  | .entityIncomeLaw year pending q => byTopic year pending EntityIncomeLawCases.run .entityIncomeLaw q
   | .companyGroupLaw year pending q => byTopic year pending CompanyGroupLawCases.run .companyGroupLaw q
   | .stateCreditLaw year pending q => byTopic year pending StateCreditLawCases.run .stateCreditLaw q
   | .annualTaxLaw year pending q => byTopic year pending AnnualTaxLawCases.run .annualTaxLaw q
@@ -10384,78 +10389,7 @@ private def stateCreditExamples : List (String × Request) :=
    ("incentive-lifted",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .stateSales (.offsets (StateCreditLaw.groupSales true))))),
    ("incentive-ends",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .stateSales (.surplus ⟨true,2032,88000,39000⟩))))]
 
-def samples : List (String × Request) :=
-  openingCases ++ eventsAndClaims ++ expensesAndGains ++ dutiesAndCredits ++
-    financingAndLosses ++ rentalAndHousing ++ taxableStatusAndMinimum ++ assetsAndReceipts ++
-    receiptsAndReorganizations ++
-    fiduciariesAndMethods ++
-    additionalCredits ++
-    exemptFunds ++
-    insuredBenefits ++
-    marketWithholding ++
-    employmentTaxes ++
-    merchantExamples ++
-    parcelExamples ++
-    remedyExamples ++
-    actionExamples ++
-    exciseExamples ++
-    courtExamples ++
-    checkoffExamples ++
-    alcoholExamples ++
-    qualifiedPropertyExamples ++
-    revaluationExamples ++
-    billCollectionExamples ++
-    refundLevyExamples ++
-    exciseRemedyExamples ++
-    fuelChargeExamples ++
-    specialStateExamples ++
-    personalDeductionsExamples ++
-    precedingAnnualCases ++
-    corporateContactExamples ++
-    creditClaimExamples ++
-    accountingAndWordsExamples ++
-    printedAndRestaurantExamples ++
-    localAndBondExamples ++
-    ownerAndRateExamples ++
-    paymentAndCreditExamples ++
-    priorityExamples ++
-    farmExamples ++
-    conditionExamples ++
-    rebuildExamples ++
-    jointClauseExamples ++
-    verifiedBaseExamples ++
-    normsExamples ++
-    sectionExamples ++
-    subclauseExamples ++
-    literalLawExamples ++
-    assessExamples ++
-    issuerExamples ++
-    goodsExamples ++
-    realExamples ++
-    parentExamples ++
-    receiptExamples ++
-    exclusionExamples ++
-    protectedExamples ++
-    financingExamples ++
-    bondExamples ++
-    damageExamples ++
-    carryExamples ++
-    barrierExamples ++
-    subSExamples ++
-    membersExamples ++
-    partnerExitExamples ++
-    assetCharacterExamples ++
-    stockExclusionExamples ++
-    exchangeGainExamples ++
-    replacementExamples ++
-    constructionExamples ++
-    definitionExamples ++
-    minimumExamples ++
-    retirementExamples ++
-    fiduciaryExamples ++
-    expenseExamples ++
-    annualTaxExamples ++
-    stateCreditExamples ++
+private def groupTaxExamples : List (String × Request) :=
   [("both-groups",.companyGroupLaw 2025 [] (.interstateGroup (CompanyGroupLaw.groupExample false true true))),
    ("state-group-only",.companyGroupLaw 2025 [] (.interstateGroup (CompanyGroupLaw.groupExample true true true))),
    ("us-group-only",.companyGroupLaw 2025 [] (.interstateGroup (CompanyGroupLaw.groupExample false false true))),
@@ -10779,6 +10713,441 @@ def samples : List (String × Request) :=
    ("groupfiling-pass-school",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .rideExpense (.rides (CompanyGroupLaw.travelExample 481 (.transit true 55 42 true)))))),
    ("groupfiling-commuter-service",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .rideExpense (.rides (CompanyGroupLaw.travelExample 481 (.provideBusOrVan true false)))))),
    ("groupfiling-private-commuter",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .rideExpense (.rides (CompanyGroupLaw.travelExample 481 .privateBus)))))]
+
+def samples : List (String × Request) :=
+  openingCases ++ eventsAndClaims ++ expensesAndGains ++ dutiesAndCredits ++
+    financingAndLosses ++ rentalAndHousing ++ taxableStatusAndMinimum ++ assetsAndReceipts ++
+    receiptsAndReorganizations ++
+    fiduciariesAndMethods ++
+    additionalCredits ++
+    exemptFunds ++
+    insuredBenefits ++
+    marketWithholding ++
+    employmentTaxes ++
+    merchantExamples ++
+    parcelExamples ++
+    remedyExamples ++
+    actionExamples ++
+    exciseExamples ++
+    courtExamples ++
+    checkoffExamples ++
+    alcoholExamples ++
+    qualifiedPropertyExamples ++
+    revaluationExamples ++
+    billCollectionExamples ++
+    refundLevyExamples ++
+    exciseRemedyExamples ++
+    fuelChargeExamples ++
+    specialStateExamples ++
+    personalDeductionsExamples ++
+    precedingAnnualCases ++
+    corporateContactExamples ++
+    creditClaimExamples ++
+    accountingAndWordsExamples ++
+    printedAndRestaurantExamples ++
+    localAndBondExamples ++
+    ownerAndRateExamples ++
+    paymentAndCreditExamples ++
+    priorityExamples ++
+    farmExamples ++
+    conditionExamples ++
+    rebuildExamples ++
+    jointClauseExamples ++
+    verifiedBaseExamples ++
+    normsExamples ++
+    sectionExamples ++
+    subclauseExamples ++
+    literalLawExamples ++
+    assessExamples ++
+    issuerExamples ++
+    goodsExamples ++
+    realExamples ++
+    parentExamples ++
+    receiptExamples ++
+    exclusionExamples ++
+    protectedExamples ++
+    financingExamples ++
+    bondExamples ++
+    damageExamples ++
+    carryExamples ++
+    barrierExamples ++
+    subSExamples ++
+    membersExamples ++
+    partnerExitExamples ++
+    assetCharacterExamples ++
+    stockExclusionExamples ++
+    exchangeGainExamples ++
+    replacementExamples ++
+    constructionExamples ++
+    definitionExamples ++
+    minimumExamples ++
+    retirementExamples ++
+    fiduciaryExamples ++
+    expenseExamples ++
+    annualTaxExamples ++
+    stateCreditExamples ++
+    groupTaxExamples ++
+  [("charity-independent",.entityIncomeLaw 2025 [] (.exemptGroups (EntityIncomeLaw.bothSilos false))),
+   ("charity-together",.entityIncomeLaw 2025 [] (.exemptGroups (EntityIncomeLaw.bothSilos true))),
+   ("church-tenant",.entityIncomeLaw 2025 [] (.exemptGroups (EntityIncomeLaw.rentalReturn true))),
+   ("other-tenant",.entityIncomeLaw 2025 [] (.exemptGroups (EntityIncomeLaw.rentalReturn false))),
+   ("fair-day20",.entityIncomeLaw 2025 [] (.exemptGroups (EntityIncomeLaw.fairReturn 20))),
+   ("fair-day21",.entityIncomeLaw 2025 [] (.exemptGroups (EntityIncomeLaw.fairReturn 21))),
+   ("charity-parishes",.entityIncomeLaw 2025 [] (.exemptGroups (EntityIncomeLaw.jointUBIT (EntityIncomeLaw.parishes false)))),
+   ("charity-trust",.entityIncomeLaw 2025 [] (.exemptGroups ({EntityIncomeLaw.bothSilos false with fiduciary:=true}))),
+   ("hoa-property-private",.entityIncomeLaw 2025 [] (.commonProperty (EntityIncomeLaw.neighborhood false))),
+   ("hoa-property-public",.entityIncomeLaw 2025 [] (.commonProperty (EntityIncomeLaw.neighborhood true))),
+   ("election-organization",.entityIncomeLaw 2025 [] (.officeHolder (EntityIncomeLaw.party false false))),
+   ("office-newsletter",.entityIncomeLaw 2025 [] (.officeHolder (EntityIncomeLaw.party true false))),
+   ("office-newsletter-late",.entityIncomeLaw 2025 [] (.officeHolder (EntityIncomeLaw.party true true))),
+   ("paired-decommission",.entityIncomeLaw 2025 [] (.inLieu (EntityIncomeLaw.pairedFunds true))),
+   ("paired-designated",.entityIncomeLaw 2025 [] (.inLieu (EntityIncomeLaw.pairedFunds false))),
+   ("fund-owner-day60",.entityIncomeLaw 2025 [] (.twoReturns (EntityIncomeLaw.fundOwner false))),
+   ("fund-owner-day61",.entityIncomeLaw 2025 [] (.twoReturns (EntityIncomeLaw.fundOwner true))),
+   ("entityIncome-charitableus-member",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .charitableUS (.member (EntityIncomeLaw.veterans true))))),
+   ("entityIncome-charitableus-hospital",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .charitableUS (.hospital (EntityIncomeLaw.cleanedSheets true))))),
+   ("entityIncome-charitableus-provider",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .charitableUS (.provider ⟨true,false,true⟩)))),
+   ("entityIncome-charitableus-care",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .charitableUS (.care ⟨true,true,true⟩)))),
+   ("entityIncome-charitableus-elect",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .charitableUS (.elect ⟨.item170b1A 3,false,some 20251230,none,20250101,20251231⟩)))),
+   ("entityIncome-charitableus-fouryears",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .charitableUS (.fourYears (TaxLaw.TaxExempt.meetsCeiling 37500))))),
+   ("entityIncome-charitableus-designated",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .charitableUS (.designated (EntityIncomeLaw.afterRescission true))))),
+   ("entityIncome-charitableus-advice",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .charitableUS (.advice (EntityIncomeLaw.creditReceipts 150000))))),
+   ("entityIncome-agricultural-member",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .agricultural (.member (.agriculturalLaborHorticulture true true))))),
+   ("entityIncome-agricultural-agriculture",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .agricultural (.agriculture ⟨2025,.aquatic,true,false,true⟩)))),
+   ("entityIncome-benefitorder-member",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .benefitOrder (.member (.order true true))))),
+   ("entityIncome-cemetery-member",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .cemetery (.member (.cemetery true))))),
+   ("entityIncome-nonprofit-member",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .nonprofit (.member (.charity true true false true true true))))),
+   ("entityIncome-nonprofit-sports",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .nonprofit (.sports (EntityIncomeLaw.amateurCase true false))))),
+   ("entityIncome-league-member",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .league (.member (.tradeBody true true))))),
+   ("entityIncome-civic-member",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .civic (.member (.welfare true true ⟨true,true,false⟩))))),
+   ("entityIncome-social-member",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .social (.member (.social true))))),
+   ("entityIncome-titlecompany-member",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .titleCompany (.member (.titleOnly true true true))))),
+   ("entityIncome-titlecompany-holder",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .titleCompany (.holder ⟨.corporateLLC,true,true⟩)))),
+   ("entityIncome-veba-member",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .veba (.member (.veba true false))))),
+   ("entityIncome-teachers-member",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .teachers (.member (.localTeachers true true true))))),
+   ("entityIncome-apostolic-member",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .apostolic (.member (.commonTreasury true))))),
+   ("entityIncome-orders-member",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .orders (.member (.domesticLodge true true))))),
+   ("entityIncome-orders-lodge",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .orders (.lodge ⟨false,true,true,true,false⟩)))),
+   ("entityIncome-supplemental-member",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .supplemental (.member (.unemploymentTrust true))))),
+   ("entityIncome-selfemployed-member",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .selfEmployed (.member (.selfEmployedPlan true true))))),
+   ("entityIncome-fundedpension-member",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .fundedPension (.member (.employeePension 19590624 true))))),
+   ("entityIncome-financeaid-member",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .financeAid (.member (.publicFinance true true))))),
+   ("entityIncome-financeaid-aid",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .financeAid (.aid ⟨true,true,.schools,true,⟨.civicCA,false,false,false⟩,true⟩)))),
+   ("entityIncome-conversion-member",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .conversion (.member (.mobile true true))))),
+   ("entityIncome-military-member",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .military (.member (EntityIncomeLaw.veterans true))))),
+   ("entityIncome-titletrust-member",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .titleTrust (.member (.titleTrust 35 1 true true))))),
+   ("entityIncome-titletrust-holder",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .titleTrust (.holder ⟨.corporateLLC,true,true⟩)))),
+   ("entityIncome-pooled-member",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .pooled (.member (.pool 3 true))))),
+   ("entityIncome-publicbank-institution",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .publicBank (.institution ⟨true,true,.salesOrUse⟩)))),
+   ("entityIncome-creditunion-institution",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .creditUnion (.institution ⟨true,true,.salesOrUse⟩)))),
+   ("entityIncome-after2084-procedure",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .after2084 (.procedure (EntityIncomeLaw.notifyLoss true .other false))))),
+   ("entityIncome-before2084-procedure",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .before2084 (.procedure (EntityIncomeLaw.notifyLoss false .other false))))),
+   ("entityIncome-chargeus-impose",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .chargeUS (.impose ⟨true,false,false,false,false,true,true,true⟩)))),
+   ("entityIncome-chargeus-joint",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .chargeUS (.joint (EntityIncomeLaw.bothSilos false))))),
+   ("entityIncome-silous-silos",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .siloUS (.silos (EntityIncomeLaw.storeItems false))))),
+   ("entityIncome-silous-joint",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .siloUS (.joint (EntityIncomeLaw.bothSilos false))))),
+   ("entityIncome-activityus-event",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .activityUS (.event (EntityIncomeLaw.businessEvent (.poleRental true true)))))),
+   ("entityIncome-debtus-debt",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .debtUS (.debt (EntityIncomeLaw.outstanding true))))),
+   ("entityIncome-creditus-offset",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .creditUS (.offset ⟨true,3700,2100,5000⟩)))),
+   ("entityIncome-chargeca-staterate",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .chargeCA (.stateRate ⟨2025,true,false,.businessTrust⟩)))),
+   ("entityIncome-chargeca-joint",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .chargeCA (.joint (EntityIncomeLaw.bothSilos false))))),
+   ("entityIncome-siloca-provision",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .siloCA (.provision (.special 9))))),
+   ("entityIncome-siloca-silos",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .siloCA (.silos (EntityIncomeLaw.storeItems false))))),
+   ("entityIncome-siloca-joint",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .siloCA (.joint (EntityIncomeLaw.bothSilos false))))),
+   ("entityIncome-activityca-event",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .activityCA (.event (EntityIncomeLaw.businessEvent (.poleRental true true)))))),
+   ("entityIncome-debtca-acquired",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .debtCA (.acquired ⟨1991,19871013,19871014,false⟩)))),
+   ("entityIncome-debtca-debt",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .debtCA (.debt (EntityIncomeLaw.outstanding true))))),
+   ("entityIncome-churchca-lease",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .churchCA (.lease ⟨true,true,true,true,26000⟩)))),
+   ("entityIncome-due109-filing",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .due109 (.filing ⟨true,true,true,1000⟩)))),
+   ("entityIncome-additional-statement",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .additional (.statement ⟨true,true,true⟩)))),
+   ("entityIncome-lossofpowers-power",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .lossOfPowers (.power (EntityIncomeLaw.inArrears true))))),
+   ("entityIncome-reinstatepowers-revivor",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .reinstatePowers (.revivor ⟨.exempt23775,true,true,false,false,true,[⟨false,true,false⟩]⟩)))),
+   ("entityIncome-mayterminate-revocation",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .mayTerminate (.revocation (EntityIncomeLaw.inArrears false))))),
+   ("entityIncome-reinstatestatus-restore",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .reinstateStatus (.restore ⟨.outsideActivity,true,true,true,true,false⟩)))),
+   ("entityIncome-agreports-agnotice",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .agReports (.agNotice (EntityIncomeLaw.agClock 131))))),
+   ("entityIncome-laundry-hospital",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .laundry (.hospital (EntityIncomeLaw.cleanedSheets true))))),
+   ("entityIncome-providerrole-provider",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .providerRole (.provider ⟨true,false,true⟩)))),
+   ("entityIncome-educational-care",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .educational (.care ⟨true,true,true⟩)))),
+   ("entityIncome-instrument-location",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .instrument (.location ⟨true,true,19850101,true⟩)))),
+   ("entityIncome-game-bingo",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .game (.bingo ⟨true,true,true⟩)))),
+   ("entityIncome-feederus-feeder",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .feederUS (.feeder ⟨[⟨true,true⟩],true,false,true,false,false,false⟩)))),
+   ("entityIncome-feederca-feeder",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .feederCA (.feeder ⟨[⟨true,true⟩],true,false,true,false,false,false⟩)))),
+   ("entityIncome-conversionus-welfare",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .conversionUS (.welfare ⟨true,true,false,false⟩)))),
+   ("entityIncome-conversionca-welfare",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .conversionCA (.welfare ⟨true,true,false,false⟩)))),
+   ("entityIncome-civicnotice-civic",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .civicNotice (.civic (EntityIncomeLaw.noticeOn 65))))),
+   ("entityIncome-benefitnotice-benefits",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .benefitNotice (.benefits (EntityIncomeLaw.vebaNotice 350001))))),
+   ("entityIncome-benefitnotice-worker",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .benefitNotice (.worker ⟨3,21,false,false,false,52000⟩)))),
+   ("entityIncome-benefitnotice-oldnotice",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .benefitNotice (.oldNotice (true,19850701))))),
+   ("entityIncome-bargained-benefits",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .bargained (.benefits (EntityIncomeLaw.vebaNotice 350001))))),
+   ("entityIncome-persons-scope",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .persons (.scope (EntityIncomeLaw.religiousTrust true))))),
+   ("entityIncome-transactions-transaction",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .transactions (.transaction (EntityIncomeLaw.relatedBond 25000))))),
+   ("entityIncome-transactions-planloan",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .transactions (.planLoan (.trusts true 25000 8100 1200 3700))))),
+   ("entityIncome-cutoffs-conduct",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .cutoffs (.conduct (EntityIncomeLaw.foundAfter false 2024))))),
+   ("entityIncome-notification-conduct",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .notification (.conduct (EntityIncomeLaw.foundAfter false 2024))))),
+   ("entityIncome-reapplication-conduct",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .reapplication (.conduct (EntityIncomeLaw.foundAfter false 2024))))),
+   ("entityIncome-remaining-holdings",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .remaining (.holdings ⟨true,140000,139000,false,false,true⟩)))),
+   ("entityIncome-terminateus-donor",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .terminateUS (.donor ⟨false,false,4000,2000,300000,0,0,false⟩)))),
+   ("entityIncome-terminateus-termination",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .terminateUS (.termination (TaxLaw.TaxExempt.foundationTransfer 59))))),
+   ("entityIncome-terminateca-grantees",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .terminateCA (.grantees (EntityIncomeLaw.grantsOut 3 60))))),
+   ("entityIncome-terminateca-termination",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .terminateCA (.termination (TaxLaw.TaxExempt.foundationTransfer 59))))),
+   ("entityIncome-instrumentus-charter",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .instrumentUS (.charter EntityIncomeLaw.disputedCharter)))),
+   ("entityIncome-instrumentca-charter",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .instrumentCA (.charter EntityIncomeLaw.disputedCharter)))),
+   ("entityIncome-publicus-support",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .publicUS (.support (TaxLaw.TaxExempt.activityReceipts false))))),
+   ("entityIncome-publicus-origin",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .publicUS (.origin (.securitiesLoanOrSimilar 24000 8000))))),
+   ("entityIncome-publicus-sponsor",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .publicUS (.sponsor (EntityIncomeLaw.supportingExample true))))),
+   ("entityIncome-publicus-continuation",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .publicUS (.continuation ⟨true,false,true,false,false,true,none,false⟩)))),
+   ("entityIncome-publicca-origin",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .publicCA (.origin (.securitiesLoanOrSimilar 24000 8000))))),
+   ("entityIncome-publicca-support",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .publicCA (.support (TaxLaw.TaxExempt.activityReceipts false))))),
+   ("entityIncome-publicca-continuation",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .publicCA (.continuation ⟨true,false,true,false,false,true,none,false⟩)))),
+   ("entityIncome-annualexcise-fouryears",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .annualExcise (.fourYears (TaxLaw.TaxExempt.meetsCeiling 37500))))),
+   ("entityIncome-annualexcise-affiliate",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .annualExcise (.affiliate ⟨true,false,false,true,2700,1900⟩)))),
+   ("entityIncome-otherexcise-levy",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .otherExcise (.levy (EntityIncomeLaw.threeApprovals false))))),
+   ("entityIncome-activitylimits-elect",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .activityLimits (.elect ⟨.item170b1A 3,false,some 20251230,none,20250101,20251231⟩)))),
+   ("entityIncome-activitylimits-fouryears",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .activityLimits (.fourYears (TaxLaw.TaxExempt.meetsCeiling 37500))))),
+   ("entityIncome-legislature-fouryears",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .legislature (.fourYears (TaxLaw.TaxExempt.meetsCeiling 37500))))),
+   ("entityIncome-legislature-affiliate",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .legislature (.affiliate ⟨true,false,false,true,2700,1900⟩)))),
+   ("entityIncome-statebar-designated",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .stateBar (.designated (EntityIncomeLaw.afterRescission true))))),
+   ("entityIncome-counsel-advice",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .counsel (.advice (EntityIncomeLaw.creditReceipts 150000))))),
+   ("entityIncome-housing-association",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .housing (.association (EntityIncomeLaw.neighborhood false))))),
+   ("entityIncome-housingstate-association",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .housingState (.association (EntityIncomeLaw.neighborhood false))))),
+   ("entityIncome-fundus-fund",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .fundUS (.fund (EntityIncomeLaw.party true false))))),
+   ("entityIncome-fundus-politicaluse",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .fundUS (.politicalUse ⟨true,4700,3000,2100,700,420⟩)))),
+   ("entityIncome-fundus-register",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .fundUS (.register ⟨false,25000,false,false,some 24,some 113,some 144,true⟩)))),
+   ("entityIncome-fundstate-fund",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .fundState (.fund (EntityIncomeLaw.party true false))))),
+   ("entityIncome-fundstate-operate",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .fundState (.operate ⟨.organization true,.exemptPublic509a1or2,9400,true,false,true,10⟩)))),
+   ("entityIncome-collegeus-deposit",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .collegeUS (.deposit ⟨true,false,false,false,true,205000,200,1200⟩)))),
+   ("entityIncome-collegeus-college",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .collegeUS (.college (EntityIncomeLaw.afterOtherPlans false))))),
+   ("entityIncome-collegeus-transfer",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .collegeUS (.transfer ⟨false,true,30,true,60,false,3300,4100⟩)))),
+   ("entityIncome-collegeus-management",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .collegeUS (.management ⟨true,true,true,true,9400,true,true,80⟩)))),
+   ("entityIncome-collegestate-deposit",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .collegeState (.deposit ⟨true,false,false,false,true,205000,200,1200⟩)))),
+   ("entityIncome-collegestate-college",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .collegeState (.college (EntityIncomeLaw.afterOtherPlans false))))),
+   ("entityIncome-collegestate-transfer",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .collegeState (.transfer ⟨false,true,30,true,60,false,3300,4100⟩)))),
+   ("entityIncome-collegestate-management",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .collegeState (.management ⟨true,true,true,true,9400,true,true,80⟩)))),
+   ("entityIncome-annualstate-annual",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .annualState (.annual (TaxLaw.TaxExempt.missing true true 8))))),
+   ("entityIncome-annualstate-detail",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .annualState (.detail ⟨true,false,false,false,true,false,false,.controlledEntityInterestRoyaltiesAnnuitiesRentsLoansAndTransfers⟩)))),
+   ("entityIncome-producers-producer",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .producers (.producer (EntityIncomeLaw.producers 15000))))),
+   ("entityIncome-marine-protection",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .marine (.protection ⟨true,true,false,290000,12000,900,4000⟩)))),
+   ("entityIncome-redemptions-sold",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .redemptions (.sold (Payout.redemption (Payout.redemptionTest .parent true)))))),
+   ("entityIncome-redemptions-reopen",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .redemptions (.reopen (EntityIncomeLaw.repurchase true))))),
+   ("entityIncome-extraassessment-reopen",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .extraAssessment (.reopen (EntityIncomeLaw.repurchase true))))),
+   ("entityIncome-estateredemption-estate",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .estateRedemption (.estate (Payout.testEstate 1))))),
+   ("entityIncome-portfoliotransfer-overseas",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .portfolioTransfer (.overseas (EntityIncomeLaw.overseasBuyer 20150101 50001))))),
+   ("entityIncome-portfoliotransfer-related",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .portfolioTransfer (.related (EntityIncomeLaw.overseasBuyer 20150101 50001))))),
+   ("entityIncome-overseasacquirer-overseas",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .overseasAcquirer (.overseas (EntityIncomeLaw.overseasBuyer 20150101 50001))))),
+   ("entityIncome-overseasacquirer-related",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .overseasAcquirer (.related (EntityIncomeLaw.overseasBuyer 20150101 50001))))),
+   ("entityIncome-purchasedassets-saledate",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .purchasedAssets (.saleDate ⟨2025,10,4⟩)))),
+   ("entityIncome-boundtoelection-follows",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .boundToElection (.follows ⟨⟨2019,7,1⟩,true,false,false⟩)))),
+   ("entityIncome-earlierbankrule-disregard",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .earlierBankRule (.disregard ⟨true,some ⟨2008,10,21⟩⟩)))),
+   ("entityIncome-transitionperiod-liquidationlaw",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .transitionPeriod (.liquidationLaw (.section1006g 8))))),
+   ("entityIncome-insolvency-discharge",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .insolvency (.discharge (⟨1996,1,1⟩,⟨1996,2,12⟩))))),
+   ("entityIncome-limitedcredits-creditroom",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .limitedCredits (.creditRoom ⟨40000,3000,17000,4200,5700,2300⟩)))),
+   ("entityIncome-limitedcredits-whichcredit",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .limitedCredits (.whichCredit .minimum23453)))),
+   ("entityIncome-prechangecredits-creditroom",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .preChangeCredits (.creditRoom ⟨40000,3000,17000,4200,5700,2300⟩)))),
+   ("entityIncome-limitedoffset-separate",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .limitedOffset (.separate ⟨true,false,false,6000,4100,30000⟩)))),
+   ("entityIncome-seriesplan-series",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .seriesPlan (.series {(Reorg.terminate 8000).plan with oneDistribution:=false, seriesUnderLiquidationPlan:=true})))),
+   ("entityIncome-liquidationexchange-shareholder",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .liquidationExchange (.shareholder (Reorg.terminate 7999))))),
+   ("entityIncome-liquidateparent-shareholder",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .liquidateParent (.shareholder (Reorg.terminate 8000))))),
+   ("entityIncome-liquidationassets-assetbasis",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .liquidationAssets (.assetBasis { (EntityIncomeLaw.contributedProperty 0) with entitled80PercentRecipient:=true})))),
+   ("entityIncome-liquidatinggain-issuer",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .liquidatingGain (.issuer (EntityIncomeLaw.contributedProperty 0))))),
+   ("entityIncome-transferparent-catchup",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .transferParent (.catchUp (EntityIncomeLaw.taxFreeParent true))))),
+   ("entityIncome-insurerincome-captive",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .insurerIncome (.captive (2025,Reorg.captiveCase 50000 0))))),
+   ("entityIncome-insurerincome-insurance",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .insurerIncome (.insurance (Reorg.captiveCase 50001 60000))))),
+   ("entityIncome-insurertransfer-insuranceevent",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .insurerTransfer (.insuranceEvent (EntityIncomeLaw.capitalToInsurer 8000 true))))),
+   ("entityIncome-insurertransfer-parentinsurer",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .insurerTransfer (.parentInsurer ⟨true,true,false,140000,96000,false⟩)))),
+   ("entityIncome-watercompany-district",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .waterCompany (.district (EntityIncomeLaw.waterIncome 85000))))),
+   ("entityIncome-otherperiod-yearchoice",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .otherPeriod (.yearChoice (EntityIncomeLaw.fsYear 9))))),
+   ("entityIncome-otherperiodca-yearchoice",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .otherPeriodCA (.yearChoice (EntityIncomeLaw.fsYear 9))))),
+   ("entityIncome-basedeposit-deposityear",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .baseDeposit (.depositYear (Accounts.depositCase true))))),
+   ("entityIncome-periodchange-shortallocation",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .periodChange (.shortAllocation (EntityIncomeLaw.oldSInterest 1))))),
+   ("entityIncome-regularbooks-books",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .regularBooks (.books (EntityIncomeLaw.movingToAccrual false))))),
+   ("entityIncome-regularbooksca-books",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .regularBooksCA (.books (EntityIncomeLaw.movingToAccrual false))))),
+   ("entityIncome-reassign-allocate",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .reassign (.allocate ⟨2,true,true,true,true,false⟩)))),
+   ("entityIncome-reassignca-allocate",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .reassignCA (.allocate ⟨2,true,true,true,true,false⟩)))),
+   ("entityIncome-corporateadjust-conversion",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .corporateAdjust (.conversion ⟨true,true,72000,-9000,4,true,true⟩)))),
+   ("entityIncome-corporateadjustca-conversion",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .corporateAdjustCA (.conversion ⟨true,true,72000,-9000,4,true,true⟩)))),
+   ("entityIncome-formeraccounts-adjustment",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .formerAccounts (.adjustment ⟨true,true,20000,4000,3⟩)))),
+   ("entityIncome-familycorporation-farmaccount",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .familyCorporation (.farmAccount ⟨19980630,19970701,20000,1,200,999⟩)))),
+   ("entityIncome-feesoncard-cardpriority",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .feesOnCard (.cardPriority ⟨.purchaseEntitlementOfCardIssuer,false,true,true⟩)))),
+   ("entityIncome-weathersold-weathertiming",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .weatherSold (.weatherTiming EntityIncomeLaw.cattlePeriod)))),
+   ("entityIncome-incometiming-cardpriority",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .incomeTiming (.cardPriority ⟨.purchaseEntitlementOfCardIssuer,false,true,true⟩)))),
+   ("entityIncome-incometiming-weathertiming",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .incomeTiming (.weatherTiming EntityIncomeLaw.cattlePeriod)))),
+   ("entityIncome-deferredsale-initial",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .deferredSale (.initial (EntityIncomeLaw.fixedSale false))))),
+   ("entityIncome-deferredsale-lotrate",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .deferredSale (.lotRate ⟨true,false,12000,400,4,true⟩)))),
+   ("entityIncome-nondealer-interestdue",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .nondealer (.interestDue EntityIncomeLaw.decemberCharge)))),
+   ("entityIncome-nondealer-borrow",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .nondealer (.borrow (EntityIncomeLaw.pledgeBoundary 150001))))),
+   ("entityIncome-transferofnote-moved",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .transferOfNote (.moved ⟨.cancel true,0,3000,8000,2000⟩)))),
+   ("entityIncome-installmentbusiness-initial",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .installmentBusiness (.initial (EntityIncomeLaw.fixedSale false))))),
+   ("entityIncome-installmentbusiness-moved",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .installmentBusiness (.moved ⟨.cancel true,0,3000,8000,2000⟩)))),
+   ("entityIncome-installmentbusiness-interestdue",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .installmentBusiness (.interestDue EntityIncomeLaw.decemberCharge)))),
+   ("entityIncome-installmentbusiness-borrow",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .installmentBusiness (.borrow (EntityIncomeLaw.pledgeBoundary 150001))))),
+   ("entityIncome-installmentbusiness-lotrate",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .installmentBusiness (.lotRate ⟨true,false,12000,400,4,true⟩)))),
+   ("entityIncome-compensation-condemned",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .compensation (.condemned ⟨true,true,false,true,true⟩)))),
+   ("entityIncome-ceasestax-exitstate",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .ceasesTax (.exitState ⟨true,false,false,2025,20250901,7300⟩)))),
+   ("entityIncome-restoration-mine",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .restoration (.mine ⟨true,false,5000,210,1700,1610,4200,false⟩)))),
+   ("entityIncome-nuclearfund-planttax",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .nuclearFund (.plantTax EntityIncomeLaw.fundAmounts)))),
+   ("entityIncome-plantcontributions-planttax",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .plantContributions (.plantTax EntityIncomeLaw.fundAmounts)))),
+   ("entityIncome-plantcontributions-pastplant",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .plantContributions (.pastPlant ⟨1987,90000,100000,14000⟩)))),
+   ("entityIncome-settlementfund-courttax",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .settlementFund (.courtTax EntityIncomeLaw.fundAmounts)))),
+   ("entityIncome-civilfund-courttax",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .civilFund (.courtTax EntityIncomeLaw.fundAmounts)))),
+   ("entityIncome-bondincreases-issued",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .bondIncreases (.issued EntityIncomeLaw.oldDiscount)))),
+   ("entityIncome-bondincreases-shortbond",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .bondIncreases (.shortBond ⟨true,true,true,false,500⟩)))),
+   ("entityIncome-bondgrowthca-issued",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .bondGrowthCA (.issued EntityIncomeLaw.oldDiscount)))),
+   ("entityIncome-bondgrowthca-shortbond",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .bondGrowthCA (.shortBond ⟨true,true,true,false,500⟩)))),
+   ("entityIncome-periodicalreceipts-prepaid",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .periodicalReceipts (.prepaid (EntityIncomeLaw.subscriptionExit 36))))),
+   ("entityIncome-deferredreceipts-prepaid",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .deferredReceipts (.prepaid (EntityIncomeLaw.subscriptionExit 36))))),
+   ("entityIncome-annualdues-dues",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .annualDues (.dues (EntityIncomeLaw.subscriptionExit 36))))),
+   ("entityIncome-annualdues-pastdues",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .annualDues (.pastDues ⟨6400,5000,0⟩)))),
+   ("entityIncome-returnedsales-pricechange",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .returnedSales (.priceChange (EntityIncomeLaw.magazineExample 15))))),
+   ("entityIncome-returnedsales-inventory",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .returnedSales (.inventory (EntityIncomeLaw.paperbackInventory none))))),
+   ("entityIncome-publisherreturns-pricechange",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .publisherReturns (.priceChange (EntityIncomeLaw.magazineExample 15))))),
+   ("entityIncome-publisherreturns-inventory",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .publisherReturns (.inventory (EntityIncomeLaw.paperbackInventory none))))),
+   ("entityIncome-patentdamages-award",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .patentDamages (.award (EntityIncomeLaw.litigationCase 24675).facts)))),
+   ("entityIncome-patentdamages-reconstruct",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .patentDamages (.reconstruct (EntityIncomeLaw.litigationCase 24675))))),
+   ("entityIncome-priordamages-award",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .priorDamages (.award (EntityIncomeLaw.litigationCase 24677).facts)))),
+   ("entityIncome-priordamages-reconstruct",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .priorDamages (.reconstruct (EntityIncomeLaw.litigationCase 24677))))),
+   ("entityIncome-claytondamages-award",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .claytonDamages (.award (EntityIncomeLaw.litigationCase 24678).facts)))),
+   ("entityIncome-claytondamages-reconstruct",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .claytonDamages (.reconstruct (EntityIncomeLaw.litigationCase 24678))))),
+   ("entityIncome-monthpart-month",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .monthPart (.month (15,30))))),
+   ("entityIncome-sellercontract-unstated",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .sellerContract (.unstated ⟨true,false,false,false,false,310000,299000,true,false,250000,320000⟩)))),
+   ("entityIncome-ricqualification-ric",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .ricQualification (.ric (Funds.portfolio 30))))),
+   ("entityIncome-ricqualification-diversify",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .ricQualification (.diversify (EntityIncomeLaw.changedPortfolio 31))))),
+   ("entityIncome-ricqualification-failurelevy",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .ricQualification (.failureLevy ⟨900000,105000,true⟩)))),
+   ("entityIncome-fundcost-retained",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .fundCost (.retained (EntityIncomeLaw.gainsRetained 10000))))),
+   ("entityIncome-foreignpass-passon",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .foreignPass (.passOn (EntityIncomeLaw.passport 501))))),
+   ("entityIncome-eligiblebonds-passon",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .eligibleBonds (.passOn (EntityIncomeLaw.passport 501))))),
+   ("entityIncome-fundpayments-reported",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .fundPayments (.reported ⟨false,8000,1200,6400,1000000,949999⟩)))),
+   ("entityIncome-ricdeadline-postyear",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .ricDeadline (.postYear (Funds.later 15))))),
+   ("entityIncome-reitdeadline-postyear",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .reitDeadline (.postYear (Funds.later 15))))),
+   ("entityIncome-latedividends-deficit",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .lateDividends (.deficit (Funds.deficient 90))))),
+   ("entityIncome-subchapterm-ric",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .subchapterM (.ric (Funds.portfolio 30))))),
+   ("entityIncome-subchapterm-postyear",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .subchapterM (.postYear (Funds.later 15))))),
+   ("entityIncome-statefundtax-diversify",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .stateFundTax (.diversify (EntityIncomeLaw.changedPortfolio 31))))),
+   ("entityIncome-statefundtax-failurelevy",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .stateFundTax (.failureLevy ⟨900000,105000,true⟩)))),
+   ("entityIncome-statefundtax-retained",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .stateFundTax (.retained (EntityIncomeLaw.gainsRetained 10000))))),
+   ("entityIncome-truststatus-services",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .trustStatus (.services ⟨false,false,true,0,670,100000⟩)))),
+   ("entityIncome-truststatus-subsidiaries",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .trustStatus (.subsidiaries (2025,Funds.assetsOwned 2200000))))),
+   ("entityIncome-trustincome-propertyexempt",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .trustIncome (.propertyExempt (Funds.soldHouse 8).realPropertyInventorySale)))),
+   ("entityIncome-trustincome-trustcharge",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .trustIncome (.trustCharge (Funds.soldHouse 8))))),
+   ("entityIncome-trustincome-recordspenalty",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .trustIncome (.recordsPenalty ⟨true,true,true,false,false⟩)))),
+   ("entityIncome-trustdates-calendar",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .trustDates (.calendar ⟨false,true,false,false⟩)))),
+   ("entityIncome-staterealtytax-trustcharge",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .stateRealtyTax (.trustCharge (Funds.soldHouse 8))))),
+   ("entityIncome-foreclosed-services",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .foreclosed (.services ⟨false,false,true,0,670,100000⟩)))),
+   ("entityIncome-foreclosed-foreclosure",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .foreclosed (.foreclosure ⟨true,true,true⟩)))),
+   ("entityIncome-federaltrust-electionstatus",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .federalTrust (.electionStatus ⟨2025,false,.revoked,some 2021⟩)))),
+   ("entityIncome-ascertainownership-statepenalty",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .ascertainOwnership (.statePenalty ⟨⟨2025,1,1⟩,50000,50000,false,true⟩)))),
+   ("entityIncome-conduitincome-holders",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .conduitIncome (.holders (EntityIncomeLaw.endsAfter 90))))),
+   ("entityIncome-regulardebt-regularnote",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .regularDebt (.regularNote ⟨4000,11000,8000,5000⟩)))),
+   ("entityIncome-dailyresidual-quarter",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .dailyResidual (.quarter ⟨7000,-20000,90,180000,5000,400,false⟩)))),
+   ("entityIncome-eligiblepooling-holders",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .eligiblePooling (.holders (EntityIncomeLaw.endsAfter 90))))),
+   ("entityIncome-excessbearing-excess",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .excessBearing (.excess ⟨3600,2900,4400,true⟩)))),
+   ("entityIncome-excessbearing-quarter",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .excessBearing (.quarter ⟨7000,-20000,90,180000,5000,400,false⟩)))),
+   ("entityIncome-prohibitedsales-poolsales",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .prohibitedSales (.poolSales (Funds.ninetyDays 90))))),
+   ("entityIncome-startupcontribution-latecash",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .startupContribution (.lateCash ⟨true,false,false,true,false,false,18000⟩)))),
+   ("entityIncome-minimumremic-minimumtax",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .minimumRemic (.minimumTax ⟨.remic (EntityIncomeLaw.endsAfter 90),800⟩)))),
+   ("entityIncome-minimumlegacy-minimumtax",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .minimumLegacy (.minimumTax ⟨.legacyFASIT true,800⟩)))),
+   ("entityIncome-olderreference-retainold",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .olderReference (.retainOld .conformingCAREScrossReference)))),
+   ("entityIncome-one-fewer",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .military (.member (EntityIncomeLaw.veterans false))))),
+   ("entityIncome-campaign",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .nonprofit (.sports (EntityIncomeLaw.amateurCase true true))))),
+   ("entityIncome-cooperative",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .agricultural (.agriculture ⟨2025,.aquatic,true,false,false⟩)))),
+   ("entityIncome-discretion",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .after2084 (.procedure (EntityIncomeLaw.notifyLoss true .other true))))),
+   ("entityIncome-fraud",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .after2084 (.procedure (EntityIncomeLaw.notifyLoss true .fraud false))))),
+   ("entityIncome-same-holder",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .titleTrust (.holder ⟨.disregardedLLC,true,false⟩)))),
+   ("entityIncome-gifts13",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .activityUS (.event (EntityIncomeLaw.businessEvent (.solicitation true [850,510] false false true true)))))),
+   ("entityIncome-gifts14",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .activityUS (.event (EntityIncomeLaw.businessEvent (.solicitation true [850,511] false false true true)))))),
+   ("entityIncome-hospital100",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .activityUS (.event (EntityIncomeLaw.businessEvent (.hospital true true 100 true 4000 4000)))))),
+   ("entityIncome-hospital101",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .activityUS (.event (EntityIncomeLaw.businessEvent (.hospital true true 101 true 4000 4000)))))),
+   ("entityIncome-sponsorship",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .activityUS (.event (EntityIncomeLaw.businessEvent (.sponsorship true false false false false)))))),
+   ("entityIncome-attendance",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .activityUS (.event (EntityIncomeLaw.businessEvent (.sponsorship true false true false false)))))),
+   ("entityIncome-consolidated",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .chargeUS (.impose ⟨true,false,false,false,false,true,true,false⟩)))),
+   ("entityIncome-excluded",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .chargeCA (.stateRate ⟨2025,true,false,.bankOrFinancialCorporation⟩)))),
+   ("entityIncome-conveyance",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .churchCA (.lease ⟨true,false,true,false,26000⟩)))),
+   ("entityIncome-local-units",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .siloUS (.silos (EntityIncomeLaw.parishes false))))),
+   ("entityIncome-ag-after",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .agReports (.agNotice (EntityIncomeLaw.agClock 132))))),
+   ("entityIncome-change-name",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .lossOfPowers (.power {EntityIncomeLaw.inArrears true with amendmentForNewName:=true})))),
+   ("entityIncome-cure",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .reinstateStatus (.restore ⟨.outsideActivity,true,true,true,true,true⟩)))),
+   ("entityIncome-late-letter",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .civicNotice (.civic (EntityIncomeLaw.noticeOn 66))))),
+   ("entityIncome-union-notice",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .bargained (.benefits {EntityIncomeLaw.vebaNotice 350001 with acceptedCollectiveAgreementAndGoodFaith:=true})))),
+   ("entityIncome-cross-border-hospital",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .laundry (.hospital {EntityIncomeLaw.cleanedSheets false with distinctExclusiveRecipients:=[.charityExemptHere,.otherStateDCOrPossessionOrInstrumentality]})))),
+   ("entityIncome-bond-plus",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .transactions (.transaction (EntityIncomeLaw.relatedBond 25001))))),
+   ("entityIncome-substantial",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .notification (.conduct (EntityIncomeLaw.foundAfter true 2023))))),
+   ("entityIncome-restored",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .reapplication (.conduct (EntityIncomeLaw.foundAfter false 2025))))),
+   ("entityIncome-paid-out",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .remaining (.holdings ⟨true,140000,140000,true,false,true⟩)))),
+   ("entityIncome-different-payers",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .publicUS (.support (TaxLaw.TaxExempt.activityReceipts true))))),
+   ("entityIncome-operation",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .publicUS (.sponsor (EntityIncomeLaw.supportingExample false))))),
+   ("entityIncome-grantee59",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .terminateCA (.grantees (EntityIncomeLaw.grantsOut 3 59))))),
+   ("entityIncome-nonrecipient",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .terminateCA (.grantees (EntityIncomeLaw.grantsOut 7 65))))),
+   ("entityIncome-precedence",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .instrumentCA (.charter {EntityIncomeLaw.disputedCharter with correspondingRequirementsDeterminedMetFederally:=true})))),
+   ("entityIncome-excess",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .activityLimits (.fourYears (TaxLaw.TaxExempt.meetsCeiling 37501))))),
+   ("entityIncome-electing",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .otherExcise (.levy (EntityIncomeLaw.threeApprovals true))))),
+   ("entityIncome-ordinary-bar",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .stateBar (.designated (EntityIncomeLaw.afterRescission false))))),
+   ("entityIncome-one-more",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .counsel (.advice (EntityIncomeLaw.creditReceipts 150001))))),
+   ("entityIncome-day61",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .collegeUS (.transfer ⟨false,true,29,false,61,false,3300,4100⟩)))),
+   ("entityIncome-scholarship",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .collegeState (.college (EntityIncomeLaw.afterOtherPlans true))))),
+   ("entityIncome-e-postcard",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .annualState (.annual (TaxLaw.TaxExempt.missing true false 8))))),
+   ("entityIncome-cooperative-plus",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .producers (.producer (EntityIncomeLaw.producers 15001))))),
+   ("entityIncome-thirty-five",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .estateRedemption (.estate (Payout.testEstate 0))))),
+   ("entityIncome-no-new-interest",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .extraAssessment (.reopen (EntityIncomeLaw.repurchase false))))),
+   ("entityIncome-acquisition-earlier",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .overseasAcquirer (.related (EntityIncomeLaw.overseasBuyer 20141231 50001))))),
+   ("entityIncome-new-barrier",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .portfolioTransfer (.overseas (EntityIncomeLaw.overseasBuyer 20250211 50000))))),
+   ("entityIncome-prior-binding",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .boundToElection (.follows ⟨⟨2019,7,1⟩,true,false,true⟩)))),
+   ("entityIncome-no-election",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .boundToElection (.follows ⟨⟨2019,7,1⟩,false,false,false⟩)))),
+   ("entityIncome-deemed",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .boundToElection (.follows ⟨⟨2019,7,1⟩,false,true,false⟩)))),
+   ("entityIncome-old-fiscal",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .insolvency (.discharge (⟨1995,7,1⟩,⟨1996,2,12⟩))))),
+   ("entityIncome-other-transition",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .transitionPeriod (.liquidationLaw (.section633 true false))))),
+   ("entityIncome-fmv-debt",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .liquidatingGain (.issuer (EntityIncomeLaw.contributedProperty 13000))))),
+   ("entityIncome-loss-imported",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .liquidationAssets (.assetBasis { (EntityIncomeLaw.contributedProperty 0) with entitled80PercentRecipient:=true, importsNetLossOnQualifyingProperty:=true})))),
+   ("entityIncome-parent-immune",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .transferParent (.catchUp (EntityIncomeLaw.taxFreeParent false))))),
+   ("entityIncome-before08",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .insurerIncome (.captive (2007,Reorg.captiveCase 50000 0))))),
+   ("entityIncome-one-above50",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .insurerIncome (.captive (2007,Reorg.captiveCase 50001 0))))),
+   ("entityIncome-below-insurer-vote",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .insurerTransfer (.insuranceEvent (EntityIncomeLaw.capitalToInsurer 7999 true))))),
+   ("entityIncome-kept-insurer",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .insurerTransfer (.insuranceEvent (EntityIncomeLaw.capitalToInsurer 8000 false))))),
+   ("entityIncome-insurer-pays",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .insurerTransfer (.parentInsurer ⟨true,false,true,140000,96000,false⟩)))),
+   ("entityIncome-water-below",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .waterCompany (.district (EntityIncomeLaw.waterIncome 84999))))),
+   ("entityIncome-four-months",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .otherPeriodCA (.yearChoice (EntityIncomeLaw.fsYear 8))))),
+   ("entityIncome-first-deposit",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .baseDeposit (.depositYear (Accounts.depositCase false))))),
+   ("entityIncome-refund-deposit",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .baseDeposit (.depositYear (Accounts.depositCase false true))))),
+   ("entityIncome-full-basis",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .periodChange (.shortAllocation (EntityIncomeLaw.oldSInterest 0))))),
+   ("entityIncome-consented",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .regularBooksCA (.books (EntityIncomeLaw.movingToAccrual true))))),
+   ("entityIncome-water-edge",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .reassignCA (.allocate ⟨2,true,true,true,true,true⟩)))),
+   ("entityIncome-short-change",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .formerAccounts (.adjustment ⟨true,true,20000,4000,1⟩)))),
+   ("entityIncome-spread-as-yield",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .feesOnCard (.cardPriority ⟨.creditCardCashAdvance,true,true,true⟩)))),
+   ("entityIncome-in-replacement",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .weatherSold (.weatherTiming {EntityIncomeLaw.cattlePeriod with in24949_1bPeriod:=true})))),
+   ("entityIncome-lump-sum",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .deferredSale (.initial (EntityIncomeLaw.fixedSale true))))),
+   ("entityIncome-exempt-cemetery",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .ceasesTax (.exitState ⟨true,false,true,2025,20250901,7300⟩)))),
+   ("entityIncome-same-chapter",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .ceasesTax (.exitState ⟨true,true,false,2025,20250901,7300⟩)))),
+   ("entityIncome-unrelated-note",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .transferOfNote (.moved ⟨.cancel false,0,3000,8000,2000⟩)))),
+   ("entityIncome-lower-threshold",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .nondealer (.borrow (EntityIncomeLaw.pledgeBoundary 150000))))),
+   ("entityIncome-zero-interest",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .nondealer (.interestDue {EntityIncomeLaw.decemberCharge with obligation:=(EntityIncomeLaw.pledgeBoundary 150001).sale})))),
+   ("entityIncome-no-contract",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .compensation (.condemned ⟨true,false,false,true,true⟩)))),
+   ("entityIncome-financial-interest",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .installmentBusiness (.interestDue {EntityIncomeLaw.decemberCharge with financial:=true})))),
+   ("entityIncome-same-year",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .installmentBusiness (.lotRate ⟨true,true,12000,400,1,true⟩)))),
+   ("entityIncome-already-paid",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .bondGrowthCA (.shortBond ⟨true,true,true,true,500⟩)))),
+   ("entityIncome-over-three-years",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .annualDues (.dues (EntityIncomeLaw.subscriptionExit 37))))),
+   ("entityIncome-dues-sunset",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .annualDues (.pastDues ⟨6400,5000,5⟩)))),
+   ("entityIncome-late-copy",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .publisherReturns (.priceChange (EntityIncomeLaw.magazineExample 16))))),
+   ("entityIncome-late-record",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .publisherReturns (.priceChange (Accounts.booksCase true 16).sale)))),
+   ("entityIncome-prior-inventory",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .returnedSales (.inventory (EntityIncomeLaw.paperbackInventory (some 12000)))))),
+   ("entityIncome-extra-month",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .monthPart (.month (16,30))))),
+   ("entityIncome-breach-below",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .priorDamages (.reconstruct (Accounts.damages 2999))))),
+   ("entityIncome-breach-settlement",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .priorDamages (.reconstruct (Accounts.damages 3000 false))))),
+   ("entityIncome-small-dividend",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .fundPayments (.reported ⟨false,8000,1200,6400,1000000,950000⟩)))),
+   ("entityIncome-pass-half",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .foreignPass (.passOn (EntityIncomeLaw.passport 500))))),
+   ("entityIncome-asset-day30",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .ricQualification (.diversify (EntityIncomeLaw.changedPortfolio 30))))),
+   ("entityIncome-preceding-date",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .reitDeadline (.postYear (Funds.later 14))))),
+   ("entityIncome-paid-late",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .lateDividends (.deficit (Funds.deficient 91))))),
+   ("entityIncome-claim-late",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .lateDividends (.deficit (Funds.deficient 90 121))))),
+   ("entityIncome-asset-expands",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .trustStatus (.subsidiaries (2026,Funds.assetsOwned 2200000))))),
+   ("entityIncome-safe-sales",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .trustIncome (.trustCharge (Funds.soldHouse 7))))),
+   ("entityIncome-independent-sales",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .trustIncome (.propertyExempt (Funds.soldHouse 8 2000000 true).realPropertyInventorySale)))),
+   ("entityIncome-seven-here",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .stateRealtyTax (.trustCharge (Funds.soldHouse 7))))),
+   ("entityIncome-never-foreclosed",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .foreclosed (.foreclosure ⟨true,false,false⟩)))),
+   ("entityIncome-service-at-limit",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .trustStatus (.services ⟨false,false,false,1000,660,100000⟩)))),
+   ("entityIncome-prior-penalty-law",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .ascertainOwnership (.statePenalty ⟨⟨1997,9,1⟩,50000,50000,false,true⟩)))),
+   ("entityIncome-late-clearance",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .eligiblePooling (.holders (EntityIncomeLaw.endsAfter 91))))),
+   ("entityIncome-liquidation-after",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .prohibitedSales (.poolSales (Funds.ninetyDays 91))))),
+   ("entityIncome-in-cash",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .startupContribution (.lateCash ⟨true,true,false,true,false,false,18000⟩)))),
+   ("entityIncome-excess-growth",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .dailyResidual (.quarter ⟨7000,20000,90,180000,5000,400,false⟩)))),
+   ("entityIncome-retain-amt",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .olderReference (.retainOld .inflationActAMTreference))))]
 
 def examples : Except String Json := do
   let rows ← samples.mapM fun (key, s) => do

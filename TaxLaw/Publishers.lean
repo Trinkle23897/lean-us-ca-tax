@@ -20,7 +20,13 @@ def redemption (x : Redemption) :=
   else some (x.annualIncrease + if !x.previouslyElected && x.ownedAtBeginning then x.priorIncrease else 0)
 
 def discount : Article "US:454" := ⟨direct Redemption.eligibleDiscountOrSubstitute redemption⟩
-def discountCA : Article "CA:24674" := ⟨discount.rule⟩
+/-- Under RTC §24674(a) eligibility here means a discount obligation
+    without stated interest and with scheduled redemption increases.
+    Only the current-year increment is assigned by this section.
+    Any historical adjustment under §24721 is computed separately. -/
+def redemptionCA (x : Redemption) := redemption {x with priorIncrease := 0}
+def discountCA : Article "CA:24674" :=
+   ⟨direct Redemption.eligibleDiscountOrSubstitute redemptionCA⟩
 
 structure Advance where
   eligibleLiabilitySpansYears : Bool

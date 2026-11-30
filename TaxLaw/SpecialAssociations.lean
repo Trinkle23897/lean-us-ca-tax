@@ -99,17 +99,24 @@ structure Committee where
   additionalConnectedIfFailure : Nat
   connectedCA : Nat
   noPartialNoticeOrOtherTaxes : Bool
+  -- Older political-committee requests omit this JSON key.
+  newsletter? : Option Bool := none
   deriving Repr, ToJson, FromJson
 
 def noticeFailure (x : Committee) :=
   x.anticipates25000Gross && !x.stateOrLocalCandidateOrPartyCommitteeOrFECA && !x.fullYearNoticed
+def fundAllowance (ca newsletter : Bool) := if !ca && newsletter then 0 else 100
+def politicalAssessment (ca newsletter : Bool) (gross expense : Nat) : Assessment :=
+  let taxable := gross-expense-fundAllowance ca newsletter
+  let rate := if ca then 884 else 2100
+  ⟨gross,taxable,rate,DRD.ratio rate 10000 taxable,taxable>0⟩
 def committeeTax (ca : Bool) (x : Committee) :=
   let missed := !ca && noticeFailure x
   let gross := x.otherIncome + (if ca || missed then x.segregatedQualifyingBingoNotCAFundraising else 0) +
     (if missed then x.segregatedContributionsAndQualifyingReceipts else 0)
   let expense := if ca then x.connectedCA else
     x.connectedUS + (if missed then x.additionalConnectedIfFailure else 0)
-  assessed (if ca then 884 else 2100) gross expense (specific gross expense > 0)
+  politicalAssessment ca (x.newsletter?.getD false) gross expense
 
 def section527 : Article "US:527" :=
   ⟨direct Committee.exemptOrganizationOrNewsletterFund (committeeTax false)⟩
@@ -123,7 +130,7 @@ def campaignTax (x : Committee) : Except String SpecialTax := do
     (if x.caStatus then some (committeeTax true x) else none)
 
 def campaign (sent : Bool) : Committee :=
-  ⟨true,true,true,false,sent,35000,0,1500,400,5000,400,true⟩
+  ⟨true,true,true,false,sent,35000,0,1500,400,5000,400,true,none⟩
 
 theorem receipt_of_notice :
     (committeeTax false (campaign false)).taxable = 31000 ∧
