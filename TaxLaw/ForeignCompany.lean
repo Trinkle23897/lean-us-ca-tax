@@ -30,12 +30,12 @@ def californiaCarrier (x : Vessel) := x.foreignCountryCorporation &&
 inductive Traffic where
   | shipOrAircraft (v : Vessel)
   | railroad (reciprocity ownedCommonCarrierPayment : Bool) (temporaryExpectedDays receipts : Nat)
-  | satellite (foreignGovernmentDesignation : Bool) (ownershipOrOperations : Nat)
+  | satellite (foreignGovernmentDesignation usParticipation1962 : Bool) (ownershipOrOperations : Nat)
 
 def traffic : Traffic → Nat
   | .shipOrAircraft v => if federalCarrier v then min v.incomeOfOperation v.internationalPart else 0
   | .railroad r c n amount => if r && c && n ≤ 90 then amount else 0
-  | .satellite d n => if d then n else 0
+  | .satellite d u n => if d && u then n else 0
 
 def foreign : Article "US:883" := ⟨direct (fun _ => true) traffic⟩
 def exemptShip : Article "CA:24320" := ⟨direct californiaCarrier Vessel.incomeOfOperation⟩
@@ -136,7 +136,8 @@ def capital : Article "CA:24325" :=
   ⟨direct (fun x : Nat × Lender.Capital => x.1 ≥ 1992 && x.2.corporation)
     (fun x => Lender.exemptCapital x.2)⟩
 
-def savingPower : Article "CA:24326" := ⟨direct (fun x : Nat × Recovery.Customer => x.1 ≥ 1997)
+def savingPower : Article "CA:24326" := ⟨direct (fun x : Nat × Recovery.Customer =>
+  x.1 ≥ 1997 && x.2.sellerOfPowerOrGasToPurchaserOrIndirect && x.2.dwellingInstallReducesUseOrImprovesDemand)
   (fun x => (Recovery.energyRelief x.2,Recovery.energyRelief x.2))⟩
 
 end TaxLaw.NonDomestic

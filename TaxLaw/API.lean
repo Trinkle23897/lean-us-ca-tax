@@ -89,6 +89,7 @@ import TaxLaw.HeldTax
 import TaxLaw.FinancialInstitutions
 import TaxLaw.EndowmentTax
 import California.Calculator
+import TaxLaw.CompanyGroupLawCases
 import TaxLaw.StateCreditLawCases
 import TaxLaw.AnnualTaxLawCases
 import TaxLaw.ExpenseLawCases
@@ -470,6 +471,7 @@ inductive Task where
   deriving Repr, ToJson, FromJson
 
 inductive TopicResult where
+  | companyGroupLaw (r : CompanyGroupLawCases.Answer)
   | stateCreditLaw (r : StateCreditLawCases.Answer)
   | annualTaxLaw (r : AnnualTaxLawCases.Answer)
   | expenseLaw (r : ExpenseLawCases.Answer)
@@ -607,6 +609,7 @@ inductive TopicResult where
 
 instance : ToJson TopicResult where
   toJson
+    | .companyGroupLaw q => toJson q
     | .stateCreditLaw q => toJson q
     | .annualTaxLaw q => toJson q
     | .expenseLaw q => toJson q
@@ -1469,6 +1472,7 @@ def evaluateTask (task : Task) : Except String Answer := do
     return .dollars n
 
 inductive Request where
+  | companyGroupLaw (year : Nat) (unresolved : List String) (task : CompanyGroupLawCases.Task)
   | stateCreditLaw (year : Nat) (unresolved : List String) (task : StateCreditLawCases.Task)
   | annualTaxLaw (year : Nat) (unresolved : List String) (task : AnnualTaxLawCases.Task)
   | expenseLaw (year : Nat) (unresolved : List String) (task : ExpenseLawCases.Task)
@@ -1620,6 +1624,7 @@ theorem safe_topic {α β : Type} (year : Nat) (unresolved : List String)
     byTopic year unresolved f cast x = .error msg := by simp only [byTopic,h]; rfl
 
 def evaluate : Request → Except String Answer
+  | .companyGroupLaw year pending q => byTopic year pending CompanyGroupLawCases.run .companyGroupLaw q
   | .stateCreditLaw year pending q => byTopic year pending StateCreditLawCases.run .stateCreditLaw q
   | .annualTaxLaw year pending q => byTopic year pending AnnualTaxLawCases.run .annualTaxLaw q
   | .expenseLaw year pending q => byTopic year pending ExpenseLawCases.run .expenseLaw q
@@ -10107,77 +10112,7 @@ private def annualTaxExamples : List (String × Request) :=
    ("annual-notice-one-day",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .noticeTime (.noticeLimit (AnnualTaxLaw.filingLimit false))))),
    ("annual-notice-general",.annualTaxLaw 2025 [] (.textAnnualTax (AnnualTaxLaw.ask .noticeTime (.noticeLimit {AnnualTaxLaw.filingLimit true with normalLastDay := ⟨2020,1,15⟩}))))]
 
-def samples : List (String × Request) :=
-  openingCases ++ eventsAndClaims ++ expensesAndGains ++ dutiesAndCredits ++
-    financingAndLosses ++ rentalAndHousing ++ taxableStatusAndMinimum ++ assetsAndReceipts ++
-    receiptsAndReorganizations ++
-    fiduciariesAndMethods ++
-    additionalCredits ++
-    exemptFunds ++
-    insuredBenefits ++
-    marketWithholding ++
-    employmentTaxes ++
-    merchantExamples ++
-    parcelExamples ++
-    remedyExamples ++
-    actionExamples ++
-    exciseExamples ++
-    courtExamples ++
-    checkoffExamples ++
-    alcoholExamples ++
-    qualifiedPropertyExamples ++
-    revaluationExamples ++
-    billCollectionExamples ++
-    refundLevyExamples ++
-    exciseRemedyExamples ++
-    fuelChargeExamples ++
-    specialStateExamples ++
-    personalDeductionsExamples ++
-    precedingAnnualCases ++
-    corporateContactExamples ++
-    creditClaimExamples ++
-    accountingAndWordsExamples ++
-    printedAndRestaurantExamples ++
-    localAndBondExamples ++
-    ownerAndRateExamples ++
-    paymentAndCreditExamples ++
-    priorityExamples ++
-    farmExamples ++
-    conditionExamples ++
-    rebuildExamples ++
-    jointClauseExamples ++
-    verifiedBaseExamples ++
-    normsExamples ++
-    sectionExamples ++
-    subclauseExamples ++
-    literalLawExamples ++
-    assessExamples ++
-    issuerExamples ++
-    goodsExamples ++
-    realExamples ++
-    parentExamples ++
-    receiptExamples ++
-    exclusionExamples ++
-    protectedExamples ++
-    financingExamples ++
-    bondExamples ++
-    damageExamples ++
-    carryExamples ++
-    barrierExamples ++
-    subSExamples ++
-    membersExamples ++
-    partnerExitExamples ++
-    assetCharacterExamples ++
-    stockExclusionExamples ++
-    exchangeGainExamples ++
-    replacementExamples ++
-    constructionExamples ++
-    definitionExamples ++
-    minimumExamples ++
-    retirementExamples ++
-    fiduciaryExamples ++
-    expenseExamples ++
-    annualTaxExamples ++
+private def stateCreditExamples : List (String × Request) :=
   [("rent-first",.stateCreditLaw 2025 [] (.separateRent (StateCreditLaw.rentPair .first))),
    ("rent-halves",.stateCreditLaw 2025 [] (.separateRent (StateCreditLaw.rentPair .halves))),
    ("rent-second",.stateCreditLaw 2025 [] (.separateRent (StateCreditLaw.rentPair .second))),
@@ -10448,6 +10383,402 @@ def samples : List (String × Request) :=
    ("incentive-too-late",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .singleLLC (.protect ⟨.third,32000,⟨2025,1,2⟩,true,true,true⟩)))),
    ("incentive-lifted",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .stateSales (.offsets (StateCreditLaw.groupSales true))))),
    ("incentive-ends",.stateCreditLaw 2025 [] (.textStateCredit (StateCreditLaw.ask .stateSales (.surplus ⟨true,2032,88000,39000⟩))))]
+
+def samples : List (String × Request) :=
+  openingCases ++ eventsAndClaims ++ expensesAndGains ++ dutiesAndCredits ++
+    financingAndLosses ++ rentalAndHousing ++ taxableStatusAndMinimum ++ assetsAndReceipts ++
+    receiptsAndReorganizations ++
+    fiduciariesAndMethods ++
+    additionalCredits ++
+    exemptFunds ++
+    insuredBenefits ++
+    marketWithholding ++
+    employmentTaxes ++
+    merchantExamples ++
+    parcelExamples ++
+    remedyExamples ++
+    actionExamples ++
+    exciseExamples ++
+    courtExamples ++
+    checkoffExamples ++
+    alcoholExamples ++
+    qualifiedPropertyExamples ++
+    revaluationExamples ++
+    billCollectionExamples ++
+    refundLevyExamples ++
+    exciseRemedyExamples ++
+    fuelChargeExamples ++
+    specialStateExamples ++
+    personalDeductionsExamples ++
+    precedingAnnualCases ++
+    corporateContactExamples ++
+    creditClaimExamples ++
+    accountingAndWordsExamples ++
+    printedAndRestaurantExamples ++
+    localAndBondExamples ++
+    ownerAndRateExamples ++
+    paymentAndCreditExamples ++
+    priorityExamples ++
+    farmExamples ++
+    conditionExamples ++
+    rebuildExamples ++
+    jointClauseExamples ++
+    verifiedBaseExamples ++
+    normsExamples ++
+    sectionExamples ++
+    subclauseExamples ++
+    literalLawExamples ++
+    assessExamples ++
+    issuerExamples ++
+    goodsExamples ++
+    realExamples ++
+    parentExamples ++
+    receiptExamples ++
+    exclusionExamples ++
+    protectedExamples ++
+    financingExamples ++
+    bondExamples ++
+    damageExamples ++
+    carryExamples ++
+    barrierExamples ++
+    subSExamples ++
+    membersExamples ++
+    partnerExitExamples ++
+    assetCharacterExamples ++
+    stockExclusionExamples ++
+    exchangeGainExamples ++
+    replacementExamples ++
+    constructionExamples ++
+    definitionExamples ++
+    minimumExamples ++
+    retirementExamples ++
+    fiduciaryExamples ++
+    expenseExamples ++
+    annualTaxExamples ++
+    stateCreditExamples ++
+  [("both-groups",.companyGroupLaw 2025 [] (.interstateGroup (CompanyGroupLaw.groupExample false true true))),
+   ("state-group-only",.companyGroupLaw 2025 [] (.interstateGroup (CompanyGroupLaw.groupExample true true true))),
+   ("us-group-only",.companyGroupLaw 2025 [] (.interstateGroup (CompanyGroupLaw.groupExample false false true))),
+   ("two-separate",.companyGroupLaw 2025 [] (.interstateGroup (CompanyGroupLaw.groupExample true false true))),
+   ("group-throwback",.companyGroupLaw 2025 [] (.interstateGroup (CompanyGroupLaw.groupExample false true false))),
+   ("group-month-60",.companyGroupLaw 2025 [] (.interstateGroup ({CompanyGroupLaw.groupExample false true true with returningSameParentMonth:=some 60}))),
+   ("group-month-61",.companyGroupLaw 2025 [] (.interstateGroup ({CompanyGroupLaw.groupExample false true true with returningSameParentMonth:=some 61}))),
+   ("group-subsidiary-dual-loss",.companyGroupLaw 2025 [] (.interstateGroup ({CompanyGroupLaw.groupExample false true true with subsidiary:={(CompanyGroupLaw.groupExample false true true).subsidiary with dualLoss:=true}}))),
+   ("issuer-half",.companyGroupLaw 2025 [] (.annualIssuer (CompanyGroupLaw.listedCase 5000 100001 0))),
+   ("issuer-threshold",.companyGroupLaw 2025 [] (.annualIssuer (CompanyGroupLaw.listedCase 5001 100000 0))),
+   ("issuer-extra-dollar",.companyGroupLaw 2025 [] (.annualIssuer (CompanyGroupLaw.listedCase 5001 100001 0))),
+   ("issuer-new-shares",.companyGroupLaw 2025 [] (.annualIssuer (CompanyGroupLaw.listedCase 5001 100001 20000))),
+   ("issuer-same-pool",.companyGroupLaw 2025 [] (.annualIssuer ({CompanyGroupLaw.listedCase 5001 100001 0 with costCA:=CompanyGroupLaw.priorPool 180}))),
+   ("groupfiling-federalgroup-group",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .federalGroup (.group (TaxLaw.Elections.twoFirms 80).ownership)))),
+   ("groupfiling-federalgroup-votes",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .federalGroup (.votes (CompanyGroupLaw.twoClasses false))))),
+   ("groupfiling-federalgroup-classes",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .federalGroup (.classes ⟨[.domestic,.life 4,.life 5,.sElection],true⟩)))),
+   ("groupfiling-federalgroup-former",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .federalGroup (.former ⟨true,2025,500,210⟩)))),
+   ("groupfiling-federalsharing-procedure",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .federalSharing (.procedure ⟨true,⟨2026,4,15⟩,⟨2026,4,14⟩⟩)))),
+   ("groupfiling-federalsharing-dualloss",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .federalSharing (.dualLoss ⟨80000,true,true,false,false,false⟩)))),
+   ("groupfiling-federalsharing-life",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .federalSharing (.life ⟨true,[(5,3000),(6,5100),(7,900)],5800⟩)))),
+   ("groupfiling-federalsharing-stockbasis",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .federalSharing (.stockBasis ⟨true,true,true,true,7200,3400,1200,-900,700⟩)))),
+   ("groupfiling-federalsharing-shield",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .federalSharing (.shield (CompanyGroupLaw.preferred .partIV))))),
+   ("groupfiling-profits-allocation",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .profits (.allocation (CompanyGroupLaw.threeMembers none))))),
+   ("groupfiling-source-dividebase",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .source (.divideBase ⟨true,81000,1500,true,true⟩)))),
+   ("groupfiling-offshore-transportyear",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .offshore (.transportYear 1957)))),
+   ("groupfiling-domestic-localonly",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .domestic (.localOnly ⟨2,true,true⟩)))),
+   ("groupfiling-carrier-aircraft",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .carrier (.aircraft ⟨⟨true,true,⟨3,10⟩,⟨8,10⟩,8000000⟩,false,false,true,true⟩)))),
+   ("groupfiling-owned-boardpower",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .owned (.boardPower CompanyGroupLaw.action)))),
+   ("groupfiling-fairprofits-boardpower",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .fairProfits (.boardPower CompanyGroupLaw.action)))),
+   ("groupfiling-reporting-boardpower",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .reporting (.boardPower CompanyGroupLaw.action)))),
+   ("groupfiling-board-boardpower",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .board (.boardPower CompanyGroupLaw.action)))),
+   ("groupfiling-eliminate-dividend",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .eliminate (.dividend ⟨⟨true,true,true,false,80000,50000⟩,10000⟩)))),
+   ("groupfiling-commongroup-directors",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .commonGroup (.directors (CompanyGroupLaw.proxyBoard true))))),
+   ("groupfiling-commongroup-family",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .commonGroup (.family (.ownChild 21))))),
+   ("groupfiling-commongroup-indirect",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .commonGroup (.indirect [.partnership ⟨3,4⟩ false false,.partnership ⟨2,3⟩ true true])))),
+   ("groupfiling-commongroup-common",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .commonGroup (.common (CompanyGroupLaw.continuing false))))),
+   ("groupfiling-segregated-bank",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .segregated (.bank ⟨.foreignUSBranchAgency,true,true,91500,12000⟩)))),
+   ("groupfiling-definitions-receipts",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .definitions (.receipts (CompanyGroupLaw.treasury false))))),
+   ("groupfiling-definitions-domicile",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .definitions (.domicile (CompanyGroupLaw.market true))))),
+   ("groupfiling-taxstates-divide",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .taxStates (.divide (CompanyGroupLaw.market true))))),
+   ("groupfiling-outsidetax-jurisdiction",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .outsideTax (.jurisdiction (CompanyGroupLaw.market true))))),
+   ("groupfiling-nonbusiness-path",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .nonbusiness (.path (false,.intangibleGain))))),
+   ("groupfiling-rents-piece",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .rents (.piece ⟨true,.movableRent (some ⟨30,360⟩) false false,12000⟩)))),
+   ("groupfiling-gains-piece",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .gains (.piece (TaxLaw.Multistate.holding 500000))))),
+   ("groupfiling-interest-piece",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .interest (.piece ⟨true,.portfolioInterestOrDividend,14183⟩)))),
+   ("groupfiling-royalty-piece",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .royalty (.piece ⟨false,.patentOrCopyright none 0,100000⟩)))),
+   ("groupfiling-royalty-patent",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .royalty (.patent ⟨true,.patent true,true,true,30,19,100,10500⟩)))),
+   ("groupfiling-grosstest-business",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .grossTest (.business (CompanyGroupLaw.businessExample 500001 2025))))),
+   ("groupfiling-onefactor-single",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .oneFactor (.single (CompanyGroupLaw.bankYear 2025))))),
+   ("groupfiling-taxbase-strip",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .taxBase (.strip ⟨⟨750,900⟩,⟨300,450⟩,.elimination⟩)))),
+   ("groupfiling-property-average",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .property (.average CompanyGroupLaw.propertySample)))),
+   ("groupfiling-ownedorleased-rent",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .ownedOrLeased (.rent ⟨true,true,⟨0,130000,30000⟩⟩)))),
+   ("groupfiling-dates-average",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .dates (.average CompanyGroupLaw.propertySample)))),
+   ("groupfiling-payroll-employees",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .payroll (.employees [CompanyGroupLaw.travels true,CompanyGroupLaw.travels false])))),
+   ("groupfiling-employed-pay",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .employed (.pay (CompanyGroupLaw.travels true))))),
+   ("groupfiling-sales-sales",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .sales (.sales [⟨50,0,.goods true true true true,false⟩,⟨103,0,.service true,true⟩])))),
+   ("groupfiling-sourced-goods",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .sourced (.goods (CompanyGroupLaw.goodsOut true))))),
+   ("groupfiling-marketrule-benefit",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .marketRule (.benefit (2025,.service true))))),
+   ("groupfiling-internet-network",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .internet (.network (CompanyGroupLaw.networkExample 100000000))))),
+   ("groupfiling-alternatives-equitable",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .alternatives (.equitable ⟨true,true,.additionalFactors,true,false,some "trade"⟩)))),
+   ("groupfiling-uniform-compact",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .uniform (.compact ⟨2513610,5710,true⟩)))),
+   ("groupfiling-act-compact",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .act (.compact ⟨2513610,5710,true⟩)))),
+   ("groupfiling-statebooks-compact",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .stateBooks (.compact ⟨2513610,5710,true⟩)))),
+   ("groupfiling-boundary-fifth",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .boundary (.fifth (CompanyGroupLaw.missingPayroll true))))),
+   ("groupfiling-boundary-presumption",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .boundary (.presumption (CompanyGroupLaw.inputSeller 1500))))),
+   ("groupfiling-boundary-foreignbook",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .boundary (.foreignBook (CompanyGroupLaw.twoStreams 100000 25000))))),
+   ("groupfiling-boundary-staterule",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .boundary (.stateRule ⟨.dc,true,false,true,false⟩)))),
+   ("groupfiling-boundary-common",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .boundary (.common (CompanyGroupLaw.continuing false))))),
+   ("groupfiling-extradividend-edgedrd",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .extraDividend (.edgeDRD (CompanyGroupLaw.bridgeProject 1999 51))))),
+   ("groupfiling-clock-edgebook",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .clock (.edgeBook ⟨true,false,none,"Title 26 (2025)"⟩)))),
+   ("groupfiling-review-irs",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .review (.irs (CompanyGroupLaw.review482 .detailAdjustment false))))),
+   ("groupfiling-recordsdue-records",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .recordsDue (.records ⟨true,false,true,true,.domesticEquivalent true ⟨1,2⟩⟩)))),
+   ("groupfiling-recordsdue-documents",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .recordsDue (.documents (Multistate.documents 90))))),
+   ("groupfiling-recordsdue-quash",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .recordsDue (.quash (Multistate.documents 89,"San Francisco",false))))),
+   ("groupfiling-consenting-voteedge",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .consenting (.voteEdge (CompanyGroupLaw.parentElection 5001))))),
+   ("groupfiling-consenting-latenexus",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .consenting (.lateNexus ⟨true,true,false,true,2021⟩)))),
+   ("groupfiling-consenting-beginagain",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .consenting (.beginAgain ⟨2025,100,.voluntaryEnd 17,CompanyGroupLaw.parentElection 5100,false⟩)))),
+   ("groupfiling-consenting-exitedge",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .consenting (.exitEdge ⟨1,85,false,false,false,false,false⟩)))),
+   ("groupfiling-consenting-acquisition",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .consenting (.acquisition (CompanyGroupLaw.componentExample .noElection))))),
+   ("groupfiling-consenting-discovered",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .consenting (.discovered (CompanyGroupLaw.discovered false))))),
+   ("groupfiling-consenting-edgeterm",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .consenting (.edgeTerm (CompanyGroupLaw.renewedContract 90))))),
+   ("groupfiling-historic-edgeterm",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .historic (.edgeTerm (CompanyGroupLaw.renewedContract 90))))),
+   ("groupfiling-rescinded-rescission",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .rescinded (.rescission ⟨true,19940101,true,19941101,false⟩)))),
+   ("groupfiling-excessdue-taxwhenended",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .excessDue (.taxWhenEnded (CompanyGroupLaw.creditWhenClosed 1))))),
+   ("groupfiling-additional-taxwhenended",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .additional (.taxWhenEnded (CompanyGroupLaw.creditWhenClosed 1))))),
+   ("groupfiling-evidence-repeatedyear",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .evidence (.repeatedYear ⟨true,true,1200,200,800,false⟩)))),
+   ("groupfiling-late-taxwhenended",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .late (.taxWhenEnded (CompanyGroupLaw.creditWhenClosed 1))))),
+   ("groupfiling-union-prepayunion",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .union (.prepayUnion ⟨2025,true,false⟩)))),
+   ("groupfiling-launch-commencement",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .launch (.commencement (CompanyGroupLaw.smallFirstYear 1971 false true))))),
+   ("groupfiling-shortperiods-commencement",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .shortPeriods (.commencement (CompanyGroupLaw.smallFirstYear 1971 false true))))),
+   ("groupfiling-separatelaunch-commencement",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .separateLaunch (.commencement (CompanyGroupLaw.smallFirstYear 1971 false false))))),
+   ("groupfiling-fromincomeold-commencement",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .fromIncomeOld (.commencement (CompanyGroupLaw.smallFirstYear 1971 true false))))),
+   ("groupfiling-fromincome-commencement",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .fromIncome (.commencement (CompanyGroupLaw.smallFirstYear 2025 true false))))),
+   ("groupfiling-adjusted-prepayment",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .adjusted (.prepayment ⟨true,1250,800,true,false,true⟩)))),
+   ("groupfiling-defer-prepayment",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .defer (.prepayment ⟨true,1250,800,true,false,true⟩)))),
+   ("groupfiling-adopt368-kind",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .adopt368 (.kind (CompanyGroupLaw.overlapAssets false))))),
+   ("groupfiling-adopt368-shares",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .adopt368 (.shares ⟨⟨80,100⟩,[⟨1,1⟩,⟨79,100⟩]⟩)))),
+   ("groupfiling-forms-kind",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .forms (.kind (CompanyGroupLaw.overlapAssets false))))),
+   ("groupfiling-forms-shares",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .forms (.shares ⟨⟨80,100⟩,[⟨1,1⟩,⟨79,100⟩]⟩)))),
+   ("groupfiling-forms-investor",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .forms (.investor (CompanyGroupLaw.nearlyDiversified 2500))))),
+   ("groupfiling-forms-subsidiary",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .forms (.subsidiary ⟨⟨1,3⟩,⟨1,2⟩⟩)))),
+   ("groupfiling-succession-inheritedyear",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .succession (.inheritedYear (CompanyGroupLaw.takeAssets .mergerA true))))),
+   ("groupfiling-transferor-inheritedyear",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .transferor (.inheritedYear (CompanyGroupLaw.takeAssets .mergerA true))))),
+   ("groupfiling-credititems-inheritedyear",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .creditItems (.inheritedYear (CompanyGroupLaw.takeAssets .mergerA true))))),
+   ("groupfiling-resume-resumehere",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .resume (.resumeHere (CompanyGroupLaw.resumed 16))))),
+   ("groupfiling-revival-otheryear",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .revival (.otherYear (CompanyGroupLaw.revivalYear 2025))))),
+   ("groupfiling-defaultfortax-cutoff",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .defaultForTax (.cutoff (CompanyGroupLaw.debtExample 15))))),
+   ("groupfiling-defaultfortax-suspend",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .defaultForTax (.suspend (CompanyGroupLaw.referral true))))),
+   ("groupfiling-defaultfortax-rights",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .defaultForTax (.rights ⟨true,true,true,.changeName,true,true⟩)))),
+   ("groupfiling-nonfiler-suspend",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .nonfiler (.suspend {CompanyGroupLaw.referral false with cause:=.missingPart11Return})))),
+   ("groupfiling-nonfiler-rights",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .nonfiler (.rights ⟨true,true,true,.changeName,true,true⟩)))),
+   ("groupfiling-mustregister-entity",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .mustRegister (.entity ⟨false,false,true,false,true,false⟩)))),
+   ("groupfiling-includesllc-entity",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .includesLLC (.entity ⟨false,false,true,false,true,false⟩)))),
+   ("groupfiling-transmit-suspend",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .transmit (.suspend (CompanyGroupLaw.referral true))))),
+   ("groupfiling-transmit-order",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .transmit (.order (CompanyGroupLaw.demandContract 3 true))))),
+   ("groupfiling-transmit-rights",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .transmit (.rights ⟨true,true,true,.sellTransferExchangeCARealty,true,true⟩)))),
+   ("groupfiling-sixtydays-suspend",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .sixtyDays (.suspend (CompanyGroupLaw.referral true))))),
+   ("groupfiling-continues-rights",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .continues (.rights ⟨true,true,true,.changeName,true,true⟩)))),
+   ("groupfiling-dissolution-rights",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .dissolution (.rights ⟨true,true,true,.courtDissolves,false,false⟩)))),
+   ("groupfiling-contracts-order",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .contracts (.order (CompanyGroupLaw.demandContract 3 true))))),
+   ("groupfiling-contracts-letter",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .contracts (.letter ⟨true,⟨2025,1,1⟩,none,⟨2025,3,3⟩,true⟩)))),
+   ("groupfiling-hearing-order",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .hearing (.order (CompanyGroupLaw.demandContract 3 true))))),
+   ("groupfiling-cured-cure",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .cured (.cure (CompanyGroupLaw.threeDays false none))))),
+   ("groupfiling-cured-cost",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .cured (.cost (CompanyGroupLaw.threeDays false (some 150)).review)))),
+   ("groupfiling-reinstated-restore",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .reinstated (.restore (CompanyGroupLaw.priorForfeiture false))))),
+   ("groupfiling-secured-security",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .secured (.security ⟨true,.bond 870,true,true⟩)))),
+   ("groupfiling-endorsement-restore",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .endorsement (.restore (CompanyGroupLaw.priorForfeiture false))))),
+   ("groupfiling-limited-prospects",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .limited (.prospects ⟨true,true,true⟩)))),
+   ("groupfiling-sos-restore",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .sos (.restore (CompanyGroupLaw.priorForfeiture true))))),
+   ("groupfiling-sos-letter",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .sos (.letter ⟨true,⟨2025,1,1⟩,none,⟨2025,3,3⟩,true⟩)))),
+   ("groupfiling-evidentiary-evidence",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .evidentiary (.evidence ⟨true,true,false,true,true⟩)))),
+   ("groupfiling-verification-standing",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .verification (.standing (60,60))))),
+   ("groupfiling-unpaid-idle",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .unpaid (.idle (CompanyGroupLaw.discoveredAssets false))))),
+   ("groupfiling-concealed-idle",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .concealed (.idle (CompanyGroupLaw.discoveredAssets true))))),
+   ("groupfiling-railroad-rail",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .railroad (.rail (CompanyGroupLaw.railSample 80 false))))),
+   ("groupfiling-train-rail",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .train (.rail (CompanyGroupLaw.railSample 80 false))))),
+   ("groupfiling-agency-rail",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .agency (.rail (CompanyGroupLaw.railSample 80 false))))),
+   ("groupfiling-severally-rail",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .severally (.rail (CompanyGroupLaw.railSample 80 false))))),
+   ("groupfiling-severally-demand",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .severally (.demand ⟨true,⟨8200,3600,750,true,true,false⟩⟩)))),
+   ("groupfiling-railcommencement-rail",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .railCommencement (.rail (CompanyGroupLaw.railSample 80 false))))),
+   ("groupfiling-international-airsea",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .international (.airSea (CompanyGroupLaw.portCarrier false))))),
+   ("groupfiling-international-transport",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .international (.transport (.satellite true false 103000))))),
+   ("groupfiling-foreigncountry-airsea",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .foreignCountry (.airSea (CompanyGroupLaw.portCarrier false))))),
+   ("groupfiling-localtax-airsea",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .localTax (.airSea (CompanyGroupLaw.portCarrier false))))),
+   ("groupfiling-oldthrift-fslic",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .oldThrift (.fslic (CompanyGroupLaw.thrift 1988))))),
+   ("groupfiling-fixtures-refund",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .fixtures (.refund ⟨true,true,1600,75⟩)))),
+   ("groupfiling-aidthen-aid",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .aidThen (.aid (CompanyGroupLaw.historicRecovery 8000))))),
+   ("groupfiling-pipelines-effective",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .pipelines (.effective (CompanyGroupLaw.grantDay 1992))))),
+   ("groupfiling-pipelines-utility",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .pipelines (.utility (CompanyGroupLaw.grantDay 2025,true,ProtectedLaw.pipes 8000))))),
+   ("groupfiling-conservation-effective",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .conservation (.effective (CompanyGroupLaw.grantDay 1997))))),
+   ("groupfiling-conservation-conservation",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .conservation (.conservation (CompanyGroupLaw.grantDay 1997,⟨true,true,false,52⟩))))),
+   ("groupfiling-employers-compensation",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .employers (.compensation ⟨3,false,"taxable year","specified date"⟩)))),
+   ("groupfiling-acquisitions-esop",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .acquisitions (.esop ⟨1998,true,false,31000,44000⟩)))),
+   ("groupfiling-twoclauses-fund",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .twoClauses (.fund ⟨413,"b",6⟩)))),
+   ("groupfiling-ledgerdefinition-ledger",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .ledgerDefinition (.ledger CompanyGroupLaw.reconciledDeductions)))),
+   ("groupfiling-deductionaddition-ledger",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .deductionAddition (.ledger CompanyGroupLaw.reconciledDeductions)))),
+   ("groupfiling-overridecosts-ledger",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .overrideCosts (.ledger CompanyGroupLaw.reconciledDeductions)))),
+   ("groupfiling-taxesinnet-charge",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .taxesInNet (.charge ⟨true,.salesUse true false (some true),1200,false⟩)))),
+   ("groupfiling-interestamendment-modification",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .interestAmendment (.modification (1996,"PL103-66/13228/163"))))),
+   ("groupfiling-benefitamendment-modification",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .benefitAmendment (.modification (2025,"PL115-97/13304/274"))))),
+   ("groupfiling-stockexcise-modification",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .stockExcise (.modification (2025,"4501"))))),
+   ("groupfiling-drugexcise-modification",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .drugExcise (.modification (2025,"5000D"))))),
+   ("groupfiling-restoredasset-outlay",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .restoredAsset (.outlay ⟨true,.conservation,true,1600⟩)))),
+   ("groupfiling-carryingus-carrying",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .carryingUS (.carrying ⟨true,true,true,2500⟩)))),
+   ("groupfiling-carryingca-carrying",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .carryingCA (.carrying ⟨true,true,true,2500⟩)))),
+   ("groupfiling-demolitionus-land",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .demolitionUS (.land ⟨true,20000,5000,0,320000⟩)))),
+   ("groupfiling-demolitionca-land",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .demolitionCA (.land ⟨true,20000,5000,0,320000⟩)))),
+   ("groupfiling-ownshares-exchange317",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .ownShares (.exchange317 ⟨.rightsToSuchStock,true,true⟩)))),
+   ("groupfiling-listedrepurchase-repurchaser",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .listedRepurchase (.repurchaser (CompanyGroupLaw.buysParent 5001))))),
+   ("groupfiling-listedrepurchase-purchasetax",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .listedRepurchase (.purchaseTax ⟨true,false,900000,100001,0,0,0,0,1000⟩)))),
+   ("groupfiling-organizedus-formation",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .organizedUS (.formation ⟨true,true,true,false,53000,true,180,12⟩)))),
+   ("groupfiling-organizedus-orgelection",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .organizedUS (.orgElection (CompanyGroupLaw.openedFor 53000 180))))),
+   ("groupfiling-organizedus-yearexpense",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .organizedUS (.yearExpense (CompanyGroupLaw.openedFor 53000 180))))),
+   ("groupfiling-organizedstate-yearexpense",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .organizedState (.yearExpense (CompanyGroupLaw.openedFor 53000 180))))),
+   ("groupfiling-typeofcost-formation",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .typeOfCost (.formation ⟨true,true,true,false,53000,true,180,12⟩)))),
+   ("groupfiling-openselection-orgelection",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .opensElection (.orgElection (CompanyGroupLaw.openedFor 53000 180))))),
+   ("groupfiling-startexpenses-startupline",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .startExpenses (.startupLine ⟨.anticipationForProfitAndIncome,true,true,false,false,false,false,2400⟩)))),
+   ("groupfiling-startexpenses-startupyear",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .startExpenses (.startupYear (CompanyGroupLaw.boughtInJuly none))))),
+   ("groupfiling-stateopening-startupline",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .stateOpening (.startupLine ⟨.anticipationForProfitAndIncome,true,true,false,false,false,false,2400⟩)))),
+   ("groupfiling-stateopening-startupyear",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .stateOpening (.startupYear (CompanyGroupLaw.boughtInJuly none))))),
+   ("groupfiling-taxnotdeducted-denied275",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .taxNotDeducted (.denied275 (1000001,.chapter "37"))))),
+   ("groupfiling-designatedprice-priceday",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .designatedPrice (.priceDay (CompanyGroupLaw.overlapSale false))))),
+   ("groupfiling-bondus-instrument",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .bondUS (.instrument ⟨true,false,true,false⟩)))),
+   ("groupfiling-bondus-portfolio",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .bondUS (.portfolio (true,⟨2022,2025,true,some 2025⟩))))),
+   ("groupfiling-bondus-coupon",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .bondUS (.coupon (CompanyGroupLaw.premiumExample true false))))),
+   ("groupfiling-bondus-called",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .bondUS (.called CompanyGroupLaw.fourYearCall)))),
+   ("groupfiling-premiumdeduct-coupon",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .premiumDeduct (.coupon (CompanyGroupLaw.premiumExample false false))))),
+   ("groupfiling-determiningpremium-coupon",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .determiningPremium (.coupon (CompanyGroupLaw.premiumExample true false))))),
+   ("groupfiling-determiningpremium-called",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .determiningPremium (.called CompanyGroupLaw.fourYearCall)))),
+   ("groupfiling-premiumelection-portfolio",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .premiumElection (.portfolio (true,⟨2022,2025,true,some 2025⟩))))),
+   ("groupfiling-bondmeaning-instrument",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .bondMeaning (.instrument ⟨true,false,true,false⟩)))),
+   ("groupfiling-reducedinterest-coupon",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .reducedInterest (.coupon (CompanyGroupLaw.premiumExample true false))))),
+   ("groupfiling-convertible-conversion",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .convertible (.conversion CompanyGroupLaw.partialBorrowingCost)))),
+   ("groupfiling-convertiblestate-conversion",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .convertibleState (.conversion CompanyGroupLaw.partialBorrowingCost)))),
+   ("groupfiling-clubs-club",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .clubs (.club ⟨true,false,false,false,false,80000,79000,3000⟩)))),
+   ("groupfiling-subchaptert-association",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .subchapterT (.association ⟨true,true,true,false,false⟩)))),
+   ("groupfiling-savingsbank-savings",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .savingsBank (.savings ⟨true,2025,40000,500000,18000,325,⟨2025,3,1⟩⟩)))),
+   ("groupfiling-withdrawable-buildingloan",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .withdrawable (.buildingLoan ⟨false,true,true,true,1300⟩)))),
+   ("groupfiling-producerallocation-farm",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .producerAllocation (.farm (CompanyGroupLaw.farmAllocation 15))))),
+   ("groupfiling-associationincome-trader",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .associationIncome (.trader (.food true true false true))))),
+   ("groupfiling-associationincome-memberincome",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .associationIncome (.memberIncome CompanyGroupLaw.unionExample)))),
+   ("groupfiling-retailpatron-documented",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .retailPatron (.documented (CompanyGroupLaw.paidOnTime false false))))),
+   ("groupfiling-gaspatron-documented",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .gasPatron (.documented (CompanyGroupLaw.paidOnTime true false))))),
+   ("groupfiling-netpatrons-coopnet",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .netPatrons (.coopNet (160000,12000,7000))))),
+   ("groupfiling-subchaptercost-cooperativepay",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .subchapterCost (.cooperativePay (Patron.store 2000).paid)))),
+   ("groupfiling-subchapterrerun-cooperativerefund",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .subchapterRerun (.cooperativeRefund ⟨true,2000,5000,6000⟩)))),
+   ("groupfiling-subchapterpatron-cooperativereceipt",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .subchapterPatron (.cooperativeReceipt (.businessDisposition 20 150 200))))),
+   ("groupfiling-subchapternotice-cooperativepay",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .subchapterNotice (.cooperativePay (Patron.store 2000).paid)))),
+   ("groupfiling-tenantstock-residential",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .tenantStock (.residential (CompanyGroupLaw.dwellingShares 8000))))),
+   ("groupfiling-leaseshares-residential",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .leaseShares (.residential (CompanyGroupLaw.dwellingShares 8000))))),
+   ("groupfiling-termamortization-remainder",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .termAmortization (.remainder (CompanyGroupLaw.leasedToAffiliate false))))),
+   ("groupfiling-termrelated-remainder",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .termRelated (.remainder (CompanyGroupLaw.leasedToAffiliate false))))),
+   ("groupfiling-rideexpense-rides",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .rideExpense (.rides (CompanyGroupLaw.travelExample 481 (.improveFacility true)))))),
+   ("groupfiling-acquisitionpurpose-takeover",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .acquisitionPurpose (.takeover ⟨5000,false,true,false,false,false,true⟩)))),
+   ("groupfiling-localpurpose-takeover",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .localPurpose (.takeover ⟨5000,false,true,false,false,false,true⟩)))),
+   ("groupfiling-servicefirm-ownerlimit",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .serviceFirm (.ownerLimit (CompanyGroupLaw.serviceCase 12999))))),
+   ("groupfiling-paymentsca-ownerlimit",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .paymentsCA (.ownerLimit (CompanyGroupLaw.serviceCase 12999))))),
+   ("groupfiling-purchasedebt-risk",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .purchaseDebt (.risk (CompanyGroupLaw.closeOn (.issuerOnly 2) false))))),
+   ("groupfiling-purchasedebt-retest",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .purchaseDebt (.retest (CompanyGroupLaw.nearRelease (.issuerOnly 2)))))),
+   ("groupfiling-purchasedebt-bankloans",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .purchaseDebt (.bankLoans ⟨true,17000,59000,42000,590⟩)))),
+   ("groupfiling-acquireddebt-risk",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .acquiredDebt (.risk (CompanyGroupLaw.closeOn (.issuerOnly 2) false))))),
+   ("groupfiling-acquireddebt-retest",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .acquiredDebt (.retest (CompanyGroupLaw.nearRelease (.issuerOnly 2)))))),
+   ("groupfiling-acquireddebt-bankloans",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .acquiredDebt (.bankLoans ⟨true,17000,59000,42000,590⟩)))),
+   ("groupfiling-convertible",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .federalGroup (.votes (CompanyGroupLaw.twoClasses true))))),
+   ("groupfiling-month60",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .federalGroup (.group {(TaxLaw.Elections.twoFirms 80).ownership with returningSameParentMonthAfterExitYear:=some 60})))),
+   ("groupfiling-month61",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .federalGroup (.group {(TaxLaw.Elections.twoFirms 80).ownership with returningSameParentMonthAfterExitYear:=some 61})))),
+   ("groupfiling-exempt",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .federalGroup (.classes ⟨[.exempt true false,.exempt false true],false⟩)))),
+   ("groupfiling-neighbors",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .federalGroup (.classes ⟨[.domestic,.borderEntity true true true true true],false⟩)))),
+   ("groupfiling-shield34",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .federalSharing (.shield (CompanyGroupLaw.preferred .section34))))),
+   ("groupfiling-capped",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .profits (.allocation (CompanyGroupLaw.threeMembers (some .cappedIncome)))))),
+   ("groupfiling-separate",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .profits (.allocation (CompanyGroupLaw.threeMembers (some .separateTax)))))),
+   ("groupfiling-bad-method",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .profits (.allocation (CompanyGroupLaw.threeMembers (some (.other true ⟨[1,1,1],1⟩))))))),
+   ("groupfiling-old",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .offshore (.transportYear 1956)))),
+   ("groupfiling-need-term",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .commonGroup (.directors (CompanyGroupLaw.proxyBoard false))))),
+   ("groupfiling-changed-group",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .commonGroup (.common (CompanyGroupLaw.continuing true))))),
+   ("groupfiling-no-gp",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .commonGroup (.indirect [.partnership ⟨3,4⟩ false false,.partnership ⟨2,3⟩ true false])))),
+   ("groupfiling-forbidden",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .board (.boardPower {CompanyGroupLaw.action with wouldChangeGroup:=true})))),
+   ("groupfiling-dealer",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .definitions (.receipts (CompanyGroupLaw.treasury true))))),
+   ("groupfiling-intangibles",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .gains (.piece (TaxLaw.Multistate.holding 500001))))),
+   ("groupfiling-full-rent",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .rents (.piece ⟨true,.movableRent (some ⟨30,360⟩) false true,12000⟩)))),
+   ("groupfiling-half",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .grossTest (.business (CompanyGroupLaw.businessExample 500000 2025))))),
+   ("groupfiling-bank24",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .grossTest (.business (CompanyGroupLaw.bankYear 2024))))),
+   ("groupfiling-before2013",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .grossTest (.business (CompanyGroupLaw.businessExample 0 2012))))),
+   ("groupfiling-monthly",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .dates (.average {CompanyGroupLaw.propertySample with reasonableMonthlyRequirement:=true})))),
+   ("groupfiling-no-base",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .employed (.pay (CompanyGroupLaw.travels false))))),
+   ("groupfiling-throwback",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .sourced (.goods (CompanyGroupLaw.goodsOut false))))),
+   ("groupfiling-federal",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .sourced (.goods ⟨true,false,true,false,false,true⟩)))),
+   ("groupfiling-notax",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .sourced (.goods ⟨true,false,false,false,false,false⟩)))),
+   ("groupfiling-below",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .internet (.network (CompanyGroupLaw.networkExample 99999999))))),
+   ("groupfiling-no-fairness",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .alternatives (.equitable ⟨true,true,.additionalFactors,false,false,none⟩)))),
+   ("groupfiling-exception",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .oneFactor (.single (CompanyGroupLaw.businessExample 500001 2025))))),
+   ("groupfiling-wage-only-overseas",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .boundary (.fifth (CompanyGroupLaw.missingPayroll false))))),
+   ("groupfiling-small-supplier",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .boundary (.presumption (CompanyGroupLaw.inputSeller 1499))))),
+   ("groupfiling-no-earnings",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .boundary (.foreignBook (CompanyGroupLaw.twoStreams 0 25000))))),
+   ("groupfiling-subpart-large",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .boundary (.foreignBook (CompanyGroupLaw.twoStreams 20000 25000))))),
+   ("groupfiling-project-even",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .extraDividend (.edgeDRD (CompanyGroupLaw.bridgeProject 1999 50))))),
+   ("groupfiling-average-fifth",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .extraDividend (.edgeDRD (CompanyGroupLaw.bridgeProject 2000 51))))),
+   ("groupfiling-irs-error",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .review (.irs (CompanyGroupLaw.review482 .detailAdjustment true))))),
+   ("groupfiling-irs-no-review",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .review (.irs (CompanyGroupLaw.review482 .absent false))))),
+   ("groupfiling-missing-day-91",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .recordsDue (.documents (Multistate.documents 91))))),
+   ("groupfiling-equal-votes",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .consenting (.voteEdge (CompanyGroupLaw.parentElection 5000))))),
+   ("groupfiling-term-day-89",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .historic (.edgeTerm (CompanyGroupLaw.renewedContract 89))))),
+   ("groupfiling-historic-fee",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .rescinded (.rescission ⟨true,19940101,true,19941101,true⟩)))),
+   ("groupfiling-taxable-dollar",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .consenting (.discovered (CompanyGroupLaw.discovered true))))),
+   ("groupfiling-two-commencements",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .consenting (.acquisition (CompanyGroupLaw.componentExample (.current 24)))))),
+   ("groupfiling-contract-exit",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .consenting (.exitEdge ⟨0,83,false,true,false,true,true⟩)))),
+   ("groupfiling-credit-too-late",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .late (.taxWhenEnded (CompanyGroupLaw.creditWhenClosed 2))))),
+   ("groupfiling-union-waiver",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .union (.prepayUnion ⟨2025,true,true⟩)))),
+   ("groupfiling-new-business-today",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .launch (.commencement (CompanyGroupLaw.smallFirstYear 2025 false true))))),
+   ("groupfiling-c-dropdown",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .forms (.kind (CompanyGroupLaw.overlapAssets true))))),
+   ("groupfiling-issuer-over",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .forms (.investor (CompanyGroupLaw.nearlyDiversified 2501))))),
+   ("groupfiling-mere-change",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .succession (.inheritedYear (CompanyGroupLaw.takeAssets .changeF true))))),
+   ("groupfiling-incomplete-g",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .succession (.inheritedYear (CompanyGroupLaw.takeAssets .courtG false))))),
+   ("groupfiling-resumption-due",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .resume (.resumeHere (CompanyGroupLaw.resumed 15))))),
+   ("groupfiling-revival-1999",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .revival (.otherYear (CompanyGroupLaw.revivalYear 1999))))),
+   ("groupfiling-no-return-early",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .defaultForTax (.cutoff (CompanyGroupLaw.debtExample 16))))),
+   ("groupfiling-demand-clock",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .defaultForTax (.cutoff (.noticeDemand19001OrPart11 ⟨2023,3,20⟩ 1))))),
+   ("groupfiling-six-or-earlier",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .transmit (.suspend (CompanyGroupLaw.referral false))))),
+   ("groupfiling-one-day-short",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .sixtyDays (.suspend {CompanyGroupLaw.referral true with mailed:=some ⟨⟨2025,11,2⟩,⟨2025,12,31⟩⟩})))),
+   ("groupfiling-return-only",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .dissolution (.rights ⟨true,true,false,.courtDissolves,false,false⟩)))),
+   ("groupfiling-contract-day-60",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .contracts (.order (CompanyGroupLaw.demandContract 2 true))))),
+   ("groupfiling-no-restitution",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .hearing (.order (CompanyGroupLaw.demandContract 3 false))))),
+   ("groupfiling-rescinded-finally",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .cured (.cure (CompanyGroupLaw.threeDays true none))))),
+   ("groupfiling-restore-later",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .reinstated (.restore {CompanyGroupLaw.priorForfeiture false with who:=.survivingTrusteesOrDirectors 2 4})))),
+   ("groupfiling-rail-one-day",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .railroad (.rail (CompanyGroupLaw.railSample 79 false))))),
+   ("groupfiling-carrier-parent",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .train (.rail (CompanyGroupLaw.railSample 80 true))))),
+   ("groupfiling-late-rail-sale",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .severally (.demand ⟨true,⟨8200,3600,750,true,false,true⟩⟩)))),
+   ("groupfiling-crossborder-tax",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .foreignCountry (.airSea (CompanyGroupLaw.portCarrier true))))),
+   ("groupfiling-joint-satellite",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .international (.transport (.satellite true true 103000))))),
+   ("groupfiling-rolling-stock",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .international (.transport (.railroad true true 90 4100))))),
+   ("groupfiling-later-thrift",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .oldThrift (.fslic (CompanyGroupLaw.thrift 1989))))),
+   ("groupfiling-extra-drop",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .fixtures (.refund ⟨true,true,1601,75⟩)))),
+   ("groupfiling-past-aid",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .aidThen (.aid (CompanyGroupLaw.historicRecovery 7999))))),
+   ("groupfiling-nonenergy",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .conservation (.conservation (CompanyGroupLaw.grantDay 1997,⟨true,false,false,52⟩))))),
+   ("groupfiling-esop-1997",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .acquisitions (.esop ⟨1997,true,false,31000,44000⟩)))),
+   ("groupfiling-adjacent-funding",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .twoClauses (.fund ⟨413,"c",6⟩)))),
+   ("groupfiling-water-assess",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .taxesInNet (.charge ⟨true,.localBenefit 45,1500,true⟩)))),
+   ("groupfiling-exact-half",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .listedRepurchase (.repurchaser (CompanyGroupLaw.buysParent 5000))))),
+   ("groupfiling-org-long-fed",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .organizedUS (.yearExpense (CompanyGroupLaw.openedFor 53000 204))))),
+   ("groupfiling-org-long-ca",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .organizedState (.yearExpense (CompanyGroupLaw.openedFor 53000 204))))),
+   ("groupfiling-disposal-us",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .startExpenses (.startupYear (CompanyGroupLaw.boughtInJuly (some 11)))))),
+   ("groupfiling-disposal-ca",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .stateOpening (.startupYear (CompanyGroupLaw.boughtInJuly (some 11)))))),
+   ("groupfiling-suspended-price",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .designatedPrice (.priceDay (CompanyGroupLaw.overlapSale true))))),
+   ("groupfiling-first-call",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .determiningPremium (.called {CompanyGroupLaw.fourYearCall with earliestContractualCall:=⟨2024,3,1⟩})))),
+   ("groupfiling-producer-late",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .producerAllocation (.farm (CompanyGroupLaw.farmAllocation 16))))),
+   ("groupfiling-union-loaned",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .associationIncome (.memberIncome {CompanyGroupLaw.unionExample with loanedToMembers:=600001})))),
+   ("groupfiling-gas-qualified",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .gasPatron (.documented (CompanyGroupLaw.paidOnTime true true))))),
+   ("groupfiling-below-cash-share",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .subchapterNotice (.cooperativePay (Patron.store 1999).paid)))),
+   ("groupfiling-cash-and-basis",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .subchapterPatron (.cooperativeReceipt (.patronage (Patron.store 1999).paid (.reduceBasis 1500)))))),
+   ("groupfiling-area-below",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .tenantStock (.residential (CompanyGroupLaw.dwellingShares 7999))))),
+   ("groupfiling-related-with-eci",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .termRelated (.remainder (CompanyGroupLaw.leasedToAffiliate true))))),
+   ("groupfiling-asset-liquidation-false",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .acquisitionPurpose (.takeover ⟨5000,false,false,true,true,true,true⟩)))),
+   ("groupfiling-asset-liquidation-true",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .localPurpose (.takeover ⟨5000,false,false,true,true,true,true⟩)))),
+   ("groupfiling-meets-payment-false",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .serviceFirm (.ownerLimit (CompanyGroupLaw.serviceCase 13000))))),
+   ("groupfiling-meets-payment-true",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .paymentsCA (.ownerLimit (CompanyGroupLaw.serviceCase 13000))))),
+   ("groupfiling-joined-eptest-false",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .purchaseDebt (.risk (CompanyGroupLaw.closeOn (.issuerOnly 2) true))))),
+   ("groupfiling-debt-cleaned-false",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .purchaseDebt (.retest (CompanyGroupLaw.nearRelease .released))))),
+   ("groupfiling-joined-eptest-true",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .acquiredDebt (.risk (CompanyGroupLaw.closeOn (.issuerOnly 2) true))))),
+   ("groupfiling-debt-cleaned-true",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .acquiredDebt (.retest (CompanyGroupLaw.nearRelease .released))))),
+   ("groupfiling-one-week",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .rideExpense (.rides (CompanyGroupLaw.travelExample 480 .van))))),
+   ("groupfiling-pass-school",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .rideExpense (.rides (CompanyGroupLaw.travelExample 481 (.transit true 55 42 true)))))),
+   ("groupfiling-commuter-service",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .rideExpense (.rides (CompanyGroupLaw.travelExample 481 (.provideBusOrVan true false)))))),
+   ("groupfiling-private-commuter",.companyGroupLaw 2025 [] (.textCompanyGroup (CompanyGroupLaw.ask .rideExpense (.rides (CompanyGroupLaw.travelExample 481 .privateBus)))))]
 
 def examples : Except String Json := do
   let rows ← samples.mapM fun (key, s) => do
