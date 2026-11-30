@@ -42,6 +42,7 @@ def breedingTax (a : Horse) :=
  else 0
 def racingTax (a : Horse) :=
  if a.history.enteredLastYear then activeRate (a.grossPriorRacingCents/100)
+ else if a.broodmare || a.differentMaresForRacing≥3 then 0
  else if youngStakes a.history.ageJanuary a.stakesDam then 35 else 20
 structure HorseResult where
  route : TaxSystem
@@ -131,4 +132,9 @@ def competing (age : Nat) (raced : Bool) : Horse :=
  {a with history:={a.history with enteredLastYear:=raced,registeredMaleDifferentMares:=3},
          differentMaresForRacing:=3,priorStudFeesCents:=[250000,500000],
          grossPriorRacingCents:=if raced then 10100000 else 0}
+example :
+    let h := idle 13 false
+    let mare := {h with broodmare:=true,history:={h.history with registeredMareBredToRegisteredMale:=true}}
+    (amountHorse mare).taxDollars=some 12 ∧
+    (amountHorse {mare with history:={mare.history with enteredLastYear:=true}}).taxDollars=some 40 := by decide +kernel
 end TaxLaw.SpecialAssets

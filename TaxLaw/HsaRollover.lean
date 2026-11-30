@@ -1,7 +1,7 @@
 import TaxLaw.HealthContribution
 namespace TaxLaw.ExclusionLaw
 open Lean
--- §106(e) historical direct distributions, for 2007–11.
+-- §106(e) historical direct distributions, P.L. 109-432 §302(c)(1).
 -- Earliest ineligible month from contribution through the end
 -- of the twelfth following month. Calendar-year taxpayer.
 structure EarlyHSA where
@@ -24,7 +24,7 @@ structure HSACharge where
 def monthOf (d : California.Date) := 12*d.year+d.month
 def qualifiedPayment (s : EarlyHSA) :=
  s.healthFSAorHRAFirstDistributionByEmployerDirectlyToHSA &&
-  s.contribution.valid && 2007≤s.contribution.year && s.contribution.year<2012 &&
+  s.contribution.valid && 20061220≤s.contribution.stamp && s.contribution.year<2012 &&
   0<s.amount && s.amount≤min s.balanceAtTransfer s.balanceSep212006 &&
   s.firstIneligibleFromMonthOfContribution.all (fun d=>d.valid && monthOf s.contribution≤monthOf d)
 def testHSA (s : EarlyHSA) : Option HSACharge :=

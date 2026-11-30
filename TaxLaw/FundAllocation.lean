@@ -31,6 +31,8 @@ def expenseMeets (f : Fund) (balance admin promotion : Nat) : Bool :=
  match f with
  | .breast | .pediatric => 20*(admin+promotion) ≤ balance
  | .mental => 20*admin ≤ balance
+ | .als | .food => admin == 0
+ | .supplies => admin == 0 && promotion == 0
  | .animals => 20*admin ≤ balance && 20*promotion ≤ balance
  | .advocacy => 10*promotion ≥ balance
  | _ => true

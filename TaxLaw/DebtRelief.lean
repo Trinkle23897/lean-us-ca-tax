@@ -20,7 +20,11 @@ def qualified (m : Mortgage) (year : Nat) (ca separate : Bool) (cod : Nat) :=
   -- See FTB Mortgage forgiveness debt relief for 2014 and later.
   let timely := if ca then 2007 ≤ year && year < 2014
     else year < 2026 || m.sufficientWrittenArrangementBefore2026
-  let statuteLimit := if ca then (if separate then 250000 else 500000) else ceiling
+  -- FTB Mortgage forgiveness debt relief. The original 2007–08
+  -- provision had half the exclusion cap of the 2009–13 extension.
+  let stateLimit := if year < 2009 then (if separate then 125000 else 250000)
+                    else if separate then 250000 else 500000
+  let statuteLimit := if ca then stateLimit else ceiling
   if timely && m.home121AndFinancialReason && !m.electInsolvencyInstead
   then min statuteLimit (cod - (m.principalBefore - exempt))
   else 0

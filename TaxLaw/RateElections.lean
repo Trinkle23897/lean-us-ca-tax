@@ -6,13 +6,14 @@ theorem tied_denied (yes : Nat) : elected yes (2*yes)=false := by simp [elected]
 def functional (duties revenues organization : Bool) := duties && revenues && !organization
 theorem reorganization_preempts (s t : Bool) : functional s t true=false := by simp [functional]
 def agencyYears (transferred assessed expenses nonTransfer : Nat) (oldRate : Nat) : Option (Nat × Nat × Nat) :=
- let part := 1000000*(expenses-nonTransfer)
+ let part := 1000000*expenses - min (1000000*nonTransfer) (100000*expenses)
  let value := oldRate*assessed
  if assessed=0 || nonTransfer>expenses || part>value then none else some (transferred+1,value-part,assessed)
 theorem sender_decreases (a b c d r yr n total : Nat)
  (h : agencyYears a b c d r=some (yr,n,total)) : n≤r*total ∧ yr=a+1 := by
  unfold agencyYears at h
  grind
+example : agencyYears 1976 100000 201 60 2500 = some (1977,69100000,100000) := by decide
 def elector : Article "CA:2285" :=
   ⟨onFacts (fun q : Option Bool × Bool × Bool × Bool × Bool =>
     let (specific,registeredAnywhere,residentVoter,authorizedLandowner,castOnce) := q

@@ -50,6 +50,7 @@ name = "Registered"
 
 [[lean_lib]]
 name = "ReplayAll"
+weakLeanArgs = ["-DElab.async=false"]
 
 [[lean_lib]]
 name = "FirstProof"

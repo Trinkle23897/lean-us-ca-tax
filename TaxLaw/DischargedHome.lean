@@ -29,7 +29,9 @@ def residenceRelief (ca : Bool) (x : Discharge) : Option Foregone :=
 def LimitsHome (ca : Bool) (x : Discharge) (v : Foregone) : Prop :=
  let secured := (if ca then (if x.marriedSeparate then 400000 else 800000)
                  else if x.marriedSeparate then 375000 else 750000)
- let limit := (if ca then (if x.marriedSeparate then 250000 else 500000) else secured)
+ let early := x.dischargeYear < 2009
+ let limit := if ca then (if early then (if x.marriedSeparate then 125000 else 250000)
+                           else if x.marriedSeparate then 250000 else 500000) else secured
  let nonqualified := max (x.terms.principalBefore - x.terms.acquisitionSecuredBefore)
                          (x.terms.principalBefore - secured)
  let dates := (ca ∧ 2007≤x.dischargeYear ∧ x.dischargeYear≤2013) ∨

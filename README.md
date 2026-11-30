@@ -2,9 +2,31 @@
 
 本项目以 2025 纳税年度为主，包含美国《国内税收法典》（Title 26）与加州《税收法典》（RTC）的条文、计算规则、证明和合成算例。加州普通担保房产税算例采用 2025–26 财年。
 
-## 跑一组个人所得税算例
+## 先验一个个人所得税证明
 
-安装 [Lean 4.35.0 和 Lake](https://github.com/leanprover/lean4/releases/tag/v4.35.0)，在仓库根目录运行以下命令。
+用 Lean 4.35.0 和 Lake，在仓库根目录编译申报身份模块及其依赖。只验这个算例可以省去整库编译。[安装 Lean 4.35.0](https://github.com/leanprover/lean4/releases/tag/v4.35.0)
+
+```sh
+lake build +TaxLaw.StatusAndTaxes
+lake env lean --stdin <<'LEAN'
+import TaxLaw.StatusAndTaxes
+open TaxLaw.IncomeDeductionsLaw
+#eval statusSummary 365 6001
+#eval statusSummary 365 6000
+#check year_and_cost_change_both_returns
+#print axioms year_and_cost_change_both_returns
+LEAN
+```
+
+2024 年丧偶的加州全年居民，2025 年工资 85,000 美元，长期资本利得 155,000 美元。第一个输入是与合格女儿同住的天数，已计入合格的临时离家。第二个输入是本人承担的家庭费用，全年共 12,000 美元。其余条件见合成事实 `familyWithGains`。[家庭事实和两地税额](TaxLaw/StatusAndTaxes.lean) · [IRS 申报身份](https://www.irs.gov/pub/irs-prior/i1040gi--2025.pdf)
+
+| 同住天数 | 本人承担 | 申报身份 | 净投资所得税（已计入联邦） | 联邦 | 加州 | 合计 |
+|---:|---:|---|---:|---:|---:|---:|
+| 365 | 6,001 | 合格丧偶者 | 0 | 22,516 | 13,355 | 35,871 |
+| 365 | 6,000 | 单身 | 1,520 | 34,725 | 17,600 | 52,325 |
+| 364 | 6,001 | 户主 | 1,520 | 31,089 | 15,041 | 46,130 |
+
+## 运行完整计算器
 
 ```sh
 lake build taxlaw
@@ -21,6 +43,22 @@ lake exe taxlaw example salt-january
 
 `lake exe taxlaw template` 列出算例名称。用 `template NAME` 获取一份完整输入，`calc` 从标准输入读取一行 JSON。[计算入口](LawRun.lean) · [输入类型与算例](TaxLaw/API.lean)
 
+## 核验范围
+
+本版已通过逐段核对和程序行为测试。整库的独立内核复验正在进行。每个合成算例均列有完整输入和输出，共 22,230 份。
+
+| 法典 | 有正文的条文版本 | 可输入事实判定局部问题 | 其中有逐段证明 |
+|---|---:|---:|---:|
+| 联邦 | 1,900 | 1,900 | 1,900 |
+| 加州 | 7,384 | 7,384 | 7,384 |
+| 合计 | 9,284 | 9,284 | 9,284 |
+
+统计口径采用联邦 Title 26 的 119-138 发布版和加州 RTC 的 2025–26 会期快照。同号的不同版本分别计数。另有 262 个联邦条号在所用版本中无正文。针对以往年度的 78 个专项版本，在登记表里以 `earlier` 标记，单独核对。[版本及日期](Required.lean) · [按条号查分支](ClauseChecks.lean)
+
+逐段证明覆盖 87,647 个正文位置。在登记的事实类型内，Lean 核对原文及顺序，证明每段至少有一个判断。对写出的每项效果，条件成立且例外未触发，当且仅当程序返回该效果。定义、标题和表格单元也可能占一个位置。每段的全部法律要件、历史修法、外部引用和事实认定仍需逐条核对。法规、判例和地方条例只在所用专题中涉及。**整条法律审定数为 0。** [逐段证明](TaxLaw/ReadingEveryParagraph.lean) · [整条审定条件](TaxLaw/Whole.lean)
+
+其中 1,856 个单段版本复用了已有条文函数。新增的具名输入、条件分解和结果对应关系由通用定理核对。[单段函数与新问法的对应关系](TaxLaw/SingleRuleBinding.lean)
+
 ## 复验证明
 
 ```sh
@@ -28,7 +66,7 @@ lake build +LawAudit taxlaw > build.log 2>&1
 lake env leanchecker --fresh LawAudit
 ```
 
-第一步检查登记的定理及其公理依赖，并将核查结果写入日志。第二步在空环境中用 Lean 内核重新检查。初次编译和复验可能需要数小时。
+第一步检查登记的定理及其公理依赖，并将核查结果写入日志。第二步在空环境中用 Lean 内核重新检查。初次编译和复验可能需要数小时。为减少线程等待，Lake 对 `ReplayAll` 文件里的算例顺序编译，独立模块仍可并行。
 
 - [FirstProof.lean](FirstProof.lean)、[AgeExamples.lean](AgeExamples.lean) 和 [TeacherSplit.lean](TeacherSplit.lean) 分别示范赡养费、年龄例外与教师支出怎样影响两地的结果。
 - [联邦个税](vendor/TaxCode/Individual)、[加州税](California)、[联算与专题](TaxLaw) 包含个人、公司、销售与使用税、房产税等模型。
@@ -66,21 +104,125 @@ lake exe taxlaw example transaction-initial-exact
 - 公路税分别计算法条与 2025 年 Form 2290 说明下的暂缓。预计里程恰好等于 5,000 英里或合格农用的 7,500 英里，且最终金额有差异时，联算返回待核实。实际里程的免税及退款另行计算。[IRC §4483](https://uscode.house.gov/us/usc/119-118/t26/s4483/) · [Form 2290 说明](https://www.irs.gov/pub/irs-prior/i2290--2025.pdf)
 - 加州居家支持服务税的情景以另经核实的联邦批准为前提。`§6276.1` 的估值仅在独立确定适用依据时计算。其所引用的 `§6276` 已废止。州外车辆推定按日期选择 `§6247` 和 `§6248` 的版本。[CDTFA §6276](https://www.cdtfa.ca.gov/lawguides/vol1/sutl/6276.html) · [CDTFA §6248](https://www.cdtfa.ca.gov/lawguides/vol1/sutl/6248.html)
 
-`Registered.retailCaseCoverage` 为 100 个条文版本验证所选解释与程序对全部输入一致，历批 382 个版本互不重复。另有 3 个历史版本支持查询。2026 年的车辆推定新规则和单独计算的移动房屋估价公式未计入这 100 个版本。
+`Registered.retailCaseCoverage` 为 100 个条文版本验证所选解释与程序对全部输入一致，历批 382 个版本互不重复。2026 年的车辆推定新规则和单独计算的移动房屋估价公式未计入这 100 个版本。
 
-## 核验范围
+## 跨税种联算
 
-本版有 9,396 个合成算例。表中统计已匹配全文、可输入事实核验至少一项局部法律效果的条文版本。同号的不同版本分别计数。
+用同一套合成事实比较付款日期，也可以用 `template` 导出事实，再用 `calc` 重算。
 
-| 法典 | 可核验局部效果 | 有正文的版本 | 覆盖率 |
-|---|---:|---:|---:|
-| 联邦 | 576 | 1,900 | 30.32% |
-| 加州 | 1,583 | 7,384 | 21.44% |
-| 合计 | 2,159 | 9,284 | 23.26% |
+```sh
+lake exe taxlaw example realty-us-164-securedOwner
+lake exe taxlaw example realty-property-next-january
+lake exe taxlaw example income-us-36b-premiumTax
+lake exe taxlaw example credits-us-38-businessCombined
+lake exe taxlaw example corporate-us-367-outboundAssetTax
+```
 
-**整条法律审定数为 0。** 各条适用条件、例外和法律效果的完整性仍须逐项核查。[审定条件](TaxLaw/Whole.lean)
+- 一笔 11,000 美元房产税分别在 12 月 31 日和次年 1 月 2 日结清。两例都已缴 29,000 美元州所得税和首期 11,000 美元房产税。2025 年联邦净税额均为 8,120 美元，加州净税额分别为 3,540 和 4,563 美元。征收罚款、登记成本和合格税款分别入账。[房产税收款、扣除与联算](TaxLaw/SecuredIncomeYear.lean) · [IRS Schedule A](https://www.irs.gov/pub/irs-prior/i1040sca--2025.pdf) · [FTB Schedule CA](https://www.ftb.ca.gov/forms/2025/2025-540-ca-instructions.html)
+- 保费抵免按月认定保障家庭成员。按 IRS Pub. 974 所列后四个月基准保费 400 美元和家庭月负担 358 美元推算，全年抵免 4,504 美元，应退回 2,232 美元。该例正文采用 4,336 美元和 2,400 美元。模型可复算两组数字，差额 168 美元仍待核对。[保费抵免](TaxLaw/ExchangePremiumYear.lean) · [IRS Pub. 974](https://www.irs.gov/pub/irs-prior/p974--2025.pdf#page=24) · [Form 8962](https://www.irs.gov/pub/irs-prior/i8962--2025.pdf)
+- 企业抵免按发生年度结转，核对费用扣除和税额上限，分别重算 C 公司或穿透至个人的税额。跨境出资单列联邦与加州确认利得。[企业抵免](TaxLaw/BusinessCreditReturns.lean) · [境外出资](TaxLaw/ForeignTransferAdoption.lean)
 
-Lean 检查的是给定模型和前提下的推导。实际适用的法条版本、外部事实和法律解释仍需逐项核对。
+用每组 `Code.words` 读取法条，`contract` 给出该版本的输入类型、逐段规则和证明。适用依据待核实时，将 `context` 设为 `null`。登记表的 `everyParagraph` 将结果连回对应法条的正文。历史条款和将来生效的修订仍按各条的日期条件解释。[逐段判断类型](TaxLaw/ParagraphJudgments.lean)
+
+
+## 按条号试算
+
+```sh
+lake exe taxlaw example US:1411
+lake exe taxlaw example CA:17043
+lake exe taxlaw template US:1411 > facts.json
+lake exe taxlaw calc < facts.json
+lake exe taxlaw witness < facts.json
+```
+
+`versions` 列出主快照中每个有正文的版本及其默认算例。同号有多版时，使用完整标识，例如 `CA:214@RTC214.20267781.5`。用 `template` 生成一行 JSON，修改其中的事实后可以重新计算。模型把 `context` 的 `true`、`false` 和 `null` 分别解释为已确认适用、已确认不适用和仍需核实。[版本和算例目录](TaxLaw/VersionExamples.lean)
+
+逐段问法按正文顺序返回结果。从 0 开始编号，第一层是正文位置，第二层是该段的各项判断。`unmet` 表示条件未满足，`excepted` 表示例外触发，`enacted` 给出应执行的规则、金额、日期或待核事项。各项同时列出，金额可能包括计算中间值。[判定及双向证明](TaxLaw/ParagraphJudgments.lean)
+
+下面按条号核对联邦 §1411 的逐段证明。最后一个定理说明，在该模型的任意事实和金额下，第一项判定返回这笔税额，当且仅当征税条件成立、豁免不适用，且独立的计税函数得出同一金额。`activeInvestment` 要求已经核实收入确认和分摊。
+
+```sh
+lake build +Registered
+lake env lean --stdin <<'LEAN'
+import Registered
+example : (Registered.IncomeDeductions.page .taxedInvestments).model.sectionVersion.key = "US:1411" := rfl
+#check Registered.IncomeDeductions.everyParagraph .taxedInvestments
+#check TaxLaw.IncomeDeductionsLaw.same_investment_charge
+#print axioms TaxLaw.IncomeDeductionsLaw.same_investment_charge
+LEAN
+```
+
+联邦 §1411 的默认算例逐笔分类投资收入，扣除计入本项的费用 2,500 美元后，净投资所得为 55,000 美元，税额为 2,090 美元。把输入里的 `allowedAllocable` 改成 3,500，税额变为 2,052 美元。下文的 `tax_case` 使用该条的总分支模型和另一组事实。两种问法各有自己的输入类型与证明。[逐项核算](TaxLaw/SurtaxLedger.lean) · [申报表与总分支的对应关系](TaxLaw/Imposition.lean)
+
+`witness` 返回完整答案和证明源码。下面用 `jq` 将 `source` 字段保存为 `Trial.lean`，由 Lean 内核检查修改后的输入和整份答案。输入以明文写入文件，请用合成事实试算。
+
+```sh
+lake build +TaxLaw.Replay
+lake exe taxlaw witness < facts.json | jq -r '"import TaxLaw.Replay", "set_option maxRecDepth 100000", "set_option maxHeartbeats 10000000", .source, "#print axioms checked0"' > Trial.lean
+lake env lean Trial.lean
+```
+
+### 加州援引了改号前的联邦条款
+
+加州 §24949.5(c)、(d) 把微波通信设施迁移和灾害减缓分别指向联邦 §1033(j)、(k)。联邦在 2014 年删除旧 (j)，将旧 (k)、(l) 改为 (j)、(k)。州法具体援引哪个版本仍需核实。下面的证明检验该项专门问法对所有事件都返回 `review`。可用 `lake exe taxlaw example CA:24949.5` 查看四款各自的判定。[加州 §24949.5](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=24949.5.) · [联邦 §1033 修法沿革](https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapO-partIII-sec1033.htm)
+
+```lean
+import TaxLaw.ReplacementRules
+open TaxLaw.ReplacementLaw
+example (x : TaxLaw.ReplacementLaw.Program) :
+    consequence ⟨.paragraphs, some true, .deem x⟩ = .review := by
+  cases x <;> rfl
+```
+
+## 输入事实后核验判定依据
+
+每个有正文的版本都有一个 `ClauseChecks.run.«版本标识»` 函数。例如 `run.«US:1411»` 接收净投资所得税申报资料。`branch` 给出不适用、通常适用或例外分支，`effect` 是该分支的效果。`grounds` 证明适用条件，`prescribed` 和 `agrees` 证明返回值与分支和登记模型一致。相同的税额可以有不同的依据。[判定结果与双向证明](TaxLaw/DecideSection.lean)
+
+运行 `lake build +ClauseChecks` 后，在独立的 Lean 文件中试算。
+
+```lean
+import ClauseChecks
+open TaxLaw
+
+tax_case myCalculation "US:1411" :=
+  ⟨.filer .single 205000 0 0, ⟨[{item := .disposition 20000 .investment}],0⟩⟩
+#check myCalculation
+
+#eval ClauseChecks.investmentExample (.filer .single 250000 0 0)
+#eval ClauseChecks.investmentExample .nonresidentAlien
+#eval ClauseChecks.healthTaxExample 1250000 true
+#check ClauseChecks.same_amount_different_grounds
+#check ClauseChecks.denied_credit_still_owes_surtax
+```
+
+保存为 `Trial.lean`，运行 `lake env lean Trial.lean`。上例得到通常分支，税额为 190 美元。把 205000 换成 250000，税额变为 760 美元。`tax_case` 会生成具名定理，把事实、版本、分支成立的条件和计算结果连起来。查其他条文时，在 `ClauseChecks.lean` 中搜索 `ordinaryCase.«US:1411»` 这样的名称，取定理中的事实作为输入。加州版本须带完整标识，例如 `CA:17043@RTC17043.200412`。[输入命令](TaxLaw/CheckStatute.lean) · [可执行的分支与事实](ClauseChecks.lean)
+
+9,284 个条件模型各有三个分支证明，共 27,852 项。通常分支有 9,280 个可达实例，顶层例外有 509 个可达实例。其余分支各有不可达证明。加州 2020 年拟随第 15 号提案生效的 §§105、106 另有全年不适用证明。8,775 个模型没有可达的顶层例外，其中 8,089 个直接将该谓词设为假。内层判断和逐段模型仍可能有例外，须按所检验的问题查看。[版本模型和法条原文](Incorporated.lean)
+
+第三个分支区分不适用和待核实。对于 9,166 个先要求核实适用前提的版本，`unconfirmedCase` 证明其他事实取任意值时，输入 `none` 得到 `.review`，输入 `some false` 得到 `.outside`。输入 `some true` 代表调用者已核实外部前提。另 118 个版本通过 `outsideCase` 给出具体不适用事实。证明的对象是每条已写出的模型。法源适用、事实真实性、条内遗漏和跨条关系仍须逐项核查。
+
+### 股票利得与个人预估税
+
+```sh
+lake exe taxlaw example income-us-6654-penaltyBoth
+lake exe taxlaw example income-deferred-sale
+lake exe taxlaw example income-regular-stock-estimate
+```
+
+2025 年单身居民全年工资 72,000 美元、长期股票利得 400,000 美元，联邦和加州分别预扣 8,000 和 2,800 美元。次年 1 月 15 日分别缴付 80,000 和 40,000 美元。两地预估税基额分别为 77,631 和 40,957 美元。
+
+| 利得确认日与算法 | 联邦少缴加征额 | 加州少缴加征额 |
+|---|---:|---:|
+| 8 月 18 日，按期年化 | 1,085.65 | 557.86 |
+| 10 月 18 日，按期年化 | 0.00 | 0.00 |
+| 10 月 18 日，常规法 | 1,812.39 | 1,124.96 |
+
+金额单位为美元。加征额按日计息，在合计后舍入到美分。自动年化限符合输入条件的单身全年居民、均匀工资、标准扣除及普通长期利得。其他全年居民可分别输入复核过的年化税额。[两地年化与结算](TaxLaw/DatedIndividualReturns.lean) · [IRS Form 2210](https://www.irs.gov/pub/irs-prior/i2210--2025.pdf) · [FTB 5805，第 4 页](https://www.ftb.ca.gov/forms/2025/2025-5805.pdf#page=4)
+
+
+同一笔 8,000 美元年度工资预扣款若在 12 月 12 日扣缴，十月售股算例按实际日期计入时，联邦加征额为 160.23 美元。按法定分期均摊时为零。可用 `income-wages-actual` 和 `income-wages-deemed` 复算。[工资预扣日期与分期](TaxLaw/WithholdingPeriods.lean)
+
+联邦 §1 的 222 个正文位置包括历年税率的适用顺序、子女投资所得、信托和遗产、股息及特殊资本利得。Lean 证明任意输入下普通税档与五类资本利得档的合计恰等于应税所得。[逐段规则](TaxLaw/FederalIndividualRate.lean) · [税档求和定理](TaxLaw/FederalGainClasses.lean)
 
 ## 来源与许可
 

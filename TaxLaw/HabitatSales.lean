@@ -42,8 +42,9 @@ def wetlands (w : Wetland) : Option Value := do
  guard (v.bottom>0 && w.sales.all fun sale => sale.acres>0)
  let b := if w.forbidCeiling then v else capped v w.full1101
  if w.yearsLeft ≥ 10 then return b
- guard (w.yearsLeft ≤ w.phaseYearsAtStart && w.phaseYearsAtStart < 10)
- return phase b w.full1101 (w.phaseYearsAtStart+1-w.yearsLeft) w.phaseYearsAtStart
+ guard (w.yearsLeft ≤ w.phaseYearsAtStart && w.phaseYearsAtStart ≤ 10)
+ -- BOE AH 521, II-61 uses elapsed years in the ten-year termination period.
+ return phase b w.full1101 (10-w.yearsLeft) 10
 def cancellationCents (applied consent : Bool) (nextLienDollars : Nat) :=
  if applied && consent then 6*nextLienDollars else 0
 def wildlife : Article "CA:423.7" := ⟨onFacts (fun q : Wetland × Bool × Bool × Nat =>
@@ -51,6 +52,7 @@ def wildlife : Article "CA:423.7" := ⟨onFacts (fun q : Wetland × Bool × Bool
  (wetlands w, cancellationCents canceledOnOwnerApplication consented nextLien))⟩
 def marsh (interestSale : Bool) : Wetland :=
  ⟨true,true,[⟨250,500000,false,true⟩,⟨100,340000,interestSale,true⟩],false,175,620000,false,10,9⟩
+example : (wetlands {marsh false with yearsLeft := 9}).map displayCents = some 37700000 := rfl
 structure WetQuote where
  comparableAcres : Nat
  assessedCents : Nat

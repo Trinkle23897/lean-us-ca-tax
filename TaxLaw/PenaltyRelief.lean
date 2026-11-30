@@ -57,7 +57,7 @@ theorem radius_not_written_in_49852 (x : LocalEvent) (feet : Nat) :
  canCancel {x with feet:=feet} = canCancel x := rfl
 def relief (x : LocalEvent) : Except String Resolution := do
  if !x.causeAndEvidenceDeterminationEstablished || !x.lookedAt.valid || !x.late.valid ||
-    x.lookedAt.year<2025 || x.lookedAt.stamp>20300410 || x.late.stamp>x.lookedAt.stamp ||
+    x.lookedAt.year<2025 || x.late.stamp>x.lookedAt.stamp ||
     x.fullPrincipalPaid.any (fun d => !d.valid || d.stamp>x.lookedAt.stamp) ||
     (x.canceledByAuditorOrCollector && !canCancel x) then
    throw "Verify documented statutory ground, principal payment, decision and distinct plan."
@@ -95,7 +95,7 @@ def installment : Article "CA:4837.5" :=
 def publicError : Article "CA:4985" :=
   ⟨onFacts (fun q : Bool × Bool × Bool × Bool =>
     let (satisfactoryOfficerProof,mistake,validPendingUnable,correctedPaidWithin30) := q
-    satisfactoryOfficerProof && (mistake || (validPendingUnable && correctedPaidWithin30)))⟩
+    satisfactoryOfficerProof && (mistake || validPendingUnable) && correctedPaidWithin30)⟩
 def welfareGuard : Article "CA:4985.05" :=
   ⟨onFacts (fun q : Construction × Bool =>
     let (eligible,routine) := q

@@ -9,16 +9,17 @@ inductive Access where
  | governor (validOrderIncludingRequiredReciprocity withinDisclosureLimit : Bool)
  | successorFiduciaryAssigneeGuarantor (directInterest onlyAllowedItems : Bool)
  | other
-def exchange (diesel : Bool) : Access → Bool
+def exchange (allowsInterstateRegistration : Bool) : Access → Bool
  | .enforcementOfficialRequest a b => a && b
  | .stateFederalAgency a => a
- | .interstateUserInformation a => diesel && a
+ | .interstateUserInformation a => allowsInterstateRegistration && a
  | _ => false
 def noDisclosureException (diesel : Bool) (x : Access) :=
  !(match x with
  | .lienHolder vehicle property due => due && (vehicle || diesel && property)
  | .governor a b | .successorFiduciaryAssigneeGuarantor a b => a && b
- | v => exchange diesel v)
+ -- Both §9255.1(c) and §60608(c) allow interstate registration enforcement.
+ | v => exchange true v)
 structure RackRecord where
  removalDay : Date
  shippingPaper : Bool
@@ -65,9 +66,14 @@ def conference_60607 : Article "CA:60607" :=
 def share_8255 : Article "CA:8255" :=
   ⟨onFacts (exchange false)⟩
 def share_9255_1 : Article "CA:9255.1" :=
-  ⟨share_8255.rule⟩
+  ⟨onFacts (exchange true)⟩
 def share_60608 : Article "CA:60608" :=
   ⟨onFacts (exchange true)⟩
+example :
+    let access := Access.interstateUserInformation true
+    exchange true access ∧ !exchange false access ∧
+    !noDisclosureException false access ∧ !noDisclosureException true access ∧
+    noDisclosureException false (.lienHolder false true true) := by decide +kernel
 def receipts_8301 : Article "CA:8301" :=
   ⟨onFacts (fun q : Bool × Bool =>
     let (listedPerson,failureToKeep) := q

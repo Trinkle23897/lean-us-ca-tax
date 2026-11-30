@@ -7,12 +7,16 @@ def debtChino : Article "CA:97.23" :=
        (min stream service,stream-service,"Reimburse excess to auditor for education fund"))⟩
 def fireRelief : Article "CA:97.31" :=
   ⟨direct (fun q : Nat × Bool × Nat × Nat =>
-     q.1 < 350000 && q.2.1 && q.2.2.2 > 0)
+     q.1 < 350000 && q.2.1 && q.2.2.2 > 0 && q.2.2.1 ≤ q.2.2.2)
    (fun (_census1990,_fireProgramReportedEligible1993,thisB2F,allB2F) =>
-      (thisB2F*min allB2F 2000000,allB2F,"Carry adjustment to later annual allocations"))⟩
+      -- Cap at the smaller of half the local shortfall and its share
+      -- of the $2 million statewide ceiling (§97.31(b)(4),(5)).
+      let (n,d) := if allB2F < 4000000 then (thisB2F,2)
+                   else (thisB2F*2000000,allB2F)
+      (n,d,"Carry adjustment to later annual allocations"))⟩
 def publicSafety : Article "CA:97.313" :=
   ⟨direct (fun q : Nat × Bool × Nat × Nat => q.1==1995 && q.2.1)
-     (fun (_, _qualifiedBoardDirected,noLimit,actual) => (noLimit-actual,
+     (fun (_, _qualifiedBoardDirected,noLimit,actual) => (min 1550000 (noLimit-actual),
         "From education fund to public safety only. Carry forward except where displaced."))⟩
 def berkeley : Article "CA:97.33" :=
   ⟨direct (fun q : Nat × Bool × Nat × Nat => q.1==1993 && q.2.1)

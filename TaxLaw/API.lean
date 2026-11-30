@@ -89,6 +89,97 @@ import TaxLaw.HeldTax
 import TaxLaw.FinancialInstitutions
 import TaxLaw.EndowmentTax
 import California.Calculator
+import TaxLaw.CodeConstructionLawCases
+import TaxLaw.HouseholdCreditsLawCases
+import TaxLaw.IncomeDeductionsLawCases
+import TaxLaw.IncomeDeductionsVoluntaryGiftsLawCases
+import TaxLaw.IncomeDeductionsUnifiedEstateLawCases
+import TaxLaw.IncomeDeductionsEstateInterestLawCases
+import TaxLaw.IncomeDeductionsTransferEventsLawCases
+import TaxLaw.IncomeDeductionsYearsAndMethodsLawCases
+import TaxLaw.IncomeDeductionsFamilyContributionsLawCases
+import TaxLaw.IncomeDeductionsSeniorCountyLawCases
+import TaxLaw.BusinessCreditsLawCases
+import TaxLaw.BusinessCreditsWithholdOnPaymentsLawCases
+import TaxLaw.BusinessCreditsEmployerFutaLawCases
+import TaxLaw.BusinessCreditsTransactionSurtaxLawCases
+import TaxLaw.BusinessCreditsWineCharacteristicsLawCases
+import TaxLaw.BusinessCreditsRelatedTimeLimitsLawCases
+import TaxLaw.BusinessCreditsTerritorialCreditsLawCases
+import TaxLaw.BusinessCreditsSpecialNoticesLawCases
+import TaxLaw.BusinessCreditsElectingSLawCases
+import TaxLaw.BusinessCreditsInsurancePremiumBillLawCases
+import TaxLaw.BusinessCreditsAnnualVehicleLicensesLawCases
+import TaxLaw.BusinessCreditsRetailTaxComplianceLawCases
+import TaxLaw.BusinessCreditsExciseDistributorLawCases
+import TaxLaw.BusinessCreditsMovablePropertyLawCases
+import TaxLaw.CorporateEarningsLawCases
+import TaxLaw.CorporateEarningsShareholderDividendsLawCases
+import TaxLaw.CorporateEarningsRpiiCoverageLawCases
+import TaxLaw.CorporateEarningsEnterpriseLossCarryLawCases
+import TaxLaw.CorporateEarningsReplacementInCaliforniaLawCases
+import TaxLaw.CorporateEarningsNonprofitUseAndRecognitionLawCases
+import TaxLaw.CorporateEarningsAmountsFromEmployerPlansLawCases
+import TaxLaw.CorporateEarningsManagingSupplementTaxesLawCases
+import TaxLaw.StateProcedureLawCases
+import TaxLaw.StateProcedureExciseAuditDutiesLawCases
+import TaxLaw.StateProcedureConferenceRightsLawCases
+import TaxLaw.StateProcedureElectronicEarningsOrderLawCases
+import TaxLaw.StateProcedureExciseErrorExpenseLawCases
+import TaxLaw.StateProcedureCalamityReliefLawCases
+import TaxLaw.StateProcedureStateJudicialCollectionLawCases
+import TaxLaw.StateProcedureInsolvencyPreferenceLawCases
+import TaxLaw.StateProcedureFuelLienPriorityLawCases
+import TaxLaw.StateProcedureAdvertisedAuctionLawCases
+import TaxLaw.StateProcedureAssessedBalancesLawCases
+import TaxLaw.StateProcedurePetitionForReviewLawCases
+import TaxLaw.StateProcedureDealerAndFuelAdvancesLawCases
+import TaxLaw.StateProcedureUrgentHearingLawCases
+import TaxLaw.StateProcedureIncomeCreditInterestLawCases
+import TaxLaw.StateProcedureSanDiegoJusticeLawCases
+import TaxLaw.StateProcedureClaimToRecoverLawCases
+import TaxLaw.StateProcedureHistoricalCountyAidLawCases
+import TaxLaw.StateProcedureRegionalRecordAccessLawCases
+import TaxLaw.StateProcedureCriminalCourtRulemakingLawCases
+import TaxLaw.StateProcedureAdjustedRetailBasesLawCases
+import TaxLaw.StateProcedureVendorEventsAndFarmSalesLawCases
+import TaxLaw.StateProcedureRetailActRemediesLawCases
+import TaxLaw.StateProcedureDelinquentParcelBiddingLawCases
+import TaxLaw.StateProcedureJudicialParcelRefundsLawCases
+import TaxLaw.StateProcedureStaffingAppealsLawCases
+import TaxLaw.StateProcedureCompletingLocalRollLawCases
+import TaxLaw.RealtyCollectionsLawCases
+import TaxLaw.SingleDecisionsLawCases
+import TaxLaw.SingleDecisionsRecordedPropertyReliefLawCases
+import TaxLaw.SingleDecisionsRecordedEqualizationLawCases
+import TaxLaw.SingleDecisionsRecordedLevyFrom2263_2LawCases
+import TaxLaw.SingleDecisionsRecordedPropertyCollectionFrom2857LawCases
+import TaxLaw.SingleDecisionsRecordedTaxSaleFrom4337LawCases
+import TaxLaw.SingleDecisionsRecordedTransportFrom11315LawCases
+import TaxLaw.SingleDecisionsRecordedFuelFrom7318LawCases
+import TaxLaw.SingleDecisionsRecordedStampedLawCases
+import TaxLaw.SingleDecisionsRecordedSurchargesFrom46027LawCases
+import TaxLaw.SingleDecisionsRecordedCollectionLawCases
+import TaxLaw.SingleDecisionsRecordedProcedureFromUS7442LawCases
+import TaxLaw.SingleDecisionsSpecificCollectionLawCases
+import TaxLaw.SingleDecisionsSpecificIncomeFromCA_23736_3LawCases
+import TaxLaw.SingleDecisionsSpecificLevyLawCases
+import TaxLaw.SingleDecisionsSpecificOtherStateFromCA_6368_5LawCases
+import TaxLaw.SingleDecisionsSpecificTradeFromCA_6043LawCases
+import TaxLaw.SingleDecisionsExactPolicyLawCases
+import TaxLaw.SectionDecisionsLawCases
+import TaxLaw.SectionDecisionsEnactConformLawCases
+import TaxLaw.SectionDecisionsEnactDrinkTaxesLawCases
+import TaxLaw.SectionDecisionsEnactExciseReimbursementLawCases
+import TaxLaw.SectionDecisionsEnactHistoricalLeviesLawCases
+import TaxLaw.SectionDecisionsEnactLegacyFromCA_16733LawCases
+import TaxLaw.SectionDecisionsEnactPreparersLawCases
+import TaxLaw.SectionDecisionsEnactProceedingsLawCases
+import TaxLaw.SectionDecisionsEnactShopsLawCases
+import TaxLaw.SectionDecisionsEnactTaxableYearLawCases
+import TaxLaw.RealEstateLawCases
+import TaxLaw.ReturnsAndCollectionLawCases
+import TaxLaw.SaleExemptionsLawCases
 import TaxLaw.RetailTransactionsLawCases
 import TaxLaw.EntityIncomeLawCases
 import TaxLaw.CompanyGroupLawCases
@@ -473,6 +564,97 @@ inductive Task where
   deriving Repr, ToJson, FromJson
 
 inductive TopicResult where
+  | codeConstructionLaw (r : CodeConstructionLawCases.Answer)
+  | householdCreditsLaw (r : HouseholdCreditsLawCases.Answer)
+  | incomeDeductionsLaw (r : IncomeDeductionsLawCases.Answer)
+  | incomeDeductionsVoluntaryGiftsLaw (r : IncomeDeductionsVoluntaryGiftsLawCases.Answer)
+  | incomeDeductionsUnifiedEstateLaw (r : IncomeDeductionsUnifiedEstateLawCases.Answer)
+  | incomeDeductionsEstateInterestLaw (r : IncomeDeductionsEstateInterestLawCases.Answer)
+  | incomeDeductionsTransferEventsLaw (r : IncomeDeductionsTransferEventsLawCases.Answer)
+  | incomeDeductionsYearsAndMethodsLaw (r : IncomeDeductionsYearsAndMethodsLawCases.Answer)
+  | incomeDeductionsFamilyContributionsLaw (r : IncomeDeductionsFamilyContributionsLawCases.Answer)
+  | incomeDeductionsSeniorCountyLaw (r : IncomeDeductionsSeniorCountyLawCases.Answer)
+  | businessCreditsLaw (r : BusinessCreditsLawCases.Answer)
+  | businessCreditsWithholdOnPaymentsLaw (r : BusinessCreditsWithholdOnPaymentsLawCases.Answer)
+  | businessCreditsEmployerFutaLaw (r : BusinessCreditsEmployerFutaLawCases.Answer)
+  | businessCreditsTransactionSurtaxLaw (r : BusinessCreditsTransactionSurtaxLawCases.Answer)
+  | businessCreditsWineCharacteristicsLaw (r : BusinessCreditsWineCharacteristicsLawCases.Answer)
+  | businessCreditsRelatedTimeLimitsLaw (r : BusinessCreditsRelatedTimeLimitsLawCases.Answer)
+  | businessCreditsTerritorialCreditsLaw (r : BusinessCreditsTerritorialCreditsLawCases.Answer)
+  | businessCreditsSpecialNoticesLaw (r : BusinessCreditsSpecialNoticesLawCases.Answer)
+  | businessCreditsElectingSLaw (r : BusinessCreditsElectingSLawCases.Answer)
+  | businessCreditsInsurancePremiumBillLaw (r : BusinessCreditsInsurancePremiumBillLawCases.Answer)
+  | businessCreditsAnnualVehicleLicensesLaw (r : BusinessCreditsAnnualVehicleLicensesLawCases.Answer)
+  | businessCreditsRetailTaxComplianceLaw (r : BusinessCreditsRetailTaxComplianceLawCases.Answer)
+  | businessCreditsExciseDistributorLaw (r : BusinessCreditsExciseDistributorLawCases.Answer)
+  | businessCreditsMovablePropertyLaw (r : BusinessCreditsMovablePropertyLawCases.Answer)
+  | corporateEarningsLaw (r : CorporateEarningsLawCases.Answer)
+  | corporateEarningsShareholderDividendsLaw (r : CorporateEarningsShareholderDividendsLawCases.Answer)
+  | corporateEarningsRpiiCoverageLaw (r : CorporateEarningsRpiiCoverageLawCases.Answer)
+  | corporateEarningsEnterpriseLossCarryLaw (r : CorporateEarningsEnterpriseLossCarryLawCases.Answer)
+  | corporateEarningsReplacementInCaliforniaLaw (r : CorporateEarningsReplacementInCaliforniaLawCases.Answer)
+  | corporateEarningsNonprofitUseAndRecognitionLaw (r : CorporateEarningsNonprofitUseAndRecognitionLawCases.Answer)
+  | corporateEarningsAmountsFromEmployerPlansLaw (r : CorporateEarningsAmountsFromEmployerPlansLawCases.Answer)
+  | corporateEarningsManagingSupplementTaxesLaw (r : CorporateEarningsManagingSupplementTaxesLawCases.Answer)
+  | stateProcedureLaw (r : StateProcedureLawCases.Answer)
+  | stateProcedureExciseAuditDutiesLaw (r : StateProcedureExciseAuditDutiesLawCases.Answer)
+  | stateProcedureConferenceRightsLaw (r : StateProcedureConferenceRightsLawCases.Answer)
+  | stateProcedureElectronicEarningsOrderLaw (r : StateProcedureElectronicEarningsOrderLawCases.Answer)
+  | stateProcedureExciseErrorExpenseLaw (r : StateProcedureExciseErrorExpenseLawCases.Answer)
+  | stateProcedureCalamityReliefLaw (r : StateProcedureCalamityReliefLawCases.Answer)
+  | stateProcedureStateJudicialCollectionLaw (r : StateProcedureStateJudicialCollectionLawCases.Answer)
+  | stateProcedureInsolvencyPreferenceLaw (r : StateProcedureInsolvencyPreferenceLawCases.Answer)
+  | stateProcedureFuelLienPriorityLaw (r : StateProcedureFuelLienPriorityLawCases.Answer)
+  | stateProcedureAdvertisedAuctionLaw (r : StateProcedureAdvertisedAuctionLawCases.Answer)
+  | stateProcedureAssessedBalancesLaw (r : StateProcedureAssessedBalancesLawCases.Answer)
+  | stateProcedurePetitionForReviewLaw (r : StateProcedurePetitionForReviewLawCases.Answer)
+  | stateProcedureDealerAndFuelAdvancesLaw (r : StateProcedureDealerAndFuelAdvancesLawCases.Answer)
+  | stateProcedureUrgentHearingLaw (r : StateProcedureUrgentHearingLawCases.Answer)
+  | stateProcedureIncomeCreditInterestLaw (r : StateProcedureIncomeCreditInterestLawCases.Answer)
+  | stateProcedureSanDiegoJusticeLaw (r : StateProcedureSanDiegoJusticeLawCases.Answer)
+  | stateProcedureClaimToRecoverLaw (r : StateProcedureClaimToRecoverLawCases.Answer)
+  | stateProcedureHistoricalCountyAidLaw (r : StateProcedureHistoricalCountyAidLawCases.Answer)
+  | stateProcedureRegionalRecordAccessLaw (r : StateProcedureRegionalRecordAccessLawCases.Answer)
+  | stateProcedureCriminalCourtRulemakingLaw (r : StateProcedureCriminalCourtRulemakingLawCases.Answer)
+  | stateProcedureAdjustedRetailBasesLaw (r : StateProcedureAdjustedRetailBasesLawCases.Answer)
+  | stateProcedureVendorEventsAndFarmSalesLaw (r : StateProcedureVendorEventsAndFarmSalesLawCases.Answer)
+  | stateProcedureRetailActRemediesLaw (r : StateProcedureRetailActRemediesLawCases.Answer)
+  | stateProcedureDelinquentParcelBiddingLaw (r : StateProcedureDelinquentParcelBiddingLawCases.Answer)
+  | stateProcedureJudicialParcelRefundsLaw (r : StateProcedureJudicialParcelRefundsLawCases.Answer)
+  | stateProcedureStaffingAppealsLaw (r : StateProcedureStaffingAppealsLawCases.Answer)
+  | stateProcedureCompletingLocalRollLaw (r : StateProcedureCompletingLocalRollLawCases.Answer)
+  | realtyCollectionsLaw (r : RealtyCollectionsLawCases.Answer)
+  | singleDecisionsLaw (r : SingleDecisionsLawCases.Answer)
+  | singleDecisionsRecordedPropertyReliefLaw (r : SingleDecisionsRecordedPropertyReliefLawCases.Answer)
+  | singleDecisionsRecordedEqualizationLaw (r : SingleDecisionsRecordedEqualizationLawCases.Answer)
+  | singleDecisionsRecordedLevyFrom2263_2Law (r : SingleDecisionsRecordedLevyFrom2263_2LawCases.Answer)
+  | singleDecisionsRecordedPropertyCollectionFrom2857Law (r : SingleDecisionsRecordedPropertyCollectionFrom2857LawCases.Answer)
+  | singleDecisionsRecordedTaxSaleFrom4337Law (r : SingleDecisionsRecordedTaxSaleFrom4337LawCases.Answer)
+  | singleDecisionsRecordedTransportFrom11315Law (r : SingleDecisionsRecordedTransportFrom11315LawCases.Answer)
+  | singleDecisionsRecordedFuelFrom7318Law (r : SingleDecisionsRecordedFuelFrom7318LawCases.Answer)
+  | singleDecisionsRecordedStampedLaw (r : SingleDecisionsRecordedStampedLawCases.Answer)
+  | singleDecisionsRecordedSurchargesFrom46027Law (r : SingleDecisionsRecordedSurchargesFrom46027LawCases.Answer)
+  | singleDecisionsRecordedCollectionLaw (r : SingleDecisionsRecordedCollectionLawCases.Answer)
+  | singleDecisionsRecordedProcedureFromUS7442Law (r : SingleDecisionsRecordedProcedureFromUS7442LawCases.Answer)
+  | singleDecisionsSpecificCollectionLaw (r : SingleDecisionsSpecificCollectionLawCases.Answer)
+  | singleDecisionsSpecificIncomeFromCA_23736_3Law (r : SingleDecisionsSpecificIncomeFromCA_23736_3LawCases.Answer)
+  | singleDecisionsSpecificLevyLaw (r : SingleDecisionsSpecificLevyLawCases.Answer)
+  | singleDecisionsSpecificOtherStateFromCA_6368_5Law (r : SingleDecisionsSpecificOtherStateFromCA_6368_5LawCases.Answer)
+  | singleDecisionsSpecificTradeFromCA_6043Law (r : SingleDecisionsSpecificTradeFromCA_6043LawCases.Answer)
+  | singleDecisionsExactPolicyLaw (r : SingleDecisionsExactPolicyLawCases.Answer)
+  | sectionDecisionsLaw (r : SectionDecisionsLawCases.Answer)
+  | sectionDecisionsEnactConformLaw (r : SectionDecisionsEnactConformLawCases.Answer)
+  | sectionDecisionsEnactDrinkTaxesLaw (r : SectionDecisionsEnactDrinkTaxesLawCases.Answer)
+  | sectionDecisionsEnactExciseReimbursementLaw (r : SectionDecisionsEnactExciseReimbursementLawCases.Answer)
+  | sectionDecisionsEnactHistoricalLeviesLaw (r : SectionDecisionsEnactHistoricalLeviesLawCases.Answer)
+  | sectionDecisionsEnactLegacyFromCA_16733Law (r : SectionDecisionsEnactLegacyFromCA_16733LawCases.Answer)
+  | sectionDecisionsEnactPreparersLaw (r : SectionDecisionsEnactPreparersLawCases.Answer)
+  | sectionDecisionsEnactProceedingsLaw (r : SectionDecisionsEnactProceedingsLawCases.Answer)
+  | sectionDecisionsEnactShopsLaw (r : SectionDecisionsEnactShopsLawCases.Answer)
+  | sectionDecisionsEnactTaxableYearLaw (r : SectionDecisionsEnactTaxableYearLawCases.Answer)
+  | realEstateLaw (r : RealEstateLawCases.Answer)
+  | returnsAndCollectionLaw (r : ReturnsAndCollectionLawCases.Answer)
+  | saleExemptionsLaw (r : SaleExemptionsLawCases.Answer)
   | retailTransactionsLaw (r : RetailTransactionsLawCases.Answer)
   | entityIncomeLaw (r : EntityIncomeLawCases.Answer)
   | companyGroupLaw (r : CompanyGroupLawCases.Answer)
@@ -613,6 +795,97 @@ inductive TopicResult where
 
 instance : ToJson TopicResult where
   toJson
+    | .codeConstructionLaw q => toJson q
+    | .householdCreditsLaw q => toJson q
+    | .incomeDeductionsLaw q => toJson q
+    | .incomeDeductionsVoluntaryGiftsLaw q => toJson q
+    | .incomeDeductionsUnifiedEstateLaw q => toJson q
+    | .incomeDeductionsEstateInterestLaw q => toJson q
+    | .incomeDeductionsTransferEventsLaw q => toJson q
+    | .incomeDeductionsYearsAndMethodsLaw q => toJson q
+    | .incomeDeductionsFamilyContributionsLaw q => toJson q
+    | .incomeDeductionsSeniorCountyLaw q => toJson q
+    | .businessCreditsLaw q => toJson q
+    | .businessCreditsWithholdOnPaymentsLaw q => toJson q
+    | .businessCreditsEmployerFutaLaw q => toJson q
+    | .businessCreditsTransactionSurtaxLaw q => toJson q
+    | .businessCreditsWineCharacteristicsLaw q => toJson q
+    | .businessCreditsRelatedTimeLimitsLaw q => toJson q
+    | .businessCreditsTerritorialCreditsLaw q => toJson q
+    | .businessCreditsSpecialNoticesLaw q => toJson q
+    | .businessCreditsElectingSLaw q => toJson q
+    | .businessCreditsInsurancePremiumBillLaw q => toJson q
+    | .businessCreditsAnnualVehicleLicensesLaw q => toJson q
+    | .businessCreditsRetailTaxComplianceLaw q => toJson q
+    | .businessCreditsExciseDistributorLaw q => toJson q
+    | .businessCreditsMovablePropertyLaw q => toJson q
+    | .corporateEarningsLaw q => toJson q
+    | .corporateEarningsShareholderDividendsLaw q => toJson q
+    | .corporateEarningsRpiiCoverageLaw q => toJson q
+    | .corporateEarningsEnterpriseLossCarryLaw q => toJson q
+    | .corporateEarningsReplacementInCaliforniaLaw q => toJson q
+    | .corporateEarningsNonprofitUseAndRecognitionLaw q => toJson q
+    | .corporateEarningsAmountsFromEmployerPlansLaw q => toJson q
+    | .corporateEarningsManagingSupplementTaxesLaw q => toJson q
+    | .stateProcedureLaw q => toJson q
+    | .stateProcedureExciseAuditDutiesLaw q => toJson q
+    | .stateProcedureConferenceRightsLaw q => toJson q
+    | .stateProcedureElectronicEarningsOrderLaw q => toJson q
+    | .stateProcedureExciseErrorExpenseLaw q => toJson q
+    | .stateProcedureCalamityReliefLaw q => toJson q
+    | .stateProcedureStateJudicialCollectionLaw q => toJson q
+    | .stateProcedureInsolvencyPreferenceLaw q => toJson q
+    | .stateProcedureFuelLienPriorityLaw q => toJson q
+    | .stateProcedureAdvertisedAuctionLaw q => toJson q
+    | .stateProcedureAssessedBalancesLaw q => toJson q
+    | .stateProcedurePetitionForReviewLaw q => toJson q
+    | .stateProcedureDealerAndFuelAdvancesLaw q => toJson q
+    | .stateProcedureUrgentHearingLaw q => toJson q
+    | .stateProcedureIncomeCreditInterestLaw q => toJson q
+    | .stateProcedureSanDiegoJusticeLaw q => toJson q
+    | .stateProcedureClaimToRecoverLaw q => toJson q
+    | .stateProcedureHistoricalCountyAidLaw q => toJson q
+    | .stateProcedureRegionalRecordAccessLaw q => toJson q
+    | .stateProcedureCriminalCourtRulemakingLaw q => toJson q
+    | .stateProcedureAdjustedRetailBasesLaw q => toJson q
+    | .stateProcedureVendorEventsAndFarmSalesLaw q => toJson q
+    | .stateProcedureRetailActRemediesLaw q => toJson q
+    | .stateProcedureDelinquentParcelBiddingLaw q => toJson q
+    | .stateProcedureJudicialParcelRefundsLaw q => toJson q
+    | .stateProcedureStaffingAppealsLaw q => toJson q
+    | .stateProcedureCompletingLocalRollLaw q => toJson q
+    | .realtyCollectionsLaw q => toJson q
+    | .singleDecisionsLaw q => toJson q
+    | .singleDecisionsRecordedPropertyReliefLaw q => toJson q
+    | .singleDecisionsRecordedEqualizationLaw q => toJson q
+    | .singleDecisionsRecordedLevyFrom2263_2Law q => toJson q
+    | .singleDecisionsRecordedPropertyCollectionFrom2857Law q => toJson q
+    | .singleDecisionsRecordedTaxSaleFrom4337Law q => toJson q
+    | .singleDecisionsRecordedTransportFrom11315Law q => toJson q
+    | .singleDecisionsRecordedFuelFrom7318Law q => toJson q
+    | .singleDecisionsRecordedStampedLaw q => toJson q
+    | .singleDecisionsRecordedSurchargesFrom46027Law q => toJson q
+    | .singleDecisionsRecordedCollectionLaw q => toJson q
+    | .singleDecisionsRecordedProcedureFromUS7442Law q => toJson q
+    | .singleDecisionsSpecificCollectionLaw q => toJson q
+    | .singleDecisionsSpecificIncomeFromCA_23736_3Law q => toJson q
+    | .singleDecisionsSpecificLevyLaw q => toJson q
+    | .singleDecisionsSpecificOtherStateFromCA_6368_5Law q => toJson q
+    | .singleDecisionsSpecificTradeFromCA_6043Law q => toJson q
+    | .singleDecisionsExactPolicyLaw q => toJson q
+    | .sectionDecisionsLaw q => toJson q
+    | .sectionDecisionsEnactConformLaw q => toJson q
+    | .sectionDecisionsEnactDrinkTaxesLaw q => toJson q
+    | .sectionDecisionsEnactExciseReimbursementLaw q => toJson q
+    | .sectionDecisionsEnactHistoricalLeviesLaw q => toJson q
+    | .sectionDecisionsEnactLegacyFromCA_16733Law q => toJson q
+    | .sectionDecisionsEnactPreparersLaw q => toJson q
+    | .sectionDecisionsEnactProceedingsLaw q => toJson q
+    | .sectionDecisionsEnactShopsLaw q => toJson q
+    | .sectionDecisionsEnactTaxableYearLaw q => toJson q
+    | .realEstateLaw q => toJson q
+    | .returnsAndCollectionLaw q => toJson q
+    | .saleExemptionsLaw q => toJson q
     | .retailTransactionsLaw q => toJson q
     | .entityIncomeLaw q => toJson q
     | .companyGroupLaw q => toJson q
@@ -1477,7 +1750,100 @@ def evaluateTask (task : Task) : Except String Answer := do
     let n ← California.API.required (California.Admin.mandatePenalty i t months) "Expected 12 monthly counts"
     return .dollars n
 
+-- Deriving the public JSON decoder traverses all typed tax families.
+set_option maxHeartbeats 1200000 in
 inductive Request where
+  | codeConstructionLaw (year : Nat) (unresolved : List String) (task : CodeConstructionLawCases.Task)
+  | householdCreditsLaw (year : Nat) (unresolved : List String) (task : HouseholdCreditsLawCases.Task)
+  | incomeDeductionsLaw (year : Nat) (unresolved : List String) (task : IncomeDeductionsLawCases.Task)
+  | incomeDeductionsVoluntaryGiftsLaw (year : Nat) (unresolved : List String) (task : IncomeDeductionsVoluntaryGiftsLawCases.Task)
+  | incomeDeductionsUnifiedEstateLaw (year : Nat) (unresolved : List String) (task : IncomeDeductionsUnifiedEstateLawCases.Task)
+  | incomeDeductionsEstateInterestLaw (year : Nat) (unresolved : List String) (task : IncomeDeductionsEstateInterestLawCases.Task)
+  | incomeDeductionsTransferEventsLaw (year : Nat) (unresolved : List String) (task : IncomeDeductionsTransferEventsLawCases.Task)
+  | incomeDeductionsYearsAndMethodsLaw (year : Nat) (unresolved : List String) (task : IncomeDeductionsYearsAndMethodsLawCases.Task)
+  | incomeDeductionsFamilyContributionsLaw (year : Nat) (unresolved : List String) (task : IncomeDeductionsFamilyContributionsLawCases.Task)
+  | incomeDeductionsSeniorCountyLaw (year : Nat) (unresolved : List String) (task : IncomeDeductionsSeniorCountyLawCases.Task)
+  | businessCreditsLaw (year : Nat) (unresolved : List String) (task : BusinessCreditsLawCases.Task)
+  | businessCreditsWithholdOnPaymentsLaw (year : Nat) (unresolved : List String) (task : BusinessCreditsWithholdOnPaymentsLawCases.Task)
+  | businessCreditsEmployerFutaLaw (year : Nat) (unresolved : List String) (task : BusinessCreditsEmployerFutaLawCases.Task)
+  | businessCreditsTransactionSurtaxLaw (year : Nat) (unresolved : List String) (task : BusinessCreditsTransactionSurtaxLawCases.Task)
+  | businessCreditsWineCharacteristicsLaw (year : Nat) (unresolved : List String) (task : BusinessCreditsWineCharacteristicsLawCases.Task)
+  | businessCreditsRelatedTimeLimitsLaw (year : Nat) (unresolved : List String) (task : BusinessCreditsRelatedTimeLimitsLawCases.Task)
+  | businessCreditsTerritorialCreditsLaw (year : Nat) (unresolved : List String) (task : BusinessCreditsTerritorialCreditsLawCases.Task)
+  | businessCreditsSpecialNoticesLaw (year : Nat) (unresolved : List String) (task : BusinessCreditsSpecialNoticesLawCases.Task)
+  | businessCreditsElectingSLaw (year : Nat) (unresolved : List String) (task : BusinessCreditsElectingSLawCases.Task)
+  | businessCreditsInsurancePremiumBillLaw (year : Nat) (unresolved : List String) (task : BusinessCreditsInsurancePremiumBillLawCases.Task)
+  | businessCreditsAnnualVehicleLicensesLaw (year : Nat) (unresolved : List String) (task : BusinessCreditsAnnualVehicleLicensesLawCases.Task)
+  | businessCreditsRetailTaxComplianceLaw (year : Nat) (unresolved : List String) (task : BusinessCreditsRetailTaxComplianceLawCases.Task)
+  | businessCreditsExciseDistributorLaw (year : Nat) (unresolved : List String) (task : BusinessCreditsExciseDistributorLawCases.Task)
+  | businessCreditsMovablePropertyLaw (year : Nat) (unresolved : List String) (task : BusinessCreditsMovablePropertyLawCases.Task)
+  | corporateEarningsLaw (year : Nat) (unresolved : List String) (task : CorporateEarningsLawCases.Task)
+  | corporateEarningsShareholderDividendsLaw (year : Nat) (unresolved : List String) (task : CorporateEarningsShareholderDividendsLawCases.Task)
+  | corporateEarningsRpiiCoverageLaw (year : Nat) (unresolved : List String) (task : CorporateEarningsRpiiCoverageLawCases.Task)
+  | corporateEarningsEnterpriseLossCarryLaw (year : Nat) (unresolved : List String) (task : CorporateEarningsEnterpriseLossCarryLawCases.Task)
+  | corporateEarningsReplacementInCaliforniaLaw (year : Nat) (unresolved : List String) (task : CorporateEarningsReplacementInCaliforniaLawCases.Task)
+  | corporateEarningsNonprofitUseAndRecognitionLaw (year : Nat) (unresolved : List String) (task : CorporateEarningsNonprofitUseAndRecognitionLawCases.Task)
+  | corporateEarningsAmountsFromEmployerPlansLaw (year : Nat) (unresolved : List String) (task : CorporateEarningsAmountsFromEmployerPlansLawCases.Task)
+  | corporateEarningsManagingSupplementTaxesLaw (year : Nat) (unresolved : List String) (task : CorporateEarningsManagingSupplementTaxesLawCases.Task)
+  | stateProcedureLaw (year : Nat) (unresolved : List String) (task : StateProcedureLawCases.Task)
+  | stateProcedureExciseAuditDutiesLaw (year : Nat) (unresolved : List String) (task : StateProcedureExciseAuditDutiesLawCases.Task)
+  | stateProcedureConferenceRightsLaw (year : Nat) (unresolved : List String) (task : StateProcedureConferenceRightsLawCases.Task)
+  | stateProcedureElectronicEarningsOrderLaw (year : Nat) (unresolved : List String) (task : StateProcedureElectronicEarningsOrderLawCases.Task)
+  | stateProcedureExciseErrorExpenseLaw (year : Nat) (unresolved : List String) (task : StateProcedureExciseErrorExpenseLawCases.Task)
+  | stateProcedureCalamityReliefLaw (year : Nat) (unresolved : List String) (task : StateProcedureCalamityReliefLawCases.Task)
+  | stateProcedureStateJudicialCollectionLaw (year : Nat) (unresolved : List String) (task : StateProcedureStateJudicialCollectionLawCases.Task)
+  | stateProcedureInsolvencyPreferenceLaw (year : Nat) (unresolved : List String) (task : StateProcedureInsolvencyPreferenceLawCases.Task)
+  | stateProcedureFuelLienPriorityLaw (year : Nat) (unresolved : List String) (task : StateProcedureFuelLienPriorityLawCases.Task)
+  | stateProcedureAdvertisedAuctionLaw (year : Nat) (unresolved : List String) (task : StateProcedureAdvertisedAuctionLawCases.Task)
+  | stateProcedureAssessedBalancesLaw (year : Nat) (unresolved : List String) (task : StateProcedureAssessedBalancesLawCases.Task)
+  | stateProcedurePetitionForReviewLaw (year : Nat) (unresolved : List String) (task : StateProcedurePetitionForReviewLawCases.Task)
+  | stateProcedureDealerAndFuelAdvancesLaw (year : Nat) (unresolved : List String) (task : StateProcedureDealerAndFuelAdvancesLawCases.Task)
+  | stateProcedureUrgentHearingLaw (year : Nat) (unresolved : List String) (task : StateProcedureUrgentHearingLawCases.Task)
+  | stateProcedureIncomeCreditInterestLaw (year : Nat) (unresolved : List String) (task : StateProcedureIncomeCreditInterestLawCases.Task)
+  | stateProcedureSanDiegoJusticeLaw (year : Nat) (unresolved : List String) (task : StateProcedureSanDiegoJusticeLawCases.Task)
+  | stateProcedureClaimToRecoverLaw (year : Nat) (unresolved : List String) (task : StateProcedureClaimToRecoverLawCases.Task)
+  | stateProcedureHistoricalCountyAidLaw (year : Nat) (unresolved : List String) (task : StateProcedureHistoricalCountyAidLawCases.Task)
+  | stateProcedureRegionalRecordAccessLaw (year : Nat) (unresolved : List String) (task : StateProcedureRegionalRecordAccessLawCases.Task)
+  | stateProcedureCriminalCourtRulemakingLaw (year : Nat) (unresolved : List String) (task : StateProcedureCriminalCourtRulemakingLawCases.Task)
+  | stateProcedureAdjustedRetailBasesLaw (year : Nat) (unresolved : List String) (task : StateProcedureAdjustedRetailBasesLawCases.Task)
+  | stateProcedureVendorEventsAndFarmSalesLaw (year : Nat) (unresolved : List String) (task : StateProcedureVendorEventsAndFarmSalesLawCases.Task)
+  | stateProcedureRetailActRemediesLaw (year : Nat) (unresolved : List String) (task : StateProcedureRetailActRemediesLawCases.Task)
+  | stateProcedureDelinquentParcelBiddingLaw (year : Nat) (unresolved : List String) (task : StateProcedureDelinquentParcelBiddingLawCases.Task)
+  | stateProcedureJudicialParcelRefundsLaw (year : Nat) (unresolved : List String) (task : StateProcedureJudicialParcelRefundsLawCases.Task)
+  | stateProcedureStaffingAppealsLaw (year : Nat) (unresolved : List String) (task : StateProcedureStaffingAppealsLawCases.Task)
+  | stateProcedureCompletingLocalRollLaw (year : Nat) (unresolved : List String) (task : StateProcedureCompletingLocalRollLawCases.Task)
+  | realtyCollectionsLaw (year : Nat) (unresolved : List String) (task : RealtyCollectionsLawCases.Task)
+  | singleDecisionsLaw (year : Nat) (unresolved : List String) (task : SingleDecisionsLawCases.Task)
+  | singleDecisionsRecordedPropertyReliefLaw (year : Nat) (unresolved : List String) (task : SingleDecisionsRecordedPropertyReliefLawCases.Task)
+  | singleDecisionsRecordedEqualizationLaw (year : Nat) (unresolved : List String) (task : SingleDecisionsRecordedEqualizationLawCases.Task)
+  | singleDecisionsRecordedLevyFrom2263_2Law (year : Nat) (unresolved : List String) (task : SingleDecisionsRecordedLevyFrom2263_2LawCases.Task)
+  | singleDecisionsRecordedPropertyCollectionFrom2857Law (year : Nat) (unresolved : List String) (task : SingleDecisionsRecordedPropertyCollectionFrom2857LawCases.Task)
+  | singleDecisionsRecordedTaxSaleFrom4337Law (year : Nat) (unresolved : List String) (task : SingleDecisionsRecordedTaxSaleFrom4337LawCases.Task)
+  | singleDecisionsRecordedTransportFrom11315Law (year : Nat) (unresolved : List String) (task : SingleDecisionsRecordedTransportFrom11315LawCases.Task)
+  | singleDecisionsRecordedFuelFrom7318Law (year : Nat) (unresolved : List String) (task : SingleDecisionsRecordedFuelFrom7318LawCases.Task)
+  | singleDecisionsRecordedStampedLaw (year : Nat) (unresolved : List String) (task : SingleDecisionsRecordedStampedLawCases.Task)
+  | singleDecisionsRecordedSurchargesFrom46027Law (year : Nat) (unresolved : List String) (task : SingleDecisionsRecordedSurchargesFrom46027LawCases.Task)
+  | singleDecisionsRecordedCollectionLaw (year : Nat) (unresolved : List String) (task : SingleDecisionsRecordedCollectionLawCases.Task)
+  | singleDecisionsRecordedProcedureFromUS7442Law (year : Nat) (unresolved : List String) (task : SingleDecisionsRecordedProcedureFromUS7442LawCases.Task)
+  | singleDecisionsSpecificCollectionLaw (year : Nat) (unresolved : List String) (task : SingleDecisionsSpecificCollectionLawCases.Task)
+  | singleDecisionsSpecificIncomeFromCA_23736_3Law (year : Nat) (unresolved : List String) (task : SingleDecisionsSpecificIncomeFromCA_23736_3LawCases.Task)
+  | singleDecisionsSpecificLevyLaw (year : Nat) (unresolved : List String) (task : SingleDecisionsSpecificLevyLawCases.Task)
+  | singleDecisionsSpecificOtherStateFromCA_6368_5Law (year : Nat) (unresolved : List String) (task : SingleDecisionsSpecificOtherStateFromCA_6368_5LawCases.Task)
+  | singleDecisionsSpecificTradeFromCA_6043Law (year : Nat) (unresolved : List String) (task : SingleDecisionsSpecificTradeFromCA_6043LawCases.Task)
+  | singleDecisionsExactPolicyLaw (year : Nat) (unresolved : List String) (task : SingleDecisionsExactPolicyLawCases.Task)
+  | sectionDecisionsLaw (year : Nat) (unresolved : List String) (task : SectionDecisionsLawCases.Task)
+  | sectionDecisionsEnactConformLaw (year : Nat) (unresolved : List String) (task : SectionDecisionsEnactConformLawCases.Task)
+  | sectionDecisionsEnactDrinkTaxesLaw (year : Nat) (unresolved : List String) (task : SectionDecisionsEnactDrinkTaxesLawCases.Task)
+  | sectionDecisionsEnactExciseReimbursementLaw (year : Nat) (unresolved : List String) (task : SectionDecisionsEnactExciseReimbursementLawCases.Task)
+  | sectionDecisionsEnactHistoricalLeviesLaw (year : Nat) (unresolved : List String) (task : SectionDecisionsEnactHistoricalLeviesLawCases.Task)
+  | sectionDecisionsEnactLegacyFromCA_16733Law (year : Nat) (unresolved : List String) (task : SectionDecisionsEnactLegacyFromCA_16733LawCases.Task)
+  | sectionDecisionsEnactPreparersLaw (year : Nat) (unresolved : List String) (task : SectionDecisionsEnactPreparersLawCases.Task)
+  | sectionDecisionsEnactProceedingsLaw (year : Nat) (unresolved : List String) (task : SectionDecisionsEnactProceedingsLawCases.Task)
+  | sectionDecisionsEnactShopsLaw (year : Nat) (unresolved : List String) (task : SectionDecisionsEnactShopsLawCases.Task)
+  | sectionDecisionsEnactTaxableYearLaw (year : Nat) (unresolved : List String) (task : SectionDecisionsEnactTaxableYearLawCases.Task)
+  | realEstateLaw (year : Nat) (unresolved : List String) (task : RealEstateLawCases.Task)
+  | returnsAndCollectionLaw (year : Nat) (unresolved : List String) (task : ReturnsAndCollectionLawCases.Task)
+  | saleExemptionsLaw (year : Nat) (unresolved : List String) (task : SaleExemptionsLawCases.Task)
   | retailTransactionsLaw (year : Nat) (unresolved : List String) (task : RetailTransactionsLawCases.Task)
   | entityIncomeLaw (year : Nat) (unresolved : List String) (task : EntityIncomeLawCases.Task)
   | companyGroupLaw (year : Nat) (unresolved : List String) (task : CompanyGroupLawCases.Task)
@@ -1632,6 +1998,97 @@ theorem safe_topic {α β : Type} (year : Nat) (unresolved : List String)
     byTopic year unresolved f cast x = .error msg := by simp only [byTopic,h]; rfl
 
 def evaluate : Request → Except String Answer
+  | .codeConstructionLaw year pending q => byTopic year pending CodeConstructionLawCases.run .codeConstructionLaw q
+  | .householdCreditsLaw year pending q => byTopic year pending HouseholdCreditsLawCases.run .householdCreditsLaw q
+  | .incomeDeductionsLaw year pending q => byTopic year pending IncomeDeductionsLawCases.run .incomeDeductionsLaw q
+  | .incomeDeductionsVoluntaryGiftsLaw year pending q => byTopic year pending IncomeDeductionsVoluntaryGiftsLawCases.run .incomeDeductionsVoluntaryGiftsLaw q
+  | .incomeDeductionsUnifiedEstateLaw year pending q => byTopic year pending IncomeDeductionsUnifiedEstateLawCases.run .incomeDeductionsUnifiedEstateLaw q
+  | .incomeDeductionsEstateInterestLaw year pending q => byTopic year pending IncomeDeductionsEstateInterestLawCases.run .incomeDeductionsEstateInterestLaw q
+  | .incomeDeductionsTransferEventsLaw year pending q => byTopic year pending IncomeDeductionsTransferEventsLawCases.run .incomeDeductionsTransferEventsLaw q
+  | .incomeDeductionsYearsAndMethodsLaw year pending q => byTopic year pending IncomeDeductionsYearsAndMethodsLawCases.run .incomeDeductionsYearsAndMethodsLaw q
+  | .incomeDeductionsFamilyContributionsLaw year pending q => byTopic year pending IncomeDeductionsFamilyContributionsLawCases.run .incomeDeductionsFamilyContributionsLaw q
+  | .incomeDeductionsSeniorCountyLaw year pending q => byTopic year pending IncomeDeductionsSeniorCountyLawCases.run .incomeDeductionsSeniorCountyLaw q
+  | .businessCreditsLaw year pending q => byTopic year pending BusinessCreditsLawCases.run .businessCreditsLaw q
+  | .businessCreditsWithholdOnPaymentsLaw year pending q => byTopic year pending BusinessCreditsWithholdOnPaymentsLawCases.run .businessCreditsWithholdOnPaymentsLaw q
+  | .businessCreditsEmployerFutaLaw year pending q => byTopic year pending BusinessCreditsEmployerFutaLawCases.run .businessCreditsEmployerFutaLaw q
+  | .businessCreditsTransactionSurtaxLaw year pending q => byTopic year pending BusinessCreditsTransactionSurtaxLawCases.run .businessCreditsTransactionSurtaxLaw q
+  | .businessCreditsWineCharacteristicsLaw year pending q => byTopic year pending BusinessCreditsWineCharacteristicsLawCases.run .businessCreditsWineCharacteristicsLaw q
+  | .businessCreditsRelatedTimeLimitsLaw year pending q => byTopic year pending BusinessCreditsRelatedTimeLimitsLawCases.run .businessCreditsRelatedTimeLimitsLaw q
+  | .businessCreditsTerritorialCreditsLaw year pending q => byTopic year pending BusinessCreditsTerritorialCreditsLawCases.run .businessCreditsTerritorialCreditsLaw q
+  | .businessCreditsSpecialNoticesLaw year pending q => byTopic year pending BusinessCreditsSpecialNoticesLawCases.run .businessCreditsSpecialNoticesLaw q
+  | .businessCreditsElectingSLaw year pending q => byTopic year pending BusinessCreditsElectingSLawCases.run .businessCreditsElectingSLaw q
+  | .businessCreditsInsurancePremiumBillLaw year pending q => byTopic year pending BusinessCreditsInsurancePremiumBillLawCases.run .businessCreditsInsurancePremiumBillLaw q
+  | .businessCreditsAnnualVehicleLicensesLaw year pending q => byTopic year pending BusinessCreditsAnnualVehicleLicensesLawCases.run .businessCreditsAnnualVehicleLicensesLaw q
+  | .businessCreditsRetailTaxComplianceLaw year pending q => byTopic year pending BusinessCreditsRetailTaxComplianceLawCases.run .businessCreditsRetailTaxComplianceLaw q
+  | .businessCreditsExciseDistributorLaw year pending q => byTopic year pending BusinessCreditsExciseDistributorLawCases.run .businessCreditsExciseDistributorLaw q
+  | .businessCreditsMovablePropertyLaw year pending q => byTopic year pending BusinessCreditsMovablePropertyLawCases.run .businessCreditsMovablePropertyLaw q
+  | .corporateEarningsLaw year pending q => byTopic year pending CorporateEarningsLawCases.run .corporateEarningsLaw q
+  | .corporateEarningsShareholderDividendsLaw year pending q => byTopic year pending CorporateEarningsShareholderDividendsLawCases.run .corporateEarningsShareholderDividendsLaw q
+  | .corporateEarningsRpiiCoverageLaw year pending q => byTopic year pending CorporateEarningsRpiiCoverageLawCases.run .corporateEarningsRpiiCoverageLaw q
+  | .corporateEarningsEnterpriseLossCarryLaw year pending q => byTopic year pending CorporateEarningsEnterpriseLossCarryLawCases.run .corporateEarningsEnterpriseLossCarryLaw q
+  | .corporateEarningsReplacementInCaliforniaLaw year pending q => byTopic year pending CorporateEarningsReplacementInCaliforniaLawCases.run .corporateEarningsReplacementInCaliforniaLaw q
+  | .corporateEarningsNonprofitUseAndRecognitionLaw year pending q => byTopic year pending CorporateEarningsNonprofitUseAndRecognitionLawCases.run .corporateEarningsNonprofitUseAndRecognitionLaw q
+  | .corporateEarningsAmountsFromEmployerPlansLaw year pending q => byTopic year pending CorporateEarningsAmountsFromEmployerPlansLawCases.run .corporateEarningsAmountsFromEmployerPlansLaw q
+  | .corporateEarningsManagingSupplementTaxesLaw year pending q => byTopic year pending CorporateEarningsManagingSupplementTaxesLawCases.run .corporateEarningsManagingSupplementTaxesLaw q
+  | .stateProcedureLaw year pending q => byTopic year pending StateProcedureLawCases.run .stateProcedureLaw q
+  | .stateProcedureExciseAuditDutiesLaw year pending q => byTopic year pending StateProcedureExciseAuditDutiesLawCases.run .stateProcedureExciseAuditDutiesLaw q
+  | .stateProcedureConferenceRightsLaw year pending q => byTopic year pending StateProcedureConferenceRightsLawCases.run .stateProcedureConferenceRightsLaw q
+  | .stateProcedureElectronicEarningsOrderLaw year pending q => byTopic year pending StateProcedureElectronicEarningsOrderLawCases.run .stateProcedureElectronicEarningsOrderLaw q
+  | .stateProcedureExciseErrorExpenseLaw year pending q => byTopic year pending StateProcedureExciseErrorExpenseLawCases.run .stateProcedureExciseErrorExpenseLaw q
+  | .stateProcedureCalamityReliefLaw year pending q => byTopic year pending StateProcedureCalamityReliefLawCases.run .stateProcedureCalamityReliefLaw q
+  | .stateProcedureStateJudicialCollectionLaw year pending q => byTopic year pending StateProcedureStateJudicialCollectionLawCases.run .stateProcedureStateJudicialCollectionLaw q
+  | .stateProcedureInsolvencyPreferenceLaw year pending q => byTopic year pending StateProcedureInsolvencyPreferenceLawCases.run .stateProcedureInsolvencyPreferenceLaw q
+  | .stateProcedureFuelLienPriorityLaw year pending q => byTopic year pending StateProcedureFuelLienPriorityLawCases.run .stateProcedureFuelLienPriorityLaw q
+  | .stateProcedureAdvertisedAuctionLaw year pending q => byTopic year pending StateProcedureAdvertisedAuctionLawCases.run .stateProcedureAdvertisedAuctionLaw q
+  | .stateProcedureAssessedBalancesLaw year pending q => byTopic year pending StateProcedureAssessedBalancesLawCases.run .stateProcedureAssessedBalancesLaw q
+  | .stateProcedurePetitionForReviewLaw year pending q => byTopic year pending StateProcedurePetitionForReviewLawCases.run .stateProcedurePetitionForReviewLaw q
+  | .stateProcedureDealerAndFuelAdvancesLaw year pending q => byTopic year pending StateProcedureDealerAndFuelAdvancesLawCases.run .stateProcedureDealerAndFuelAdvancesLaw q
+  | .stateProcedureUrgentHearingLaw year pending q => byTopic year pending StateProcedureUrgentHearingLawCases.run .stateProcedureUrgentHearingLaw q
+  | .stateProcedureIncomeCreditInterestLaw year pending q => byTopic year pending StateProcedureIncomeCreditInterestLawCases.run .stateProcedureIncomeCreditInterestLaw q
+  | .stateProcedureSanDiegoJusticeLaw year pending q => byTopic year pending StateProcedureSanDiegoJusticeLawCases.run .stateProcedureSanDiegoJusticeLaw q
+  | .stateProcedureClaimToRecoverLaw year pending q => byTopic year pending StateProcedureClaimToRecoverLawCases.run .stateProcedureClaimToRecoverLaw q
+  | .stateProcedureHistoricalCountyAidLaw year pending q => byTopic year pending StateProcedureHistoricalCountyAidLawCases.run .stateProcedureHistoricalCountyAidLaw q
+  | .stateProcedureRegionalRecordAccessLaw year pending q => byTopic year pending StateProcedureRegionalRecordAccessLawCases.run .stateProcedureRegionalRecordAccessLaw q
+  | .stateProcedureCriminalCourtRulemakingLaw year pending q => byTopic year pending StateProcedureCriminalCourtRulemakingLawCases.run .stateProcedureCriminalCourtRulemakingLaw q
+  | .stateProcedureAdjustedRetailBasesLaw year pending q => byTopic year pending StateProcedureAdjustedRetailBasesLawCases.run .stateProcedureAdjustedRetailBasesLaw q
+  | .stateProcedureVendorEventsAndFarmSalesLaw year pending q => byTopic year pending StateProcedureVendorEventsAndFarmSalesLawCases.run .stateProcedureVendorEventsAndFarmSalesLaw q
+  | .stateProcedureRetailActRemediesLaw year pending q => byTopic year pending StateProcedureRetailActRemediesLawCases.run .stateProcedureRetailActRemediesLaw q
+  | .stateProcedureDelinquentParcelBiddingLaw year pending q => byTopic year pending StateProcedureDelinquentParcelBiddingLawCases.run .stateProcedureDelinquentParcelBiddingLaw q
+  | .stateProcedureJudicialParcelRefundsLaw year pending q => byTopic year pending StateProcedureJudicialParcelRefundsLawCases.run .stateProcedureJudicialParcelRefundsLaw q
+  | .stateProcedureStaffingAppealsLaw year pending q => byTopic year pending StateProcedureStaffingAppealsLawCases.run .stateProcedureStaffingAppealsLaw q
+  | .stateProcedureCompletingLocalRollLaw year pending q => byTopic year pending StateProcedureCompletingLocalRollLawCases.run .stateProcedureCompletingLocalRollLaw q
+  | .realtyCollectionsLaw year pending q => byTopic year pending RealtyCollectionsLawCases.run .realtyCollectionsLaw q
+  | .singleDecisionsLaw year pending q => byTopic year pending SingleDecisionsLawCases.run .singleDecisionsLaw q
+  | .singleDecisionsRecordedPropertyReliefLaw year pending q => byTopic year pending SingleDecisionsRecordedPropertyReliefLawCases.run .singleDecisionsRecordedPropertyReliefLaw q
+  | .singleDecisionsRecordedEqualizationLaw year pending q => byTopic year pending SingleDecisionsRecordedEqualizationLawCases.run .singleDecisionsRecordedEqualizationLaw q
+  | .singleDecisionsRecordedLevyFrom2263_2Law year pending q => byTopic year pending SingleDecisionsRecordedLevyFrom2263_2LawCases.run .singleDecisionsRecordedLevyFrom2263_2Law q
+  | .singleDecisionsRecordedPropertyCollectionFrom2857Law year pending q => byTopic year pending SingleDecisionsRecordedPropertyCollectionFrom2857LawCases.run .singleDecisionsRecordedPropertyCollectionFrom2857Law q
+  | .singleDecisionsRecordedTaxSaleFrom4337Law year pending q => byTopic year pending SingleDecisionsRecordedTaxSaleFrom4337LawCases.run .singleDecisionsRecordedTaxSaleFrom4337Law q
+  | .singleDecisionsRecordedTransportFrom11315Law year pending q => byTopic year pending SingleDecisionsRecordedTransportFrom11315LawCases.run .singleDecisionsRecordedTransportFrom11315Law q
+  | .singleDecisionsRecordedFuelFrom7318Law year pending q => byTopic year pending SingleDecisionsRecordedFuelFrom7318LawCases.run .singleDecisionsRecordedFuelFrom7318Law q
+  | .singleDecisionsRecordedStampedLaw year pending q => byTopic year pending SingleDecisionsRecordedStampedLawCases.run .singleDecisionsRecordedStampedLaw q
+  | .singleDecisionsRecordedSurchargesFrom46027Law year pending q => byTopic year pending SingleDecisionsRecordedSurchargesFrom46027LawCases.run .singleDecisionsRecordedSurchargesFrom46027Law q
+  | .singleDecisionsRecordedCollectionLaw year pending q => byTopic year pending SingleDecisionsRecordedCollectionLawCases.run .singleDecisionsRecordedCollectionLaw q
+  | .singleDecisionsRecordedProcedureFromUS7442Law year pending q => byTopic year pending SingleDecisionsRecordedProcedureFromUS7442LawCases.run .singleDecisionsRecordedProcedureFromUS7442Law q
+  | .singleDecisionsSpecificCollectionLaw year pending q => byTopic year pending SingleDecisionsSpecificCollectionLawCases.run .singleDecisionsSpecificCollectionLaw q
+  | .singleDecisionsSpecificIncomeFromCA_23736_3Law year pending q => byTopic year pending SingleDecisionsSpecificIncomeFromCA_23736_3LawCases.run .singleDecisionsSpecificIncomeFromCA_23736_3Law q
+  | .singleDecisionsSpecificLevyLaw year pending q => byTopic year pending SingleDecisionsSpecificLevyLawCases.run .singleDecisionsSpecificLevyLaw q
+  | .singleDecisionsSpecificOtherStateFromCA_6368_5Law year pending q => byTopic year pending SingleDecisionsSpecificOtherStateFromCA_6368_5LawCases.run .singleDecisionsSpecificOtherStateFromCA_6368_5Law q
+  | .singleDecisionsSpecificTradeFromCA_6043Law year pending q => byTopic year pending SingleDecisionsSpecificTradeFromCA_6043LawCases.run .singleDecisionsSpecificTradeFromCA_6043Law q
+  | .singleDecisionsExactPolicyLaw year pending q => byTopic year pending SingleDecisionsExactPolicyLawCases.run .singleDecisionsExactPolicyLaw q
+  | .sectionDecisionsLaw year pending q => byTopic year pending SectionDecisionsLawCases.run .sectionDecisionsLaw q
+  | .sectionDecisionsEnactConformLaw year pending q => byTopic year pending SectionDecisionsEnactConformLawCases.run .sectionDecisionsEnactConformLaw q
+  | .sectionDecisionsEnactDrinkTaxesLaw year pending q => byTopic year pending SectionDecisionsEnactDrinkTaxesLawCases.run .sectionDecisionsEnactDrinkTaxesLaw q
+  | .sectionDecisionsEnactExciseReimbursementLaw year pending q => byTopic year pending SectionDecisionsEnactExciseReimbursementLawCases.run .sectionDecisionsEnactExciseReimbursementLaw q
+  | .sectionDecisionsEnactHistoricalLeviesLaw year pending q => byTopic year pending SectionDecisionsEnactHistoricalLeviesLawCases.run .sectionDecisionsEnactHistoricalLeviesLaw q
+  | .sectionDecisionsEnactLegacyFromCA_16733Law year pending q => byTopic year pending SectionDecisionsEnactLegacyFromCA_16733LawCases.run .sectionDecisionsEnactLegacyFromCA_16733Law q
+  | .sectionDecisionsEnactPreparersLaw year pending q => byTopic year pending SectionDecisionsEnactPreparersLawCases.run .sectionDecisionsEnactPreparersLaw q
+  | .sectionDecisionsEnactProceedingsLaw year pending q => byTopic year pending SectionDecisionsEnactProceedingsLawCases.run .sectionDecisionsEnactProceedingsLaw q
+  | .sectionDecisionsEnactShopsLaw year pending q => byTopic year pending SectionDecisionsEnactShopsLawCases.run .sectionDecisionsEnactShopsLaw q
+  | .sectionDecisionsEnactTaxableYearLaw year pending q => byTopic year pending SectionDecisionsEnactTaxableYearLawCases.run .sectionDecisionsEnactTaxableYearLaw q
+  | .realEstateLaw year pending q => byTopic year pending RealEstateLawCases.run .realEstateLaw q
+  | .returnsAndCollectionLaw year pending q => byTopic year pending ReturnsAndCollectionLawCases.run .returnsAndCollectionLaw q
+  | .saleExemptionsLaw year pending q => byTopic year pending SaleExemptionsLawCases.run .saleExemptionsLaw q
   | .retailTransactionsLaw year pending q => byTopic year pending RetailTransactionsLawCases.run .retailTransactionsLaw q
   | .entityIncomeLaw year pending q => byTopic year pending EntityIncomeLawCases.run .entityIncomeLaw q
   | .companyGroupLaw year pending q => byTopic year pending CompanyGroupLawCases.run .companyGroupLaw q
@@ -11082,80 +11539,7 @@ private def entityTaxExamples : List (String × Request) :=
    ("entityIncome-excess-growth",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .dailyResidual (.quarter ⟨7000,20000,90,180000,5000,400,false⟩)))),
    ("entityIncome-retain-amt",.entityIncomeLaw 2025 [] (.textEntityIncome (EntityIncomeLaw.ask .olderReference (.retainOld .inflationActAMTreference))))]
 
-def samples : List (String × Request) :=
-  openingCases ++ eventsAndClaims ++ expensesAndGains ++ dutiesAndCredits ++
-    financingAndLosses ++ rentalAndHousing ++ taxableStatusAndMinimum ++ assetsAndReceipts ++
-    receiptsAndReorganizations ++
-    fiduciariesAndMethods ++
-    additionalCredits ++
-    exemptFunds ++
-    insuredBenefits ++
-    marketWithholding ++
-    employmentTaxes ++
-    merchantExamples ++
-    parcelExamples ++
-    remedyExamples ++
-    actionExamples ++
-    exciseExamples ++
-    courtExamples ++
-    checkoffExamples ++
-    alcoholExamples ++
-    qualifiedPropertyExamples ++
-    revaluationExamples ++
-    billCollectionExamples ++
-    refundLevyExamples ++
-    exciseRemedyExamples ++
-    fuelChargeExamples ++
-    specialStateExamples ++
-    personalDeductionsExamples ++
-    precedingAnnualCases ++
-    corporateContactExamples ++
-    creditClaimExamples ++
-    accountingAndWordsExamples ++
-    printedAndRestaurantExamples ++
-    localAndBondExamples ++
-    ownerAndRateExamples ++
-    paymentAndCreditExamples ++
-    priorityExamples ++
-    farmExamples ++
-    conditionExamples ++
-    rebuildExamples ++
-    jointClauseExamples ++
-    verifiedBaseExamples ++
-    normsExamples ++
-    sectionExamples ++
-    subclauseExamples ++
-    literalLawExamples ++
-    assessExamples ++
-    issuerExamples ++
-    goodsExamples ++
-    realExamples ++
-    parentExamples ++
-    receiptExamples ++
-    exclusionExamples ++
-    protectedExamples ++
-    financingExamples ++
-    bondExamples ++
-    damageExamples ++
-    carryExamples ++
-    barrierExamples ++
-    subSExamples ++
-    membersExamples ++
-    partnerExitExamples ++
-    assetCharacterExamples ++
-    stockExclusionExamples ++
-    exchangeGainExamples ++
-    replacementExamples ++
-    constructionExamples ++
-    definitionExamples ++
-    minimumExamples ++
-    retirementExamples ++
-    fiduciaryExamples ++
-    expenseExamples ++
-    annualTaxExamples ++
-    stateCreditExamples ++
-    groupTaxExamples ++
-    entityTaxExamples ++
+private def marketTaxExamples : List (String × Request) :=
   [("market-crosses",.retailTransactionsLaw 2025 [] (.platformBuyer (RetailTransactionsLaw.onlineShopper 0 0))),
    ("market-duty",.retailTransactionsLaw 2025 [] (.platformBuyer (RetailTransactionsLaw.onlineShopper 1 0))),
    ("market-receipt",.retailTransactionsLaw 2025 [] (.platformBuyer (RetailTransactionsLaw.onlineShopper 1 19500))),
@@ -11345,6 +11729,1339 @@ def samples : List (String × Request) :=
    ("transaction-tribal-road-use",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .roadRelief (.specialUse {byGovernment := .tribal (.subdivision (some true) (some true)) (.customary true) true})))),
    ("transaction-mpg-next",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .fuelEconomy (.guzzler (RetailTransactionsLaw.automobile 225))))),
    ("transaction-emergency-sale",.retailTransactionsLaw 2025 [] (.textRetailTransactions (RetailTransactionsLaw.ask .fuelEconomy (.guzzler {RetailTransactionsLaw.automobile 124 with soldForThatUse := true, actualUse := .ambulanceOrAmbulanceHearse}))))]
+
+private def exemptionTaxExamples : List (String × Request) :=
+  [("exemption-measure-remainder",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .measure (.remainder ⟨100000,40000⟩)))),
+   ("exemption-supremacy-commodity",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .supremacy (.commodity (.superiorLaw true))))),
+   ("exemption-household-commodity",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .household (.commodity (.water true 50))))),
+   ("exemption-household-supply",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .household (.supply (SaleExemptionsLaw.deliveredHousehold 30000))))),
+   ("exemption-stategold-commodity",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .stateGold (.commodity (.calGold true))))),
+   ("exemption-precious-commodity",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .precious (.commodity (.bullion true true 200000))))),
+   ("exemption-precious-basket",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .precious (.basket (SaleExemptionsLaw.discountMetal 1))))),
+   ("exemption-precious-inflation",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .precious (.inflation (SaleExemptionsLaw.simulatedAdjustment 125000))))),
+   ("exemption-precious-metalreceipt",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .precious (.metalReceipt (SaleExemptionsLaw.metalSale 1))))),
+   ("exemption-builder-commodity",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .builder (.commodity (.builderVessel true 1001))))),
+   ("exemption-farmmachine-commodity",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .farmMachine (.commodity (.farmTool 111 true 100 200))))),
+   ("exemption-timbermachine-commodity",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .timberMachine (.commodity (.timber true true 49 100))))),
+   ("exemption-timbermachine-agency",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .timberMachine (.agency ⟨⟨2025,7,1⟩,.equalization,.emergencyTimberEquipmentRuleOrRevision⟩)))),
+   ("exemption-propellant-commodity",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .propellant (.commodity (.aircraftFuel true true))))),
+   ("exemption-gasoline-commodity",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .gasoline (.commodity (.motorFuel true))))),
+   ("exemption-gasoline-agency",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .gasoline (.agency ⟨⟨2025,7,1⟩,.finance,.estimateUnder7102a1a2Or7104_2⟩)))),
+   ("exemption-animalfeed-commodity",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .animalFeed (.commodity (.farm .animal false true))))),
+   ("exemption-refinerygas-commodity",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .refineryGas (.commodity (.biomass false false true))))),
+   ("exemption-poultry-commodity",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .poultry (.commodity (.litter true true))))),
+   ("exemption-feedmedicine-commodity",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .feedMedicine (.commodity (.additive true true))))),
+   ("exemption-racehorse-commodity",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .racehorse (.commodity (.horse true true))))),
+   ("exemption-packaging-commodity",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .packaging (.commodity (.container true false false true false))))),
+   ("exemption-bloodunit-commodity",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .bloodUnit (.commodity (.blood true))))),
+   ("exemption-freightrail-commodity",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .freightRail (.commodity (.railFreight true))))),
+   ("exemption-passengerlease-commodity",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .passengerLease (.commodity (.passenger true true))))),
+   ("exemption-optionexpiry-commodity",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .optionExpiry (.commodity (.optionEnd true true true))))),
+   ("exemption-useddwelling-commodity",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .usedDwelling (.commodity (.usedHome true false))))),
+   ("exemption-spaceflight-commodity",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .spaceFlight (.commodity (.space true true false true))))),
+   ("exemption-crossing-flight",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .crossing (.flight (SaleExemptionsLaw.refuelPlane false))))),
+   ("exemption-mealorgroceries-counter",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .mealOrGroceries (.counter (SaleExemptionsLaw.restaurantSample .separatelyAccountedFullRecords))))),
+   ("exemption-hotflight-meal",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .hotFlight (.meal (.air true true true true))))),
+   ("exemption-schoollunch-meal",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .schoolLunch (.meal (.school true true .nationalOrStateParkOrMonument))))),
+   ("exemption-worship-meal",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .worship (.meal (.worship true true false))))),
+   ("exemption-residentmeal-meal",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .residentMeal (.meal (.seniorResidence true true 62 false))))),
+   ("exemption-residentmeal-facility",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .residentMeal (.facility (SaleExemptionsLaw.communityMeal true))))),
+   ("exemption-volunteermeals-meal",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .volunteerMeals (.meal (.delivered true true))))),
+   ("exemption-veteranmeals-meal",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .veteranMeals (.meal (.veteran true true true))))),
+   ("exemption-phasedmachine-machine",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .phasedMachine (.machine (Products.candies 26))))),
+   ("exemption-coinfood-vendstatus",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .coinFood (.vendStatus (Products.candies 25))))),
+   ("exemption-coinlibrary-vendstatus",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .coinLibrary (.vendStatus SaleExemptionsLaw.libraryCopies)))),
+   ("exemption-foodice-freight",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .foodIce (.freight ⟨true,true,false,.iceOrDryIce⟩)))),
+   ("exemption-produce-freight",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .produce (.freight ⟨true,true,true,.carbonDioxide false⟩)))),
+   ("exemption-children-hygiene",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .children (.hygiene (SaleExemptionsLaw.needed (.diapers true)))))),
+   ("exemption-menstrual-hygiene",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .menstrual (.hygiene (SaleExemptionsLaw.needed (.napkin true true)))))),
+   ("exemption-veteranflags-charity",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .veteranFlags (.charity (.flag true true true))))),
+   ("exemption-pow-charity",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .pow (.charity (.warBracelet true true true))))),
+   ("exemption-buddypoppy-charity",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .buddyPoppy (.charity (.lapelPin true true))))),
+   ("exemption-youth-charity",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .youth (.charity (.youth true true true true))))),
+   ("exemption-youth-league",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .youth (.league (SaleExemptionsLaw.booth false))))),
+   ("exemption-handcraft-charity",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .handcraft (.charity (.art true true true true 2000))))),
+   ("exemption-handcraft-maker",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .handcraft (.maker (SaleExemptionsLaw.artsCenter false))))),
+   ("exemption-catalog-charity",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .catalog (.charity (.yearbook true true))))),
+   ("exemption-shelter-charity",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .shelter (.charity (.shelter true true 1))))),
+   ("exemption-hospice-charity",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .hospice (.charity (.chronic 2025 true true true 75 100))))),
+   ("exemption-armythrift-charity",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .armyThrift (.charity (.militaryThrift true true))))),
+   ("exemption-pta-charity",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .pta (.charity (.auxiliary true true true))))),
+   ("exemption-museum-charity",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .museum (.charity (.rummage true true true 5))))),
+   ("exemption-assistedfood-charity",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .assistedFood (.charity (.elderly true true 850 850))))),
+   ("exemption-distress-charity",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .distress (.charity (.poverty true true true))))),
+   ("exemption-clothes-charity",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .clothes (.charity (.children 2025 true true))))),
+   ("exemption-sharedkitchen-charity",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .sharedKitchen (.charity (.commonKitchen true true 62))))),
+   ("exemption-prepaid-print",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .prepaid (.print (.subscription true 19910714 19910714))))),
+   ("exemption-copyright-print",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .copyRight (.print (.digitalCopy 2025 true))))),
+   ("exemption-workorder-print",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .workOrder (.print (.service 2027 true true true))))),
+   ("exemption-brochure-print",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .brochure (.print (.circular true true true))))),
+   ("exemption-maillist-print",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .mailList (.print (.addresses true true))))),
+   ("exemption-periodicals-press",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .periodicals (.press (SaleExemptionsLaw.newsletter 1000))))),
+   ("exemption-dues-press",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .dues (.press (SaleExemptionsLaw.newsletter 1000))))),
+   ("exemption-master-studio",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .master (.studio ⟨true,true,true,100000,18000,82000⟩)))),
+   ("exemption-digitalexport-exported",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .digitalExport (.exported (SaleExemptionsLaw.mixedLicense false))))),
+   ("exemption-digitalexport-offset",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .digitalExport (.offset (SaleExemptionsLaw.licenseOffset true))))),
+   ("exemption-digitalexport-agency",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .digitalExport (.agency ⟨⟨2027,1,1⟩,.cdtfa,.prescribeDigitalAlternativeFormsOrCertificates⟩)))),
+   ("exemption-medicine-medical",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .medicine (.medical (.treatment .insulinOrSyringe .pharmacistOnDiabetesDirection))))),
+   ("exemption-medicine-orthosis",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .medicine (.orthosis (SaleExemptionsLaw.shoeExample true))))),
+   ("exemption-hemodialysis-medical",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .hemodialysis (.medical (.hemodialysis (.drug true true) true))))),
+   ("exemption-mobility-medical",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .mobility (.medical (.mobility true true))))),
+   ("exemption-oxygen-medical",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .oxygen (.medical (.oxygen true true))))),
+   ("exemption-cannabis-medical",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .cannabis (.medical (.medicinalCannabis true true true true))))),
+   ("exemption-tag-medical",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .tag (.medical (.tag true true))))),
+   ("exemption-adaptedvehicle-adapted",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .adaptedVehicle (.adapted (SaleExemptionsLaw.accessibleSale ⟨2025,6,8⟩))))),
+   ("exemption-militaryfacility-gift",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .militaryFacility (.gift (SaleExemptionsLaw.facilityUse true))))),
+   ("exemption-militaryfacility-building",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .militaryFacility (.building (SaleExemptionsLaw.veteransBuild false))))),
+   ("exemption-nursingkit-kit",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .nursingKit (.kit (SaleExemptionsLaw.oneKit 999))))),
+   ("exemption-nursingkit-report",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .nursingKit (.report ⟨⟨2027,7,1⟩,true,true,true,true,true,true⟩)))),
+   ("exemption-calfresh-nutrition",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .calFresh (.nutrition (SaleExemptionsLaw.groceries 3000))))),
+   ("exemption-calfresh-method",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .calFresh (.method (true,100001,2001))))),
+   ("exemption-carrierair-aircraft",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .carrierAir (.aircraft (SaleExemptionsLaw.atFiftyThousand false))))),
+   ("exemption-carrierlease-aircraft",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .carrierLease (.aircraft (SaleExemptionsLaw.atFiftyThousand true))))),
+   ("exemption-watercraft-craft",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .watercraft (.craft (SaleExemptionsLaw.captain false 79))))),
+   ("exemption-leaseboat-craft",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .leaseBoat (.craft (SaleExemptionsLaw.captain true 80))))),
+   ("exemption-usbuyer-publicsale",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .usBuyer (.publicSale (SaleExemptionsLaw.publicContract false))))),
+   ("exemption-realtyjob-publicsale",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .realtyJob (.publicSale (SaleExemptionsLaw.publicContract true))))),
+   ("exemption-plant-truck",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .plant (.truck SaleExemptionsLaw.oldPlant)))),
+   ("exemption-dealernow-truck",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .dealerNow (.truck (Shops.outgoing true 75))))),
+   ("exemption-dealerlater-truck",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .dealerLater (.truck (SaleExemptionsLaw.laterLoad false))))),
+   ("exemption-affidavit-form",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .affidavit (.form "6388.5")))),
+   ("exemption-fineart-art",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .fineArt (.art (SaleExemptionsLaw.travelingShow 24))))),
+   ("exemption-galleryrebuilt-display",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .galleryRebuilt (.display (SaleExemptionsLaw.recovered false))))),
+   ("exemption-exhibit-display",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .exhibit (.display (SaleExemptionsLaw.recovered true))))),
+   ("exemption-museumgift-donation",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .museumGift (.donation (SaleExemptionsLaw.donatedArt 6))))),
+   ("exemption-newmotor-transfer",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .newMotor (.transfer (.foreignCar ⟨true,true,true,true⟩))))),
+   ("exemption-buildingaway-transfer",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .buildingAway (.transfer (.outsideContract true true true))))),
+   ("exemption-foreignport-transfer",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .foreignPort (.transfer (.viaExporter true true true))))),
+   ("exemption-interstate-transfer",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .interstate (.transfer (.shipped ⟨true,true,true,true⟩))))),
+   ("exemption-lessor-transfer",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .lessor (.transfer (.oldLease false SaleExemptionsLaw.preexistingRental))))),
+   ("exemption-lessee-transfer",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .lessee (.transfer (.oldLease true SaleExemptionsLaw.preexistingRental))))),
+   ("exemption-surplus-transfer",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .surplus (.transfer (.federalProperty true false true))))),
+   ("exemption-literature-transfer",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .literature (.transfer (.classes false ⟨true,true,true,false⟩))))),
+   ("exemption-healthclasses-transfer",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .healthClasses (.transfer (.classes true ⟨true,true,false,true⟩))))),
+   ("exemption-onetrip-transfer",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .oneTrip (.transfer (.ladenTrailer true true))))),
+   ("exemption-rail-transfer",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .rail (.transfer (.railroad true true true true))))),
+   ("exemption-districtloan-loan",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .districtLoan (.loan ⟨true,.vehicleForApprovedTeacherPreparationOnlyAtUCOrCSU,none,2370000⟩)))),
+   ("exemption-patientgift-patient",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .patientGift (.patient (SaleExemptionsLaw.noChargePatient false))))),
+   ("exemption-twotrips-entries",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .twoTrips (.entries (SaleExemptionsLaw.importsAtRate 30 true))))),
+   ("exemption-misuse-deviate",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .misuse (.deviate (SaleExemptionsLaw.certifiedThenExported true))))),
+   ("exemption-fuelrefund-declaration",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .fuelRefund (.declaration (SaleExemptionsLaw.fuelDeclaration false))))),
+   ("exemption-quake-orders",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .quake (.orders (SaleExemptionsLaw.contractSample 19901231))))),
+   ("exemption-fixedsummer-orders",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .fixedSummer (.orders (SaleExemptionsLaw.contractSample 19940719))))),
+   ("exemption-fixedrenewal-orders",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .fixedRenewal (.orders (SaleExemptionsLaw.contractSample 19930701))))),
+   ("exemption-greencar-caraward",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .greenCar (.carAward (SaleExemptionsLaw.approvedCar 2025))))),
+   ("exemption-greencar-measures",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .greenCar (.measures ⟨2025,⟨2025,3,1⟩,true,true,true,true⟩)))),
+   ("exemption-factory-asset",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .factory (.asset (SaleExemptionsLaw.batteryStorage false))))),
+   ("exemption-factory-removal",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .factory (.removal (SaleExemptionsLaw.removeBattery true))))),
+   ("exemption-factory-deficiency",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .factory (.deficiency ⟨⟨2017,12,31⟩,true,some ⟨2018,6,30⟩,2300,1600⟩)))),
+   ("exemption-factory-transfers",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .factory (.transfers ⟨2022,17000,2000,49000,22000,some 28000⟩)))),
+   ("exemption-factory-agency",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .factory (.agency ⟨⟨2014,7,1⟩,.finance,.originalAnnualProjection 2014 2030⟩)))),
+   ("exemption-at-1000-tons",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .builder (.commodity (.builderVessel true 1000))))),
+   ("exemption-animal-vs-feed",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .animalFeed (.commodity (.farm .feed false true))))),
+   ("exemption-tank-short",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .household (.supply (SaleExemptionsLaw.deliveredHousehold 29999))))),
+   ("exemption-discount-before",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .precious (.basket (SaleExemptionsLaw.discountMetal 0))))),
+   ("exemption-increase-small",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .precious (.inflation (SaleExemptionsLaw.simulatedAdjustment 124999))))),
+   ("exemption-international-diverted",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .crossing (.flight (SaleExemptionsLaw.refuelPlane true))))),
+   ("exemption-coin-short-one-cent",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .precious (.metalReceipt (SaleExemptionsLaw.metalSale 0))))),
+   ("exemption-counter-revocation",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .mealOrGroceries (.counter (SaleExemptionsLaw.restaurantSample .electedFailedRecords))))),
+   ("exemption-student-paid-marina",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .schoolLunch (.meal (.school true true .marinaCampgroundOrRV))))),
+   ("exemption-nonexclusive-placement",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .residentMeal (.facility (SaleExemptionsLaw.communityMeal false))))),
+   ("exemption-vending-phase-one",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .phasedMachine (.machine {Products.candies 26 with date:=⟨1988,12,31⟩})))),
+   ("exemption-vending-phase-two",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .phasedMachine (.machine {Products.candies 26 with date:=⟨1989,12,31⟩})))),
+   ("exemption-vending-school",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .phasedMachine (.machine {Products.candies 26 with qualifiesSchoolMeal:=true})))),
+   ("exemption-vending-drink",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .coinFood (.vendStatus {Products.candies 25 with item := .coldFoodDrink})))),
+   ("exemption-food-returnable",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .produce (.freight ⟨true,true,true,.atmosphereEnclosure true⟩)))),
+   ("exemption-hygiene-unlabeled",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .menstrual (.hygiene (SaleExemptionsLaw.needed (.napkin true false)))))),
+   ("exemption-hygiene-date",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .children (.hygiene ⟨⟨2019,12,31⟩,.diapers true⟩)))),
+   ("exemption-shelter-frequent-auction",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .shelter (.charity (.shelter true true 2))))),
+   ("exemption-help-art-2001",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .handcraft (.charity (.art true true true true 2001))))),
+   ("exemption-hospice-low",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .hospice (.charity (.chronic 2025 true true true 7499 10000))))),
+   ("exemption-hospice-sunset",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .hospice (.charity (.chronic 2029 true true true 90 100))))),
+   ("exemption-art-political",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .handcraft (.maker (SaleExemptionsLaw.artsCenter true))))),
+   ("exemption-youth-license",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .youth (.league (SaleExemptionsLaw.booth true))))),
+   ("exemption-new-digital-right",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .copyRight (.print (.digitalCopy 2027 true))))),
+   ("exemption-creative-online",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .workOrder (.print (.service 2027 true true false))))),
+   ("exemption-service-before-2027",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .workOrder (.print (.service 2025 true true false))))),
+   ("exemption-dues-below-tenth",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .dues (.press (SaleExemptionsLaw.newsletter 999))))),
+   ("exemption-export-medium",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .digitalExport (.exported (SaleExemptionsLaw.mixedLicense true))))),
+   ("exemption-digital-offset-ordinary",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .digitalExport (.offset (SaleExemptionsLaw.licenseOffset false))))),
+   ("exemption-med-missing-id",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .cannabis (.medical (.medicinalCannabis true true true false))))),
+   ("exemption-med-dental",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .medicine (.medical (.treatment (.implant true true) (.rx true true true)))))),
+   ("exemption-orthosis-generic",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .medicine (.orthosis (SaleExemptionsLaw.shoeExample false))))),
+   ("exemption-burn-sunset",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .adaptedVehicle (.adapted (SaleExemptionsLaw.accessibleSale ⟨2030,7,1⟩))))),
+   ("exemption-va-duty",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .militaryFacility (.gift (SaleExemptionsLaw.facilityUse false))))),
+   ("exemption-kit-tenth",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .nursingKit (.kit (SaleExemptionsLaw.oneKit 1000))))),
+   ("exemption-mixed-fully-covered",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .calFresh (.nutrition (SaleExemptionsLaw.groceries 8000))))),
+   ("exemption-benefit-underfloor",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .calFresh (.method (true,100001,2000))))),
+   ("exemption-air-over",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .carrierAir (.aircraft {SaleExemptionsLaw.atFiftyThousand false with annualCarrierReceiptsCents:=8500001})))),
+   ("exemption-ground",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .carrierAir (.aircraft {SaleExemptionsLaw.atFiftyThousand true with supply:=.portableGroundOperationOrIntegralComponent false})))),
+   ("exemption-boat-fish",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .watercraft (.craft {SaleExemptionsLaw.captain false 79 with fishingReceipts:=20000})))),
+   ("exemption-truck-expired",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .dealerNow (.truck (Shops.outgoing true 76))))),
+   ("exemption-used-trailer-future",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .dealerLater (.truck (SaleExemptionsLaw.laterLoad true))))),
+   ("exemption-curator-earlier",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .fineArt (.art (SaleExemptionsLaw.travelingShow 23))))),
+   ("exemption-replacement-fixtures",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .galleryRebuilt (.display (SaleExemptionsLaw.recovered true))))),
+   ("exemption-short-exhibition",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .museumGift (.donation (SaleExemptionsLaw.donatedArt 5))))),
+   ("exemption-truck-contract-only",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .interstate (.transfer (.shipped ⟨true,false,true,false⟩))))),
+   ("exemption-retailer-own-use",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .districtLoan (.loan ⟨true,.districtEducational,some ⟨2025,6,11⟩,82000⟩)))),
+   ("exemption-retailer-diverts",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .patientGift (.patient (SaleExemptionsLaw.noChargePatient true))))),
+   ("exemption-carry-new-window",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .twoTrips (.entries (SaleExemptionsLaw.importsAtRate 31 true))))),
+   ("exemption-imports-parcel",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .twoTrips (.entries (SaleExemptionsLaw.importsAtRate 31 false))))),
+   ("exemption-fuel-false-statement",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .fuelRefund (.declaration (SaleExemptionsLaw.fuelDeclaration true))))),
+   ("exemption-termination-clause",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .fixedRenewal (.orders {SaleExemptionsLaw.contractSample 19930701 with unconditionalTerminationOnNotice:=true})))),
+   ("exemption-clean-expired",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .greenCar (.carAward (SaleExemptionsLaw.approvedCar 2028))))),
+   ("exemption-grid-transmission",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .factory (.asset (SaleExemptionsLaw.batteryStorage true))))),
+   ("exemption-machine-anniversary",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .factory (.removal (SaleExemptionsLaw.removeBattery false))))),
+   ("exemption-tool-left-with-builder",.saleExemptionsLaw 2025 [] (.textSaleExemptions (SaleExemptionsLaw.ask .militaryFacility (.building (SaleExemptionsLaw.veteransBuild true)))))]
+
+private def collectionTaxExamples : List (String × Request) :=
+  [("collection-quarterpayment-filing",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .quarterPayment (.filing ReturnsAndCollectionLaw.decemberReturn)))),
+   ("collection-quarterreport-filing",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .quarterReport (.filing ReturnsAndCollectionLaw.decemberReturn)))),
+   ("collection-grossreport-filing",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .grossReport (.filing (.details (.sellerGrossPreceding 480000) 42000))))),
+   ("collection-sendwithtax-filing",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .sendWithTax (.filing (.remittance true true false 960000))))),
+   ("collection-agreedperiod-filing",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .agreedPeriod (.filing (.designated true (some ⟨2025,1,31⟩) false))))),
+   ("collection-leasedproperty-filing",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .leasedProperty (.filing (.details (.leasedIn 150000) 12500))))),
+   ("collection-paydirect-useroute",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .payDirect (.useRoute (ReturnsAndCollectionLaw.calendarBuyer false))))),
+   ("collection-paydirect-line91",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .payDirect (.line91 ReturnsAndCollectionLaw.separatePayment)))),
+   ("collection-airportdata-aviation",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .airportData (.aviation (ReturnsAndCollectionLaw.jetQuarter true))))),
+   ("collection-substantialerror-aviation",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .substantialError (.aviation (ReturnsAndCollectionLaw.jetQuarter true))))),
+   ("collection-creditor-timing",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .creditor (.timing ReturnsAndCollectionLaw.budgetDelay)))),
+   ("collection-emergencyperiod-timing",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .emergencyPeriod (.timing (.area (Procedure.spring true)))))),
+   ("collection-excusablepenalty-timing",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .excusablePenalty (.timing (ReturnsAndCollectionLaw.springRelief 2025))))),
+   ("collection-excusableinterest-timing",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .excusableInterest (.timing (ReturnsAndCollectionLaw.springRelief 2025))))),
+   ("collection-agencyerror-timing",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .agencyError (.timing (.error ⟨⟨2025,1,1⟩,true,false,true,true⟩))))),
+   ("collection-leaseinjunction-timing",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .leaseInjunction (.timing (.federalLease true 100 160))))),
+   ("collection-reliedwriting-timing",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .reliedWriting (.timing (.relied ⟨"applicant","claimant",true,true,true,false,none,none,1,true⟩))))),
+   ("collection-localperiods-advance",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .localPeriods (.advance (.scope true))))),
+   ("collection-advancenotice-advance",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .advanceNotice (.advance (ReturnsAndCollectionLaw.motorDealer 30000001 false))))),
+   ("collection-fuelshare-advance",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .fuelShare (.advance ReturnsAndCollectionLaw.pumpDealer)))),
+   ("collection-dealershare-advance",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .dealerShare (.advance (ReturnsAndCollectionLaw.motorDealer 30000001 false))))),
+   ("collection-advanceday-advance",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .advanceDay (.advance (ReturnsAndCollectionLaw.motorDealer 30000000 false))))),
+   ("collection-creditquarter-advance",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .creditQuarter (.advance (.credit ⟨2025,6,24⟩ 3150000 2900000))))),
+   ("collection-basisrecords-advance",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .basisRecords (.advance (.estimate 1700000))))),
+   ("collection-advanceserved-advance",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .advanceServed (.advance (.writtenNotice (.uspsSealedPrepaidRecordAddress ⟨2025,4,5⟩)))))),
+   ("collection-lateadvance-late",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .lateAdvance (.late (.advance ⟨true,false,.lateBeforeLastDay 2925000,false,false⟩))))),
+   ("collection-missedadvance-late",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .missedAdvance (.late (ReturnsAndCollectionLaw.absentAdvance false))))),
+   ("collection-negligentadvance-late",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .negligentAdvance (.late (ReturnsAndCollectionLaw.absentAdvance true))))),
+   ("collection-cappedpenalty-late",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .cappedPenalty (.late (.regular ⟨80000,false,true,0,45000,[1100]⟩))))),
+   ("collection-dailyrelief-late",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .dailyRelief (.late (.dailyInterest (Merchants.friday true 3)))))),
+   ("collection-interestinstead-late",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .interestInstead (.late (.waived6476or6477 true 3150000 [1100]))))),
+   ("collection-unremittedtax-late",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .unremittedTax (.late (.keptCollections (Merchants.kept 600001 false)))))),
+   ("collection-spousalrelief-spouseclaim",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .spousalRelief (.spouseClaim (ReturnsAndCollectionLaw.spouseClaim 3))))),
+   ("collection-eftpayment-electronic",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .eftPayment (.electronic (ReturnsAndCollectionLaw.wrongTransfer true))))),
+   ("collection-signedtransmission-electronic",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .signedTransmission (.electronic (.data ⟨true,true,true,some ⟨2025,7,31⟩,⟨2025,7,31⟩⟩))))),
+   ("collection-wrongmethod-electronic",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .wrongMethod (.electronic (.fault true ⟨true,true,false,true,false⟩))))),
+   ("collection-wiremethod-electronic",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .wireMethod (.electronic (.channel (.fedwire true false)))))),
+   ("collection-wholesalecapacity-fuelaccount",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .wholesaleCapacity (.fuelAccount (.tank ReturnsAndCollectionLaw.julyLot))))),
+   ("collection-fueldebt-fuelaccount",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .fuelDebt (.fuelAccount (.tank ReturnsAndCollectionLaw.julyLot))))),
+   ("collection-fuelrecords-fuelaccount",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .fuelRecords (.fuelAccount (.information ReturnsAndCollectionLaw.julyDealer true true))))),
+   ("collection-fueldeadline-fuelaccount",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .fuelDeadline (.fuelAccount (.filing ReturnsAndCollectionLaw.julyDealer ⟨2025,7,1⟩ 6000))))),
+   ("collection-fuellate-fuelaccount",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .fuelLate (.fuelAccount (.unpaid ⟨40000,true,[1000]⟩))))),
+   ("collection-badaccount-fuelaccount",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .badAccount (.fuelAccount (.recovery 10000 (.worthlessChargedOffForIncomeOrNonfilerGAAP 100000 30000 20000) true))))),
+   ("collection-farmpurchase-fuelaccount",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .farmPurchase (.fuelAccount (.farm ⟨250001,1000000,true,true,900000⟩ 7500 3500 false 0))))),
+   ("collection-supplierguarantee-collateral",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .supplierGuarantee (.collateral (ReturnsAndCollectionLaw.vehicleBond false))))),
+   ("collection-sellerguarantee-collateral",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .sellerGuarantee (.collateral (ReturnsAndCollectionLaw.vehicleBond false))))),
+   ("collection-closingguarantee-collateral",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .closingGuarantee (.collateral (.appliedOnClosing true ⟨2025,6,30⟩ ⟨2025,7,31⟩ 200000))))),
+   ("collection-authority-assessment",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .authority (.assessment (ReturnsAndCollectionLaw.determination .deficiency false))))),
+   ("collection-careless-assessment",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .careless (.assessment (ReturnsAndCollectionLaw.determination .deficiency false))))),
+   ("collection-fraud-assessment",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .fraud (.assessment (ReturnsAndCollectionLaw.determination .deficiency true))))),
+   ("collection-foreignplate-assessment",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .foreignPlate (.assessment (ReturnsAndCollectionLaw.determination .deficiency true))))),
+   ("collection-noreport-assessment",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .noReport (.assessment (ReturnsAndCollectionLaw.determination .noReturn false))))),
+   ("collection-noreportfraud-assessment",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .noReportFraud (.assessment (ReturnsAndCollectionLaw.determination .noReturn true))))),
+   ("collection-noreportplate-assessment",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .noReportPlate (.assessment (ReturnsAndCollectionLaw.determination .noReturn true))))),
+   ("collection-immediate-assessment",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .immediate (.assessment (ReturnsAndCollectionLaw.determination .jeopardy false))))),
+   ("collection-assessinterest-account",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .assessInterest (.account (ReturnsAndCollectionLaw.assessmentMonth .deficiency))))),
+   ("collection-crossperiod-account",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .crossPeriod (.account (ReturnsAndCollectionLaw.creditAgainstTax .deficiency))))),
+   ("collection-noreportoffset-account",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .noReportOffset (.account (ReturnsAndCollectionLaw.creditAgainstTax .noReturn))))),
+   ("collection-noreportinterest-account",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .noReportInterest (.account (ReturnsAndCollectionLaw.assessmentMonth .noReturn))))),
+   ("collection-yearsnotice-limitation",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .yearsNotice (.limitation (.general false ⟨⟨2021,11,30⟩,none,none,false,false⟩))))),
+   ("collection-outretailer-limitation",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .outRetailer (.limitation (.retailer ⟨(ReturnsAndCollectionLaw.volunteer false),true,true,false⟩))))),
+   ("collection-localbuyer-limitation",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .localBuyer (.limitation (.purchaser ⟨(ReturnsAndCollectionLaw.volunteer true),true,false,false,false,true⟩))))),
+   ("collection-stored2019-limitation",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .stored2019 (.limitation (.marketplace ⟨false,false,true,false,some ⟨2021,12,31⟩,true,⟨2019,3,31⟩⟩))))),
+   ("collection-estatedemand-limitation",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .estateDemand (.limitation (.died true true ⟨2025,6,30⟩))))),
+   ("collection-oldpartner-limitation",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .oldPartner (.limitation (.former ⟨true,true,false,⟨2022,5,12⟩,some ⟨2022,7,1⟩,some ⟨2025,7,31⟩⟩))))),
+   ("collection-spousallimit-limitation",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .spousalLimit (.limitation (.spouses (Merchants.spouses 0 true)))))),
+   ("collection-writtenconsent-limitation",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .writtenConsent (.limitation (ReturnsAndCollectionLaw.repeatedConsent 650))))),
+   ("collection-properdelivery-notice",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .properDelivery (.notice (ReturnsAndCollectionLaw.julyService .deficiency true))))),
+   ("collection-noticeestimate-notice",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .noticeEstimate (.notice (ReturnsAndCollectionLaw.julyService .missingEstimate true))))),
+   ("collection-noticejeopardy-notice",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .noticeJeopardy (.notice (ReturnsAndCollectionLaw.julyService .jeopardy true))))),
+   ("collection-noticedecision-notice",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .noticeDecision (.notice (ReturnsAndCollectionLaw.julyService .redetermination true))))),
+   ("collection-thirtydays-ordinaryappeal",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .thirtyDays (.ordinaryAppeal (ReturnsAndCollectionLaw.reportContest true))))),
+   ("collection-reconsideration-ordinaryappeal",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .reconsideration (.ordinaryAppeal (ReturnsAndCollectionLaw.reportContest true))))),
+   ("collection-orderfinal-ordinaryappeal",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .orderFinal (.ordinaryAppeal (ReturnsAndCollectionLaw.reportContest true))))),
+   ("collection-finaldebt-ordinaryappeal",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .finalDebt (.ordinaryAppeal (ReturnsAndCollectionLaw.reportContest true))))),
+   ("collection-claimincrease-change",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .claimIncrease (.change (ReturnsAndCollectionLaw.raiseBy 1))))),
+   ("collection-jeopardyfinal-jeopardy",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .jeopardyFinal (.jeopardy (ReturnsAndCollectionLaw.securityCase 99999))))),
+   ("collection-securitypetition-jeopardy",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .securityPetition (.jeopardy (ReturnsAndCollectionLaw.securityCase 100000))))),
+   ("collection-administrativereview-jeopardy",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .administrativeReview (.jeopardy (ReturnsAndCollectionLaw.securityCase 99999))))),
+   ("collection-depositfrozen-holding",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .depositFrozen (.holding (ReturnsAndCollectionLaw.accountHold 59))))),
+   ("collection-recurringlevy-holding",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .recurringLevy (.holding (.payment ⟨true,true,true,false,⟨2024,4,30⟩,⟨2025,4,30⟩,150000,48000⟩))))),
+   ("collection-employerliable-holding",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .employerLiable (.holding (ReturnsAndCollectionLaw.employerWithholding true))))),
+   ("collection-suetocollect-lawsuit",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .sueToCollect (.lawsuit (ReturnsAndCollectionLaw.stateCase true))))),
+   ("collection-attorneygeneral-lawsuit",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .attorneyGeneral (.lawsuit (ReturnsAndCollectionLaw.stateCase true))))),
+   ("collection-attachment-lawsuit",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .attachment (.lawsuit (ReturnsAndCollectionLaw.stateCase true))))),
+   ("collection-presumptive-lawsuit",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .presumptive (.lawsuit (ReturnsAndCollectionLaw.stateCase true))))),
+   ("collection-serveretailer-lawsuit",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .serveRetailer (.lawsuit (ReturnsAndCollectionLaw.stateCase true))))),
+   ("collection-certificatedebt-enforcement",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .certificateDebt (.enforcement ReturnsAndCollectionLaw.debtFile)))),
+   ("collection-entrydebt-enforcement",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .entryDebt (.enforcement ReturnsAndCollectionLaw.debtFile)))),
+   ("collection-countydebt-enforcement",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .countyDebt (.enforcement (.judgment ⟨⟨2016,4,10⟩,⟨2017,5,13⟩,none,some ⟨2025,7,7⟩,false,true⟩))))),
+   ("collection-saleprocess-enforcement",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .saleProcess (.enforcement (.execute true true))))),
+   ("collection-lienrelease-enforcement",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .lienRelease (.enforcement (.release ⟨false,false,true,true⟩))))),
+   ("collection-personalservices-enforcement",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .personalServices (.enforcement (.priority ⟨true,false,false,false,true,false⟩))))),
+   ("collection-liendate-enforcement",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .lienDate (.enforcement (ReturnsAndCollectionLaw.stateLien true))))),
+   ("collection-issuewrit-enforcement",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .issueWrit (.enforcement (.issueWarrant ⟨⟨2018,6,1⟩,some ⟨2020,5,7⟩,none⟩ ⟨2025,2,3⟩ true (some 6)))))),
+   ("collection-paycosts-enforcement",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .payCosts (.enforcement (.costs true 30400 1000))))),
+   ("collection-collectcosts-enforcement",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .collectCosts (.enforcement (.costs true 30400 1000))))),
+   ("collection-takeassets-assetsale",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .takeAssets (.assetSale (ReturnsAndCollectionLaw.auctionNotice 20 false))))),
+   ("collection-announcesale-assetsale",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .announceSale (.assetSale (ReturnsAndCollectionLaw.auctionNotice 19 false))))),
+   ("collection-auctiontitle-assetsale",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .auctionTitle (.assetSale (ReturnsAndCollectionLaw.auctionNotice 20 false))))),
+   ("collection-auctionremainder-assetsale",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .auctionRemainder (.assetSale (ReturnsAndCollectionLaw.auctionNotice 20 true))))),
+   ("collection-stockpurchased-owners",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .stockPurchased (.owners (.successor (Merchants.takeover 4 true false)))))),
+   ("collection-buyerdebt-owners",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .buyerDebt (.owners (.successor (Merchants.takeover 5 true false)))))),
+   ("collection-securedebt-owners",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .secureDebt (.owners (.cleared 20000000 true))))),
+   ("collection-enforcebuyer-owners",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .enforceBuyer (.owners (.enforce ⟨true,⟨2022,10,1⟩,.personallyProperIncludingCorporateDesignee ⟨2025,10,1⟩,⟨true,true,false,true,false⟩⟩))))),
+   ("collection-companyofficer-owners",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .companyOfficer (.owners (.closed (Merchants.closure true false)))))),
+   ("collection-newcompanyuse-owners",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .newCompanyUse (.owners (ReturnsAndCollectionLaw.coveredShell 2025))))),
+   ("collection-planterms-agreement",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .planTerms (.agreement (.terms (ReturnsAndCollectionLaw.agreementFromOrder 45)))))),
+   ("collection-planstatement-agreement",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .planStatement (.agreement (.ledger true 400000 10000 [10000,40000,20000]))))),
+   ("collection-plannotice-agreement",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .planNotice (.agreement (.offer false true true))))),
+   ("collection-controllerrecords-authorization",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .controllerRecords (.authorization (.receiptList [75000,510000]))))),
+   ("collection-multipleremedies-authorization",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .multipleRemedies (.authorization (.furtherProcess true ["6711","6776"]))))),
+   ("collection-actforpeople-authorization",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .actForPeople (.authorization (.furtherProcess true []))))),
+   ("collection-privatecollection-authorization",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .privateCollection (.authorization (.privateService true false (some 5400)))))),
+   ("collection-assetsunderfirm-authorization",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .assetsUnderFirm (.authorization (.partnership true true))))),
+   ("collection-recoveryfee-authorization",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .recoveryFee (.authorization (.warning ⟨true,some ⟨2025,8,1⟩,4800,⟨true,true,false,true,true⟩⟩))))),
+   ("collection-sendpayrollorder-authorization",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .sendPayrollOrder (.authorization (.employerTransmission ⟨2025,6,1⟩ true false))))),
+   ("collection-delegation-authorization",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .delegation (.authorization (ReturnsAndCollectionLaw.stateRecovery false))))),
+   ("collection-collectotherdebt-authorization",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .collectOtherDebt (.authorization (ReturnsAndCollectionLaw.stateRecovery true))))),
+   ("collection-usrefund-tolling",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .usRefund (.tolling (ReturnsAndCollectionLaw.overlappingDays "6511(a)" 11))))),
+   ("collection-usrefund-incomeclock",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .usRefund (.incomeClock ReturnsAndCollectionLaw.withheldClaim)))),
+   ("collection-usrefund-disabilityclaim",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .usRefund (.disabilityClaim (ReturnsAndCollectionLaw.wageRecovery false 12))))),
+   ("collection-staterefund-tolling",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .stateRefund (.tolling (ReturnsAndCollectionLaw.overlappingDays "19306" 11))))),
+   ("collection-staterefund-disabilityclaim",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .stateRefund (.disabilityClaim (ReturnsAndCollectionLaw.wageRecovery true 12))))),
+   ("collection-salesrefund-tolling",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .salesRefund (.tolling (ReturnsAndCollectionLaw.overlappingDays "6902" 11))))),
+   ("collection-salesrefund-sellerclocks",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .salesRefund (.sellerClocks (ReturnsAndCollectionLaw.overdueSales 5 true))))),
+   ("collection-deemedpaid-incomeclock",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .deemedPaid (.incomeClock ReturnsAndCollectionLaw.withheldClaim)))),
+   ("collection-stateestimate-incomeclock",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .stateEstimate (.incomeClock ReturnsAndCollectionLaw.estimatedClaim)))),
+   ("collection-fouryearclaim-incomeclock",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .fourYearClaim (.incomeClock ReturnsAndCollectionLaw.withheldClaim)))),
+   ("collection-federaloffset-certification",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .federalOffset (.certification (ReturnsAndCollectionLaw.referred 59))))),
+   ("collection-federaloffset-federalandstaterefund",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .federalOffset (.federalAndStateRefund (ReturnsAndCollectionLaw.medicalAndDebt 60))))),
+   ("collection-stateoffset-ftbrepayment",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .stateOffset (.ftbRepayment ⟨true,true,6400,5000,.bothAsOriginallyPaid⟩)))),
+   ("collection-stateoffset-federalandstaterefund",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .stateOffset (.federalAndStateRefund (ReturnsAndCollectionLaw.medicalAndDebt 59))))),
+   ("collection-notowed-ftbrepayment",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .notOwed (.ftbRepayment ⟨false,true,800,135,.administratorsOrExecutors⟩)))),
+   ("collection-excessoverpaid-federalentitlement",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .excessOverpaid (.federalEntitlement (ReturnsAndCollectionLaw.partnershipWithholding false))))),
+   ("collection-installmentsexcess-federalentitlement",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .installmentsExcess (.federalEntitlement (.installment 23000 5000 16000))))),
+   ("collection-reviewbar-federalentitlement",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .reviewBar (.federalEntitlement (.findings true true false true false))))),
+   ("collection-schedulingday-federalentitlement",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .schedulingDay (.federalEntitlement (.authorization ⟨2026,8,1⟩))))),
+   ("collection-estaterefund-federalentitlement",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .estateRefund (.federalEntitlement (.abandoned false true false))))),
+   ("collection-benefitsexclusion-federalentitlement",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .benefitsExclusion (.federalEntitlement (.assistance true true ⟨2026,6,2⟩ ⟨2027,6,2⟩))))),
+   ("collection-jointcommittee-committeerefund",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .jointCommittee (.committeeRefund (ReturnsAndCollectionLaw.corpRefund .ordinary 2))))),
+   ("collection-carrydeadline-carryrefund",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .carryDeadline (.carryRefund (ReturnsAndCollectionLaw.yrEndCarry ⟨2026,12,31⟩))))),
+   ("collection-irserroneousreply-writtenrelief",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .irsErroneousReply (.writtenRelief (ReturnsAndCollectionLaw.opinion .officialIRS))))),
+   ("collection-ftbopinion-writtenrelief",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .ftbOpinion (.writtenRelief (ReturnsAndCollectionLaw.opinion .FTBChiefCounsel))))),
+   ("collection-impliedrequest-stateclaimlate",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .impliedRequest (.stateClaimLate (ReturnsAndCollectionLaw.shownExcess 101))))),
+   ("collection-signedextension-stateclaimlate",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .signedExtension (.stateClaimLate (ReturnsAndCollectionLaw.nearConsent 8))))),
+   ("collection-unsignedextension-stateclaimlate",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .unsignedExtension (.stateClaimLate (ReturnsAndCollectionLaw.nearConsent 7))))),
+   ("collection-latestatecredit-stateclaimlate",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .lateStateCredit (.stateClaimLate (.paidElsewhere true ⟨2030,3,5⟩ ⟨2030,4,15⟩))))),
+   ("collection-ftbagreement-stateclaimlate",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .ftbAgreement (.stateClaimLate (.contract true true false))))),
+   ("collection-statutorysalesclaim-sellerclocks",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .statutorySalesClaim (.sellerClocks (ReturnsAndCollectionLaw.overdueSales 5 false))))),
+   ("collection-enforcedsalesclaim-sellerclocks",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .enforcedSalesClaim (.sellerClocks ReturnsAndCollectionLaw.forcedSales)))),
+   ("collection-certifyexcess-salesrefunddirection",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .certifyExcess (.salesRefundDirection (ReturnsAndCollectionLaw.bigCorrection 5000001))))),
+   ("collection-customerexcess-salesrefunddirection",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .customerExcess (.salesRefundDirection (.reimbursement ⟨12000,true,true,12000,3000⟩))))),
+   ("collection-mobilehomeoverpayment-salesrefunddirection",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .mobileHomeOverpayment (.salesRefundDirection (.mobileHome ⟨true,⟨1978,6,30⟩,40000,⟨1982,12,31⟩⟩))))),
+   ("collection-vendorproof-salesrefunddirection",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .vendorProof (.salesRefundDirection (.vendor ⟨true,true,false,false⟩))))),
+   ("collection-illegalamount-salesrefunddirection",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .illegalAmount (.salesRefundDirection (.cancellation ⟨true,"payer",6000001,1000000,5000001⟩))))),
+   ("collection-refundmonthly-returnedsalesinterest",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .refundMonthly (.returnedSalesInterest (ReturnsAndCollectionLaw.JuneAndJuly false false))))),
+   ("collection-carelessness-returnedsalesinterest",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .carelessness (.returnedSalesInterest (ReturnsAndCollectionLaw.JuneAndJuly true false))))),
+   ("collection-laterpayments-sellerpreservation",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .laterPayments (.sellerPreservation (ReturnsAndCollectionLaw.partialAmounts true))))),
+   ("collection-claimwaived-sellerpreservation",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .claimWaived (.sellerPreservation (.elapsed true false))))),
+   ("collection-denialnotice-sellerpreservation",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .denialNotice (.sellerPreservation (ReturnsAndCollectionLaw.portalRejection true))))),
+   ("collection-inlieurefund-agencyrecovery",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .inLieuRefund (.agencyRecovery (ReturnsAndCollectionLaw.electRefund 150000))))),
+   ("collection-smogfund-agencyrecovery",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .smogFund (.agencyRecovery (.smogFund ⟨2004,6,30⟩ 780000))))),
+   ("collection-undoerroneous-agencyrecovery",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .undoErroneous (.agencyRecovery (ReturnsAndCollectionLaw.splitQuarters true false))))),
+   ("collection-countyforum-agencyrecovery",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .countyForum (.agencyRecovery (.venue true true false))))),
+   ("collection-prosecuteerror-agencyrecovery",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .prosecuteError (.agencyRecovery (.prosecutor true))))),
+   ("collection-causederror-agencyrecovery",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .causedError (.agencyRecovery (.grace true ⟨2025,7,8⟩ true (some ⟨2025,7,1⟩)))))),
+   ("collection-paybypermit-sellerdirect",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .payByPermit (.sellerDirect (ReturnsAndCollectionLaw.allocationError 10 false))))),
+   ("collection-wrongallocation-sellerdirect",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .wrongAllocation (.sellerDirect (ReturnsAndCollectionLaw.allocationError 10 true))))),
+   ("collection-selfassessearlier-sellerdirect",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .selfAssessEarlier (.sellerDirect (ReturnsAndCollectionLaw.crossingPermit 2025 500000001 50000000))))),
+   ("collection-selfassessdigital-sellerdirect",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .selfAssessDigital (.sellerDirect (ReturnsAndCollectionLaw.crossingPermit 2027 500000001 0))))),
+   ("collection-enforcepart-agencyrules",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .enforcePart (.agencyRules (.administer true))))),
+   ("collection-retailgrocery-agencyrules",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .retailGrocery (.agencyRules (.grocer true true true))))),
+   ("collection-appointofficers-agencyrules",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .appointOfficers (.agencyRules (.officers true true))))),
+   ("collection-keepbooks-agencyrules",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .keepBooks (.agencyRules (ReturnsAndCollectionLaw.recordsForBuyer false))))),
+   ("collection-examinebooks-agencyrules",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .examineBooks (.agencyRules (ReturnsAndCollectionLaw.recordsForBuyer true))))),
+   ("collection-custodianreport-agencyrules",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .custodianReport (.agencyRules (ReturnsAndCollectionLaw.recordsForBuyer false))))),
+   ("collection-mailingcertificate-agencyrules",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .mailingCertificate (.agencyRules (.notice true true true))))),
+   ("collection-salesincentive-agencyrules",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .salesIncentive (.agencyRules (.tip true false 586209))))),
+   ("collection-inspectlocal-confidentiality",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .inspectLocal (.confidentiality (.localAgency ⟨true,false,true,true,true,true,true,false,true⟩))))),
+   ("collection-recordsmisuse-confidentiality",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .recordsMisuse (.confidentiality (.inspection ⟨false,false,true,true,false⟩))))),
+   ("collection-preparersecrecy-confidentiality",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .preparerSecrecy (.confidentiality (.preparer true true true true true false))))),
+   ("collection-licenseaccess-confidentiality",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .licenseAccess (.confidentiality (.laterUse true false true))))),
+   ("collection-contractaccess-confidentiality",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .contractAccess (.confidentiality (.laterUse true false true))))),
+   ("collection-listedarrears-confidentiality",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .listedArrears (.confidentiality (.list (ReturnsAndCollectionLaw.rank500 30)))))),
+   ("collection-salespardon-oldamnesty",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .salesPardon (.oldAmnesty (.taxpayer true true))))),
+   ("collection-incomepardon-oldamnesty",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .incomePardon (.oldAmnesty (.taxpayer true true))))),
+   ("collection-salesterms-oldamnesty",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .salesTerms (.oldAmnesty (ReturnsAndCollectionLaw.earlierEnrollment 2025))))),
+   ("collection-incometerms-oldamnesty",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .incomeTerms (.oldAmnesty (ReturnsAndCollectionLaw.earlierEnrollment 2005))))),
+   ("collection-amnestysales-oldamnesty",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .amnestySales (.oldAmnesty (ReturnsAndCollectionLaw.earlierEnrollment 2005))))),
+   ("collection-amnestyincome-oldamnesty",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .amnestyIncome (.oldAmnesty (ReturnsAndCollectionLaw.earlierEnrollment 2005))))),
+   ("collection-amendsalesclaim-oldamnesty",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .amendSalesClaim (.oldAmnesty (.deficiency true true false ⟨2002,10,1⟩ 100000 9000))))),
+   ("collection-amendincomeclaim-oldamnesty",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .amendIncomeClaim (.oldAmnesty (.deficiency true true false ⟨2002,1,1⟩ 100000 9000))))),
+   ("collection-salespastdue-oldamnesty",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .salesPastDue (.oldAmnesty (ReturnsAndCollectionLaw.olderPlan false))))),
+   ("collection-incomepastdue-oldamnesty",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .incomePastDue (.oldAmnesty (ReturnsAndCollectionLaw.olderPlan false))))),
+   ("collection-salesoldplan-oldamnesty",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .salesOldPlan (.oldAmnesty (ReturnsAndCollectionLaw.olderPlan false))))),
+   ("collection-incomeoldplan-oldamnesty",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .incomeOldPlan (.oldAmnesty (ReturnsAndCollectionLaw.olderPlan false))))),
+   ("collection-incomenointerest-oldamnesty",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .incomeNoInterest (.oldAmnesty (.paid true ⟨2005,3,7⟩ ⟨2005,8,2⟩))))),
+   ("collection-incomeforms-oldamnesty",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .incomeForms (.oldAmnesty (.guidance true))))),
+   ("collection-remissionforms-oldamnesty",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .remissionForms (.oldAmnesty (.guidance true))))),
+   ("collection-publicprogram-oldamnesty",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .publicProgram (.oldAmnesty (.inform true true))))),
+   ("collection-salesnotice-oldamnesty",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .salesNotice (.oldAmnesty (.inform true true))))),
+   ("collection-incomenotice-oldamnesty",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .incomeNotice (.oldAmnesty (.inform false true))))),
+   ("collection-managedassignment-auditrelief",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .managedAssignment (.auditRelief (.eligible ⟨true,true,true,false,true,[]⟩))))),
+   ("collection-auditprerequisites-auditrelief",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .auditPrerequisites (.auditRelief (.eligible ⟨true,true,true,true,true,[]⟩))))),
+   ("collection-assignedreview-auditrelief",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .assignedReview (.auditRelief (.selected true))))),
+   ("collection-freetoinspect-auditrelief",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .freeToInspect (.auditRelief (.access ⟨true,false,false,false,false,false,none⟩ true))))),
+   ("collection-halfinterestafteraudit-auditrelief",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .halfInterestAfterAudit (.auditRelief (ReturnsAndCollectionLaw.finalized true))))),
+   ("collection-salesrightstitle-hearingrights",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .salesRightsTitle (.hearingRights (.general true false false))))),
+   ("collection-legislativeaim-hearingrights",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .legislativeAim (.hearingRights (.general true false true))))),
+   ("collection-applicationofbill-hearingrights",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .applicationOfBill (.hearingRights (.general true true true))))),
+   ("collection-taxadvocate-hearingrights",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .taxAdvocate (.hearingRights (.stay ⟨true,34,2100,50900⟩ true))))),
+   ("collection-saleseducation-hearingrights",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .salesEducation (.hearingRights (.educate ⟨true,false,false,true⟩))))),
+   ("collection-compliancereport-hearingrights",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .complianceReport (.hearingRights (.annual [.law,.liability,.years,.professionalHelp,.filing]))))),
+   ("collection-simpleexplanation-hearingrights",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .simpleExplanation (.hearingRights (.plain .annualMailedBulletin false))))),
+   ("collection-quotaban-hearingrights",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .quotaBan (.hearingRights (.evaluation .individualByRevenue))))),
+   ("collection-contactquality-hearingrights",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .contactQuality (.hearingRights (.contacts true true false))))),
+   ("collection-delayreview-hearingrights",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .delayReview (.hearingRights (.duration true 121 120))))),
+   ("collection-recordingnotice-hearingrights",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .recordingNotice (.hearingRights (.protest ⟨true,true,true,true,false⟩))))),
+   ("collection-discipline-hearingrights",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .discipline (.hearingRights (.conduct ⟨true,false,false⟩))))),
+   ("collection-cdtfalevy-restorelevy",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .cdtfaLevy (.restoreLevy (.sales (ReturnsAndCollectionLaw.welfareLevy true)))))),
+   ("collection-returnedproperty-restorelevy",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .returnedProperty (.restoreLevy (.returnProperty true false false true false true))))),
+   ("collection-ftblevy-restorelevy",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .ftbLevy (.restoreLevy (.income ⟨{ReturnsAndCollectionLaw.welfareLevy true with jeopardy:=false},false,false,true,true,false,true,false⟩))))),
+   ("collection-salesexemptlevy-restorelevy",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .salesExemptLevy (.restoreLevy (.adjustExemptions 1000 1050))))),
+   ("collection-incomeexemptlevy-restorelevy",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .incomeExemptLevy (.restoreLevy (.adjustExemptions 1000 1051))))),
+   ("collection-salesbankfee-restorelevy",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .salesBankFee (.restoreLevy (ReturnsAndCollectionLaw.levyCosts false))))),
+   ("collection-incomebankfee-restorelevy",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .incomeBankFee (.restoreLevy (ReturnsAndCollectionLaw.levyCosts false))))),
+   ("collection-liencorrection-releaseproperty",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .lienCorrection (.releaseProperty (ReturnsAndCollectionLaw.releaseInJuly false false))))),
+   ("collection-incomelien-releaseproperty",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .incomeLien (.releaseProperty (ReturnsAndCollectionLaw.releaseInJuly true false))))),
+   ("collection-permitmail-releaseproperty",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .permitMail (.releaseProperty (.permitSuspension true (some ⟨2025,7,11⟩) ⟨2025,9,8⟩))))),
+   ("collection-federallien-releaseproperty",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .federalLien (.releaseProperty (.federal (some ⟨2025,7,2⟩) none))))),
+   ("collection-challengevalue-releaseproperty",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .challengeValue (.releaseProperty (ReturnsAndCollectionLaw.challengeCollateral 61))))),
+   ("collection-ownerreview-releaseproperty",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .ownerReview (.releaseProperty (ReturnsAndCollectionLaw.challengeCollateral 61))))),
+   ("collection-hardshiplevy-releaseproperty",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .hardshipLevy (.releaseProperty (.levy ⟨false,false,true,true,true,false,true,false⟩))))),
+   ("collection-failuretorelease-courtrecovery",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .failureToRelease (.courtRecovery (ReturnsAndCollectionLaw.civilCase .lien6325KnowingOrNegligent true))))),
+   ("collection-collectionharm-courtrecovery",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .collectionHarm (.courtRecovery (ReturnsAndCollectionLaw.civilCase .irsCollectionNegligent true))))),
+   ("collection-salesdamages-courtrecovery",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .salesDamages (.courtRecovery (ReturnsAndCollectionLaw.civilCase .californiaRecklessPublishedProcedures true))))),
+   ("collection-incomedamages-courtrecovery",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .incomeDamages (.courtRecovery (ReturnsAndCollectionLaw.civilCase .californiaRecklessPublishedProcedures true))))),
+   ("collection-irsexchanged-courtrecovery",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .irsExchanged (.courtRecovery (ReturnsAndCollectionLaw.certifiedExchange false))))),
+   ("collection-ftbexchanged-courtrecovery",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .ftbExchanged (.courtRecovery (ReturnsAndCollectionLaw.certifiedExchange false))))),
+   ("collection-irsprivilege-courtrecovery",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .irsPrivilege (.courtRecovery (ReturnsAndCollectionLaw.practitioner .federalByOrAgainstUS true))))),
+   ("collection-salesprivilege-courtrecovery",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .salesPrivilege (.courtRecovery (ReturnsAndCollectionLaw.practitioner .equalizationBoard true))))),
+   ("collection-incomeprivilege-courtrecovery",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .incomePrivilege (.courtRecovery (ReturnsAndCollectionLaw.practitioner .ftb true))))),
+   ("collection-federalcosts-proceedingexpenses",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .federalCosts (.proceedingExpenses (ReturnsAndCollectionLaw.offeredCosts 1400000))))),
+   ("collection-salescosts-proceedingexpenses",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .salesCosts (.proceedingExpenses (ReturnsAndCollectionLaw.onMerits true false))))),
+   ("collection-incomecosts-proceedingexpenses",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .incomeCosts (.proceedingExpenses (ReturnsAndCollectionLaw.ftbCosts 20000))))),
+   ("collection-feesonappeal-proceedingexpenses",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .feesOnAppeal (.proceedingExpenses (ReturnsAndCollectionLaw.advocateCosts false))))),
+   ("collection-incomeappealfees-proceedingexpenses",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .incomeAppealFees (.proceedingExpenses (ReturnsAndCollectionLaw.advocateCosts false))))),
+   ("collection-irsclosing-resolutionbyagreement",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .irsClosing (.resolutionByAgreement (.writtenAgreement ⟨true,true,false,false,false⟩))))),
+   ("collection-ftbclosing-resolutionbyagreement",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .ftbClosing (.resolutionByAgreement (.writtenAgreement ⟨true,true,false,true,false⟩))))),
+   ("collection-irscompromise-resolutionbyagreement",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .irsCompromise (.resolutionByAgreement (.federalOffer (TraderRights.patient 1 5)))))),
+   ("collection-referralappeals-resolutionbyagreement",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .referralAppeals (.resolutionByAgreement (.procedures ⟨false,true,true,false,false,false⟩))))),
+   ("collection-ftbsettlement-resolutionbyagreement",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .ftbSettlement (.resolutionByAgreement (ReturnsAndCollectionLaw.proposalStillOpen true 46))))),
+   ("collection-salessettlement-resolutionbyagreement",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .salesSettlement (.resolutionByAgreement (ReturnsAndCollectionLaw.proposalStillOpen false 46))))),
+   ("collection-ftbcompromise-resolutionbyagreement",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .ftbCompromise (.resolutionByAgreement (.stateOffer (TraderRights.incomeOic (some 46))))))),
+   ("collection-expandedsales-resolutionbyagreement",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .expandedSales (.resolutionByAgreement (.stateOffer TraderRights.salesAwait))))),
+   ("collection-limitedsales-resolutionbyagreement",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .limitedSales (.resolutionByAgreement (ReturnsAndCollectionLaw.continuingDebt 2028))))),
+   ("collection-depositretail-receiptsallocation",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .depositRetail (.receiptsAllocation (.money true false false 50000 4000))))),
+   ("collection-fiscalfund-receiptsallocation",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .fiscalFund (.receiptsAllocation (.money true false true 50000 4000))))),
+   ("collection-quarterlynet-receiptsallocation",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .quarterlyNet (.receiptsAllocation (ReturnsAndCollectionLaw.transfers 2025))))),
+   ("collection-dieseltransfer-receiptsallocation",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .dieselTransfer (.receiptsAllocation (.diesel ⟨2023,10,13⟩ ⟨2023,9,29⟩ true 47500 8000))))),
+   ("collection-venuefund-receiptsallocation",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .venueFund (.receiptsAllocation (.eventSale (TraderRights.stadium true)))))),
+   ("collection-trafficrelief-transportation",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .trafficRelief (.transportation (.quarter ⟨2008,6,30⟩ 93401000))))),
+   ("collection-nocityfunds-transportation",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .noCityFunds (.transportation (.missingAllocation true true))))),
+   ("collection-investlater-transportation",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .investLater (.transportation (.quarter ⟨2008,7,1⟩ 1000))))),
+   ("collection-financeorder-transportation",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .financeOrder (.transportation (.budgeting 2011 true 40000))))),
+   ("collection-highwayall-transportation",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .highwayAll (.transportation (.succession 68000 65000))))),
+   ("collection-deferredearlier-transportation",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .deferredEarlier (.transportation (.appropriated 12000000))))),
+   ("collection-deferredhighway-transportation",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .deferredHighway (.transportation (.succession 40000 42000))))),
+   ("collection-deferredlater-transportation",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .deferredLater (.transportation (.appropriated 25000000))))),
+   ("collection-continuousfund-transportation",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .continuousFund (.transportation (.generalTransfer 2007))))),
+   ("collection-falsefiling-violations",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .falseFiling (.violations (.returning ⟨false,false,true,false⟩))))),
+   ("collection-generaloffense-violations",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .generalOffense (.violations (.other true true))))),
+   ("collection-rollingfelony-violations",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .rollingFelony (.violations (.deliberate true [0,700000,1000000,800000]))))),
+   ("collection-deviceoffenses-violations",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .deviceOffenses (.violations (.device ⟨true,false,true,true,1,false,0⟩))))),
+   ("collection-criminalcalendar-violations",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .criminalCalendar (.violations (.prosecution ⟨2019,1,14⟩ ⟨2024,9,6⟩ ⟨2025,9,1⟩))))),
+   ("collection-missingpermit-violations",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .missingPermit (.violations (.seller ⟨true,700000,5,60000,15000⟩))))),
+   ("collection-courtrestitution-violations",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .courtRestitution (.violations (.restitution ⟨⟨2025,5,8⟩,⟨2011,9,16⟩,true,200000,1500,3600,1100,900⟩))))),
+   ("collection-samequarter-violations",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .sameQuarter (.violations (.earlierCase ⟨2025,8,1⟩ ⟨2025,10,1⟩ true))))),
+   ("collection-leased-gross",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .grossReport (.filing (.details (.leasedOut 52000) 4400))))),
+   ("collection-use-elect",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .payDirect (.useRoute (ReturnsAndCollectionLaw.calendarBuyer true))))),
+   ("collection-on91-table",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .payDirect (.line91 ReturnsAndCollectionLaw.electedPayment)))),
+   ("collection-jet-error",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .substantialError (.aviation (ReturnsAndCollectionLaw.jetQuarter false))))),
+   ("collection-spring-anniversary",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .excusablePenalty (.timing (ReturnsAndCollectionLaw.springRelief 2026))))),
+   ("collection-dealer-granted",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .advanceNotice (.advance (ReturnsAndCollectionLaw.motorDealer 30000001 true))))),
+   ("collection-dealer-equals",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .dealerShare (.advance (ReturnsAndCollectionLaw.motorDealer 30000000 false))))),
+   ("collection-kept-quarter",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .unremittedTax (.late (.keptCollections (Merchants.kept 600000 false)))))),
+   ("collection-ordinary-replaced",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .missedAdvance (.late (ReturnsAndCollectionLaw.absentAdvance true))))),
+   ("collection-spouse-day-late",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .spousalRelief (.spouseClaim (ReturnsAndCollectionLaw.spouseClaim 4))))),
+   ("collection-wrong-unrelieved",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .eftPayment (.electronic (ReturnsAndCollectionLaw.wrongTransfer false))))),
+   ("collection-upstream-failed",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .fuelDebt (.fuelAccount (.retailCredit (Merchants.truck true true)))))),
+   ("collection-retail-proof",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .fuelDebt (.fuelAccount (.tank { ReturnsAndCollectionLaw.julyLot with provedRetailTaxPaid:=true }))))),
+   ("collection-bond-floor",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .supplierGuarantee (.collateral (ReturnsAndCollectionLaw.treasurySale 55000))))),
+   ("collection-three-years",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .sellerGuarantee (.collateral (ReturnsAndCollectionLaw.vehicleBond true))))),
+   ("collection-consent-early",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .writtenConsent (.limitation (ReturnsAndCollectionLaw.repeatedConsent 649))))),
+   ("collection-gross-gap",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .spousalLimit (.limitation (.spouses (Merchants.spouses 1 true)))))),
+   ("collection-portal-email-alone",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .properDelivery (.notice (ReturnsAndCollectionLaw.julyService .deficiency false))))),
+   ("collection-ordinary-day31",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .finalDebt (.ordinaryAppeal (ReturnsAndCollectionLaw.reportContest false))))),
+   ("collection-decision-pending",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .finalDebt (.ordinaryAppeal { ReturnsAndCollectionLaw.reportContest true with decisionServed:=none })))),
+   ("collection-increase-below",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .claimIncrease (.change (ReturnsAndCollectionLaw.raiseBy 0))))),
+   ("collection-jeopardy-protected",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .jeopardyFinal (.jeopardy (ReturnsAndCollectionLaw.securityCase 100000))))),
+   ("collection-jeopardy-secured",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .administrativeReview (.jeopardy (ReturnsAndCollectionLaw.securityCase 100000))))),
+   ("collection-sixtieth-day",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .depositFrozen (.holding (ReturnsAndCollectionLaw.accountHold 60))))),
+   ("collection-wages-pending",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .employerLiable (.holding (ReturnsAndCollectionLaw.employerWithholding false))))),
+   ("collection-suit-no-lien",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .sueToCollect (.lawsuit (ReturnsAndCollectionLaw.stateCase false))))),
+   ("collection-postponed-record",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .lienDate (.enforcement (ReturnsAndCollectionLaw.stateLien false))))),
+   ("collection-missing-receipt",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .auctionRemainder (.assetSale (ReturnsAndCollectionLaw.auctionNotice 20 false))))),
+   ("collection-buyer-books-late",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .stockPurchased (.owners (.successor (Merchants.takeover 5 false false)))))),
+   ("collection-officer-no-control",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .companyOfficer (.owners (.closed (Merchants.closure false false)))))),
+   ("collection-plan-day46",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .planTerms (.agreement (.terms (ReturnsAndCollectionLaw.agreementFromOrder 46)))))),
+   ("collection-other-no-notice",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .collectOtherDebt (.authorization (ReturnsAndCollectionLaw.stateRecovery false))))),
+   ("collection-toll-expected",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .stateRefund (.tolling (ReturnsAndCollectionLaw.overlappingDays "19306" 12))))),
+   ("collection-expected-eleven",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .stateRefund (.disabilityClaim (ReturnsAndCollectionLaw.wageRecovery true 11))))),
+   ("collection-with-election",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .excessOverpaid (.federalEntitlement (ReturnsAndCollectionLaw.partnershipWithholding true))))),
+   ("collection-absence-liability",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .excessOverpaid (.federalEntitlement (.noLiability true))))),
+   ("collection-estate-proof",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .estateRefund (.federalEntitlement (.abandoned false true true))))),
+   ("collection-net-committee",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .jointCommittee (.committeeRefund (ReturnsAndCollectionLaw.corpRefund .tentative6411 1))))),
+   ("collection-net-exact",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .jointCommittee (.committeeRefund (ReturnsAndCollectionLaw.corpRefund .tentative6411 2))))),
+   ("collection-earlier-carry",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .carryDeadline (.carryRefund (ReturnsAndCollectionLaw.yrEndCarry ⟨2026,7,31⟩))))),
+   ("collection-advice-staff",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .ftbOpinion (.writtenRelief (ReturnsAndCollectionLaw.opinion .FTBStaff))))),
+   ("collection-advice-borrowed",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .ftbOpinion (.writtenRelief {ReturnsAndCollectionLaw.opinion .FTBChiefCounsel with stateTaxpayerIsRequestor:=false})))),
+   ("collection-just-a-dollar",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .impliedRequest (.stateClaimLate (ReturnsAndCollectionLaw.shownExcess 100))))),
+   ("collection-no-posts",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .ftbAgreement (.stateClaimLate (.employeeChange .sameClassAndGeneralLocation))))),
+   ("collection-outside-seller-pause",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .salesRefund (.sellerClocks (ReturnsAndCollectionLaw.overdueSales 6 true))))),
+   ("collection-exactly-fifty",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .certifyExcess (.salesRefundDirection (ReturnsAndCollectionLaw.bigCorrection 5000000))))),
+   ("collection-receipt-to-purchaser",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .certifyExcess (.salesRefundDirection (.statutory (.purchaser true 2100 2100)))))),
+   ("collection-by-determination",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .vendorProof (.salesRefundDirection (.vendor ⟨true,true,true,false⟩))))),
+   ("collection-july-waived",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .carelessness (.returnedSalesInterest (ReturnsAndCollectionLaw.JuneAndJuly false true))))),
+   ("collection-through-approval",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .refundMonthly (.returnedSalesInterest {ReturnsAndCollectionLaw.JuneAndJuly false false with settlement:=.refund ⟨2025,8,29⟩ none})))),
+   ("collection-partial-no-signature",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .laterPayments (.sellerPreservation (ReturnsAndCollectionLaw.partialAmounts false))))),
+   ("collection-approval-quarter",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .inLieuRefund (.agencyRecovery (ReturnsAndCollectionLaw.splitQuarters false false))))),
+   ("collection-recovery-fraud",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .inLieuRefund (.agencyRecovery (ReturnsAndCollectionLaw.splitQuarters false true))))),
+   ("collection-unserved-recovery",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .causedError (.agencyRecovery (.grace true ⟨2025,7,8⟩ true none))))),
+   ("collection-smog-fees",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .smogFund (.agencyRecovery (.smogFee true 30000 3000 1500))))),
+   ("collection-future-permit-inactive",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .selfAssessDigital (.sellerDirect (ReturnsAndCollectionLaw.crossingPermit 2025 500000001 50000000))))),
+   ("collection-seller-in-good-faith",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .selfAssessEarlier (.sellerDirect (.certify 2025 ⟨true,true,true,true,"City A"⟩))))),
+   ("collection-agency-tip",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .salesIncentive (.agencyRules (.tip true true 586209))))),
+   ("collection-tip-report",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .salesIncentive (.agencyRules (.program ⟨1993,1,1⟩ ⟨1994,2,1⟩))))),
+   ("collection-days-to-list",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .listedArrears (.confidentiality (.list (ReturnsAndCollectionLaw.rank500 31)))))),
+   ("collection-charged-privacy",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .recordsMisuse (.confidentiality (.inspection ⟨false,false,true,true,true⟩))))),
+   ("collection-license-fields",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .licenseAccess (.confidentiality (.send ⟨true,true,true,false⟩))))),
+   ("collection-income-program-closed",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .amnestyIncome (.oldAmnesty (ReturnsAndCollectionLaw.earlierEnrollment 2025))))),
+   ("collection-income-within-plan",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .incomePastDue (.oldAmnesty (ReturnsAndCollectionLaw.olderPlan true))))),
+   ("collection-enroll-sales",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .amendSalesClaim (.oldAmnesty (ReturnsAndCollectionLaw.earlierEnrollment 2005))))),
+   ("collection-enroll-income",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .amendIncomeClaim (.oldAmnesty (ReturnsAndCollectionLaw.earlierEnrollment 2005))))),
+   ("collection-unverified-audit",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .halfInterestAfterAudit (.auditRelief (ReturnsAndCollectionLaw.finalized false))))),
+   ("collection-quota-exception",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .quotaBan (.hearingRights (.evaluation .accountsReceivableGoal))))),
+   ("collection-rights-report",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .complianceReport (.hearingRights (.annual ReturnsAndCollectionLaw.reportRequirements))))),
+   ("collection-income-bank-extended",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .incomeBankFee (.restoreLevy (ReturnsAndCollectionLaw.levyCosts true))))),
+   ("collection-before-index-step",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .cdtfaLevy (.restoreLevy (.annualCap 2025 309999 3000))))),
+   ("collection-risk-persists",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .cdtfaLevy (.restoreLevy (.sales (ReturnsAndCollectionLaw.welfareLevy false)))))),
+   ("collection-lien-obstruction",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .lienCorrection (.releaseProperty (ReturnsAndCollectionLaw.releaseInJuly false true))))),
+   ("collection-release-ordinary",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .incomeLien (.releaseProperty (.usefulStateRelease true false true true))))),
+   ("collection-retained-value",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .federalLien (.releaseProperty (.remainderValue 70000 26000 9000))))),
+   ("collection-reckless-collection",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .collectionHarm (.courtRecovery (ReturnsAndCollectionLaw.civilCase .irsCollectionRecklessOrIntentional true))))),
+   ("collection-no-exhaustion",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .collectionHarm (.courtRecovery (ReturnsAndCollectionLaw.civilCase .irsCollectionRecklessOrIntentional false))))),
+   ("collection-state-charge",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .ftbExchanged (.courtRecovery (ReturnsAndCollectionLaw.certifiedExchange true))))),
+   ("collection-offer-penny",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .federalCosts (.proceedingExpenses (ReturnsAndCollectionLaw.offeredCosts 1400001))))),
+   ("collection-burden-carried",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .salesCosts (.proceedingExpenses (ReturnsAndCollectionLaw.onMerits true true))))),
+   ("collection-early-resolution",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .incomeAppealFees (.proceedingExpenses (ReturnsAndCollectionLaw.advocateCosts true))))),
+   ("collection-oic-waiver",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .irsCompromise (.resolutionByAgreement (.federalOffer (TraderRights.less 3645000)))))),
+   ("collection-disputed-day-45",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .salesSettlement (.resolutionByAgreement (ReturnsAndCollectionLaw.proposalStillOpen false 45))))),
+   ("collection-2025-no-sunset",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .limitedSales (.resolutionByAgreement (ReturnsAndCollectionLaw.continuingDebt 2025))))),
+   ("collection-oic-sales-accepted",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .expandedSales (.resolutionByAgreement (.stateOffer (TraderRights.salesOic false)))))),
+   ("collection-fiscal-pause",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .quarterlyNet (.receiptsAllocation (ReturnsAndCollectionLaw.transfers 2012))))),
+   ("collection-venue-ratios",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .venueFund (.receiptsAllocation (.venueBudget ⟨2025,6,25⟩ 25000000 6000000 850000))))),
+   ("collection-invest-special",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .investLater (.transportation (.quarter ⟨2010,6,30⟩ 1000))))),
+   ("collection-prior-quarter",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .sameQuarter (.violations (.earlierCase ⟨2025,8,1⟩ ⟨2025,9,30⟩ true))))),
+   ("collection-days-59",.returnsAndCollectionLaw 2025 [] (.textReturnsAndCollection (ReturnsAndCollectionLaw.ask .federalOffset (.federalAndStateRefund (ReturnsAndCollectionLaw.medicalAndDebt 59)))))]
+
+private def realEstateExamples : List (String × Request) :=
+  [("real-nextlien-enterbase",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .nextLien (.enterBase (RealEstateLaw.projectPhase false))))),
+   ("real-unchangedpart-enterbase",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .unchangedPart (.enterBase (RealEstateLaw.projectPhase true))))),
+   ("real-errorinbase-initialvalue",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .errorInBase (.initialValue (RealEstateLaw.clerical 1 false))))),
+   ("real-overridingmethod-initialvalue",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .overridingMethod (.initialValue (.enforceable (some .timber3j)))))),
+   ("real-replacevines-initialvalue",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .replaceVines (.initialValue (RealEstateLaw.newVines 14))))),
+   ("real-readingdivision-definedterm",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .readingDivision (.definedTerm (.construction true))))),
+   ("real-twice-definedterm",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .twice (.definedTerm .authorityToTaxTwice)))),
+   ("real-property-definedterm",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .property (.definedTerm (.asset ⟨true,.other,false⟩))))),
+   ("real-realestate-definedterm",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .realEstate (.definedTerm (.asset ⟨true,.mineMineralQuarryStandingTimberOrIncident,false⟩))))),
+   ("real-improvement-definedterm",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .improvement (.definedTerm (RealEstateLaw.datePalms 8))))),
+   ("real-solarinactive-definedterm",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .solarInactive (.definedTerm (.asset ⟨true,.buildingStructureFixtureFenceOnLand,true⟩))))),
+   ("real-movable-definedterm",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .movable (.definedTerm (.asset ⟨true,.landRight,false⟩))))),
+   ("real-conditionalpersonal-definedterm",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .conditionalPersonal (.definedTerm (.asset ⟨true,.buildingStructureFixtureFenceOnLand,true⟩))))),
+   ("real-valuestandards-definedterm",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .valueStandards (.definedTerm (.fullValue false false false true))))),
+   ("real-interestrights-definedterm",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .interestRights (.definedTerm (.interest false true))))),
+   ("real-propertyplat-definedterm",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .propertyPlat (.definedTerm (.map true))))),
+   ("real-board-definedterm",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .board (.definedTerm (.equalization true false))))),
+   ("real-taxagency-definedterm",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .taxAgency (.definedTerm (.taxing ⟨.schoolOrOtherDistrict,true,false,true⟩))))),
+   ("real-revenueregion-definedterm",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .revenueRegion (.definedTerm (.taxing ⟨.schoolOrOtherDistrict,true,false,true⟩))))),
+   ("real-assessor-definedterm",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .assessor (.definedTerm (.office true))))),
+   ("real-entrycontrols-definedterm",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .entryControls (.definedTerm (.levy true))))),
+   ("real-liendate-liencalendar",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .lienDate (.lienCalendar (RealEstateLaw.midnight 0))))),
+   ("real-assessmentyear-liencalendar",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .assessmentYear (.lienCalendar (RealEstateLaw.midnight 0))))),
+   ("real-stateappraiser-rollpart",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .stateAppraiser (.rollPart (.classification ⟨true,false,false,false,false⟩))))),
+   ("real-securedroll-rollpart",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .securedRoll (.rollPart (RealEstateLaw.publicParcel false))))),
+   ("real-machineroll-rollpart",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .machineRoll (.rollPart (.mechanical true true true))))),
+   ("real-nopaper-rollpart",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .noPaper (.rollPart (.paperless true true true false))))),
+   ("real-unsecured-rollpart",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .unsecured (.rollPart (RealEstateLaw.publicParcel true))))),
+   ("real-includedchange-realtychange",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .includedChange (.realtyChange (RealEstateLaw.leasedSeller 60 false))))),
+   ("real-redeemcertificate-realtychange",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .redeemCertificate (.realtyChange (.saleCertificate true true))))),
+   ("real-establishjoint-realtychange",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .establishJoint (.realtyChange (.jointEvent (.terminateOriginalInB false true) false))))),
+   ("real-employeeplan-realtychange",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .employeePlan (.realtyChange (.benefits (.acquireEmployerControlVotingBps 5000 5001) true))))),
+   ("real-buyproperty-realtychange",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .buyProperty (.realtyChange (.purchase true false))))),
+   ("real-smallerportion-portion",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .smallerPortion (.portion (RealEstateLaw.twoDeeds 499999 30000000))))),
+   ("real-othertenantdied-survivingowner",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .otherTenantDied (.survivingOwner (RealEstateLaw.oneSurvivor true))))),
+   ("real-othertenantdied-inheritedclosing",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .otherTenantDied (.inheritedClosing (RealEstateLaw.inheritedJune true))))),
+   ("real-realestatestatement-reportdeed",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .realEstateStatement (.reportDeed (RealEstateLaw.plainCertificate 25000000))))),
+   ("real-realestatestatement-inheritedclosing",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .realEstateStatement (.inheritedClosing (RealEstateLaw.inheritedJune true))))),
+   ("real-firsthalf-aftersupplement",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .firstHalf (.afterSupplement (RealEstateLaw.juneOrJuly true))))),
+   ("real-control-entityproperty",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .control (.entityProperty (RealEstateLaw.controlCase true false false))))),
+   ("real-flipone-entityproperty",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .flipOne (.entityProperty (RealEstateLaw.flipPortfolio false))))),
+   ("real-buyernotifies-entityproperty",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .buyerNotifies (.entityProperty (RealEstateLaw.controlCase true true false))))),
+   ("real-entitynotifies-entityproperty",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .entityNotifies (.entityProperty (RealEstateLaw.controlCase false false true))))),
+   ("real-countystatement-countynotice",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .countyStatement (.countyNotice (RealEstateLaw.deathFiling false))))),
+   ("real-preliminary-countynotice",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .preliminary (.countyNotice RealEstateLaw.agentPCOR)))),
+   ("real-uniformreport-countynotice",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .uniformReport (.countyNotice (.uniform true false))))),
+   ("real-leaseofexempt-countynotice",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .leaseOfExempt (.countyNotice RealEstateLaw.publicGround)))),
+   ("real-governmental-countynotice",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .governmental (.countyNotice RealEstateLaw.publicGround)))),
+   ("real-insurancetransfer-countynotice",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .insuranceTransfer (.countyNotice (RealEstateLaw.lifeAccount 45))))),
+   ("real-unrecordedunits-countynotice",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .unrecordedUnits (.countyNotice (.unrecorded ⟨true,some ⟨2025,2,1⟩,false,true,3⟩))))),
+   ("real-notpublic-countynotice",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .notPublic (.countyNotice (.information true true))))),
+   ("real-askdirectly-countynotice",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .askDirectly (.countyNotice (.response true false false))))),
+   ("real-informationmissing-countynotice",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .informationMissing (.countyNotice (.response true true true))))),
+   ("real-approvedlife-countynotice",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .approvedLife (.countyNotice (RealEstateLaw.lifeAccount 45))))),
+   ("real-statementpenalty-missednotice",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .statementPenalty (.missedNotice (RealEstateLaw.missedByOne false true))))),
+   ("real-successorpenalty-missednotice",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .successorPenalty (.missedNotice (.successor true))))),
+   ("real-appealpenalty-missednotice",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .appealPenalty (.missedNotice (RealEstateLaw.notifyError 60))))),
+   ("real-residentpark-residentsbuy",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .residentPark (.residentsBuy RealEstateLaw.insufficientOwners)))),
+   ("real-sequenceofsales-residentsbuy",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .sequenceOfSales (.residentsBuy (RealEstateLaw.delayedSale true))))),
+   ("real-residentmarina-residentsbuy",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .residentMarina (.residentsBuy RealEstateLaw.insufficientOwners)))),
+   ("real-nonresidence-historicalbase",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .nonresidence (.historicalBase (RealEstateLaw.legacyChild 15))))),
+   ("real-originalsale-historicalbase",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .originalSale (.historicalBase (RealEstateLaw.countyMove true))))),
+   ("real-condemnation-historicalbase",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .condemnation (.historicalBase (RealEstateLaw.takenHome 7 720000))))),
+   ("real-definitionofwork-newimprovement",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .definitionOfWork (.newImprovement (.onePart true (.structureAfterRequiredTankWork true true true) 20000))))),
+   ("real-catastrophe-newimprovement",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .catastrophe (.newImprovement (.sameSite (TaxLaw.Build.camp 250001 800000)))))),
+   ("real-plans-newimprovement",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .plans (.newImprovement (.transmit .occupancyOrCompletion ⟨2025,1,31⟩))))),
+   ("real-installedsolar-newimprovement",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .installedSolar (.newImprovement (RealEstateLaw.dualPower false))))),
+   ("real-fireprotection-newimprovement",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .fireProtection (.newImprovement (.retrofit ⟨⟨2025,2,21⟩,true,.fire .detectAndSignal⟩ 7000 6000))))),
+   ("real-dwellingaccess-newimprovement",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .dwellingAccess (.newImprovement (RealEstateLaw.moreAccessible true))))),
+   ("real-strengthen-newimprovement",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .strengthen (.newImprovement (RealEstateLaw.shake 30))))),
+   ("real-access-newimprovement",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .access (.newImprovement (RealEstateLaw.moreAccessible false))))),
+   ("real-catchrain-newimprovement",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .catchRain (.newImprovement (RealEstateLaw.rainInitial false))))),
+   ("real-onlythischapter-supplemental",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .onlyThisChapter (.supplemental (RealEstateLaw.publicMonth 50001))))),
+   ("real-additional-supplemental",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .additional (.supplemental (.liabilities 4300 (-23) false))))),
+   ("real-presentroll-supplemental",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .presentRoll (.supplemental (.period ⟨2025,6,30⟩))))),
+   ("real-followingroll-supplemental",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .followingRoll (.supplemental (.period ⟨2025,6,30⟩))))),
+   ("real-currentlevy-supplemental",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .currentLevy (.supplemental (.rate 10000 1200))))),
+   ("real-publicleasevalue-supplemental",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .publicLeaseValue (.supplemental (RealEstateLaw.publicMonth 50000))))),
+   ("real-fiscal-supplemental",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .fiscal (.supplemental (.period ⟨2025,7,1⟩))))),
+   ("real-additionalroll-supplemental",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .additionalRoll (.supplemental (.scope ⟨true,.separateFixture,true,true⟩))))),
+   ("real-eventvalue-supplemental",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .eventValue (.supplemental (.value ⟨2025,9,1⟩ (.physicalConstructionOrDiscovery 220000)))))),
+   ("real-oldtaxablevalue-supplemental",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .oldTaxableValue (.supplemental (.taxable 550000 530000 (some 567000)))))),
+   ("real-newappraisal-supplemental",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .newAppraisal (.supplemental (.value ⟨2025,8,1⟩ (.changedInterest 770000 (some 210000))))))),
+   ("real-deemedcomplete-supplemental",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .deemedComplete (.supplemental (RealEstateLaw.builderRent 5))))),
+   ("real-notanescape-supplemental",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .notAnEscape (.supplemental (RealEstateLaw.publicMonth 50001))))),
+   ("real-articlexiiia-supplemental",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .articleXIIIA (.supplemental (.scope ⟨false,.real,true,true⟩))))),
+   ("real-separatefixtures-supplemental",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .separateFixtures (.supplemental (.fixture ⟨2025,3,2⟩ true))))),
+   ("real-beforeanychange-claimtiming",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .beforeAnyChange (.claimTiming (RealEstateLaw.lateMember true 180))))),
+   ("real-addedexemption-claimtiming",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .addedExemption (.claimTiming (RealEstateLaw.lateMember false 180))))),
+   ("real-localeligibility-claimtiming",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .localEligibility (.claimTiming (RealEstateLaw.lateMember true 180))))),
+   ("real-charitydeadline-claimtiming",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .charityDeadline (.claimTiming (RealEstateLaw.lateMember false 180))))),
+   ("real-netenrollment-realbilling",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .netEnrollment (.realBilling (.assessment (TaxLaw.Supp.house false)))))),
+   ("real-supplementdue-realbilling",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .supplementDue (.realBilling (.assessment RealEstateLaw.cheaperHouse))))),
+   ("real-collectioncost-realbilling",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .collectionCost (.realBilling (RealEstateLaw.debtCancellation 2000 true))))),
+   ("real-smallordinance-realbilling",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .smallOrdinance (.realBilling (RealEstateLaw.debtCancellation 5000 false))))),
+   ("real-valuationnotice-appealsupplement",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .valuationNotice (.appealSupplement (RealEstateLaw.countyClock false))))),
+   ("real-missedmail-appealsupplement",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .missedMail (.appealSupplement (.validity false true true))))),
+   ("real-toauditor-appealsupplement",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .toAuditor (.appealSupplement (.exemptions true true))))),
+   ("real-registercharge-appealsupplement",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .registerCharge (.appealSupplement (.extendTaxes true (-17000)))))),
+   ("real-negativepay-appealsupplement",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .negativePay (.appealSupplement (RealEstateLaw.supplementCredit 91 1000))))),
+   ("real-collectorcharged-appealsupplement",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .collectorCharged (.appealSupplement (.collector true 167000))))),
+   ("real-senddisclosures-appealsupplement",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .sendDisclosures (.appealSupplement (.sendBill true))))),
+   ("real-afterfive-rolldefault",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .afterFive (.rollDefault (.clock (RealEstateLaw.firstSaturday 1080)))))),
+   ("real-secondcost-rolldefault",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .secondCost (.rollDefault (.costs true true 7100))))),
+   ("real-liendefault-rolldefault",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .lienDefault (.rollDefault (.unpaid true true true true false false 2026))))),
+   ("real-julydefault-rolldefault",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .julyDefault (.rollDefault (.unpaid false true false true false true 2025))))),
+   ("real-splitlevy-rolldefault",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .splitLevy (.rollDefault (RealEstateLaw.soldBeforeBill false))))),
+   ("real-reservefive-supplementfunds",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .reserveFive (.supplementFunds (RealEstateLaw.sampleSurvey 75))))),
+   ("real-initialrollgrant-supplementfunds",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .initialRollGrant (.supplementFunds (.firstGrant 1983 ⟨1984,1,15⟩ true true 100000 70000))))),
+   ("real-initialonly-supplementfunds",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .initialOnly (.supplementFunds (.aid false))))),
+   ("real-schoolshares-supplementfunds",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .schoolShares (.supplementFunds (RealEstateLaw.distro 500000 true))))),
+   ("real-directdistrict-supplementfunds",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .directDistrict (.supplementFunds (.specialDistrict true true false))))),
+   ("real-lateproceeds-supplementfunds",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .lateProceeds (.supplementFunds (.charges true))))),
+   ("real-commencement-supplementfunds",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .commencement (.supplementFunds (.commenced ⟨1983,7,1⟩ true))))),
+   ("real-originalorlater-reviewhouse",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .originalOrLater (.reviewHouse (.valuation ⟨.corrected 2022,2025,true,false⟩ true))))),
+   ("real-modernbase-reviewhouse",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .modernBase (.reviewHouse (.valuation ⟨.corrected 2022,2025,true,false⟩ true))))),
+   ("real-unfinishedappeal-reviewhouse",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .unfinishedAppeal (.reviewHouse (RealEstateLaw.buildingAppeal false 1))))),
+   ("real-newownermustreport-reviewhouse",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .newOwnerMustReport (.reviewHouse (.reporting (RealEstateLaw.deathFiling false)))))),
+   ("real-deemedvalid-reviewhouse",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .deemedValid (.reviewHouse (.toAgency true ⟨2025,3,1⟩ ⟨1950,1,1⟩ (some ⟨2026,2,28⟩) true))))),
+   ("real-fiveyearsfromsale-reviewhouse",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .fiveYearsFromSale (.reviewHouse (RealEstateLaw.earlyDeed true))))),
+   ("real-foreignclosing-foreignpayments",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .foreignClosing (.foreignPayments (.escrow (TaxLaw.Withheld.transferHome 1000000)))))),
+   ("real-foreignclosing-directindividualsale",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .foreignClosing (.directIndividualSale (RealEstateLaw.onForeignSale false 300000))))),
+   ("real-closingchoice-foreignpayments",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .closingChoice (.foreignPayments (.escrow TaxLaw.Withheld.transferGain))))),
+   ("real-closingchoice-directindividualsale",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .closingChoice (.directIndividualSale (RealEstateLaw.onForeignSale false 300001))))),
+   ("real-unnotified-foreignpayments",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .unnotified (.foreignPayments (RealEstateLaw.noticeLapsed false))))),
+   ("real-withholdingliability-foreignpayments",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .withholdingLiability (.foreignPayments (.agent 480000 480000))))),
+   ("real-incomeandcredit-foreignpayments",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .incomeAndCredit (.foreignPayments (.account true 540000 480000))))),
+   ("real-taxalreadypaid-foreignpayments",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .taxAlreadyPaid (.foreignPayments (.failure true true 400000 10000))))),
+   ("real-refundpayee-foreignpayments",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .refundPayee (.foreignPayments (.recovery true true false))))),
+   ("real-nonresidentcredit-foreignpayments",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .nonresidentCredit (.foreignPayments (.account true 540000 680000))))),
+   ("real-nonresidentcredit-directindividualsale",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .nonresidentCredit (.directIndividualSale (RealEstateLaw.onForeignSale true 300000))))),
+   ("real-nonresidentcredit-partnerrealty",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .nonresidentCredit (.partnerRealty (.paid true 122000 ⟨2026,1,12⟩ ⟨2025,12,31⟩))))),
+   ("real-nonresidentcredit-alienamounts",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .nonresidentCredit (.alienAmounts (RealEstateLaw.fuelAndWithholding false))))),
+   ("real-withheldforyear-foreignpayments",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .withheldForYear (.foreignPayments (.account true 316000 510000))))),
+   ("real-withheldforyear-directindividualsale",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .withheldForYear (.directIndividualSale (RealEstateLaw.onForeignSale false 300001))))),
+   ("real-ecilandgain-directindividualsale",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .eciLandGain (.directIndividualSale (RealEstateLaw.onForeignSale false 300001))))),
+   ("real-foreignincomesale-directindividualsale",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .foreignIncomeSale (.directIndividualSale (RealEstateLaw.onForeignSale true 300001))))),
+   ("real-foreignincomesale-paymentsabroad",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .foreignIncomeSale (.paymentsAbroad (RealEstateLaw.tenPercentInvestor false 999))))),
+   ("real-capitalizedunit-assetsinpurchase",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .capitalizedUnit (.assetsInPurchase (RealEstateLaw.industrialUnit false))))),
+   ("real-intangibles-assetsinpurchase",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .intangibles (.assetsInPurchase (.enterprise 900000 240000 75000 17000))))),
+   ("real-unsalablestock-assetsinpurchase",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .unsalableStock (.assetsInPurchase (RealEstateLaw.forLease false true))))),
+   ("real-inventorylevy-assetsinpurchase",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .inventoryLevy (.assetsInPurchase (RealEstateLaw.forLease false false))))),
+   ("real-growersstock-assetsinpurchase",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .growersStock (.assetsInPurchase (.orchard true true true false))))),
+   ("real-documentedvessel-assetsinpurchase",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .documentedVessel (.assetsInPurchase (.craft ⟨true,false,true,false,false,false⟩ true true))))),
+   ("real-taxdebt-lienpoint",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .taxDebt (.lienPoint (.defaultDue 11000 [⟨true,some 3000,false,0⟩,⟨true,none,true,8000⟩]))))),
+   ("real-iscurrentlevy-lienpoint",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .isCurrentLevy (.lienPoint (.newTax ⟨true,false,true,true⟩))))),
+   ("real-rollbylien-lienpoint",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .rollByLien (.lienPoint (.currentRoll [⟨true,false,true,true⟩,⟨true,false,true,false⟩]))))),
+   ("real-taxsold-lienpoint",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .taxSold (.lienPoint (.oldWords true true true true))))),
+   ("real-assessatlien-lienpoint",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .assessAtLien (.lienPoint (.valueAt true 2025 none))))),
+   ("real-possessionandsecurity-publicpossession",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .possessionAndSecurity (.publicPossession (.taxSecurity true true false false true true))))),
+   ("real-militaryunit-publicpossession",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .militaryUnit (.publicPossession (RealEstateLaw.onBase false true))))),
+   ("real-contractwarning-publicpossession",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .contractWarning (.publicPossession (.stateContract (TaxLaw.Parcel.rent false)))))),
+   ("real-leasetoowner-publicpossession",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .leaseToOwner (.publicPossession (.leaseBack ⟨true,102,120,true,true,500000,500000⟩))))),
+   ("real-publictenancy-publicpossession",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .publicTenancy (.publicPossession (.affordability true true true))))),
+   ("real-oldground-leaseassess",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .oldGround (.leaseAssess (.exemptOwner (TaxLaw.Parcel.createdBefore false 0 false)))))),
+   ("real-oilbefore-leaseassess",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .oilBefore (.leaseAssess (RealEstateLaw.oilRenewal 27 true))))),
+   ("real-oillater-leaseassess",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .oilLater (.leaseAssess (RealEstateLaw.oilRenewal 26 false))))),
+   ("real-videoaccess-leaseassess",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .videoAccess (.leaseAssess (.franchise ⟨true,true,true,true,8000⟩))))),
+   ("real-airporttermcap-leaseassess",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .airportTermCap (.leaseAssess (RealEstateLaw.airportOperator (.facilityNewRenewedExtendedOrAssigned 80)))))),
+   ("real-boardacts-hearingcalendar",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .boardActs (.hearingCalendar (RealEstateLaw.boardDelay false true))))),
+   ("real-controlleracts-hearingcalendar",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .controllerActs (.hearingCalendar (RealEstateLaw.boardDelay true false))))),
+   ("real-countyminimal-hearingcalendar",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .countyMinimal (.hearingCalendar (RealEstateLaw.countyChosen 2025 true false))))),
+   ("real-postmarkwithin-hearingcalendar",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .postmarkWithin (.hearingCalendar (.evidence (TaxLaw.Parcel.envelope 15 .escapeOther)))))),
+   ("real-burdenonproof-hearingcalendar",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .burdenOnProof (.hearingCalendar (.evidence (TaxLaw.Parcel.envelope 15 .escapeOmittedOwnership)))))),
+   ("real-collectorfacsimile-hearingcalendar",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .collectorFacsimile (.hearingCalendar (.signature true true true))))),
+   ("real-digitalboe-hearingcalendar",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .digitalBOE (.hearingCalendar (.electronic ⟨true,true,true,true,500⟩))))),
+   ("real-alternateclerk-hearingcalendar",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .alternateClerk (.hearingCalendar (.acknowledgment true true))))),
+   ("real-abbreviate-realregistry",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .abbreviate (.realRegistry (.shorten ⟨false,true,false,true⟩))))),
+   ("real-saleauthority-realregistry",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .saleAuthority (.realRegistry (.supervise true))))),
+   ("real-titlecollector-realregistry",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .titleCollector (.realRegistry (.title true .county "Alameda"))))),
+   ("real-photofee-realregistry",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .photoFee (.realRegistry (.copy (.photograph 465) false))))),
+   ("real-paidcertificate-realregistry",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .paidCertificate (.realRegistry (.certify (some 775)))))),
+   ("real-taxagencyrecording-realregistry",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .taxAgencyRecording (.realRegistry (.record .city true true true true))))),
+   ("real-bondlienreport-realregistry",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .bondLienReport (.realRegistry (.lienProceeds true true))))),
+   ("real-noncountytitle-realregistry",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .noncountyTitle (.realRegistry (.title true .irrigation "Kern"))))),
+   ("real-sharedaudit-realregistry",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .sharedAudit (.realRegistry (.audit .irrigation .county true true))))),
+   ("real-uniformappraisal-realregistry",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .uniformAppraisal (.realRegistry .policy)))),
+   ("real-stormcounty-stormclaim",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .stormCounty (.stormClaim (RealEstateLaw.flood86 9999))))),
+   ("real-stormsecond-stormclaim",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .stormSecond (.stormClaim (RealEstateLaw.flood86 10000))))),
+   ("real-quakeproperty-stormclaim",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .quakeProperty (.stormClaim (RealEstateLaw.quake89 false 5000))))),
+   ("real-quakefirst-stormclaim",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .quakeFirst (.stormClaim (RealEstateLaw.quake89 true 5000))))),
+   ("real-quakesupplement-stormclaim",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .quakeSupplement (.stormClaim (.supplemental (TaxLaw.Weather.quakeHouse 5000) true ⟨1990,1,1⟩ ⟨1990,3,20⟩))))),
+   ("real-temporarypause-stormclaim",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .temporaryPause (.stormClaim (.postponement true true 1988 ⟨1989,12,10⟩))))),
+   ("real-olddelinquent-countydisaster",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .oldDelinquent (.countyDisaster RealEstateLaw.affectedReceipts)))),
+   ("real-reportsupplement86-countydisaster",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .reportSupplement86 (.countyDisaster (.notify 1985 true true 0 0 8200))))),
+   ("real-averagedelinquency-countydisaster",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .averageDelinquency (.countyDisaster RealEstateLaw.affectedReceipts)))),
+   ("real-certifiedamount86-countydisaster",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .certifiedAmount86 (.countyDisaster (.certify 1985 true true 8200))))),
+   ("real-stormremit-countydisaster",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .stormRemit (.countyDisaster (RealEstateLaw.oldRoll false 800000))))),
+   ("real-stormextra-countydisaster",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .stormExtra (.countyDisaster (RealEstateLaw.oldRoll false 780000))))),
+   ("real-stormaudit-countydisaster",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .stormAudit (.countyDisaster (.procedure true))))),
+   ("real-stormreview-countydisaster",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .stormReview (.countyDisaster (.procedure true))))),
+   ("real-notifyowners-countydisaster",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .notifyOwners (.countyDisaster (.procedure true))))),
+   ("real-reportfirst89-countydisaster",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .reportFirst89 (.countyDisaster (.notify 1989 true false 70000 19000 0))))),
+   ("real-reportsupplement89-countydisaster",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .reportSupplement89 (.countyDisaster (.notify 1989 true true 0 0 19800))))),
+   ("real-certifiedamount89-countydisaster",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .certifiedAmount89 (.countyDisaster (.certify 1989 true true 89000))))),
+   ("real-quakeremit-countydisaster",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .quakeRemit (.countyDisaster (RealEstateLaw.oldRoll true 730000))))),
+   ("real-quakeextra-countydisaster",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .quakeExtra (.countyDisaster (RealEstateLaw.oldRoll true 780000))))),
+   ("real-quakeaudit-countydisaster",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .quakeAudit (.countyDisaster (.procedure true))))),
+   ("real-quakereview-countydisaster",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .quakeReview (.countyDisaster (.procedure true))))),
+   ("real-usorconnected-alienamounts",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .usOrConnected (.alienAmounts (.items [⟨4800,320,.none⟩,⟨3500,0,.internationalTraffic true⟩]))))),
+   ("real-ecideductions-alienamounts",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .eciDeductions (.alienAmounts (RealEstateLaw.fuelAndWithholding true))))),
+   ("real-nrareturns-alienamounts",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .nraReturns (.alienAmounts (.noQualifyingReturn (RealEstateLaw.onForeignSale false 300001) false))))),
+   ("real-deemedtrade-alienamounts",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .deemedTrade (.alienAmounts (.affiliate true false false true true))))),
+   ("real-lastfiscalyear-alienamounts",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .lastFiscalYear (.alienAmounts (RealEstateLaw.twoShortYears false))))),
+   ("real-twofuelroutes-alienamounts",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .twoFuelRoutes (.alienAmounts (.fuel ⟨31,180,61,74,20⟩))))),
+   ("real-creditfortax-alienamounts",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .creditForTax (.alienAmounts (.foreignCredit ⟨true,800,4500,3200,7100⟩))))),
+   ("real-alienforeigncredit-alienamounts",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .alienForeignCredit (.alienAmounts (.foreignCredit ⟨true,800,4500,5500,7100⟩))))),
+   ("real-partnerpayments-partnerrealty",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .partnerPayments (.partnerRealty (.allocated (TaxLaw.Withheld.distributedShare true)))))),
+   ("real-foreignpartner-partnerrealty",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .foreignPartner (.partnerRealty (RealEstateLaw.foreignExit true))))),
+   ("real-alienpayee-paymentsabroad",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .alienPayee (.paymentsAbroad (.withheld ⟨.nonresidentIndividual,.eligibleVisaScholarship,true,35000,false,false,false,none⟩))))),
+   ("real-foreignentity-paymentsabroad",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .foreignEntity (.paymentsAbroad (.withheld ⟨.puertoRicoEligibleDividend,.otherEnumerated,true,52000,false,false,false,none⟩))))),
+   ("real-foreignexempt-paymentsabroad",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .foreignExempt (.paymentsAbroad RealEstateLaw.usCharityPayment)))),
+   ("real-virginlimit-paymentsabroad",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .virginLimit (.paymentsAbroad (.islands true 3000 1500))))),
+   ("real-corporatenec-paymentsabroad",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .corporateNEC (.paymentsAbroad (RealEstateLaw.tenPercentInvestor true 1000))))),
+   ("real-cargogross-paymentsabroad",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .cargoGross (.paymentsAbroad (.transport ⟨17000,false,false,true,false,true⟩))))),
+   ("real-alieninpossession-territorytax",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .alienInPossession (.territoryTax (RealEstateLaw.jurisdictionSwitch .puertoRico))))),
+   ("real-specifiedisland-territorytax",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .specifiedIsland (.territoryTax (.source ⟨.samoa,true,true,false,42000,0,8100,3500⟩))))),
+   ("real-puertodeparture-territorytax",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .puertoDeparture (.territoryTax (.source ⟨.puertoRico,false,false,true,42000,31000,8100,3500⟩))))),
+   ("real-territorytests-territorytax",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .territoryTests (.territoryTax (.residency (TaxLaw.International.acrossOcean 179)))))),
+   ("real-virginpayment-territorytax",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .virginPayment (.territoryTax (.visitorVI (TaxLaw.International.workingVI 2400 (some 2400))))))),
+   ("real-vitaxrestriction-territorytax",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .viTaxRestriction (.territoryTax (RealEstateLaw.overseasStock 10))))),
+   ("real-treasurytransfer-territorytax",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .treasuryTransfer (.territoryTax (.coverOver true .virginIslands 3800))))),
+   ("real-islandnoticefailure-territorytax",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .islandNoticeFailure (.territoryTax (.failures true true [(true,false),(false,false),(true,true)]))))),
+   ("real-mortgagereceipt-mortgagenotice",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .mortgageReceipt (.mortgageNotice (RealEstateLaw.mortgageExample 30000))))),
+   ("real-copyofmortgage-mortgagenotice",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .copyOfMortgage (.mortgageNotice (RealEstateLaw.mortgageExample 29999))))),
+   ("real-copyofmortgage-borrowingevent",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .copyOfMortgage (.borrowingEvent (.forms (RealEstateLaw.distressed 60000 false)))))),
+   ("real-abandonsecurity-borrowingevent",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .abandonSecurity (.borrowingEvent (.forms (RealEstateLaw.distressed 59999 false)))))),
+   ("real-releaseloan-borrowingevent",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .releaseLoan (.borrowingEvent (RealEstateLaw.homeWorkout false))))),
+   ("real-toanotherbroker-basismessages",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .toAnotherBroker (.basisMessages (.movement ⟨true,false,true,true,false,false,⟨2025,8,15⟩,none,[⟨2025,9,1⟩]⟩))))),
+   ("real-issuernotification-basismessages",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .issuerNotification (.basisMessages (RealEstateLaw.onlineIssuer 9))))),
+   ("real-late-clerical",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .errorInBase (.initialValue (RealEstateLaw.clerical 2 false))))),
+   ("real-office-papers",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .errorInBase (.initialValue (RealEstateLaw.clerical 2 true))))),
+   ("real-mature-vines",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .replaceVines (.initialValue (RealEstateLaw.newVines 15))))),
+   ("real-younger-palms",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .improvement (.definedTerm (RealEstateLaw.datePalms 7))))),
+   ("real-after-midnight",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .assessmentYear (.lienCalendar (RealEstateLaw.midnight 1))))),
+   ("real-after-public-purchase",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .securedRoll (.rollPart (RealEstateLaw.publicParcel true))))),
+   ("real-one-month-rental",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .includedChange (.realtyChange (RealEstateLaw.leasedSeller 61 false))))),
+   ("real-presumed-lease",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .includedChange (.realtyChange (RealEstateLaw.leasedSeller 61 true))))),
+   ("real-other-joint",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .establishJoint (.realtyChange (.jointEvent (.terminateOtherInB true) false))))),
+   ("real-one-cent-deed",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .smallerPortion (.portion (RealEstateLaw.twoDeeds 500000 30000000))))),
+   ("real-five-percent",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .smallerPortion (.portion (RealEstateLaw.twoDeeds 400000 18000000))))),
+   ("real-missing-affidavit",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .otherTenantDied (.survivingOwner (RealEstateLaw.oneSurvivor false))))),
+   ("real-sale-cent-over",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .realEstateStatement (.reportDeed (RealEstateLaw.plainCertificate 25000001))))),
+   ("real-second-half",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .firstHalf (.afterSupplement (RealEstateLaw.juneOrJuly false))))),
+   ("real-sell-no-affidavit",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .otherTenantDied (.inheritedClosing (RealEstateLaw.inheritedJune false))))),
+   ("real-cohort-only",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .control (.entityProperty (RealEstateLaw.controlCase false false false))))),
+   ("real-second-solar",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .flipOne (.entityProperty (RealEstateLaw.flipPortfolio true))))),
+   ("real-buyer-late",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .control (.entityProperty (RealEstateLaw.controlCase true false true))))),
+   ("real-wrong-filer",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .entityNotifies (.entityProperty (RealEstateLaw.controlCase true false false))))),
+   ("real-in-probate",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .countyStatement (.countyNotice (RealEstateLaw.deathFiling true))))),
+   ("real-insurer-one-late",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .insuranceTransfer (.countyNotice (RealEstateLaw.lifeAccount 46))))),
+   ("real-entity-demand",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .statementPenalty (.missedNotice (RealEstateLaw.missedByOne true false))))),
+   ("real-no-local-demand",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .statementPenalty (.missedNotice (RealEstateLaw.missedByOne false false))))),
+   ("real-abate-one-day-late",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .appealPenalty (.missedNotice (RealEstateLaw.notifyError 61))))),
+   ("real-without-escrow",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .sequenceOfSales (.residentsBuy (RealEstateLaw.delayedSale false))))),
+   ("real-prop-child",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .nonresidence (.historicalBase (RealEstateLaw.legacyChild 16))))),
+   ("real-prop-move",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .originalSale (.historicalBase (RealEstateLaw.countyMove false))))),
+   ("real-excess-late",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .condemnation (.historicalBase (RealEstateLaw.takenHome 8 770000))))),
+   ("real-half-loss",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .catastrophe (.newImprovement (.sameSite (TaxLaw.Build.camp 250000 800000)))))),
+   ("real-notice-delay",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .strengthen (.newImprovement (RealEstateLaw.shake 31))))),
+   ("real-resold-solar",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .installedSolar (.newImprovement (RealEstateLaw.dualPower true))))),
+   ("real-rain-twice",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .catchRain (.newImprovement (RealEstateLaw.rainInitial true))))),
+   ("real-four-plots",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .deemedComplete (.supplemental (RealEstateLaw.builderRent 4))))),
+   ("real-eligible-month",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .publicLeaseValue (.supplemental (RealEstateLaw.publicMonth 50001))))),
+   ("real-lost-federal-status",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .addedExemption (.claimTiming (RealEstateLaw.lateMember true 180))))),
+   ("real-one-day-charity",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .addedExemption (.claimTiming (RealEstateLaw.lateMember false 181))))),
+   ("real-jun-one-roll",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .netEnrollment (.realBilling (.assessment (TaxLaw.Supp.house true)))))),
+   ("real-eight-yr-roll",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .netEnrollment (.realBilling (RealEstateLaw.lateUnrecorded true))))),
+   ("real-past-four-roll",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .netEnrollment (.realBilling (RealEstateLaw.lateUnrecorded false))))),
+   ("real-june-instalments",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .supplementDue (.realBilling (.assessment (TaxLaw.Supp.house true)))))),
+   ("real-twenty-no-recommend",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .supplementDue (.realBilling (RealEstateLaw.debtCancellation 2000 false))))),
+   ("real-above-twenty",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .supplementDue (.realBilling (RealEstateLaw.debtCancellation 2001 true))))),
+   ("real-above-fifty",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .smallOrdinance (.realBilling (RealEstateLaw.debtCancellation 5001 true))))),
+   ("real-county-clock",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .valuationNotice (.appealSupplement (RealEstateLaw.countyClock true))))),
+   ("real-claim-in-progress",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .toAuditor (.appealSupplement (.exemptions true false))))),
+   ("real-day-ninety",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .negativePay (.appealSupplement (RealEstateLaw.supplementCredit 90 1000))))),
+   ("real-interest-under-ten",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .negativePay (.appealSupplement (RealEstateLaw.supplementCredit 91 999))))),
+   ("real-after-closing",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .afterFive (.rollDefault (.clock (RealEstateLaw.firstSaturday 1081)))))),
+   ("real-feb-thirty",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .afterFive (.rollDefault (RealEstateLaw.shortFebruary 2))))),
+   ("real-feb-thirty-one",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .afterFive (.rollDefault (RealEstateLaw.shortFebruary 3))))),
+   ("real-lien-next-month",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .splitLevy (.rollDefault (RealEstateLaw.soldBeforeBill true))))),
+   ("real-unsecured-levy",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .splitLevy (.rollDefault (.title ⟨true,⟨2025,9,2⟩,none,false,12500,0,0,true⟩ true))))),
+   ("real-survey-over",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .reserveFive (.supplementFunds (RealEstateLaw.sampleSurvey 76))))),
+   ("real-school-included",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .schoolShares (.supplementFunds (RealEstateLaw.distro 500001 false))))),
+   ("real-before-supplement",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .commencement (.supplementFunds (.commenced ⟨1983,6,30⟩ true))))),
+   ("real-construction-on-time",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .unfinishedAppeal (.reviewHouse (RealEstateLaw.buildingAppeal false 0))))),
+   ("real-completed-third",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .unfinishedAppeal (.reviewHouse (RealEstateLaw.buildingAppeal true 3))))),
+   ("real-completed-fourth",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .unfinishedAppeal (.reviewHouse (RealEstateLaw.buildingAppeal true 4))))),
+   ("real-tax-deed-early",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .fiveYearsFromSale (.reviewHouse (RealEstateLaw.earlyDeed false))))),
+   ("real-exceed-million",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .foreignClosing (.foreignPayments (.escrow (TaxLaw.Withheld.transferHome 1000001)))))),
+   ("real-below-ca-trigger",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .closingChoice (.foreignPayments (.escrow (TaxLaw.Withheld.transferHome 100000)))))),
+   ("real-seller-paid",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .unnotified (.foreignPayments (RealEstateLaw.noticeLapsed true))))),
+   ("real-fraud-and-reliance",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .unnotified (.foreignPayments RealEstateLaw.sellerLied)))),
+   ("real-actual-withholding",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .refundPayee (.foreignPayments (.recovery true true true))))),
+   ("real-no-residential-plan",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .eciLandGain (.directIndividualSale {(RealEstateLaw.onForeignSale false 300000) with buyersUse := ⟨89,180,135,270,true⟩})))),
+   ("real-irs-certificate-cap",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .foreignClosing (.directIndividualSale {(RealEstateLaw.onForeignSale false 300001) with federalMaximumCertificateCents := some 1300000})))),
+   ("real-market-rebuts",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .capitalizedUnit (.assetsInPurchase (RealEstateLaw.industrialUnit true))))),
+   ("real-cash-in-trade",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .intangibles (.assetsInPurchase (.exemptAssets (.cash true)))))),
+   ("real-rented-inventory",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .inventoryLevy (.assetsInPurchase (RealEstateLaw.forLease true false))))),
+   ("real-plant-nursery",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .growersStock (.assetsInPurchase (.orchard true true true true))))),
+   ("real-yacht-only",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .documentedVessel (.assetsInPurchase (.craft ⟨true,false,true,true,false,false⟩ true false))))),
+   ("real-after-declaration",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .isCurrentLevy (.lienPoint (.newTax ⟨true,false,false,true⟩))))),
+   ("real-lien-unreleased",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .taxSold (.lienPoint (.oldWords true true true false))))),
+   ("real-staff-unit",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .militaryUnit (.publicPossession (RealEstateLaw.onBase true true))))),
+   ("real-missing-base-control",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .militaryUnit (.publicPossession (RealEstateLaw.onBase true false))))),
+   ("real-knowledge-proved",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .contractWarning (.publicPossession (.stateContract (TaxLaw.Parcel.rent true)))))),
+   ("real-lease-under-eighty-five",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .leaseToOwner (.publicPossession (.leaseBack ⟨true,101,120,true,true,500000,500000⟩))))),
+   ("real-separate-building",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .possessionAndSecurity (.publicPossession (.stateContract (TaxLaw.Parcel.exemptLease true)))))),
+   ("real-day-late-oil",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .oilLater (.leaseAssess (RealEstateLaw.oilRenewal 27 false))))),
+   ("real-permit-only",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .airportTermCap (.leaseAssess (RealEstateLaw.airportOperator (.writtenOperatingOnly 48)))))),
+   ("real-existing-facility",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .airportTermCap (.leaseAssess (RealEstateLaw.airportOperator .operatingWithFacilityUnchanged))))),
+   ("real-no-ordinance",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .countyMinimal (.hearingCalendar (RealEstateLaw.countyChosen 2025 false false))))),
+   ("real-temporary-limit",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .countyMinimal (.hearingCalendar (RealEstateLaw.countyChosen 2030 true false))))),
+   ("real-convention-center",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .countyMinimal (.hearingCalendar (RealEstateLaw.countyChosen 2030 true true))))),
+   ("real-after-mailing-window",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .postmarkWithin (.hearingCalendar (.evidence (TaxLaw.Parcel.envelope 16 .escapeOther)))))),
+   ("real-no-authentication",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .digitalBOE (.hearingCalendar (.electronic ⟨true,true,true,false,500⟩))))),
+   ("real-barred-copy",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .photoFee (.realRegistry (.copy .assessedEntry true))))),
+   ("real-state-auditor",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .sharedAudit (.realRegistry (.audit .state .county true true))))),
+   ("real-county-instrument",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .taxAgencyRecording (.realRegistry (.record .county true true true true))))),
+   ("real-one-short-storm",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .stormSecond (.stormClaim (RealEstateLaw.flood86 9999))))),
+   ("real-fifth-value",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .quakeProperty (.stormClaim (RealEstateLaw.quake89 false 24000))))),
+   ("real-after-past-law",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .temporaryPause (.stormClaim (.postponement true true 2025 ⟨2025,12,10⟩))))),
+   ("real-no-quake-ordinance",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .reportSupplement89 (.countyDisaster (.notify 1989 true false 0 0 19800))))),
+   ("real-present-no-grant",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .quakeExtra (.countyDisaster (.settle 2025 true true 750000 780000))))),
+   ("real-earlier-backup-period",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .lastFiscalYear (.alienAmounts (RealEstateLaw.twoShortYears true))))),
+   ("real-retained-credits",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .nraReturns (.alienAmounts (RealEstateLaw.fuelAndWithholding false))))),
+   ("real-filed-eci",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .nraReturns (.alienAmounts (.noQualifyingReturn (RealEstateLaw.onForeignSale false 300001) true))))),
+   ("real-valid-affidavit",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .partnerPayments (.partnerRealty (RealEstateLaw.foreignExit false))))),
+   ("real-no-rate-election",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .partnerPayments (.partnerRealty (.allocated (TaxLaw.Withheld.distributedShare false)))))),
+   ("real-corporate-partner",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .foreignPartner (.partnerRealty (.allocated (TaxLaw.Withheld.distributedShare false true)))))),
+   ("real-early-distribution",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .partnerPayments (.partnerRealty (.paid true 122000 ⟨2025,6,17⟩ ⟨2025,12,31⟩))))),
+   ("real-under-tenth",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .corporateNEC (.paymentsAbroad (RealEstateLaw.tenPercentInvestor true 999))))),
+   ("real-not-an-eci-exemption",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .alienPayee (.paymentsAbroad (.withheld ⟨.nonresidentIndividual,.personalServices,true,30000,true,false,false,none⟩))))),
+   ("real-cargo-eci",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .cargoGross (.paymentsAbroad (.transport ⟨17000,false,false,true,true,true⟩))))),
+   ("real-usvi-outside-section-one",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .alienInPossession (.territoryTax (RealEstateLaw.jurisdictionSwitch .virginIslands))))),
+   ("real-one-short-presence",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .territoryTests (.territoryTax (.residency (TaxLaw.International.acrossOcean 178)))))),
+   ("real-foreign-less-than-ten",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .viTaxRestriction (.territoryTax (RealEstateLaw.overseasStock 9))))),
+   ("real-vi-fully-paid",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .virginPayment (.territoryTax (.residentVI true true true 80000))))),
+   ("real-vi-incomplete-payment",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .virginPayment (.territoryTax (.residentVI true true false 80000))))),
+   ("real-resident-copy",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .copyOfMortgage (.mortgageNotice ({RealEstateLaw.mortgageExample 30000 with ca:=⟨true,false,false⟩}))))),
+   ("real-later-servicer",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .mortgageReceipt (.mortgageNotice ({RealEstateLaw.mortgageExample 30000 with requiredRecipientUnderCollectionRules:=false}))))),
+   ("real-coop-holder",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .mortgageReceipt (.mortgageNotice ({RealEstateLaw.mortgageExample 0 with government:=false, receipts:=.cooperative 200000 65500 5000}))))),
+   ("real-personal-use-car",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .abandonSecurity (.borrowingEvent (.forms (RealEstateLaw.distressed 60000 true)))))),
+   ("real-both-loan-forms",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .releaseLoan (.borrowingEvent (.forms {RealEstateLaw.distressed 60000 false with combineWhenAllowed:=false}))))),
+   ("real-release-elect",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .releaseLoan (.borrowingEvent (RealEstateLaw.homeWorkout true))))),
+   ("real-release-agency",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .releaseLoan (.borrowingEvent (.forms ⟨none,some ⟨.federalAgency3701 true,.ordinaryIdentifiableEvent,⟨2025,12,31⟩,820000,false⟩,false,false,true,false,[]⟩))))),
+   ("real-public-ten-years",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .issuerNotification (.basisMessages (RealEstateLaw.onlineIssuer 10))))),
+   ("real-reit-gains",.realEstateLaw 2025 [] (.textRealEstate (RealEstateLaw.ask .issuerNotification (.basisMessages (.action ⟨.stock,true,⟨2025,10,14⟩,false,.form2439 true true true,[]⟩)))))]
+
+def samples : List (String × Request) :=
+  openingCases ++ eventsAndClaims ++ expensesAndGains ++ dutiesAndCredits ++
+    financingAndLosses ++ rentalAndHousing ++ taxableStatusAndMinimum ++ assetsAndReceipts ++
+    receiptsAndReorganizations ++
+    fiduciariesAndMethods ++
+    additionalCredits ++
+    exemptFunds ++
+    insuredBenefits ++
+    marketWithholding ++
+    employmentTaxes ++
+    merchantExamples ++
+    parcelExamples ++
+    remedyExamples ++
+    actionExamples ++
+    exciseExamples ++
+    courtExamples ++
+    checkoffExamples ++
+    alcoholExamples ++
+    qualifiedPropertyExamples ++
+    revaluationExamples ++
+    billCollectionExamples ++
+    refundLevyExamples ++
+    exciseRemedyExamples ++
+    fuelChargeExamples ++
+    specialStateExamples ++
+    personalDeductionsExamples ++
+    precedingAnnualCases ++
+    corporateContactExamples ++
+    creditClaimExamples ++
+    accountingAndWordsExamples ++
+    printedAndRestaurantExamples ++
+    localAndBondExamples ++
+    ownerAndRateExamples ++
+    paymentAndCreditExamples ++
+    priorityExamples ++
+    farmExamples ++
+    conditionExamples ++
+    rebuildExamples ++
+    jointClauseExamples ++
+    verifiedBaseExamples ++
+    normsExamples ++
+    sectionExamples ++
+    subclauseExamples ++
+    literalLawExamples ++
+    assessExamples ++
+    issuerExamples ++
+    goodsExamples ++
+    realExamples ++
+    parentExamples ++
+    receiptExamples ++
+    exclusionExamples ++
+    protectedExamples ++
+    financingExamples ++
+    bondExamples ++
+    damageExamples ++
+    carryExamples ++
+    barrierExamples ++
+    subSExamples ++
+    membersExamples ++
+    partnerExitExamples ++
+    assetCharacterExamples ++
+    stockExclusionExamples ++
+    exchangeGainExamples ++
+    replacementExamples ++
+    constructionExamples ++
+    definitionExamples ++
+    minimumExamples ++
+    retirementExamples ++
+    fiduciaryExamples ++
+    expenseExamples ++
+    annualTaxExamples ++
+    stateCreditExamples ++
+    groupTaxExamples ++
+    entityTaxExamples ++
+    marketTaxExamples ++
+    exemptionTaxExamples ++
+    collectionTaxExamples ++
+    realEstateExamples ++
+  [("code-acttitle-continuity",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .actTitle (.continuity (.actTitle))))),
+   ("code-existingprovision-continuity",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .existingProvision (.continuity (.existingProvision true true true))))),
+   ("code-officeatcommencement-continuity",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .officeAtCommencement (.continuity (.officeAtCommencement true true true))))),
+   ("code-pendingproceeding-continuity",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .pendingProceeding (.continuity (.pendingProceeding true false true))))),
+   ("code-generalprovisions-continuity",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .generalProvisions (.continuity (.generalProvisions true))))),
+   ("code-codeheadings-continuity",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .codeHeadings (.continuity (.codeHeadings true))))),
+   ("code-deputymayact-continuity",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .deputyMayAct (.continuity (.deputyMayAct true true false true))))),
+   ("code-incorporatedlaw-continuity",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .incorporatedLaw (.continuity (.incorporatedLaw true))))),
+   ("code-informality-continuity",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .informality (.continuity (.informality true false true))))),
+   ("code-ordinarymail-continuity",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .ordinaryMail (.continuity (.ordinaryMail true false))))),
+   ("code-unseveredremainder-continuity",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .unseveredRemainder (.continuity (.unseveredRemainder true))))),
+   ("code-codecommencement-continuity",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .codeCommencement (.continuity (.codeCommencement true))))),
+   ("code-choosecounty-continuity",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .chooseCounty (.continuity (.chooseCounty true true))))),
+   ("code-sisterstate-continuity",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .sisterState (.continuity (.sisterState true false))))),
+   ("code-sueacrossstates-continuity",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .sueAcrossStates (.continuity (.sueAcrossStates 2 8 true true true true))))),
+   ("code-certifiedmail-continuity",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .certifiedMail (.continuity (.certifiedMail true false true))))),
+   ("code-writtenrecord-wordsense",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .writtenRecord (.wordSense (.writtenRecord true true .petition true false))))),
+   ("code-sectionreference-wordsense",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .sectionReference (.wordSense (.sectionReference (some "Family Code") "12.2" none))))),
+   ("code-tensescope-wordsense",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .tenseScope (.wordSense (.tenseScope .future .past))))),
+   ("code-genderscope-wordsense",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .genderScope (.wordSense (.genderScope .masculine .neuter))))),
+   ("code-statespouse-wordsense",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .stateSpouse (.wordSense (.stateSpouse false true))))),
+   ("code-statespouse-partnerreport",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .stateSpouse (.partnerReport (CodeConstructionLaw.registeredLater true))))),
+   ("code-numberscope-wordsense",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .numberScope (.wordSense (.numberScope true false))))),
+   ("code-cityscope-wordsense",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .cityScope (.wordSense (.cityScope .cityAndCounty))))),
+   ("code-countyscope-wordsense",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .countyScope (.wordSense (.countyScope .cityAndCounty))))),
+   ("code-modalverb-wordsense",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .modalVerb (.wordSense (.modalVerb "Shall"))))),
+   ("code-affirmedoath-wordsense",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .affirmedOath (.wordSense (.affirmedOath false false true true false))))),
+   ("code-signedmark-wordsense",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .signedMark (.wordSense (.signedMark true false))))),
+   ("code-civilperson-wordsense",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .civilPerson (.wordSense (.civilPerson 2 .bankruptcyTrustee))))),
+   ("code-statecontroller-wordsense",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .stateController (.wordSense (.stateController))))),
+   ("code-localauditor-wordsense",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .localAuditor (.wordSense (.localAuditor .county "treasurer"))))),
+   ("code-propertyassessee-wordsense",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .propertyAssessee (.wordSense (.propertyAssessee true))))),
+   ("code-partnershipscope-wordsense",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .partnershipScope (.wordSense (.partnershipScope 1 .foreignLLP true))))),
+   ("code-resolvingconflict-titletransition",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .resolvingConflict (.titleTransition (CodeConstructionLaw.grandfather true))))),
+   ("code-underoldtitle-titletransition",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .underOldTitle (.titleTransition (.underOldTitle ⟨true,true,true,true,true,true,true,true⟩))))),
+   ("code-federaldepositary-titletransition",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .federalDepositary (.titleTransition (.federalDepositary true true true))))),
+   ("code-landredemption-titletransition",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .landRedemption (.titleTransition (.landRedemption true true 980000000 true 800000))))),
+   ("code-medicalmaterial-localprocedure",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .medicalMaterial (.localProcedure (.medicalMaterial .humanBloodProduct false false))))),
+   ("code-mistakenpayment-localprocedure",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .mistakenPayment (.localProcedure (CodeConstructionLaw.twoRemittances true))))),
+   ("code-specialpopulation-localprocedure",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .specialPopulation (.localProcedure (.specialPopulation ⟨⟨1987,1,1⟩,⟨1991,1,1⟩,true,true,38925,[(103,100),(99,100)]⟩))))),
+   ("code-internetandnewspaper-localprocedure",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .internetAndNewspaper (.localProcedure (CodeConstructionLaw.publishedDays 9))))),
+   ("code-readjustedcharge-localprocedure",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .readjustedCharge (.localProcedure (.readjustedCharge ⟨true,6000000,425,12,some ⟨1981,12,31⟩,4400,91200,96000,some ⟨1982,1,1⟩,700⟩))))),
+   ("code-agencyrole-boardplan",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .agencyRole (.boardPlan (.agencyRole ⟨⟨2025,5,14⟩,true,false,false,false⟩))))),
+   ("code-transferredjob-boardplan",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .transferredJob (.boardPlan (.transferredJob true true false))))),
+   ("code-boardprecedent-boardplan",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .boardPrecedent (.boardPlan (CodeConstructionLaw.precedentCase true))))),
+   ("code-newexpenditure-boardplan",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .newExpenditure (.boardPlan (CodeConstructionLaw.grossBill true))))),
+   ("code-consolidateadministration-mandatedstudies",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .consolidateAdministration (.mandatedStudies (.consolidateAdministration true))))),
+   ("code-originalfilm840-mandatedstudies",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .originalFilm840 (.mandatedStudies (.originalFilm840 ⟨true,true,true,true,false⟩))))),
+   ("code-originalfilm841-mandatedstudies",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .originalFilm841 (.mandatedStudies (.originalFilm841 ⟨true,true,true,true,false⟩))))),
+   ("code-filmanddiversity-mandatedstudies",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .filmAndDiversity (.mandatedStudies (.filmAndDiversity ⟨true,true,true,true,true⟩))))),
+   ("code-historiccredits-mandatedstudies",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .historicCredits (.mandatedStudies (.historicCredits 2025))))),
+   ("code-replacementreturns-amendedstate",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .replacementReturns (.amendedState (.replacementReturns (CodeConstructionLaw.stateWindow false)))))),
+   ("code-oldelection-amendedstate",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .oldElection (.amendedState (.oldElection (CodeConstructionLaw.stateWindow false)))))),
+   ("code-deceasedamendment-amendedstate",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .deceasedAmendment (.amendedState (.deceasedAmendment (CodeConstructionLaw.widowNoSignature)))))),
+   ("code-stateelectionbars-amendedstate",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .stateElectionBars (.amendedState (.stateElectionBars (CodeConstructionLaw.stateWindow false)))))),
+   ("code-refundcodedate-amendedstate",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .refundCodeDate (.amendedState (.refundCodeDate (CodeConstructionLaw.stateWindow false)))))),
+   ("code-assessmentcodedate-amendedstate",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .assessmentCodeDate (.amendedState (.assessmentCodeDate (CodeConstructionLaw.laterRefund)))))),
+   ("code-actualjointdate-amendedstate",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .actualJointDate (.amendedState (.actualJointDate (CodeConstructionLaw.stateWindow false)))))),
+   ("code-largerjointbill-amendedstate",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .largerJointBill (.amendedState (.largerJointBill (CodeConstructionLaw.stateWindow false)))))),
+   ("code-formerseparate-amendedstate",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .formerSeparate (.amendedState (.formerSeparate (CodeConstructionLaw.stateWindow false)))))),
+   ("code-federalfamily-filingprofile",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .federalFamily (.filingProfile (.federalFamily (CodeConstructionLaw.lateFamily false)))))),
+   ("code-federalfamily-partnerreport",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .federalFamily (.partnerReport (CodeConstructionLaw.registeredLater true))))),
+   ("code-statefamily-filingprofile",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .stateFamily (.filingProfile (.stateFamily (CodeConstructionLaw.regularFile true)))))),
+   ("code-statefamily-partnerreport",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .stateFamily (.partnerReport (CodeConstructionLaw.registeredLater false))))),
+   ("code-commonyearend-filingprofile",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .commonYearEnd (.filingProfile (.commonYearEnd (CodeConstructionLaw.deathAndFiling false)))))),
+   ("code-commonliability-filingprofile",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .commonLiability (.filingProfile (.commonLiability (CodeConstructionLaw.deathAndFiling false)))))),
+   ("code-innocentfederal-spousalreview",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .innocentFederal (.spousalReview (.innocentFederal (CodeConstructionLaw.spouseExample 11) CodeConstructionLaw.spouseWaiting))))),
+   ("code-innocentstate-spousalreview",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .innocentState (.spousalReview (.innocentState (CodeConstructionLaw.spouseExample 10) CodeConstructionLaw.spouseWaiting (CodeConstructionLaw.federalGrant false)))))),
+   ("code-partnergroup-groupreview",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .partnerGroup (.groupReview (.partnerGroup (CodeConstructionLaw.mixedGroups 680001)))))),
+   ("code-directorgroup-groupreview",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .directorGroup (.groupReview (.directorGroup (CodeConstructionLaw.directorFacts)))))),
+   ("code-servicegroup-groupreview",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .serviceGroup (.groupReview (.serviceGroup (CodeConstructionLaw.serviceOnly true)))))),
+   ("code-stateidnumber-groupreview",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .stateIdNumber (.groupReview (.stateIdNumber 2025 CodeConstructionLaw.nraWorker true false))))),
+   ("code-reportincome-dutyreview",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .reportIncome (.dutyReview (.reportIncome (CodeConstructionLaw.gainDespiteExclusion)))))),
+   ("code-reportincome-wageobligation",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .reportIncome (.wageObligation ⟨18000,13500⟩)))),
+   ("code-omitcomputedtax-dutyreview",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .omitComputedTax (.dutyReview (.omitComputedTax ⟨false,false,true,9900,100,true,false⟩))))),
+   ("code-reportselfemployment-dutyreview",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .reportSelfEmployment (.dutyReview (.reportSelfEmployment false 11054295 (some CodeConstructionLaw.pairedMinimum)))))),
+   ("code-executorreports-dutyreview",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .executorReports (.dutyReview (.executorReports (CodeConstructionLaw.estateOnBoundary)))))),
+   ("code-annualgifts-dutyreview",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .annualGifts (.dutyReview (.annualGifts [⟨false,false,true,true,true,false⟩]))))),
+   ("code-stateincomereport-taxpayerduty",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .stateIncomeReport (.taxpayerDuty (.stateIncomeReport (CodeConstructionLaw.thresholdFamily 18712)))))),
+   ("code-stateincomereport-wageobligation",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .stateIncomeReport (.wageObligation ⟨18000,18712⟩)))),
+   ("code-reportforprincipal-taxpayerduty",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .reportForPrincipal (.taxpayerDuty (.reportForPrincipal (CodeConstructionLaw.trustAgent)))))),
+   ("code-reportdecedent-taxpayerduty",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .reportDecedent (.taxpayerDuty (.reportDecedent ⟨true,true,false,false⟩))))),
+   ("code-reportincapacity-taxpayerduty",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .reportIncapacity (.taxpayerDuty (.reportIncapacity ⟨true,false,true,true⟩))))),
+   ("code-exempttrustreturn-taxpayerduty",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .exemptTrustReturn (.taxpayerDuty (CodeConstructionLaw.businessTrust 1001))))),
+   ("code-severalfiduciaries-taxpayerduty",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .severalFiduciaries (.taxpayerDuty (.severalFiduciaries ⟨true,3,true,true⟩))))),
+   ("code-responsibilitiesoffiduciary-taxpayerduty",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .responsibilitiesOfFiduciary (.taxpayerDuty (.responsibilitiesOfFiduciary (CodeConstructionLaw.trustAgent)))))),
+   ("code-charitiesonschedule-formcontents",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .charitiesOnSchedule (.formContents (.charitiesOnSchedule true))))),
+   ("code-lowcostcoverage-formcontents",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .lowCostCoverage (.formContents (.lowCostCoverage 2025 true true))))),
+   ("code-annualorganquestion-formcontents",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .annualOrganQuestion (.formContents (.annualOrganQuestion ⟨2025,true,⟨2026,3,5⟩,false⟩))))),
+   ("code-registrydisclosure-formcontents",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .registryDisclosure (.formContents (.registryDisclosure (CodeConstructionLaw.registeredConsent true)))))),
+   ("code-withholdingreturns-formcontents",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .withholdingReturns (.formContents (.withholdingReturns true))))),
+   ("code-documenttimes-lastday",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .documentTimes (.lastDay (.documentTimes 2025 true true false CodeConstructionLaw.emptyCalendar))))),
+   ("code-incometimes-lastday",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .incomeTimes (.lastDay (.incomeTimes (CodeConstructionLaw.juneCorporation)))))),
+   ("code-transfercutoff-lastday",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .transferCutoff (.lastDay (.transferCutoff (CodeConstructionLaw.donorDates)))))),
+   ("code-extensiongranted-lastday",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .extensionGranted (.lastDay (.extensionGranted (CodeConstructionLaw.corporateTiming false)))))),
+   ("code-payatfiling-lastday",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .payAtFiling (.lastDay (.payAtFiling true false ⟨2026,4,15⟩ true (some ⟨2026,5,8⟩) CodeConstructionLaw.emptyCalendar))))),
+   ("code-firstbusinessday-lastday",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .firstBusinessDay (.lastDay (.firstBusinessDay ⟨2026,1,31⟩ ⟨2026,2,3⟩ none ⟨[],true,[⟨2026,2,2⟩]⟩))))),
+   ("code-californiayearend-lastday",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .californiaYearEnd (.lastDay (.californiaYearEnd ⟨2025,12,31⟩ []))))),
+   ("code-californiaextension-lastday",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .californiaExtension (.lastDay (.californiaExtension (CodeConstructionLaw.automaticOctober)))))),
+   ("code-combatperiod-serviceclock",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .combatPeriod (.serviceClock (.combatPeriod (CodeConstructionLaw.injuredFiler false)))))),
+   ("code-stateadoptscombat-serviceclock",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .stateAdoptsCombat (.serviceClock (.stateAdoptsCombat (CodeConstructionLaw.injuredFiler true) ⟨2026,4,15⟩))))),
+   ("code-stateabroad-serviceclock",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .stateAbroad (.serviceClock (.stateAbroad true true true (.stepUnder 19306) (some ⟨2026,2,27⟩)))))),
+   ("code-federaldisaster-disastertime",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .federalDisaster (.disasterTime (.federalDisaster (CodeConstructionLaw.disasterExample 25)))))),
+   ("code-statedisaster-disastertime",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .stateDisaster (.disasterTime (.stateDisaster (CodeConstructionLaw.expiresFirst true)))))),
+   ("code-federalmedium-filingmedia",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .federalMedium (.filingMedia (.federalMedium (CodeConstructionLaw.preparerScenario 10)))))),
+   ("code-statemedium-filingmedia",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .stateMedium (.filingMedia (.stateMedium (CodeConstructionLaw.caPreparer 25)))))),
+   ("code-businessmedium-filingmedia",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .businessMedium (.filingMedia (.businessMedium (CodeConstructionLaw.entityApplicant false)))))),
+   ("code-signingoptions-signaturerules",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .signingOptions (.signatureRules (.signingOptions ⟨true,false,false,false,true,true,true,true⟩))))),
+   ("code-corporatesigner-signaturerules",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .corporateSigner (.signatureRules (.corporateSigner true true .treasurer))))),
+   ("code-partnershipsigner-signaturerules",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .partnershipSigner (.signatureRules (.partnershipSigner true 1))))),
+   ("code-nameondocument-signaturerules",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .nameOnDocument (.signatureRules (.nameOnDocument true))))),
+   ("code-verification6065-signaturerules",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .verification6065 (.signatureRules (.verification6065 true false))))),
+   ("code-verifiedstate-signaturerules",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .verifiedState (.signatureRules (.verifiedState true false))))),
+   ("code-electronicstate-signaturerules",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .electronicState (.signatureRules (.electronicState (CodeConstructionLaw.signerCA false)))))),
+   ("code-compulsorydisclosure-signaturerules",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .compulsoryDisclosure (.signatureRules (.compulsoryDisclosure true true))))),
+   ("code-electronicunderchapter9-signaturerules",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .electronicUnderChapter9 (.signatureRules (.electronicUnderChapter9 true))))),
+   ("code-requiredrecords-returndocuments",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .requiredRecords (.returnDocuments (.requiredRecords true true true))))),
+   ("code-officerprepares-returndocuments",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .officerPrepares (.returnDocuments (.officerPrepares ⟨true,false,true,false⟩ true))))),
+   ("code-requestedperiod-returndocuments",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .requestedPeriod (.returnDocuments (.requestedPeriod true false))))),
+   ("code-registrationofpreparers-returndocuments",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .registrationOfPreparers (.returnDocuments (.registrationOfPreparers ⟨2026,7,1⟩ true true false CodeConstructionLaw.emptyCalendar))))),
+   ("code-preparerretains-returndocuments",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .preparerRetains (.returnDocuments (.preparerRetains (CodeConstructionLaw.personalCopy)))))),
+   ("code-stateretains-returndocuments",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .stateRetains (.returnDocuments (.stateRetains (CodeConstructionLaw.personalCopy)))))),
+   ("code-federalfractions-returndocuments",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .federalFractions (.returnDocuments (.federalFractions .nearestDollar false [149,149]))))),
+   ("code-statefractions-returndocuments",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .stateFractions (.returnDocuments (.stateFractions .nearestDollar false [149,149]))))),
+   ("code-recordedassessment-returndocuments",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .recordedAssessment (.returnDocuments (.recordedAssessment true))))),
+   ("code-changestoreport-postassessment",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .changesToReport (.postAssessment (.changesToReport (CodeConstructionLaw.exampleCorrection)))))),
+   ("code-timelyfederalchange-postassessment",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .timelyFederalChange (.postAssessment (.timelyFederalChange (CodeConstructionLaw.exampleCorrection)))))),
+   ("code-latefederalchange-postassessment",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .lateFederalChange (.postAssessment (.lateFederalChange {CodeConstructionLaw.exampleCorrection with event:=.filedFederalAmendment}))))),
+   ("code-refundafterchange-postassessment",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .refundAfterChange (.postAssessment (.refundAfterChange (CodeConstructionLaw.exampleCorrection)))))),
+   ("code-official-agent",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .deputyMayAct (.continuity (.deputyMayAct true false true false))))),
+   ("code-part-ten",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .sueAcrossStates (.continuity (.sueAcrossStates 2 10 true true true true))))),
+   ("code-tense-present",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .tenseScope (.wordSense (.tenseScope .future .present))))),
+   ("code-may-permit",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .modalVerb (.wordSense (.modalVerb "may"))))),
+   ("code-role-outside",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .civilPerson (.wordSense (.civilPerson 1 .bankruptcyTrustee))))),
+   ("code-mark-proper",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .signedMark (.wordSense (.signedMark true true))))),
+   ("code-later-amendment",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .resolvingConflict (.titleTransition (CodeConstructionLaw.grandfather false))))),
+   ("code-no-claims-resolution",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .mistakenPayment (.localProcedure (CodeConstructionLaw.twoRemittances false))))),
+   ("code-not-in-bank",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .medicalMaterial (.localProcedure (.medicalMaterial .humanBodyPart false true))))),
+   ("code-online-all-days",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .internetAndNewspaper (.localProcedure (CodeConstructionLaw.publishedDays 10))))),
+   ("code-formal-precedent",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .boardPrecedent (.boardPlan (CodeConstructionLaw.precedentCase false))))),
+   ("code-available-data",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .newExpenditure (.boardPlan (CodeConstructionLaw.grossBill false))))),
+   ("code-inconsistent-board",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .agencyRole (.boardPlan (.agencyRole ⟨⟨2025,5,14⟩,true,true,false,false⟩))))),
+   ("code-study-expiry",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .historicCredits (.mandatedStudies (.historicCredits 2027))))),
+   ("code-us-after-limitation",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .replacementReturns (.amendedState (.replacementReturns (CodeConstructionLaw.stateWindow true)))))),
+   ("code-gross-one-over",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .assessmentCodeDate (.amendedState (.assessmentCodeDate {CodeConstructionLaw.laterRefund with nonfilerGross:=10001}))))),
+   ("code-spouse-late",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .federalFamily (.filingProfile (.federalFamily (CodeConstructionLaw.lateFamily true)))))),
+   ("code-mixed-suspended",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .federalFamily (.filingProfile (.federalFamily (CodeConstructionLaw.marriedElection false)))))),
+   ("code-mixed-effective",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .federalFamily (.filingProfile (.federalFamily (CodeConstructionLaw.marriedElection true)))))),
+   ("code-disaffirm-later",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .commonLiability (.filingProfile (.commonLiability (CodeConstructionLaw.deathAndFiling true)))))),
+   ("code-missing-eligibility",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .federalFamily (.filingProfile (.federalFamily {CodeConstructionLaw.lateFamily true with fromSeparate:=none,missing:=CodeConstructionLaw.absentInZone ⟨2023,1,1⟩}))))),
+   ("code-innocence-objection",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .innocentState (.spousalReview (.innocentState (CodeConstructionLaw.spouseExample 11) CodeConstructionLaw.spouseWaiting (CodeConstructionLaw.federalGrant true)))))),
+   ("code-innocence-pending",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .innocentState (.spousalReview (.innocentState (CodeConstructionLaw.spouseExample 11) CodeConstructionLaw.spouseWaiting CodeConstructionLaw.pendingGrant))))),
+   ("code-innocence-equity-paid",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .innocentFederal (.spousalReview (CodeConstructionLaw.lateClaim true))))),
+   ("code-innocence-equity-unpaid",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .innocentFederal (.spousalReview (CodeConstructionLaw.lateClaim false))))),
+   ("code-at-million-llc",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .partnerGroup (.groupReview (.partnerGroup (CodeConstructionLaw.mixedGroups 680000)))))),
+   ("code-other-ca-rental",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .partnerGroup (.groupReview (.partnerGroup {CodeConstructionLaw.mixedGroups 680001 with otherPositiveCaliforniaIncomeOffGroup:=true}))))),
+   ("code-alien-crossref",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .serviceGroup (.groupReview (.serviceGroup (CodeConstructionLaw.serviceOnly false)))))),
+   ("code-single-equal",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .reportIncome (.dutyReview (.reportIncome (CodeConstructionLaw.thresholdExample 15750)))))),
+   ("code-report-worker",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .reportSelfEmployment (.dutyReview (.reportSelfEmployment false 12000000 none))))),
+   ("code-estate-missing",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .executorReports (.dutyReview (.executorReports {CodeConstructionLaw.estateOnBoundary with situatedInUS:=57001}))))),
+   ("code-agent-boundary",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .exemptTrustReturn (.taxpayerDuty (CodeConstructionLaw.businessTrust 1000))))),
+   ("code-agi-joint-equal",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .stateIncomeReport (.taxpayerDuty (.stateIncomeReport (CodeConstructionLaw.thresholdFamily 18711)))))),
+   ("code-one-lower-duty",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .stateIncomeReport (.wageObligation ⟨18000,18711⟩)))),
+   ("code-no-share",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .registryDisclosure (.formContents (.registryDisclosure (CodeConstructionLaw.registeredConsent false)))))),
+   ("code-june-transition",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .extensionGranted (.lastDay (.extensionGranted (CodeConstructionLaw.corporateTiming true)))))),
+   ("code-outside-office",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .firstBusinessDay (.lastDay (.firstBusinessDay ⟨2026,1,31⟩ ⟨2026,2,3⟩ none ⟨[],false,[⟨2026,2,2⟩]⟩))))),
+   ("code-combat-spouse",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .combatPeriod (.serviceClock (.combatPeriod (CodeConstructionLaw.injuredFiler true)))))),
+   ("code-overseas-withheld",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .stateAbroad (.serviceClock (.stateAbroad true true false (.returnOrPayment true) none))))),
+   ("code-disaster-before",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .federalDisaster (.disasterTime (.federalDisaster (CodeConstructionLaw.disasterExample 24)))))),
+   ("code-disaster-no-paper",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .stateDisaster (.disasterTime (.stateDisaster (CodeConstructionLaw.expiresFirst false)))))),
+   ("code-state-26",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .stateMedium (.filingMedia (.stateMedium (CodeConstructionLaw.caPreparer 26)))))),
+   ("code-eleven-federal",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .federalMedium (.filingMedia (.federalMedium (CodeConstructionLaw.preparerScenario 11)))))),
+   ("code-grant-waiver",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .businessMedium (.filingMedia (.businessMedium (CodeConstructionLaw.entityApplicant true)))))),
+   ("code-proper-declaration",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .electronicState (.signatureRules (.electronicState (CodeConstructionLaw.signerCA true)))))),
+   ("code-no-report",.codeConstructionLaw 2025 [] (.textCodeConstruction (CodeConstructionLaw.ask .lateFederalChange (.postAssessment (.lateFederalChange {CodeConstructionLaw.exampleCorrection with firstAdequateNoticeByTaxpayer:=none,firstAdequateNoticeByIRS:=none})))))] ++
+  HouseholdCreditsLaw.examples.map (fun (name, facts) =>
+    (name, .householdCreditsLaw 2025 [] (.textHouseholdCredits facts))) ++
+  IncomeDeductionsLaw.examples.map (fun (name, facts) =>
+    (name, .incomeDeductionsLaw 2025 [] (.textIncomeDeductions facts))) ++
+  IncomeDeductionsVoluntaryGiftsLaw.examples.map (fun (name, facts) =>
+    (name, .incomeDeductionsVoluntaryGiftsLaw 2025 [] (.textIncomeDeductionsVoluntaryGifts facts))) ++
+  IncomeDeductionsUnifiedEstateLaw.examples.map (fun (name, facts) =>
+    (name, .incomeDeductionsUnifiedEstateLaw 2025 [] (.textIncomeDeductionsUnifiedEstate facts))) ++
+  IncomeDeductionsEstateInterestLaw.examples.map (fun (name, facts) =>
+    (name, .incomeDeductionsEstateInterestLaw 2025 [] (.textIncomeDeductionsEstateInterest facts))) ++
+  IncomeDeductionsTransferEventsLaw.examples.map (fun (name, facts) =>
+    (name, .incomeDeductionsTransferEventsLaw 2025 [] (.textIncomeDeductionsTransferEvents facts))) ++
+  IncomeDeductionsYearsAndMethodsLaw.examples.map (fun (name, facts) =>
+    (name, .incomeDeductionsYearsAndMethodsLaw 2025 [] (.textIncomeDeductionsYearsAndMethods facts))) ++
+  IncomeDeductionsFamilyContributionsLaw.examples.map (fun (name, facts) =>
+    (name, .incomeDeductionsFamilyContributionsLaw 2025 [] (.textIncomeDeductionsFamilyContributions facts))) ++
+  IncomeDeductionsSeniorCountyLaw.examples.map (fun (name, facts) =>
+    (name, .incomeDeductionsSeniorCountyLaw 2025 [] (.textIncomeDeductionsSeniorCounty facts))) ++
+  BusinessCreditsLaw.examples.map (fun (name, facts) =>
+    (name, .businessCreditsLaw 2025 [] (.textBusinessCredits facts))) ++
+  BusinessCreditsWithholdOnPaymentsLaw.examples.map (fun (name, facts) =>
+    (name, .businessCreditsWithholdOnPaymentsLaw 2025 [] (.textBusinessCreditsWithholdOnPayments facts))) ++
+  BusinessCreditsEmployerFutaLaw.examples.map (fun (name, facts) =>
+    (name, .businessCreditsEmployerFutaLaw 2025 [] (.textBusinessCreditsEmployerFuta facts))) ++
+  BusinessCreditsTransactionSurtaxLaw.examples.map (fun (name, facts) =>
+    (name, .businessCreditsTransactionSurtaxLaw 2025 [] (.textBusinessCreditsTransactionSurtax facts))) ++
+  BusinessCreditsWineCharacteristicsLaw.examples.map (fun (name, facts) =>
+    (name, .businessCreditsWineCharacteristicsLaw 2025 [] (.textBusinessCreditsWineCharacteristics facts))) ++
+  BusinessCreditsRelatedTimeLimitsLaw.examples.map (fun (name, facts) =>
+    (name, .businessCreditsRelatedTimeLimitsLaw 2025 [] (.textBusinessCreditsRelatedTimeLimits facts))) ++
+  BusinessCreditsTerritorialCreditsLaw.examples.map (fun (name, facts) =>
+    (name, .businessCreditsTerritorialCreditsLaw 2025 [] (.textBusinessCreditsTerritorialCredits facts))) ++
+  BusinessCreditsSpecialNoticesLaw.examples.map (fun (name, facts) =>
+    (name, .businessCreditsSpecialNoticesLaw 2025 [] (.textBusinessCreditsSpecialNotices facts))) ++
+  BusinessCreditsElectingSLaw.examples.map (fun (name, facts) =>
+    (name, .businessCreditsElectingSLaw 2025 [] (.textBusinessCreditsElectingS facts))) ++
+  BusinessCreditsInsurancePremiumBillLaw.examples.map (fun (name, facts) =>
+    (name, .businessCreditsInsurancePremiumBillLaw 2025 [] (.textBusinessCreditsInsurancePremiumBill facts))) ++
+  BusinessCreditsAnnualVehicleLicensesLaw.examples.map (fun (name, facts) =>
+    (name, .businessCreditsAnnualVehicleLicensesLaw 2025 [] (.textBusinessCreditsAnnualVehicleLicenses facts))) ++
+  BusinessCreditsRetailTaxComplianceLaw.examples.map (fun (name, facts) =>
+    (name, .businessCreditsRetailTaxComplianceLaw 2025 [] (.textBusinessCreditsRetailTaxCompliance facts))) ++
+  BusinessCreditsExciseDistributorLaw.examples.map (fun (name, facts) =>
+    (name, .businessCreditsExciseDistributorLaw 2025 [] (.textBusinessCreditsExciseDistributor facts))) ++
+  BusinessCreditsMovablePropertyLaw.examples.map (fun (name, facts) =>
+    (name, .businessCreditsMovablePropertyLaw 2025 [] (.textBusinessCreditsMovableProperty facts))) ++
+  CorporateEarningsLaw.examples.map (fun (name, facts) =>
+    (name, .corporateEarningsLaw 2025 [] (.textCorporateEarnings facts))) ++
+  CorporateEarningsShareholderDividendsLaw.examples.map (fun (name, facts) =>
+    (name, .corporateEarningsShareholderDividendsLaw 2025 [] (.textCorporateEarningsShareholderDividends facts))) ++
+  CorporateEarningsRpiiCoverageLaw.examples.map (fun (name, facts) =>
+    (name, .corporateEarningsRpiiCoverageLaw 2025 [] (.textCorporateEarningsRpiiCoverage facts))) ++
+  CorporateEarningsEnterpriseLossCarryLaw.examples.map (fun (name, facts) =>
+    (name, .corporateEarningsEnterpriseLossCarryLaw 2025 [] (.textCorporateEarningsEnterpriseLossCarry facts))) ++
+  CorporateEarningsReplacementInCaliforniaLaw.examples.map (fun (name, facts) =>
+    (name, .corporateEarningsReplacementInCaliforniaLaw 2025 [] (.textCorporateEarningsReplacementInCalifornia facts))) ++
+  CorporateEarningsNonprofitUseAndRecognitionLaw.examples.map (fun (name, facts) =>
+    (name, .corporateEarningsNonprofitUseAndRecognitionLaw 2025 [] (.textCorporateEarningsNonprofitUseAndRecognition facts))) ++
+  CorporateEarningsAmountsFromEmployerPlansLaw.examples.map (fun (name, facts) =>
+    (name, .corporateEarningsAmountsFromEmployerPlansLaw 2025 [] (.textCorporateEarningsAmountsFromEmployerPlans facts))) ++
+  CorporateEarningsManagingSupplementTaxesLaw.examples.map (fun (name, facts) =>
+    (name, .corporateEarningsManagingSupplementTaxesLaw 2025 [] (.textCorporateEarningsManagingSupplementTaxes facts))) ++
+  StateProcedureLaw.examples.map (fun (name, facts) =>
+    (name, .stateProcedureLaw 2025 [] (.textStateProcedure facts))) ++
+  StateProcedureExciseAuditDutiesLaw.examples.map (fun (name, facts) =>
+    (name, .stateProcedureExciseAuditDutiesLaw 2025 [] (.textStateProcedureExciseAuditDuties facts))) ++
+  StateProcedureConferenceRightsLaw.examples.map (fun (name, facts) =>
+    (name, .stateProcedureConferenceRightsLaw 2025 [] (.textStateProcedureConferenceRights facts))) ++
+  StateProcedureElectronicEarningsOrderLaw.examples.map (fun (name, facts) =>
+    (name, .stateProcedureElectronicEarningsOrderLaw 2025 [] (.textStateProcedureElectronicEarningsOrder facts))) ++
+  StateProcedureExciseErrorExpenseLaw.examples.map (fun (name, facts) =>
+    (name, .stateProcedureExciseErrorExpenseLaw 2025 [] (.textStateProcedureExciseErrorExpense facts))) ++
+  StateProcedureCalamityReliefLaw.examples.map (fun (name, facts) =>
+    (name, .stateProcedureCalamityReliefLaw 2025 [] (.textStateProcedureCalamityRelief facts))) ++
+  StateProcedureStateJudicialCollectionLaw.examples.map (fun (name, facts) =>
+    (name, .stateProcedureStateJudicialCollectionLaw 2025 [] (.textStateProcedureStateJudicialCollection facts))) ++
+  StateProcedureInsolvencyPreferenceLaw.examples.map (fun (name, facts) =>
+    (name, .stateProcedureInsolvencyPreferenceLaw 2025 [] (.textStateProcedureInsolvencyPreference facts))) ++
+  StateProcedureFuelLienPriorityLaw.examples.map (fun (name, facts) =>
+    (name, .stateProcedureFuelLienPriorityLaw 2025 [] (.textStateProcedureFuelLienPriority facts))) ++
+  StateProcedureAdvertisedAuctionLaw.examples.map (fun (name, facts) =>
+    (name, .stateProcedureAdvertisedAuctionLaw 2025 [] (.textStateProcedureAdvertisedAuction facts))) ++
+  StateProcedureAssessedBalancesLaw.examples.map (fun (name, facts) =>
+    (name, .stateProcedureAssessedBalancesLaw 2025 [] (.textStateProcedureAssessedBalances facts))) ++
+  StateProcedurePetitionForReviewLaw.examples.map (fun (name, facts) =>
+    (name, .stateProcedurePetitionForReviewLaw 2025 [] (.textStateProcedurePetitionForReview facts))) ++
+  StateProcedureDealerAndFuelAdvancesLaw.examples.map (fun (name, facts) =>
+    (name, .stateProcedureDealerAndFuelAdvancesLaw 2025 [] (.textStateProcedureDealerAndFuelAdvances facts))) ++
+  StateProcedureUrgentHearingLaw.examples.map (fun (name, facts) =>
+    (name, .stateProcedureUrgentHearingLaw 2025 [] (.textStateProcedureUrgentHearing facts))) ++
+  StateProcedureIncomeCreditInterestLaw.examples.map (fun (name, facts) =>
+    (name, .stateProcedureIncomeCreditInterestLaw 2025 [] (.textStateProcedureIncomeCreditInterest facts))) ++
+  StateProcedureSanDiegoJusticeLaw.examples.map (fun (name, facts) =>
+    (name, .stateProcedureSanDiegoJusticeLaw 2025 [] (.textStateProcedureSanDiegoJustice facts))) ++
+  StateProcedureClaimToRecoverLaw.examples.map (fun (name, facts) =>
+    (name, .stateProcedureClaimToRecoverLaw 2025 [] (.textStateProcedureClaimToRecover facts))) ++
+  StateProcedureHistoricalCountyAidLaw.examples.map (fun (name, facts) =>
+    (name, .stateProcedureHistoricalCountyAidLaw 2025 [] (.textStateProcedureHistoricalCountyAid facts))) ++
+  StateProcedureRegionalRecordAccessLaw.examples.map (fun (name, facts) =>
+    (name, .stateProcedureRegionalRecordAccessLaw 2025 [] (.textStateProcedureRegionalRecordAccess facts))) ++
+  StateProcedureCriminalCourtRulemakingLaw.examples.map (fun (name, facts) =>
+    (name, .stateProcedureCriminalCourtRulemakingLaw 2025 [] (.textStateProcedureCriminalCourtRulemaking facts))) ++
+  StateProcedureAdjustedRetailBasesLaw.examples.map (fun (name, facts) =>
+    (name, .stateProcedureAdjustedRetailBasesLaw 2025 [] (.textStateProcedureAdjustedRetailBases facts))) ++
+  StateProcedureVendorEventsAndFarmSalesLaw.examples.map (fun (name, facts) =>
+    (name, .stateProcedureVendorEventsAndFarmSalesLaw 2025 [] (.textStateProcedureVendorEventsAndFarmSales facts))) ++
+  StateProcedureRetailActRemediesLaw.examples.map (fun (name, facts) =>
+    (name, .stateProcedureRetailActRemediesLaw 2025 [] (.textStateProcedureRetailActRemedies facts))) ++
+  StateProcedureDelinquentParcelBiddingLaw.examples.map (fun (name, facts) =>
+    (name, .stateProcedureDelinquentParcelBiddingLaw 2025 [] (.textStateProcedureDelinquentParcelBidding facts))) ++
+  StateProcedureJudicialParcelRefundsLaw.examples.map (fun (name, facts) =>
+    (name, .stateProcedureJudicialParcelRefundsLaw 2025 [] (.textStateProcedureJudicialParcelRefunds facts))) ++
+  StateProcedureStaffingAppealsLaw.examples.map (fun (name, facts) =>
+    (name, .stateProcedureStaffingAppealsLaw 2025 [] (.textStateProcedureStaffingAppeals facts))) ++
+  StateProcedureCompletingLocalRollLaw.examples.map (fun (name, facts) =>
+    (name, .stateProcedureCompletingLocalRollLaw 2025 [] (.textStateProcedureCompletingLocalRoll facts))) ++
+  RealtyCollectionsLaw.examples.map (fun (name, facts) =>
+    (name, .realtyCollectionsLaw 2025 [] (.textRealtyCollections facts))) ++
+  SingleDecisionsLaw.examples.map (fun (name, facts) =>
+    (name, .singleDecisionsLaw 2025 [] (.textSingleDecisions facts))) ++
+  SingleDecisionsRecordedPropertyReliefLaw.examples.map (fun (name, facts) =>
+    (name, .singleDecisionsRecordedPropertyReliefLaw 2025 [] (.textSingleDecisionsRecordedPropertyRelief facts))) ++
+  SingleDecisionsRecordedEqualizationLaw.examples.map (fun (name, facts) =>
+    (name, .singleDecisionsRecordedEqualizationLaw 2025 [] (.textSingleDecisionsRecordedEqualization facts))) ++
+  SingleDecisionsRecordedLevyFrom2263_2Law.examples.map (fun (name, facts) =>
+    (name, .singleDecisionsRecordedLevyFrom2263_2Law 2025 [] (.textSingleDecisionsRecordedLevyFrom2263_2 facts))) ++
+  SingleDecisionsRecordedPropertyCollectionFrom2857Law.examples.map (fun (name, facts) =>
+    (name, .singleDecisionsRecordedPropertyCollectionFrom2857Law 2025 [] (.textSingleDecisionsRecordedPropertyCollectionFrom2857 facts))) ++
+  SingleDecisionsRecordedTaxSaleFrom4337Law.examples.map (fun (name, facts) =>
+    (name, .singleDecisionsRecordedTaxSaleFrom4337Law 2025 [] (.textSingleDecisionsRecordedTaxSaleFrom4337 facts))) ++
+  SingleDecisionsRecordedTransportFrom11315Law.examples.map (fun (name, facts) =>
+    (name, .singleDecisionsRecordedTransportFrom11315Law 2025 [] (.textSingleDecisionsRecordedTransportFrom11315 facts))) ++
+  SingleDecisionsRecordedFuelFrom7318Law.examples.map (fun (name, facts) =>
+    (name, .singleDecisionsRecordedFuelFrom7318Law 2025 [] (.textSingleDecisionsRecordedFuelFrom7318 facts))) ++
+  SingleDecisionsRecordedStampedLaw.examples.map (fun (name, facts) =>
+    (name, .singleDecisionsRecordedStampedLaw 2025 [] (.textSingleDecisionsRecordedStamped facts))) ++
+  SingleDecisionsRecordedSurchargesFrom46027Law.examples.map (fun (name, facts) =>
+    (name, .singleDecisionsRecordedSurchargesFrom46027Law 2025 [] (.textSingleDecisionsRecordedSurchargesFrom46027 facts))) ++
+  SingleDecisionsRecordedCollectionLaw.examples.map (fun (name, facts) =>
+    (name, .singleDecisionsRecordedCollectionLaw 2025 [] (.textSingleDecisionsRecordedCollection facts))) ++
+  SingleDecisionsRecordedProcedureFromUS7442Law.examples.map (fun (name, facts) =>
+    (name, .singleDecisionsRecordedProcedureFromUS7442Law 2025 [] (.textSingleDecisionsRecordedProcedureFromUS7442 facts))) ++
+  SingleDecisionsSpecificCollectionLaw.examples.map (fun (name, facts) =>
+    (name, .singleDecisionsSpecificCollectionLaw 2025 [] (.textSingleDecisionsSpecificCollection facts))) ++
+  SingleDecisionsSpecificIncomeFromCA_23736_3Law.examples.map (fun (name, facts) =>
+    (name, .singleDecisionsSpecificIncomeFromCA_23736_3Law 2025 [] (.textSingleDecisionsSpecificIncomeFromCA_23736_3 facts))) ++
+  SingleDecisionsSpecificLevyLaw.examples.map (fun (name, facts) =>
+    (name, .singleDecisionsSpecificLevyLaw 2025 [] (.textSingleDecisionsSpecificLevy facts))) ++
+  SingleDecisionsSpecificOtherStateFromCA_6368_5Law.examples.map (fun (name, facts) =>
+    (name, .singleDecisionsSpecificOtherStateFromCA_6368_5Law 2025 [] (.textSingleDecisionsSpecificOtherStateFromCA_6368_5 facts))) ++
+  SingleDecisionsSpecificTradeFromCA_6043Law.examples.map (fun (name, facts) =>
+    (name, .singleDecisionsSpecificTradeFromCA_6043Law 2025 [] (.textSingleDecisionsSpecificTradeFromCA_6043 facts))) ++
+  SingleDecisionsExactPolicyLaw.examples.map (fun (name, facts) =>
+    (name, .singleDecisionsExactPolicyLaw 2025 [] (.textSingleDecisionsExactPolicy facts))) ++
+  SectionDecisionsLaw.examples.map (fun (name, facts) =>
+    (name, .sectionDecisionsLaw 2025 [] (.textSectionDecisions facts))) ++
+  SectionDecisionsEnactConformLaw.examples.map (fun (name, facts) =>
+    (name, .sectionDecisionsEnactConformLaw 2025 [] (.textSectionDecisionsEnactConform facts))) ++
+  SectionDecisionsEnactDrinkTaxesLaw.examples.map (fun (name, facts) =>
+    (name, .sectionDecisionsEnactDrinkTaxesLaw 2025 [] (.textSectionDecisionsEnactDrinkTaxes facts))) ++
+  SectionDecisionsEnactExciseReimbursementLaw.examples.map (fun (name, facts) =>
+    (name, .sectionDecisionsEnactExciseReimbursementLaw 2025 [] (.textSectionDecisionsEnactExciseReimbursement facts))) ++
+  SectionDecisionsEnactHistoricalLeviesLaw.examples.map (fun (name, facts) =>
+    (name, .sectionDecisionsEnactHistoricalLeviesLaw 2025 [] (.textSectionDecisionsEnactHistoricalLevies facts))) ++
+  SectionDecisionsEnactLegacyFromCA_16733Law.examples.map (fun (name, facts) =>
+    (name, .sectionDecisionsEnactLegacyFromCA_16733Law 2025 [] (.textSectionDecisionsEnactLegacyFromCA_16733 facts))) ++
+  SectionDecisionsEnactPreparersLaw.examples.map (fun (name, facts) =>
+    (name, .sectionDecisionsEnactPreparersLaw 2025 [] (.textSectionDecisionsEnactPreparers facts))) ++
+  SectionDecisionsEnactProceedingsLaw.examples.map (fun (name, facts) =>
+    (name, .sectionDecisionsEnactProceedingsLaw 2025 [] (.textSectionDecisionsEnactProceedings facts))) ++
+  SectionDecisionsEnactShopsLaw.examples.map (fun (name, facts) =>
+    (name, .sectionDecisionsEnactShopsLaw 2025 [] (.textSectionDecisionsEnactShops facts))) ++
+  SectionDecisionsEnactTaxableYearLaw.examples.map (fun (name, facts) =>
+    (name, .sectionDecisionsEnactTaxableYearLaw 2025 [] (.textSectionDecisionsEnactTaxableYear facts)))
 
 def examples : Except String Json := do
   let rows ← samples.mapM fun (key, s) => do

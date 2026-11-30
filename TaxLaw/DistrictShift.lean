@@ -24,6 +24,8 @@ structure LocalDistrict where
 structure Shift where
   district : LocalDistrict
   annual1991 : Nat
+  -- For countywide nonretail water agencies enter the general fund's
+  -- property-tax receipts. Other districts enter eligible report revenue.
   controllerRevenuesOtherwise : Nat
   included50075_53311_53970 : Nat
   deemedPrior : Nat
@@ -42,7 +44,8 @@ def offset93 (q : Shift) := if q.district.communityDistrict then min 90000 q.saf
 def shift92 (x : Shift) :=
   let initial := 35*(x.deemedPrior-x.qualifyingPledge1991)
   if !shiftable92 x.district then 0
-  else if x.district.wholesaleWater && x.district.countywide then initial
+  else if x.district.wholesaleWater && x.district.countywide then
+    min initial (10*x.controllerRevenuesOtherwise)
   else min initial (10*(x.controllerRevenuesOtherwise-fireSpecial x))
 def shift93 (x : Shift) :=
   let credit := if x.district.communityDistrict && x.district.successorPoliceSameAreaSupervisorsRequested then 104000 else 0

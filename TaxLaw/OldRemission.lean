@@ -1,4 +1,4 @@
-import TaxLaw.PublicDebt
+import TaxLaw.AmnestyFollowupDay
 namespace TaxLaw.TraderRights
 open SourceReading Procedure Merchants
 structure Program where
@@ -23,7 +23,7 @@ def inWindow (q : Program) :=
   a.stamp ≤ q.application.stamp && q.application.stamp ≤ b.stamp && b.stamp ≤ 20050630 &&
     q.periodBegan.year < 2003
 def canApply (income : Bool) (q : Program) :=
-  let end60 := California.Statute.plusDays 60 (interval q).2
+  let end60 := StateProcedureLaw.amnestyFollowup (interval q).2
   inWindow q && q.eligibleAndCompletedSignedUnderPerjury && !q.bankruptcyWithoutCourtOrder &&
    q.returnsCompletedBy.stamp ≤ end60.stamp &&
    (q.allTaxesAndInterestIncludingApplicableProposalPaidOrInstallmentRequestedBy.stamp ≤ end60.stamp ||
@@ -35,7 +35,9 @@ def protectedAmount (income : Bool) (q : Program) :=
     !(income && q.incomeInvestigationAsOfFebruary1OrExcludedShelter)
 def allowedRelief (income : Bool) := direct (protectedAmount income) (fun q =>
    (if failedPlan q then 0 else q.eligibleUnpaidPenalty + (if income then q.eligibleUnpaidFee else 0),
-    failedPlan q,"Bar prosecution for covered original nonreporting or nonpayment. No recovery of previously paid penalties."))
+    failedPlan q,if income then
+      "Bar prosecution for covered original nonreporting, underreporting or nonpayment. No recovery of previously paid penalties or fees."
+    else "Bar prosecution for covered original nonreporting or underreporting. No recovery of previously paid penalties."))
 def enrollment (income : Bool) := onFacts (fun q : Program =>
   (canApply income q,failedPlan q,
     if income then none else some (months (quarterDue q.periodBegan) 120),

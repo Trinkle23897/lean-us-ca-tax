@@ -19,11 +19,11 @@ structure Postmark where
   goodCauseReasonableExtension : Option Date
   deriving Repr, FromJson, ToJson
 
-/-- §20622 uses 'after October 1'. SCO's 2025 package includes
+/-- §20622 uses 'after October 1'. SCO's 2025 and 2026 packages include
     that day. Preserve the discrepancy rather than deciding it. -/
 def file (x : Postmark) : Filing :=
   if x.start == 0 || !x.filed.valid || !x.closed.all Date.valid then .review
-  else if x.start == 2025 && x.filed == october 2025 then .instructionsDiffer
+  else if (x.start == 2025 || x.start == 2026) && x.filed == october x.start then .instructionsDiffer
   else if x.filed.stamp ≤ (october x.start).stamp then .outside else
     match Returns.following (february x.start) x.closed with
     | none => .review

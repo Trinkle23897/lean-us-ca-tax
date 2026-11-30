@@ -1,4 +1,5 @@
 import TaxLaw.API
+import TaxLaw.VersionExamples
 
 open Lean TaxLaw.API
 
@@ -8,12 +9,15 @@ def main (args : List String) : IO Unit := do
   let reply ← match args with
     | ["examples"] => IO.ofExcept examples
     | ["template"] => pure <| toJson (samples.map Prod.fst)
-    | ["template", name] =>
-      let some req := samples.lookup name | throw (IO.userError "Unknown example")
-      pure (toJson req)
-    | ["example", name] =>
-      let some req := samples.lookup name | throw (IO.userError "Unknown example")
-      pure (toJson (← IO.ofExcept (evaluate req)))
+    | ["versions"] => pure (toJson versionExamples)
+    | ["template", key] | ["example", key] | ["witness", key] =>
+      let name ← IO.ofExcept (exampleName key)
+      let some req := samples.lookup name | throw (IO.userError ("Unknown example " ++ name))
+      if args == ["template", key] then pure (toJson req)
+      else
+        let result ← IO.ofExcept (evaluate req)
+        if args == ["example", key] then pure (toJson result)
+        else pure (Json.mkObj [("source", toJson (witness 0 req result)),("result", toJson result)])
     | ["witnesses"] => do
       let witnesses ← samples.zipIdx.mapM fun ((key, req),i) => do
         let result ← IO.ofExcept (evaluate req)
@@ -25,5 +29,5 @@ def main (args : List String) : IO Unit := do
       let result ← IO.ofExcept (evaluate req)
       if args == ["calc"] then pure (toJson result)
       else pure (Json.mkObj [("source", toJson (witness 0 req result)),("result", toJson result)])
-    | _ => throw (IO.userError "Use examples, example NAME, template [NAME] or calc.")
+    | _ => throw (IO.userError "Use versions, examples, template [NAME|KEY], example NAME|KEY, witness [NAME|KEY] or calc.")
   IO.println reply.compress

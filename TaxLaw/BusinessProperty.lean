@@ -42,9 +42,11 @@ theorem no_cost_minimum_for_request (x : Statement) (h : x.requestedOfPropertyOw
 def nearLimit (d : Nat) (ordered : Bool) : Statement :=
  ⟨10000000,false,some ⟨2025,5,d⟩,true,65000,false,true,true,ordered,true⟩
 theorem between_dates : filed (nearLimit 7 false) = .ok ⟨true,true,false,false,0⟩ := rfl
-def allowableCount (fourYearRequiredTotal : Nat) := (3*fourYearRequiredTotal+15)/16
-theorem audit_floor (n proposed : Nat) : allowableCount n ≤ proposed ↔ 3*n≤16*proposed := by
+-- BOE Property Tax Rule 192(c) and example 2 round the product before splitting the pool.
+def allowableCount (fourYearRequiredTotal : Nat) := (3*fourYearRequiredTotal+8)/16
+theorem audit_floor (n proposed : Nat) : allowableCount n ≤ proposed ↔ 3*n≤16*proposed+7 := by
  unfold allowableCount; omega
+example : allowableCount 61 = 11 ∧ allowableCount 8 = 2 := ⟨rfl,rfl⟩
 def retentionMet (yearFor firstAffidavitLastGrant current : Nat) (special retrievableTrueImage : Bool) :=
  retrievableTrueImage || (if special then firstAffidavitLastGrant else yearFor) + 6 ≤ current
 def filing : Article "CA:441" :=

@@ -66,9 +66,12 @@ def currentTax : Article "CA:20584" :=
     calculation from both December CPI changes separately. -/
 def latestFactor (urban wage : Int) := 10000 + max urban wage
 
+/-- Indexed dollar amounts from the SCO fiscal 2025–26 and 2026–27 PTP packages.
+https://sco.ca.gov/ardtax_prop_tax_postponement.html -/
 def ceilingDollars (start : Nat) (controllerIndexed : Option Nat) : Option Nat :=
   if start < 2016 then none else if start < 2020 then some 35500
-  else if start = 2020 then some 45000 else if start = 2025 then some 55181 else controllerIndexed
+  else if start = 2020 then some 45000 else if start = 2025 then some 55181
+  else if start = 2026 then some 57002 else controllerIndexed
 
 def limitTest (start : Nat) (controllerIndexed : Option Nat) (money : Int) :=
   (ceilingDollars start controllerIndexed).map (fun n => decide (money ≤ 100*(n:Int)))

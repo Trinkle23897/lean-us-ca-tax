@@ -68,6 +68,11 @@ structure LifeCase where
   classification : Company
   state : StateBook
   lifeBook : LifeBook
+  /-- Preferred input excludes §808(e) amounts immediately returned
+      on the same contracts from each §848 premium class. For former
+      gross-input filings, checked classification attests that all
+      such amounts belong to the only class, or the sole life class
+      when multiple classes are present. -/
   acquisitionBeforeState : Acquisition
   stateTaxIncludedInGeneralSameYear : Bool
   qualifiedDomesticTaxableNoOtherBasisOrMinimumTax : Bool
@@ -88,15 +93,32 @@ structure LifeBill where
   combinedCents : Nat
   deriving DecidableEq, Repr, ToJson
 
+/-- Reconcile §803 and §848(d)(3) without changing the premium
+    income or dividend deduction. Premiums from previously accumulated
+    dividends remain in gross under Reg. §1.848-2(d)(3). -/
+def lifeAcquisition (b : LifeBook) (a : Acquisition) : Except String Acquisition := do
+  let xs := a.premiumClasses
+  let gross := (xs.map Sales.gross803).sum
+  if gross == b.grossIncluding803bBeforeReinvested then return a
+  if gross != allConsideration b then
+    throw "Reconcile gross premiums by class with §803 and §808(e)."
+  let reinvested := returnedAsPremium b.benefits
+  let holderClass := fun (s : Sales) => xs.length == 1 || s.underlying == .life
+  let [one] := xs.filter holderClass
+    | throw "Allocate immediate §808(e) reinvestments across classes and enter §848 premiums net of those amounts."
+  if !a.checkedClassificationAndCarryRules || one.gross803 < reinvested then
+    throw "Verify the participating class or enter adjusted §848 premiums by class."
+  let adjusted := xs.map fun s => if holderClass s then {s with gross803 := s.gross803-reinvested} else s
+  return {a with premiumClasses := adjusted}
+
 def lifeTax (x : LifeCase) : Except String LifeBill := do
   let b := x.lifeBook
-  let a := x.acquisitionBeforeState
+  let a ← lifeAcquisition b x.acquisitionBeforeState
   if !x.qualifiedDomesticTaxableNoOtherBasisOrMinimumTax || !accounting b ||
       !carrierOK x.classification || category x.classification != .life ||
       x.state.admitted != .privateInsurer || x.state.titleBusiness.isSome ||
-      (a.premiumClasses.map Sales.gross803).sum != allConsideration b ||
       (a.premiumClasses.map Sales.returnAndReinsurance848).sum != b.returnsOtherThanOrdinaryDividendsAndIndemnityCosts then
-    throw "Reconcile gross consideration including reinvested policyholder dividends across §§803 and 848. Only ordinary life insurance companies with consistent premium, claim, reserve and expense classification are covered."
+    throw "Reconcile reinsurance and return premiums across §§803 and 848. Check ordinary life insurer status and claim, reserve and expense classification."
   let s ← calculateCA x.state
   let d := if x.stateTaxIncludedInGeneralSameYear then s.combinedCents else 0
   let h ← purchaseCosts {a with generalDeductionsCents := a.generalDeductionsCents+d}
@@ -120,6 +142,20 @@ def lifeDemo (listed : Bool) (finalMethod := 1450000) (variableAccount := false)
                     {newPolicies .annuity 300000 0 with pension := retirement}]
   let costs : Acquisition := ⟨policies,0,[3000000],600000,0,0,46500000,true⟩
   ⟨life,annuityBook listed,b,costs,true,true⟩
+
+def premiumsAlreadyNet : LifeCase :=
+  let x := lifeDemo true
+  let a := x.acquisitionBeforeState
+  let adjusted := newPolicies .life 1300000 125000 :: a.premiumClasses.tail
+  {x with acquisitionBeforeState := {a with premiumClasses := adjusted}}
+
+set_option maxRecDepth 60000 in
+theorem immediate_reinvestment_is_income_only :
+    (lifeTax (lifeDemo true)).toOption = (lifeTax premiumsAlreadyNet).toOption ∧
+    (lifeTax premiumsAlreadyNet).toOption.map (fun r =>
+      (r.dividendPremiumDollars,r.grossIncomeCents,r.acquisition.capitalizedCents,r.federalCents))
+      = some (10000,206500000,11437000,4808328) := by
+  constructor <;> decide +kernel
 
 abbrev QuarterStatus := List Bool
 def determine (x : Company) : Except String FederalClass :=

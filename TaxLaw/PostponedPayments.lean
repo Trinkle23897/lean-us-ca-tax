@@ -108,7 +108,7 @@ inductive Status where
 def stage (a : Application) : Status :=
   let p := track a.home
   let timing := file a.calendar
-  if a.calendar.start != 2025 || a.security.interestAdequatelyProtected.isNone ||
+  if (a.calendar.start != 2025 && a.calendar.start != 2026) || a.security.interestAdequatelyProtected.isNone ||
     a.bill.combinedValue == 0 || a.bill.unitValue == 0 || a.bill.unitValue > a.bill.combinedValue ||
     householdCents a < 0 || amount a == 0 || timing == .instructionsDiffer || timing == .review then .needsReview
   else if !(barriers a).isEmpty then .ineligible
@@ -165,7 +165,7 @@ theorem no_advance (x : Application) :
 
 theorem approvals_required (a : Application) (paid : 0 < (evaluate a).authorizedCents) :
     a.approvedIncludingNoticeIfRequired = some true ∧ a.appropriationAvailable = some true ∧
-      barriers a = [] ∧ a.calendar.start = 2025 := by
+      barriers a = [] ∧ (a.calendar.start = 2025 ∨ a.calendar.start = 2026) := by
   have h : stage a = .authorized := by
     have w := (no_advance a).2.2
     change stage a ≠ .authorized → _ at w

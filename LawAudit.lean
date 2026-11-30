@@ -82,6 +82,46 @@ def extract (root : Expr) : MetaM Json := do
   let rows ← readModels root
   let whereFound ← locations (rows.flatMap (·.2))
   return .arr #[.arr (rows.map (·.1)),.arr whereFound]
+-- For each model and each branch, accept either a closed input with
+-- an independent literal result, or a statement quantified over every input.
+-- Inspect the types, including the exact decision function and projections.
+def classify (env : Environment) (key : String) (side : TaxLaw.SectionRule.Branch) : CommandElabM String := do
+  let (variants,branch) := match side with
+    | .ordinary => (["ordinaryCase","noOrdinary","inactiveCase"],``TaxLaw.SectionRule.Branch.ordinary)
+    | .special => (["specialCase","noSpecial"],``TaxLaw.SectionRule.Branch.special)
+    | .outside => (["outsideCase","unconfirmedCase"],``TaxLaw.SectionRule.Branch.outside)
+  let declaration := fun tag => Name.str (Name.str `ClauseChecks tag) key
+  let [tag] := variants.filter (fun tag => env.contains (declaration tag))
+    | throwError "Expected exactly one branch theorem for {key} among {variants}"
+  let name := declaration tag
+  let some proof := env.find? name | throwError "Missing branch theorem {name}"
+  let decideCase := Name.str `ClauseChecks.run key
+  let valid := match proof.type with
+  | .app .. =>
+    tag == "unconfirmedCase" &&
+    proof.type.isAppOfArity ``ClauseChecks.Unconfirmed 3 &&
+    proof.type.appArg!.isAppOfArity ``ClauseChecks.paired 5 &&
+    proof.type.appArg!.appArg!.isConstOf decideCase
+  | .letE _ _ value prop _ =>
+    let a := prop.getAppArgs
+    (tag == "ordinaryCase" || tag == "specialCase" || tag == "outsideCase") &&
+    value.isAppOfArity decideCase 1 && prop.isAppOfArity ``And 2 &&
+    a[0]!.isAppOfArity ``Eq 3 && a[1]!.isAppOfArity ``Eq 3 &&
+    a[0]!.appArg!.isConstOf branch && !a[1]!.appArg!.hasLooseBVars &&
+    a[0]!.getAppArgs[1]!.isAppOf ``TaxLaw.SectionRule.Finding.branch &&
+    a[1]!.getAppArgs[1]!.isAppOf ``TaxLaw.SectionRule.Finding.effect &&
+    a[0]!.getAppArgs[1]!.appArg!.isBVar && a[1]!.getAppArgs[1]!.appArg!.isBVar
+  | .forallE _ _ prop _ =>
+    let inactive := tag == "inactiveCase"
+    (inactive || tag == "noSpecial" || tag == "noOrdinary") &&
+    prop.isAppOfArity (if inactive then ``Eq else ``Ne) 3 &&
+    prop.appArg!.isConstOf (if inactive then ``TaxLaw.SectionRule.Branch.outside else branch) &&
+    prop.getAppArgs[1]!.isAppOf ``TaxLaw.SectionRule.Finding.branch &&
+    prop.getAppArgs[1]!.appArg!.isAppOfArity decideCase 1 &&
+    prop.getAppArgs[1]!.appArg!.appArg!.isBVar
+  | _ => false
+  unless proof.isTheorem && valid do throwError "Unexpected branch theorem type {name}"
+  return tag
 end RulesInspect
 run_cmd do
   let env ← getEnv
@@ -183,17 +223,35 @@ run_cmd do
       Json.arr #[toJson a.start, toJson a.stop, toJson a.kind, toJson a.evidence.label, toJson (snippet <|> group)]
     Json.arr #[toJson k.key,toJson k.digest,toJson p.model.year,toJson p.body.length,
       toJson (TaxLaw.Paragraphs.allLinked p),toJson marked]
+  let mut classifications := #[]
   for d in Incorporated.drafts do
     let n := Name.str `ClauseChecks d.sectionVersion.key
     let some proof := env.find? n | throwError "Missing version theorem {n}"
     unless proof.isTheorem && proof.type.isAppOf ``TaxLaw.SectionRule.forVersion do
       throwError "Not a version theorem {n}"
+    let name := Name.str `ClauseChecks.run d.sectionVersion.key
+    let some computation := env.find? name | throwError "Missing executable reading {name}"
+    let .forallE _ _ result _ := computation.type | throwError "Missing facts {name}"
+    unless result.isAppOfArity ``TaxLaw.SectionRule.Finding 5 &&
+        result.getAppArgs.extract 0 4 == proof.type.getAppArgs && result.appArg!.isBVar do
+      throwError "The decision and its version theorem disagree {name}"
+    let ordinary ← RulesInspect.classify env d.sectionVersion.key .ordinary
+    let special ← RulesInspect.classify env d.sectionVersion.key .special
+    let outside ← RulesInspect.classify env d.sectionVersion.key .outside
+    classifications := classifications.push (d.sectionVersion.key,ordinary,special,outside)
   let shown ← liftTermElabM <| RulesInspect.extract (mkConst ``Incorporated.registry)
   let audit := Json.mkObj [
+    ("executableBranches",toJson Incorporated.drafts.length),
+    ("branchClassifications", toJson classifications),
     ("typedModels",shown),
     ("positions",toJson rows),
     ("purposes", toJson Registered.headings),
     ("localReadings", toJson Registered.localReadings),
+    ("additionalQueries",toJson Registered.additionalQueries),
+    ("versionExamples",toJson TaxLaw.API.versionExamples),
+    ("orderedReadings",toJson ([
+      ("Registered.everyOrderedParagraph", Registered.detailedVersions),
+      ("Registered.everyHouseholdParagraph", Registered.householdVersions)] ++ Registered.paragraphGroups)),
     ("consequences",toJson Registered.conditions),
     ("applications",toJson applications),
     ("references",toJson references),

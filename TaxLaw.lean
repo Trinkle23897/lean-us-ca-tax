@@ -1,4 +1,6 @@
 import TaxLaw.Replay
+import TaxLaw.CheckStatute
+import TaxLaw.VersionExamples
 import TaxLaw.Rules
 import TaxLaw.Evidence
 import TaxLaw.Exclusion

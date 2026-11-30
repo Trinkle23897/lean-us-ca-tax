@@ -11,6 +11,7 @@ structure Suspension where
   contactedByFTBOnSpecifiedShelter : Bool
   confirmed18622aDeterminationAndReport : Option (Date × Date)
   specificLiabilityNotice : Date
+  /-- Extra days by which the calendar extends the applicable notice period. -/
   verifiedNotificationEndCalendarCorrectionDays : Nat
   factsPeriodAndGoverningVersionChecked : Bool
   deriving Repr,ToJson,FromJson
@@ -21,7 +22,9 @@ def startAfterPeriod (us : Bool) (q : Suspension) :=
   let ordinary := months (Remedy.laterDate q.unextendedDue (q.lastAdmission.getD q.filed)) 36
   let first := if us then ordinary else
     match q.confirmed18622aDeterminationAndReport with
-    | none => ordinary
+    -- FTB Manual of Audit Procedures 12.9, p. 9. The anniversary
+    -- is the final California notification day for an ordinary NPA.
+    | none => days 1 ordinary
     | some (final,report) =>
       days 1 (months report (if report.stamp≤(months final 6).stamp then 12 else 24))
   days q.verifiedNotificationEndCalendarCorrectionDays first
@@ -61,4 +64,12 @@ def slow (day : Nat) (admit : Bool) : DelayFacts :=
   let x : Suspension := ⟨⟨2026,4,15⟩,⟨2026,8,17⟩,if admit then some ⟨2027,2,15⟩ else none,
       true,true,100000,false,none,⟨2029,8,day⟩,0,true⟩
   ⟨x,x⟩
+theorem ca_notice_anniversary_and_calendar :
+    let atEnd := (slow 17 false).ca
+    let afterEnd := (slow 18 false).ca
+    (freezeItem true atEnd).suspended ∧
+    (freezeItem false atEnd).through = none ∧
+    (freezeItem false afterEnd).through = some ⟨2029,9,2⟩ ∧
+    startAfterPeriod false {afterEnd with verifiedNotificationEndCalendarCorrectionDays := 2} =
+      ⟨2029,8,20⟩ := by decide +kernel
 end TaxLaw.Disputes

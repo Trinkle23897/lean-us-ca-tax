@@ -1,4 +1,5 @@
 import TaxLaw.ResoldProceeds
+import TaxLaw.ExciseBuyerClocks
 namespace TaxLaw.ExciseSecurity
 open SourceReading Procedure Merchants Lean
 def maxAnswer (s : Succession) : Option Date := do
@@ -6,18 +7,14 @@ def maxAnswer (s : Succession) : Option Date := do
  let longStop := California.Statute.plusDays 90 (later s.bought (some q))
  return earlier longStop (s.recordsAvailable.map (fun r => California.Statute.plusDays 60 (later q (some r))))
 def successor (short : Bool) (s : Succession) : Clearance :=
- let deadline := if short then maxAnswer s else answerBy s
- let done := s.clearanceIssuedOrBoardPaidReceiptProduced.any (fun d => d.stamp ≤ s.releaseOn.stamp) ||
-   deadline.any (fun last => last.stamp < s.releaseOn.stamp &&
-      !s.agencyMailedRequiredSumToRecordAddress.any (fun d => d.stamp ≤ last.stamp))
- let cap := if s.contractBusinessOrStockForValue && !done then
-   min s.includedDebtThroughPaymentCents s.moneyPropertyAndAssumedLiabilitiesCents else 0
- ⟨deadline, cap, if s.actuallyFailedToRetainRequiredSum then cap else 0, enforceUntil s⟩
+ StateProcedureLaw.clearanceAt (if short then maxAnswer s else answerBy s) s
+-- Existing callers of this theorem use the ordinary three-date branch.
+-- For the two-date diesel provision see diesel_does_not_restart_at_later_sale.
 theorem diesel_matches_sales (s : Succession) :
  successor false s = buyerRisk s := by rfl
 theorem capped_at_price (short : Bool) (s : Succession) :
  (successor short s).personalExposureOnThisFailureCents ≤ s.moneyPropertyAndAssumedLiabilitiesCents := by
- unfold successor; dsimp; grind
+ unfold successor StateProcedureLaw.clearanceAt; dsimp; grind
 theorem bound_even_without_records (q : Date) (s : Succession)
  (h : s.requestReceived = some q) (m : s.recordsAvailable = none) :
  maxAnswer s = some (California.Statute.plusDays 90 (later s.bought (some q))) := by
@@ -55,7 +52,7 @@ def retain_9021 : Article "CA:9021" :=
 def buyer_46452 : Article "CA:46452" :=
   ⟨onFacts (successor false)⟩
 def buyer_60472 : Article "CA:60472" :=
-  ⟨buyer_46452.rule⟩
+  ⟨onFacts StateProcedureLaw.dieselBuyerRisk⟩
 def buyer_9022 : Article "CA:9022" :=
   ⟨buyer_46452.rule⟩
 def buyer_11522 : Article "CA:11522" :=

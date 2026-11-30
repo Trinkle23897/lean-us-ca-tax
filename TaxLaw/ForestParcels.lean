@@ -10,10 +10,10 @@ inductive Grade where | i | ii | iii | iv | v
 -- BOE 2025 certified site table LTA 2024/041, dollars per acre.
 def table (r : Region) (g : Grade) (inoperable : Bool) : Nat :=
  let (red,white,pine) := match (if inoperable then Grade.v else g) with
- | .i => (215,149,118)
- | .ii => (173,111,85)
- | .iii => (149,95,63)
- | .iv => (131,70,44)
+ | .i => (217,151,119)
+ | .ii => (175,112,86)
+ | .iii => (151,96,64)
+ | .iv => (132,71,44)
  | .v => (42,36,23)
  match r with | .redwood => red | .whitewood => white | .pineMixed => pine
 theorem inoperable_land (r : Region) (g : Grade) :
@@ -55,6 +55,7 @@ def splitTimber (x : Logging) : Except String LoggingTax := do
    California.Excise.timber (100*x.taxableHarvestDollars),fed.allOrdinary,fed.classification.longTerm⟩
 def trees (noAccess : Bool) : Logging :=
  ⟨⟨true,.redwood,.i,noAccess,120000,34000,80000,2000000⟩,1100000,Extraction.wood 30000 true,true⟩
+example : under435 (trees false).parcel = 29440000 := rfl
 def treesDefined : Article "CA:431" :=
   ⟨onFacts (fun q : Bool × Bool =>
     let (keptForHarvestForestProducts,nursery) := q
