@@ -45,19 +45,21 @@ lake exe taxlaw example salt-january
 
 ## 核验范围
 
-本版已通过逐段核对和程序行为测试。整库的独立内核复验正在进行。每个合成算例均列有完整输入和输出，共 22,230 份。
+本版整库已通过 `leanchecker --fresh LawAudit`。共登记 15,117 个具名定理，公理依赖限于 `propext`、`Classical.choice` 和 `Quot.sound`。每个合成算例均列有完整输入和输出，共 22,230 份。
 
-| 法典 | 有正文的条文版本 | 可输入事实判定局部问题 | 其中有逐段证明 |
-|---|---:|---:|---:|
-| 联邦 | 1,900 | 1,900 | 1,900 |
-| 加州 | 7,384 | 7,384 | 7,384 |
-| 合计 | 9,284 | 9,284 | 9,284 |
+| 法典 | 有正文的版本 | 可输入事实并逐段验证的版本 | 正文位置 | 默认算例含 `review` 的版本 |
+|---|---:|---:|---:|---:|
+| 联邦 | 1,900 | 1,900 | 53,676 | 255 |
+| 加州 | 7,384 | 7,384 | 33,971 | 132 |
+| 合计 | 9,284 | 9,284 | 87,647 | 387 |
 
 统计口径采用联邦 Title 26 的 119-138 发布版和加州 RTC 的 2025–26 会期快照。同号的不同版本分别计数。另有 262 个联邦条号在所用版本中无正文。针对以往年度的 78 个专项版本，在登记表里以 `earlier` 标记，单独核对。[版本及日期](Required.lean) · [按条号查分支](ClauseChecks.lean)
 
-逐段证明覆盖 87,647 个正文位置。在登记的事实类型内，Lean 核对原文及顺序，证明每段至少有一个判断。对写出的每项效果，条件成立且例外未触发，当且仅当程序返回该效果。定义、标题和表格单元也可能占一个位置。每段的全部法律要件、历史修法、外部引用和事实认定仍需逐条核对。法规、判例和地方条例只在所用专题中涉及。**整条法律审定数为 0。** [逐段证明](TaxLaw/ReadingEveryParagraph.lean) · [整条审定条件](TaxLaw/Whole.lean)
+Lean 核对登记的规范正文和顺序，证明每段至少有一个判断。对指定规则和任意合乎其输入类型的事实，在同一正文位置、同一判断编号上，程序返回所写的效果，当且仅当其条件成立且例外未触发。定义、标题和表格单元也可能占一个位置。各项法律要件是否齐全、年度效力、交叉引用和事实认定仍需逐条核对。法规、判例和地方条例只在所用专题中涉及。**整条法律审定数为 0。** [逐段证明](TaxLaw/ReadingEveryParagraph.lean) · [整条审定条件](TaxLaw/Whole.lean)
 
-其中 1,856 个单段版本复用了已有条文函数。新增的具名输入、条件分解和结果对应关系由通用定理核对。[单段函数与新问法的对应关系](TaxLaw/SingleRuleBinding.lean)
+每个版本各跑一份默认输入，一共作出 110,138 项判断。49,907 项条件未满足，2,051 项触发例外，58,180 项给出后续结果，其中 25,181 项返回文字指引（`instruction`），696 项明确返回待核事项（`review`）。同一待核提示可能出现在多个正文位置。文字指引也可能要求补充事实或另查法源。以上数字取决于算例输入。
+
+1,856 个单段版本复用了已有条文函数。新增的具名输入、条件分解和结果对应关系由通用定理核对。[单段函数与新问法的对应关系](TaxLaw/SingleRuleBinding.lean)
 
 ## 复验证明
 
@@ -154,12 +156,22 @@ LEAN
 
 联邦 §1411 的默认算例逐笔分类投资收入，扣除计入本项的费用 2,500 美元后，净投资所得为 55,000 美元，税额为 2,090 美元。把输入里的 `allowedAllocable` 改成 3,500，税额变为 2,052 美元。下文的 `tax_case` 使用该条的总分支模型和另一组事实。两种问法各有自己的输入类型与证明。[逐项核算](TaxLaw/SurtaxLedger.lean) · [申报表与总分支的对应关系](TaxLaw/Imposition.lean)
 
-`witness` 返回完整答案和证明源码。下面用 `jq` 将 `source` 字段保存为 `Trial.lean`，由 Lean 内核检查修改后的输入和整份答案。输入以明文写入文件，请用合成事实试算。
+`ReplayAll.lean` 汇集全部算例，约 55 MiB。只看一例可以用 `lake exe taxlaw witness US:1411` 取得完整答案和证明源码。接着用上面生成的 `facts.json`，把费用改成 3,500 美元，验证 2,052 美元的结果。输入以明文写入 `Trial.lean`，请用合成事实试算。
 
 ```sh
 lake build +TaxLaw.Replay
-lake exe taxlaw witness < facts.json | jq -r '"import TaxLaw.Replay", "set_option maxRecDepth 100000", "set_option maxHeartbeats 10000000", .source, "#print axioms checked0"' > Trial.lean
+jq -c '(.. | objects | select(has("allowedAllocable")) | .allowedAllocable) = 3500' facts.json |
+  lake exe taxlaw witness |
+  jq -r '"import TaxLaw.Replay", "set_option maxRecDepth 100000", "set_option maxHeartbeats 10000000", .source, "#print axioms checked0"' > Trial.lean
 lake env lean Trial.lean
+```
+
+下面列出明确标为 `review` 的判断及其正文位置。联邦 §1446 的默认算例在 9 个位置返回了 3 种待核提示。
+
+```sh
+lake exe taxlaw example US:1446 |
+  jq '.effect.result[].v | to_entries[] | .key as $i | .value[] |
+      .enacted?.effect.review? // empty | {position: $i, review: .}'
 ```
 
 ### 加州援引了改号前的联邦条款
@@ -197,9 +209,39 @@ tax_case myCalculation "US:1411" :=
 
 保存为 `Trial.lean`，运行 `lake env lean Trial.lean`。上例得到通常分支，税额为 190 美元。把 205000 换成 250000，税额变为 760 美元。`tax_case` 会生成具名定理，把事实、版本、分支成立的条件和计算结果连起来。查其他条文时，在 `ClauseChecks.lean` 中搜索 `ordinaryCase.«US:1411»` 这样的名称，取定理中的事实作为输入。加州版本须带完整标识，例如 `CA:17043@RTC17043.200412`。[输入命令](TaxLaw/CheckStatute.lean) · [可执行的分支与事实](ClauseChecks.lean)
 
-9,284 个条件模型各有三个分支证明，共 27,852 项。通常分支有 9,280 个可达实例，顶层例外有 509 个可达实例。其余分支各有不可达证明。加州 2020 年拟随第 15 号提案生效的 §§105、106 另有全年不适用证明。8,775 个模型没有可达的顶层例外，其中 8,089 个直接将该谓词设为假。内层判断和逐段模型仍可能有例外，须按所检验的问题查看。[版本模型和法条原文](Incorporated.lean)
+9,284 个条件模型各有三个分支证明，共 27,852 项。通常分支在 9,280 个模型中可达。加州 §§17087、17131.4 的模型只执行排除条款。加州 2020 年拟随第 15 号提案生效的 §§105、106 另有全年不适用证明。[版本模型和法条原文](Incorporated.lean)
+
+顶层例外在 509 个模型中可达，在 8,775 个模型中不可达。Lean 输出的 8,090 个规格将顶层例外直接写成 `false = true`。展开函数后，共有 8,773 个规格可用 `neverSpecial` 排除顶层例外。另两个是加州 §§17201、50117，有各自的证明。具体例外还可能写在普通分支的函数或逐段规则里。[分支可达性和证明](ClauseChecks.lean)
 
 第三个分支区分不适用和待核实。对于 9,166 个先要求核实适用前提的版本，`unconfirmedCase` 证明其他事实取任意值时，输入 `none` 得到 `.review`，输入 `some false` 得到 `.outside`。输入 `some true` 代表调用者已核实外部前提。另 118 个版本通过 `outsideCase` 给出具体不适用事实。证明的对象是每条已写出的模型。法源适用、事实真实性、条内遗漏和跨条关系仍须逐项核查。
+
+### 顶层分支和段内例外怎样对应
+
+有 229 个版本的顶层例外不可达，默认算例仍触发了段内例外，其中联邦 71 个，加州 158 个。以加州 §19035 为例，夫妻合报时，州税务局（FTB）可以合寄一份拟补税通知。如果任何一方已告知 FTB 双方各有住所，FTB 须向两人各寄一份正本。联邦 §6212(b)(2) 有相应规则，两地机关是否收到告知要分别核实。[加州 §19035 修订法第 108 节](https://www.leginfo.ca.gov/pub/15-16/bill/sen/sb_1001-1050/sb_1005_bill_20160701_chaptered.htm) · [联邦 §6212(b)(2)](https://www.govinfo.gov/content/pkg/USCODE-2024-title26/pdf/USCODE-2024-title26-subtitleF-chap63-subchapB-sec6212.pdf#page=2)
+
+`lake exe taxlaw example CA:19035` 的第一项判断返回 `excepted`，第二项要求分别寄送。下面先证明模型的顶层例外始终为假，再对所有需要发出拟补税通知的夫妻合报输入证明，告知双方住所分开是触发段内例外、要求两份通知的充要条件。[夫妻合报与通知份数](TaxLaw/WrittenProtest.lean) · [加州逐段规则](TaxLaw/IncomeDeficiencyNotice.lean)
+
+```sh
+lake build +TaxLaw.IncomeDeficiencyNotice
+lake env lean --stdin <<'LEAN'
+import TaxLaw.IncomeDeficiencyNotice
+open TaxLaw TaxLaw.StateProcedureLaw TaxLaw.CodeConstructionLaw
+
+example (x : Disputes.noticeSpouses.rule.spec.Case) :
+    ¬Disputes.noticeSpouses.rule.spec.exception x := by
+  change ¬(false = true)
+  decide
+
+example (q : ProposedIncomeTax) (hn : needsProposal q = true)
+    (hj : q.jointSpouses = true) :
+    (claimAt (decidePlan (deficiencyNoticeRows "19035" q)) 0 0 = some .excepted ↔
+      q.eitherReportedSeparateResidences = true) ∧
+    (proposalCopies q = 2 ↔ q.eitherReportedSeparateResidences = true) := by
+  cases h : q.eitherReportedSeparateResidences <;>
+    simp [deficiencyNoticeRows, proposalCopies, Disputes.mailings, claimAt,
+          decidePlan, judge, clause, hn, hj, h]
+LEAN
+```
 
 ### 股票利得与个人预估税
 
