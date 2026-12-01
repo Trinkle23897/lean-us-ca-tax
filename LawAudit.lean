@@ -8,6 +8,7 @@ import Amendments
 import ReplayAll
 import BookChecks
 import ReviewChecks
+import StatutoryChecks
 import Lean
 
 /-! Check definitions as well as theorems. In particular, Registered embeds
@@ -171,6 +172,22 @@ run_cmd do
   let fragments := Registered.fragments ++ ReviewChecks.fragments
   for item in fragments do
     for w in item.facts do wanted := wanted.insert w.label
+  for label in TaxLaw.StatutoryCases.theorems do
+    if wanted.contains label then throwError "Duplicate statutory theorem {label}"
+    wanted := wanted.insert label
+  let statutory := StatutoryChecks.assessments
+  let roster := TaxLaw.StatutoryCases.sites.map (·.anchor)
+  unless statutory.map (·.site.anchor) == roster do throwError "Incomplete statutory checks"
+  let mut seen : Std.HashSet String := {}
+  for s in TaxLaw.StatutoryCases.sites do
+    let key := s.anchor.key
+    if seen.contains key then throwError "Duplicate statutory model {key}"
+    seen := seen.insert key
+    unless wanted.contains s.lemma do throwError "Unknown statutory agreement {s.lemma}"
+    let n := Name.str `StatutoryChecks key
+    let some d := env.find? n | throwError "No section correspondence at {n}"
+    unless d.isTheorem && d.type.isAppOf ``TaxLaw.StatutoryCheck.Checked do
+      throwError "Invalid section correspondence at {n}"
   let mut axioms : Std.HashSet Name := {}
   let mut checked := 0
   let mut entries := #[]
@@ -179,7 +196,7 @@ run_cmd do
   for (n,d) in env.constants.toList do
     let some idx := env.getModuleIdxFor? n | continue
     let m := env.header.moduleNames[idx.toNat]!
-    unless [`TaxLaw, `California, `TaxCode, `LegalProofs, `Registered, `Required, `ClauseChecks, `Matched, `Listed, `Negatives, `Amendments, `Incorporated, `ReplayAll, `BookChecks, `ReviewChecks, `AgeExamples, `FirstProof, `TeacherSplit].any
+    unless [`TaxLaw, `California, `TaxCode, `LegalProofs, `Registered, `Required, `ClauseChecks, `Matched, `Listed, `Negatives, `Amendments, `Incorporated, `ReplayAll, `BookChecks, `ReviewChecks, `StatutoryChecks, `AgeExamples, `FirstProof, `TeacherSplit].any
         (fun root => root.isPrefixOf m) do continue
     let deps ← collectAxioms n
     for ax in deps do
@@ -310,6 +327,9 @@ run_cmd do
     ("groups", toJson (Registered.groups.map fun (name, ks) =>
       Json.arr #[toJson name,toJson ks,toJson (TaxLaw.Whole.allModelled ks Incorporated.drafts 2025)])),
     ("bodies", toJson (Required.usBody ++ Required.caBody)),
+    ("statutoryLiterals", toJson StatutoryChecks.literals),
+    ("scopedRegister", toJson (TaxLaw.StatutoryCheck.register statutory 2025)),
+    ("assessmentTheorems", toJson TaxLaw.StatutoryCases.theorems),
     ("records", toJson Required.records), ("closed", toJson closed),
     ("drafts", toJson (Incorporated.drafts.map (fun d => (d.sectionVersion, d.year)))),
     ("allModelled", toJson (TaxLaw.Whole.allModelled Required.records Incorporated.drafts 2025)),

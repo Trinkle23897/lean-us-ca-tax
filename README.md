@@ -45,7 +45,7 @@ lake exe taxlaw example salt-january
 
 ## 核验范围
 
-整库已通过 `leanchecker --fresh LawAudit` 复验。共登记 15,442 个具名定理，公理依赖限于 `propext`、`Classical.choice` 和 `Quot.sound`。对 22,230 个基础算例及 696 个补充算例，macOS 和 Linux 生成的完整输入、答案和 Lean 等式证明源码逐字节一致。
+基础版本 `f631757` 已通过 `leanchecker --fresh LawAudit` 复验。对 22,230 个基础算例及 696 个补充算例，macOS 和 Linux 生成的完整输入、答案和 Lean 等式证明源码逐字节一致。
 
 | 法典 | 有正文的版本 | 已有逐段证明 | 正文位置 | 默认算例含 `review` 的版本 | 补充算例 |
 |---|---:|---:|---:|---:|---:|
@@ -74,6 +74,19 @@ Lean 核对登记的规范正文和顺序，证明每段至少有一个判断。
 `LawAudit` 从两部法典的正文清单出发，逐一运行各版本的默认输入，核对待核事项与补充规则是否一一对应。每份 `ReviewChecks.Corresponds` 证明把版本摘要、正文原句、原算例的待核判断与补充输入、完整输出关联起来。补充算例各自列明采用的事实。202 处专门核对联邦法中仅供查阅的转引。10 份补充算例仍显示法源或计算口径的分歧（`conflict`）。更换输入可能触发其他分歧或返回缺项（`missing`）。[原文与补充规则](TaxLaw/ReviewCatalogue.lean) · [逐项证明](ReviewChecks.lean) · [转引的法律效力](https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleF-chap80-subchapA-sec7806.htm)
 
 1,856 个单段版本复用了已有条文函数。新增的具名输入、条件分解和结果对应关系由通用定理核对。[单段函数与新问法的对应关系](TaxLaw/SingleRuleBinding.lean)
+
+## 逐条复核 2025 年的法律解释
+
+用 `assess` 列出有第二套规则的版本，用 `assess KEY` 查看具体条款的解释、年度依据、法源、事实假设、尚未处理的问题和新输入。加州同号多版时须指定完整版本号。可以用野火赔偿算例查看联邦应税收入如何调整为加州应税收入。
+
+```sh
+lake exe taxlaw assess CA:17158.5
+lake exe taxlaw assess CA:17158.5 | jq -c .statutoryReading.template > facts.json
+lake exe taxlaw calc < facts.json
+lake exe taxlaw witness < facts.json
+```
+
+对第二套规则，Lean 逐项核对版本摘要、每段原文及顺序，证明程序对任意输入给出的结果恰好满足列出的法律关系。每个输入都带有版本、摘要和年份。缺少必要事实时，规则可给出具体原因。第一批复核有 647 个版本，其中 642 个覆盖所述范围（`withinStatedScope`），5 个列出了遗漏（`partial`）。其余版本标为 `unresolved`。范围内的结论依赖所列假设，法律解释的独立签核另行登记。[逐条规则](TaxLaw/StatutoryCases.lean) · [证明与登记标准](TaxLaw/StatutoryProof.lean) · [条文和算例核验](StatutoryChecks.lean)
 
 ## 复验证明
 

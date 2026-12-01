@@ -59,6 +59,9 @@ name = "BookChecks"
 name = "ReviewChecks"
 
 [[lean_lib]]
+name = "StatutoryChecks"
+
+[[lean_lib]]
 name = "FirstProof"
 
 [[lean_lib]]

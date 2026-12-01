@@ -1,8 +1,21 @@
 import TaxLaw.API
 import TaxLaw.VersionExamples
 import TaxLaw.ReviewCatalogue
+import TaxLaw.StatutoryCases
 
 open Lean TaxLaw.API
+
+private def assess (key : String) : Except String Json := do
+  let name ← exampleName key
+  let some (version, _) := versionExamples.find? (·.2 == name)
+    | throw ("No statutory version for " ++ key)
+  let site := TaxLaw.StatutoryCases.sites.find? (·.anchor.key == version)
+  let status := match site with
+    | none => "unresolved"
+    | some s => if s.omissions.isEmpty then "withinStatedScope" else "partial"
+  return Json.mkObj [("version", toJson version), ("year", toJson 2025),
+    ("originalSample", toJson name), ("status", toJson status),
+    ("statutoryReading", toJson (site.map (·.describe)))]
 
 private def followUps (key : String) : Except String (List TaxLaw.ReviewEvidence.Site) :=
   match exampleName key with
@@ -27,6 +40,14 @@ def main (args : List String) : IO Unit := do
     | ["examples"] => IO.ofExcept examples
     | ["template"] => pure <| toJson (samples.map Prod.fst)
     | ["versions"] => pure (toJson versionExamples)
+    | ["assess", key] => IO.ofExcept (assess key)
+    | ["assess"] => pure (toJson (TaxLaw.StatutoryCases.sites.map (·.anchor.key)))
+    | ["assessments"] => pure (toJson (TaxLaw.StatutoryCases.sites.map (·.describe)))
+    | ["assessment-witnesses"] => do
+      let rows ← TaxLaw.StatutoryCases.sites.mapM fun s => do
+        let value ← IO.ofExcept (TaxLaw.StatutoryCheck.evaluate [s] (s.input s.rule.sample) true)
+        pure (s.anchor.key, value)
+      pure (toJson rows)
     | ["reviews"] => pure (toJson (TaxLaw.ReviewCatalogue.sites.map (·.describe)))
     | ["reviews", key] => IO.ofExcept (namedFollowUp "reviews" key none none)
     | ["review-witnesses"] => do
@@ -54,12 +75,14 @@ def main (args : List String) : IO Unit := do
     | ["calc"] | ["witness"] =>
       let line ← (← IO.getStdin).getLine
       let json ← IO.ofExcept (Json.parse line)
-      if (json.getObjVal? "review").isOk then
+      if (json.getObjVal? "statute").isOk then
+        IO.ofExcept (TaxLaw.StatutoryCheck.evaluate TaxLaw.StatutoryCases.sites json (args == ["witness"]))
+      else if (json.getObjVal? "review").isOk then
         IO.ofExcept (TaxLaw.ReviewEvidence.evaluate TaxLaw.ReviewCatalogue.sites json (args == ["witness"]))
       else
         let req ← IO.ofExcept (parse json)
         let result ← IO.ofExcept (evaluate req)
         if args == ["calc"] then pure (toJson result)
         else pure (Json.mkObj [("source", toJson (witness 0 req result)),("result", toJson result)])
-    | _ => throw (IO.userError "Use versions, examples, reviews [KEY], template, example, witness or calc.")
+    | _ => throw (IO.userError "Use versions, assess [KEY], examples, reviews [KEY], template, example, witness or calc.")
   IO.println reply.compress
