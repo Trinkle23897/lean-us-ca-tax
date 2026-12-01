@@ -812,7 +812,9 @@ lake exe taxlaw example income-regular-stock-estimate
 
 ## 来源与许可
 
-本项目的原创代码、证明和文档采用 MIT 许可证。复用时保留版权声明与许可文本。Lexifina 博客页面标明网站保留版权。文章提及的 CC0 1.0 Universal 适用于配套的 `global-law` 仓库，包括下列联邦模型。加州历史库的编排、工具和文档采用 CC BY 4.0，依据原库许可署名并注明改动。美国联邦和加州的官方法条按其公有领域地位转载。[MIT 许可证](LICENSE) · [17 USC §105](https://uscode.house.gov/us/usc/t17/s105/) · [California Government Code §10248.5](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=10248.5.)
+本项目的原创代码、证明和文档采用 **CC0 1.0 Universal**。在法律允许的范围内，权利人永久放弃相关版权。任何人均可复制、修改、商用和再发布，无须署名。[CC0 全文](LICENSE) · [Creative Commons 说明](https://creativecommons.org/publicdomain/zero/1.0/)
+
+Lexifina 博客页面标明网站保留版权。文章提及的 CC0 1.0 Universal 适用于配套的 `global-law` 仓库，包括下列联邦模型。加州历史库的编排、工具和文档采用 CC BY 4.0，依据原库许可署名并注明改动。美国联邦和加州的官方法条按其公有领域地位转载。[17 USC §105](https://uscode.house.gov/us/usc/t17/s105/) · [California Government Code §10248.5](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=10248.5.)
 
 联邦部分沿用 Lexifina 的个税和专题模型。上游源码与许可按版本保留。[个税模型](https://github.com/lexifina/global-law/tree/68189f1a5bfc4d8b157dc93fb5394f178fc2a21d/lean-proofs/TaxCode/Individual) · [专题库](https://github.com/lexifina/global-law/tree/7fbb46ab61a8ea07247584d2f9ae8479569e400a/lean-proofs) · [上游许可](vendor/LICENSE.md)
 
