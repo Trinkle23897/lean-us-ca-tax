@@ -2,6 +2,7 @@ import TaxLaw.API
 import TaxLaw.VersionExamples
 import TaxLaw.ReviewCatalogue
 import TaxLaw.StatutoryCases
+import TaxLaw.StatutorySources
 
 open Lean TaxLaw.API
 
@@ -9,13 +10,15 @@ private def assess (key : String) : Except String Json := do
   let name ← exampleName key
   let some (version, _) := versionExamples.find? (·.2 == name)
     | throw ("No statutory version for " ++ key)
+  let some entry := TaxLaw.StatutorySources.records.find? (·.anchor.key == version)
+    | throw ("No edition comparison for " ++ version)
   let site := TaxLaw.StatutoryCases.sites.find? (·.anchor.key == version)
   let status := match site with
     | none => "unresolved"
     | some s => if s.omissions.isEmpty then "withinStatedScope" else "partial"
   return Json.mkObj [("version", toJson version), ("year", toJson 2025),
     ("originalSample", toJson name), ("status", toJson status),
-    ("statutoryReading", toJson (site.map (·.describe)))]
+    ("sourceReview", ← entry.review), ("statutoryReading", toJson (site.map (·.describe)))]
 
 private def followUps (key : String) : Except String (List TaxLaw.ReviewEvidence.Site) :=
   match exampleName key with

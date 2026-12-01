@@ -9,6 +9,7 @@ import ReplayAll
 import BookChecks
 import ReviewChecks
 import StatutoryChecks
+import TaxLaw.StatutorySources
 import Lean
 
 /-! Check definitions as well as theorems. In particular, Registered embeds
@@ -128,7 +129,7 @@ def classify (env : Environment) (key : String) (side : TaxLaw.SectionRule.Branc
 
 /-- Check the public command's output and the exact set of follow-up addresses,
     independently of the source generator and of the stated totals. -/
-def checkFollowUps : Except String Unit := do
+def checkFollowUps (sources : Std.HashMap String TaxLaw.StatutoryBasis.Entry) : Except String Unit := do
   let roster := Required.usBody ++ Required.caBody
   let mut outstanding := roster.foldl (fun (acc : Std.HashSet String) a => acc.insert a.key) {}
   let mut versions : Std.HashMap String String := {}
@@ -151,22 +152,35 @@ def checkFollowUps : Except String Unit := do
     let fields ← (← result.getObjVal? "effect").getObjVal? "result"
     let [(_, values)] := (← fields.getObj?).toList | throw s!"Invalid reading {version}"
     let rows ← (← values.getObjVal? "v").getArr?
+    let some source := sources[version]? | throw s!"No source evidence for {version}"
+    let old ← (← source.review).getObjVal? "originalModel"
+    let mut instructions := #[]
+    let mut pending := #[]
     for (row, i) in rows.toList.zipIdx do
       for (cell, j) in (← row.getArr?).toList.zipIdx do
         let .ok active := cell.getObjVal? "enacted" | continue
-        let .ok prompt := (← active.getObjVal? "effect").getObjVal? "review" | continue
+        let effect ← active.getObjVal? "effect"
+        if (effect.getObjVal? "instruction").isOk then instructions := instructions.push (i,j)
+        let .ok prompt := effect.getObjVal? "review" | continue
+        pending := pending.push (i,j)
         let [(_, message)] := (← prompt.getObj?).toList | throw s!"Invalid review in {version}"
         let addr := (version,i,j)
         let some original := remaining[addr]? | throw s!"Missing follow-up {version}#{i}.{j}"
         unless original == (sample,index,← message.getStr?) do
           throw s!"Changed original judgment at {version}#{i}.{j}"
         remaining := remaining.erase addr
+    unless source.positionCount == rows.size && (← old.getObjVal? "instruction") == toJson instructions &&
+        (← old.getObjVal? "review") == toJson pending do
+      throw s!"Stale original judgments at {version}"
   unless versions.isEmpty && remaining.isEmpty do
     throw s!"Unmatched versions ({versions.size}) or follow-ups ({remaining.size})"
 
 end RulesInspect
 run_cmd do
-  if let .error msg := RulesInspect.checkFollowUps then throwError "{msg}"
+  let sources := TaxLaw.StatutorySources.records.foldl
+    (fun (s : Std.HashMap String TaxLaw.StatutoryBasis.Entry) row => s.insert row.anchor.key row) {}
+  unless sources.size == Registered.positionIndex.length do throwError "Missing statutory source evidence"
+  if let .error msg := RulesInspect.checkFollowUps sources then throwError "{msg}"
   let env ← getEnv
   let mut wanted : Std.HashSet String := {}
   let fragments := Registered.fragments ++ ReviewChecks.fragments
@@ -291,6 +305,7 @@ run_cmd do
     Json.arr #[toJson k.key,toJson k.digest,toJson p.model.year,toJson p.body.length,
       toJson (TaxLaw.Paragraphs.allLinked p),toJson marked]
   let mut classifications := #[]
+  let mut unconfirmed : Std.HashSet String := {}
   for d in Incorporated.drafts do
     let n := Name.str `ClauseChecks d.sectionVersion.key
     let some proof := env.find? n | throwError "Missing version theorem {n}"
@@ -305,7 +320,15 @@ run_cmd do
     let ordinary ← RulesInspect.classify env d.sectionVersion.key .ordinary
     let special ← RulesInspect.classify env d.sectionVersion.key .special
     let outside ← RulesInspect.classify env d.sectionVersion.key .outside
+    if outside == "unconfirmedCase" then unconfirmed := unconfirmed.insert d.sectionVersion.key
     classifications := classifications.push (d.sectionVersion.key,ordinary,special,outside)
+  let mut boundCitations := 0
+  for p in Registered.positionIndex do
+    let a := p.model.sectionVersion
+    let some entry := sources[a.key]? | throwError "Missing source evidence for {a.key}"
+    match entry.validate a p.body.toArray (unconfirmed.contains a.key) with
+    | .error msg => throwError "{msg}"
+    | .ok n => boundCitations := boundCitations + n
   let shown ← liftTermElabM <| RulesInspect.extract (mkConst ``Incorporated.registry)
   let audit := Json.mkObj [
     ("executableBranches",toJson Incorporated.drafts.length),
@@ -328,6 +351,7 @@ run_cmd do
       Json.arr #[toJson name,toJson ks,toJson (TaxLaw.Whole.allModelled ks Incorporated.drafts 2025)])),
     ("bodies", toJson (Required.usBody ++ Required.caBody)),
     ("statutoryLiterals", toJson StatutoryChecks.literals),
+    ("boundCitations", toJson boundCitations),
     ("scopedRegister", toJson (TaxLaw.StatutoryCheck.register statutory 2025)),
     ("assessmentTheorems", toJson TaxLaw.StatutoryCases.theorems),
     ("records", toJson Required.records), ("closed", toJson closed),

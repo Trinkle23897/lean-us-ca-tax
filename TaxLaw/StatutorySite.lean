@@ -42,8 +42,9 @@ def Site.witness (s : Site) (x : s.rule.Facts) (y : Outcome s.rule.Effect) : Str
   "set_option maxHeartbeats 10000000\nnamespace Assessment\n" ++
   "def site := TaxLaw.StatutoryCases." ++ s.name ++ "\n" ++
   "theorem version : site.anchor = " ++ (repr s.anchor).pretty 100000 ++ " := rfl\n" ++
-  "def input : site.rule.Facts := " ++ s.rule.factLiteral x ++ "\n" ++
-  "def expected : TaxLaw.StatutoryCheck.Outcome site.rule.Effect := " ++ s.rule.resultLiteral y ++ "\n" ++
+  "def input : site.rule.Facts := by\n  conv => whnf\n  exact " ++ s.rule.factLiteral x ++ "\n" ++
+  "def expected : TaxLaw.StatutoryCheck.Outcome site.rule.Effect := by\n" ++
+  "  conv => arg 1; whnf\n  exact " ++ s.rule.resultLiteral y ++ "\n" ++
   "theorem checked : site.rule.run input = expected ∧ site.rule.law input expected :=\n" ++
   "  site.rule.confirmed input expected (by decide +kernel)\nend Assessment\n"
 

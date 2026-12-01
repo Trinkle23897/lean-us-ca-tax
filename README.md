@@ -86,7 +86,13 @@ lake exe taxlaw calc < facts.json
 lake exe taxlaw witness < facts.json
 ```
 
-对第二套规则，Lean 逐项核对版本摘要、每段原文及顺序，证明程序对任意输入给出的结果恰好满足列出的法律关系。每个输入都带有版本、摘要和年份。缺少必要事实时，规则可给出具体原因。第一批复核有 647 个版本，其中 642 个覆盖所述范围（`withinStatedScope`），5 个列出了遗漏（`partial`）。其余版本标为 `unresolved`。范围内的结论依赖所列假设，法律解释的独立签核另行登记。[逐条规则](TaxLaw/StatutoryCases.lean) · [证明与登记标准](TaxLaw/StatutoryProof.lean) · [条文和算例核验](StatutoryChecks.lean)
+对 9,284 个有正文的版本，`assess KEY` 均返回 `sourceReview`。`StatutoryChecks.every_version` 证明复核记录与两地有正文版本的清单一致。`LawAudit` 对照原始算例，逐条校验外部适用前提、文字指引和待核判断的位置，并在原文核对 33,336 处带条号的转引。位置和判断编号均从 0 起算。查到目标条文后，仍须确认适用版本、细分条款、州法修改及被引条文的具体效力。涉及连续条号的转引只标注两端。段内引用和日期、例外等关键词的所在位置列在 `positionsToCheck`。[法源对照记录](TaxLaw/StatutorySources.lean) · [原文定位与校验](TaxLaw/StatutoryBasis.lean)
+
+联邦有 1,878 条与 2024 年官方法典逐段按出现顺序对照，22 条为新增条文。对直接改动，`comparison` 列明修法条款及其生效规则，也标出 119-138 发布版之后的变化。加州有 6,903 个版本与上一会期的版本及完整段落序列相同，其余 481 个版本核对通过的法案文本。正文相同仍可能因适用日期、其他条文或外部条件而产生不同结果。[联邦历史正文](https://www.govinfo.gov/app/details/USCODE-2024-title26) · [第 119 届国会第一会期](https://uscode.house.gov/classification/tbl119cd_1st.html) · [第二会期](https://uscode.house.gov/classification/tbl119cd_2nd.html) · [加州议会](https://leginfo.legislature.ca.gov/faces/codesTOCSelected.xhtml?tocCode=RTC)
+
+对第二套规则，Lean 逐项核对版本摘要、每段原文及顺序，证明程序对任意输入给出的结果恰好满足列出的法律关系。每个输入都带版本、摘要和年份。缺少必要事实时，规则可给出具体原因。1,151 个版本已有第二套规则，其中 1,140 个覆盖所述范围（`withinStatedScope`），11 个列出了遗漏（`partial`）。其余 8,133 个版本标为 `unresolved`。范围内的结论依赖所列假设，法律解释的独立签核另行登记。[逐条规则](TaxLaw/StatutoryCases.lean) · [证明与登记标准](TaxLaw/StatutoryProof.lean) · [条文和算例核验](StatutoryChecks.lean)
+
+例如，`assess US:68` 列出原算例实际计算的年份 2026，以及适用于 2025 年的旧法。`assess CA:17077` 按加州指定日期核对旧版 §68，并处理州法修改。两地使用同一组夫妻合报事实，联邦分项扣除额为 42,000 美元，加州按适用门槛和受保护项目计算后扣减 6,000 美元，余 19,000 美元。[计算和证明](TaxLaw/CheckItemization.lean) · [联邦修法 §70111](https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm) · [加州工作表](https://www.ftb.ca.gov/forms/2025/2025-540-ca-instructions.html)
 
 ## 复验证明
 

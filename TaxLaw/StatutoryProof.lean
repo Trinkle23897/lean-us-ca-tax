@@ -64,7 +64,8 @@ def Site.body (s : Site) : Paragraphs.Body :=
 
 def Site.documented (s : Site) : Bool :=
   !s.yearBasis.isEmpty && !s.sources.isEmpty && !s.lemma.isEmpty &&
-    !s.paragraphs.isEmpty && s.paragraphs.all (fun line => !line.interpretation.isEmpty)
+    s.paragraphs.any (fun line => !line.interpretation.isEmpty) &&
+    (!s.omissions.isEmpty || s.paragraphs.all (fun line => !line.interpretation.isEmpty))
 
 def Checked (s : Site) (p : Paragraphs.Page) : Prop :=
   p.model.sectionVersion = s.anchor ∧ p.model.year = 2025 ∧ p.body = s.body ∧
@@ -85,6 +86,13 @@ def WithinScope (a : Assessment) : Whole.Approval :=
 def Assessment.certificate (a : Assessment) (full : a.site.omissions = []) :
     Whole.Certificate (WithinScope a) :=
   Whole.attest a.site.draft ⟨rfl, rfl, rfl, full, a.checked⟩
+
+theorem every_position_explained (a : Assessment) (full : a.site.omissions = [])
+    (line : Paragraph) (member : line ∈ a.site.paragraphs) :
+    line.interpretation.isEmpty = false := by
+  have h := a.checked.2.2.2.1
+  simp [Site.documented, full] at h
+  simpa using h.2 line member
 
 theorem valid_only_here (a : Assessment) (k : Anchor) (yr : Nat) :
     (∃ c : Whole.Certificate (WithinScope a), c.sectionVersion = k ∧ c.year = yr) ↔
