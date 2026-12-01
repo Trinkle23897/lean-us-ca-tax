@@ -103,11 +103,21 @@ theorem camp_adjustment : comparePayment campPayment =
 
 def twoReturns := rule paymentLaw comparePayment separate_sources campPayment
 
+/-- SB 946 (2024) tests the beneficiary of the payment and that person's
+    expenses or obligations separately from the taxpayer's ownership. -/
+structure ResidentialCosts where
+  benefitsResidentialOwner : Bool
+  benefitsResidentialOccupant : Bool
+  beneficiaryPaidForMitigation : Bool
+  beneficiaryIncurredObligation : Bool
+  deriving Repr, ToJson, FromJson
+
 inductive Question where
   | payment (claim : Claim)
   | records (request : ProofRequest)
   | reporting (measure : PublicMeasure)
   | hardening (project : Hardening)
+  | grant (project : Hardening) (costs : ResidentialCosts)
   | confidentiality (sharing : SharedFireData)
   deriving Repr, ToJson, FromJson
 
@@ -116,6 +126,8 @@ inductive Answer where
   | requestsMet (yes : Bool)
   | reportCompliant (yes : Bool)
   | excluded (dollars : Nat)
+  | differentYears (underFTB2025 : Nat) (underExpandedDefinition : Nat)
+  | mitigationTermUnresolved (underFTB2025 : Nat)
   | data (mayProvide : Bool) (recipientBoundBy19542 : Bool)
   deriving Repr, DecidableEq, ToJson
 
@@ -136,6 +148,8 @@ def recordsLaw (co : Bool) (r : Route) (p : ProofRequest) (v : Bool) : Prop :=
     (p.taxpayerSeeksEntityRecords → p.furnishedAsTaxpayerRequests) ∧
     (p.taxpayerAskedForNecessaryInfo → p.taxpayerProvidedAllPrescribedInformation)))
 
+/-- Literal SB 195 definition. Its application to an earlier payment is
+    distinct from the operative date of the amendment in FTB's analysis. -/
 def hardeningLaw (p : Hardening) (n : Nat) : Prop :=
   if p.ownsTarget ∧ p.activity ≠ .unrelated ∧
     (p.activity=.wildfireLossMitigation → p.reducesRiskToResidentialStructureOrContents) ∧
@@ -148,8 +162,54 @@ def disputedMitigation (p : Hardening) :=
     !p.reducesRiskToResidentialStructureOrContents &&
     (p.authority == .mitigation8654_2 || p.authority == .publicResources91510)
 
-def definitionScope : Outcome Answer :=
-  .needs "Resolve whether wildfire mitigation in (b)(1) is limited by the residential definition in (b)(3)."
+def amountUnder946 (p : Hardening) (costs : Option ResidentialCosts) : Option Nat :=
+  if p.taxYear < 2024 || 2029 ≤ p.taxYear || p.authority != .mitigation8654_2 ||
+      !p.ownsTarget || !p.reducesRiskToResidentialStructureOrContents ||
+      p.eligibleActivityFinancialAssistanceReceived == 0 then some 0
+  else costs.map fun c =>
+    if (c.benefitsResidentialOwner || c.benefitsResidentialOccupant) &&
+        (c.beneficiaryPaidForMitigation || c.beneficiaryIncurredObligation)
+    then p.eligibleActivityFinancialAssistanceReceived else 0
+
+def priorPayment (p : Hardening) (costs : Option ResidentialCosts) (n : Nat) : Prop :=
+  if 2024 ≤ p.taxYear ∧ p.taxYear < 2029 ∧ p.authority = .mitigation8654_2 ∧
+      p.ownsTarget ∧ p.reducesRiskToResidentialStructureOrContents ∧
+      p.eligibleActivityFinancialAssistanceReceived > 0 then
+    ∃ c, costs = some c ∧
+      (if (c.benefitsResidentialOwner ∨ c.benefitsResidentialOccupant) ∧
+          (c.beneficiaryPaidForMitigation ∨ c.beneficiaryIncurredObligation)
+       then n = p.eligibleActivityFinancialAssistanceReceived else n = 0)
+  else n = 0
+
+theorem old_payment_agrees (p : Hardening) (costs : Option ResidentialCosts) (n : Nat) :
+    amountUnder946 p costs = some n ↔ priorPayment p costs n := by
+  cases costs <;> simp [amountUnder946, priorPayment] <;> grind
+
+private def missingCosts : Outcome Answer :=
+  .needs "Use grant to identify the residential beneficiary and mitigation costs under SB 946."
+
+def compareDefinitions (p : Hardening) (prior expanded : Nat) : Outcome Answer :=
+  if disputedMitigation p && p.eligibleActivityFinancialAssistanceReceived > 0 then
+    .special (.mitigationTermUnresolved prior)
+  else if prior = expanded then .ordinary (.excluded prior)
+  else .special (.differentYears prior expanded)
+
+def grant2025 (p : Hardening) (costs : Option ResidentialCosts) : Outcome Answer :=
+  inYear p.taxYear (liftAnswer (amountUnder946 p costs)
+    (fun n => compareDefinitions p n (hardenStructure p)) missingCosts)
+
+def grantLaw (p : Hardening) (costs : Option ResidentialCosts) (y : Outcome Answer) : Prop :=
+  thisYear p.taxYear (fun v => ∃ n, hardeningLaw p n ∧
+    liftLaw (priorPayment p costs) (fun earlier => compareDefinitions p earlier n) missingCosts v) y
+
+theorem grant_agrees (p : Hardening) (costs : Option ResidentialCosts) (y : Outcome Answer) :
+    grant2025 p costs = y ↔ grantLaw p costs y := by
+  unfold grant2025 grantLaw
+  apply year_agrees
+  have eq (n) : hardeningLaw p n ↔ hardenStructure p = n :=
+    (owner_in_program p n).symm.trans (by simp)
+  simp only [eq, exists_eq_left']
+  exact lift_agrees _ _ _ _ _ (old_payment_agrees p costs)
 
 def decideClaim (co : Bool) (r : Option Route) (q : Question) : Outcome Answer :=
   match q, r with
@@ -161,8 +221,8 @@ def decideClaim (co : Bool) (r : Option Route) (q : Question) : Outcome Answer :
   | .reporting p, _ =>
     liftAnswer (published (offices co r) p) (fun b => .ordinary (.reportCompliant b))
       (if p.deliveryDate.valid then .outside else .needs "Check the delivery date.")
-  | .hardening p, none =>
-    inYear p.taxYear (if disputedMitigation p then definitionScope else .ordinary (.excluded (hardenStructure p)))
+  | .hardening p, none => grant2025 p none
+  | .grant p c, none => grant2025 p (some c)
   | .confidentiality p, none =>
     let (allowed, secret) := shareWithAuthority p
     if co then .outside else .ordinary (.data allowed secret)
@@ -179,9 +239,8 @@ def claimLaw (co : Bool) (r : Option Route) (q : Question) (y : Outcome Answer) 
     liftLaw (fun b => p.officeAndProgram ∈ offices co r ∧ p.deliveryDate.valid ∧
         (b = true ↔ TimelyMeasure p)) (fun b => .ordinary (.reportCompliant b))
       (if p.deliveryDate.valid then .outside else .needs "Check the delivery date.") y
-  | .hardening p, none =>
-    thisYear p.taxYear (fun v => (disputedMitigation p ∧ v = definitionScope) ∨
-      (¬disputedMitigation p ∧ ∃ n, hardeningLaw p n ∧ v = .ordinary (.excluded n))) y
+  | .hardening p, none => grantLaw p none y
+  | .grant p c, none => grantLaw p (some c) y
   | .confidentiality p, none =>
     if co then y = .outside else ∃ a b, y = .ordinary (.data a b) ∧
       (a=true ↔ p.requestedByJointPowersAuthority ∧ p.availableExcludedAmountDataWithin17138_8c) ∧
@@ -195,12 +254,8 @@ theorem claim_agrees (co : Bool) (r : Option Route) (q : Question) (y : Outcome 
   case records.some p a => exact year_agrees _ _ _ _ (lift_agrees _ _ _ _ _ (responses_due co a p))
   case reporting.none p => exact lift_agrees _ _ _ _ _ (each_report _ p)
   case reporting.some p a => exact lift_agrees _ _ _ _ _ (each_report _ p)
-  case hardening.none p =>
-    apply year_agrees
-    have eq (n) : hardeningLaw p n ↔ hardenStructure p = n :=
-      (owner_in_program p n).symm.trans (by simp)
-    simp only [eq, exists_eq_left']
-    grind
+  case hardening.none p => exact grant_agrees p none y
+  case grant.none p c => exact grant_agrees p (some c) y
   case confidentiality.none p =>
     cases co
     · simp only [Bool.false_eq_true, ↓reduceIte]
@@ -216,13 +271,27 @@ theorem claim_agrees (co : Bool) (r : Option Route) (q : Question) (y : Outcome 
 def california (co : Bool) (r : Option Route) : Rule :=
   let sample := match r with
     | some a => Question.payment (incidentFacts a)
-    | none => .hardening ⟨.fuelModification,2025,.publicResources91510,true,false,2500⟩
+    | none => .grant ⟨.fuelModification,2025,.publicResources91510,true,true,2500⟩
+        ⟨false,true,false,true⟩
   rule (claimLaw co r) (decideClaim co r) (claim_agrees co r) sample
 
 theorem disputed_property :
     let x : Hardening := ⟨.wildfireLossMitigation,2025,.publicResources91510,true,false,2500⟩
-    decideClaim false none (.hardening x) = definitionScope ∧
+    decideClaim false none (.hardening x) = .special (.mitigationTermUnresolved 0) ∧
     decideClaim false none (.hardening {x with activity := .fuelModification}) =
-      .ordinary (.excluded 2500) := by decide +kernel
+      .special (.differentYears 0 2500) := by decide +kernel
+
+theorem grant_across_amendment (company : Bool) :
+    let p : Hardening := ⟨.structureHardening,2025,.mitigation8654_2,true,true,2500⟩
+    let resident : ResidentialCosts := ⟨false,true,false,true⟩
+    let newProgram := {p with authority := .publicResources91510}
+    decideClaim company none (.hardening p) = missingCosts ∧
+    decideClaim company none (.grant p resident) = .ordinary (.excluded 2500) ∧
+    decideClaim company none (.grant p {resident with beneficiaryIncurredObligation := false}) =
+      .special (.differentYears 0 2500) ∧
+    decideClaim company none (.grant newProgram resident) = .special (.differentYears 0 2500) ∧
+    hardenStructure {newProgram with taxYear := 2026} = 2500 ∧
+    hardenStructure {newProgram with taxYear := 2031} = 0 := by
+  cases company <;> decide +kernel
 
 end TaxLaw.CheckWildfire

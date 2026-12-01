@@ -51,7 +51,7 @@ inductive CheckoffEnd where
 /-- The dates in force for TY 2025, excluding later extensions. -/
 def scheduledEnd (f : Fund) : CheckoffEnd :=
   match f, ordinaryCutoff f (firstCheckoff f) with
-  | .food, _ => .noTaxYearsFromJanuaryFirstRepealDecemberFirst 2026
+  | .food, _ => .inoperativeJanuaryFirstRepealDecemberFirst 2026
   | .firefighters, some n | .officers, some n => .repealJanuaryFirst n
   | .als, some n => .expiresAndRepealsDecemberFirst n
   | .dementia, some n => .noTaxYearsFromJanuaryFirstRepealDecemberFirst n
@@ -73,7 +73,7 @@ def annualConditions : Fund → String
     "Second calendar year minimum $250,000. From the third year adjust annually by September 1, using all-items CCPI received by August 1 under §17041(h), rounded to the nearest dollar. Also set next year’s minimum."
   | .coast => "The article sets a $200,000 minimum."
   | .als => "From the second calendar year report estimates in writing to Public Health. Section 18882 ends new designations after TY 2030."
-  | .food => "Subject to deletion or extension. SB 881 effective September 27, 2026 moves the regular sunset to TY 2033 and repeal to December 1, 2033."
+  | .food => "The former sunset was subject to deletion or extension by a law enacted before January 1, 2026. SB 881 took effect September 27, 2026. As amended, the article applies to tax years beginning before January 1, 2033 and is repealed December 1, 2033, unless changed by later legislation. The annual minimum still applies."
   | .wildlife => "Following revival under AB 1828, FTB records $0 in 2025 and the $250,000 annual minimum from 2026."
   | _ => "Minimum of $250,000 from the first required forecast."
 
@@ -128,12 +128,19 @@ theorem forecast_agrees (f : Fund) (x : FundEstimate) (y : Outcome FundContinuat
     cases f <;> simp [minimumNow,estimateStarts,firstCheckoff,cpiFund,belowCheckoffMinimum]
 
 def forecast (f : Fund) : Rule :=
-  rule (forecastLaw f) (forecastRun f) (forecast_agrees f) ⟨f.code,250000,145000⟩
+  let sample : FundEstimate := match f with
+    | .pediatric | .parkinson => ⟨f.code,0,0⟩
+    | _ => ⟨f.code,250000,145000⟩
+  rule (forecastLaw f) (forecastRun f) (forecast_agrees f) sample
 
 theorem threshold_reached_or_missed :
     forecastRun .coast ⟨424,199999,1⟩ = .ordinary (estimateResult .coast false) ∧
     forecastRun .coast ⟨424,199999,0⟩ = .special (estimateResult .coast true) ∧
     forecastRun .officers ⟨408,0,0⟩ = .ordinary (estimateResult .officers false) ∧
+    scheduledEnd .food = .inoperativeJanuaryFirstRepealDecemberFirst 2026 ∧
+    forecastRun .food ⟨407,249999,0⟩ = .special (estimateResult .food true) ∧
+    minimumNow .parkinson = none ∧ estimateStarts .parkinson = some 2027 ∧
+    minimumNow .pediatric = none ∧ estimateStarts .pediatric = some 2027 ∧
     scheduledEnd .pediatric = .inoperativeJanuaryFirstRepealDecemberFirst 2032 := by decide +kernel
 
 end TaxLaw.CheckCalifornia

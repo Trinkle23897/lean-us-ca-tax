@@ -70,6 +70,16 @@ def Entry.validate (e : Entry) (anchor : Anchor) (body : Array (String × String
   if anchor != e.anchor || body.size != e.positionCount ||
       (← old.getObjValAs? Bool "scopeAssumed") != unconfirmed then
     throw ("Stale statutory evidence for " ++ anchor.key)
+  if anchor.key.startsWith "CA:" then
+    let comparison ← info.getObjVal? "comparison"
+    let start ← comparison.getObjValAs? (Option String) "effectiveField"
+    if start.getD "" > "2025-12-31" then
+      let dates ← comparison.getObjVal? "dateReading"
+      let bill ← comparison.getObjValAs? String "billDigest"
+      let note ← dates.getObjValAs? String "note"
+      if (← dates.getObjValAs? String "digest") != anchor.digest ||
+          (← dates.getObjValAs? String "billDigest") != bill || note.trimAscii.isEmpty then
+        throw ("Stale application date at " ++ anchor.key)
   let citations ← info.getObjValAs? (List Citation) "citations"
   let relatives ← info.getObjValAs? (List Citation) "relativeCitations"
   unless citations.all (Citation.bound body) && relatives.all (Citation.bound body) do
