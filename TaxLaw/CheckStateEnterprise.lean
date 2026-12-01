@@ -158,8 +158,9 @@ def BuiltIn (p : Profit) (y : Outcome SmallFirm.Special) :=
   let net := if active then x.builtInGainsWithCarry - x.recognizedBuiltInLoss else 0
   let gain := min x.taxableLimit (min net x.unrecognizedBalance)
   let loss := min gain x.usableCLoss
+  let deferred := if x.start.stamp < 19941227 ∨ gain = x.taxableLimit then net-x.taxableLimit else 0
   (¬dated x ∧ y = reconcile) ∨ (dated x ∧
-    y = Outcome.ordinary ⟨active,gain,loss,gain-loss,net-x.taxableLimit, DRD.ratio rate 10000 (gain-loss)⟩)
+    y = Outcome.ordinary ⟨active,gain,loss,gain-loss,deferred, DRD.ratio rate 10000 (gain-loss)⟩)
 
 theorem state_tax (p : Profit) (y : Outcome SmallFirm.Special) : taxable p = y ↔ BuiltIn p y := by
   have consumed (a b : Nat) : a-(a-b) = min a b := by omega
@@ -176,6 +177,16 @@ def corporation := rule BuiltIn taxable state_tax seventhYear
 theorem state_only :
     (SmallFirm.gains false false seventhYear.limits).imposed = 0 ∧
     (SmallFirm.gains true false seventhYear.limits).imposed = 1768 := by decide +kernel
+
+private def incomeLimited (balance : Nat) : Profit :=
+  {seventhYear with limits := {seventhYear.limits with
+    unrecognizedBalance := balance, taxableLimit := 10000}}
+
+theorem carry_requires_binding_income_limit :
+    taxable (incomeLimited 5000) = .ordinary ⟨true, 5000, 0, 5000, 0, 442⟩ ∧
+    taxable (incomeLimited 10000) = .ordinary ⟨true, 10000, 0, 10000, 10000, 884⟩ ∧
+    taxable (incomeLimited 15000) = .ordinary ⟨true, 10000, 0, 10000, 10000, 884⟩ := by
+  decide +kernel
 
 structure Charges where
   allowableIgnoring163j : Nat

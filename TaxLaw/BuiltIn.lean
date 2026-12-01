@@ -51,7 +51,10 @@ def gains (ca financial : Bool) (x : Limit) :=
   let used := min (min net x.unrecognizedBalance) x.taxableLimit
   let after := used-x.usableCLoss
   let tax := DRD.ratio (cRate ca financial) 10000 after
-  Special.mk (period ca x) used (used-after) after (net-x.taxableLimit)
+  -- §1.1374-2(c) includes ties. For pre-§1.1374-10(a) pools the
+  -- legacy amount is the statutory excess, subject to transition review.
+  let deferred := if x.start.stamp < 19941227 ∨ used = x.taxableLimit then net-x.taxableLimit else 0
+  Special.mk (period ca x) used (used-after) after deferred
     (tax-(if ca then 0 else x.federalPermittedCredits))
 
 def gainsRule (ca : Bool) := direct (fun t : Limit × Bool =>

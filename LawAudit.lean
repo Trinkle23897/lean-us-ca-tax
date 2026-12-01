@@ -217,6 +217,11 @@ run_cmd do
     if explained.contains key then throwError "Duplicate statutory model {key}"
     explained := explained.insert key (s.paragraphs.map (fun p => !p.interpretation.trimAscii.isEmpty)).toArray
     unless wanted.contains s.lemma do throwError "Unknown statutory agreement {s.lemma}"
+    if let some w := s.worksheet then
+      if w.finding.trimAscii.isEmpty || w.lemmas.isEmpty then
+        throwError "Empty worksheet comparison at {key}"
+      for lemma in w.lemmas do
+        unless wanted.contains lemma do throwError "Unknown worksheet proof {lemma} at {key}"
     let n := Name.str `StatutoryChecks key
     let some d := env.find? n | throwError "No section correspondence at {n}"
     unless d.isTheorem && d.type.isAppOf ``TaxLaw.StatutoryCheck.Checked do
@@ -378,6 +383,8 @@ run_cmd do
     ("scopedRegister", toJson (TaxLaw.StatutoryCheck.register statutory 2025)),
     ("assessmentTheorems", toJson names),
     ("textComparisons", toJson TaxLaw.ReviewedTexts.reports),
+    ("worksheets", toJson (TaxLaw.StatutoryCases.sites.filterMap
+      (fun s => s.worksheet.map (s.anchor.key, ·)))),
     ("records", toJson Required.records), ("closed", toJson closed),
     ("drafts", toJson (Incorporated.drafts.map (fun d => (d.sectionVersion, d.year)))),
     ("allModelled", toJson (TaxLaw.Whole.allModelled Required.records Incorporated.drafts 2025)),

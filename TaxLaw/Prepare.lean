@@ -150,9 +150,13 @@ structure Prepared where
   opening : Option History.Opening
 
 def Prepared.stateHousehold (p : Prepared) :=
-  {p.h with
-    stateLocalTaxes := p.h.stateLocalTaxes + (p.events.localTaxes?.map SALT.Split.foreignReal).getD 0,
-    medicalExpenses := p.h.medicalExpenses + (p.events.hsa.map HSA.Effects.stateMedical).getD 0}
+  {p.h with stateLocalTaxes := p.h.stateLocalTaxes + (p.events.localTaxes?.map SALT.Split.foreignReal).getD 0}
+
+/-- Schedule CA Part II, line 4 column C. The limitation worksheet and
+    Schedule P line 2 both use federal Schedule A, line 4. -/
+def hsaMedicalDifference (federalExpenses agi : Int) (eligibleStateExpenses : Nat) : Int :=
+  let excess := federalExpenses - California.portion (California.pos agi) 750
+  California.pos (excess + eligibleStateExpenses) - California.pos excess
 
 /-- Both schedules are prepared even if the taxpayer elects the standard
     deduction. Their adjustments are only used on the itemizing path. -/
@@ -463,6 +467,8 @@ def prepareBook (x : Input) (stateSale : Option (Capital.Gains × Capital.Gains)
   -- Schedule CA Part II worksheet, line 2, uses federal
   -- Schedule A line 15. Qualified net disaster loss goes on line 16.
   let state := {state with items := {state.items with
+    medicalDifference := state.items.medicalDifference +
+      (hsa.map (fun m => hsaMedicalDifference p.medicalExpenses agi m.stateMedical)).getD 0,
     otherBeforeLimit := state.items.otherBeforeLimit + (losses.map (·.california.additionalIfItemizing)).getD 0,
     otherProtectedFederal := state.items.otherProtectedFederal + (losses.map (·.federal.additionalIfItemizing)).getD 0,
     charityDifference := state.items.charityDifference + (gift.map (·.california.propertyUsed)).getD 0 +

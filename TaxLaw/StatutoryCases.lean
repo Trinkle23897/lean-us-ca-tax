@@ -435,6 +435,10 @@ import TaxLaw.CheckTrustElections
 import TaxLaw.CheckTrustRates
 import TaxLaw.CheckTrustResidence
 import TaxLaw.CheckWildfire
+import TaxLaw.CheckWorksheetEducation
+import TaxLaw.CheckWorksheetFirm
+import TaxLaw.CheckWorksheetItemizers
+import TaxLaw.CheckWorksheetSchedule1A
 
 namespace TaxLaw.StatutoryCases
 open StatutoryCheck
@@ -2660,10 +2664,11 @@ def «CA:17053.5@RTC17053.5.20252265» : Site where
     ⟨"CA:17053.5@RTC17053.5.20252265/42", "(B) The average credit amount on tax returns claiming the credit.", ""⟩,
     ⟨"CA:17053.5@RTC17053.5.20252265/43", "(3) The Franchise Tax Board shall provide the written report prepared pursuant to paragraph (2) to the Senate Committee on Budget and Fiscal Review, the Assembly Committee on Budget, the Assembly and Senate Committees on Appropriations, the Senate Committee on Revenue and Taxation, and the Assembly Committee on Revenue and Taxation. The report shall be submitted in compliance with Section 9795 of the Government Code. The report shall be due July 1 two years following any taxable year that the credit under paragraph (1) of subdivision (k) is not equal to zero dollars ($0).", ""⟩]
   sources := ["https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17053.5.", "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260AB130", "https://www.ftb.ca.gov/forms/2025/2025-540-booklet.html", "https://www.ftb.ca.gov/forms/2025/2025-540nr-booklet.html", "https://www.ftb.ca.gov/about-ftb/newsroom/tax-news/2025/10.html", "https://www.ftb.ca.gov/file/personal/credits/nonrefundable-renters-credit.html"]
-  assumptions := ["2025 日历年、全年居民，未婚或满足通常合报条件且无分居、按人另计的特殊情形。输入实际天数、本州 AGI、适用档和抵免时尚余税额，金额美元。"]
-  omissions := ["分居、分报、部分年度居民、表格要求、年调过程和后续年度金额、报告另核。"]
+  assumptions := ["2025 日历年、全年居民，未婚或满足通常合报条件且无分居、按人另计的特殊情形。输入实际天数、本州 AGI、适用档和抵免时尚余税额，金额美元。", "核对主要住所符合 (h)。仅租地者另核活动房屋等例外。本规则按实际合法申报受扶养人计算同住日数。"]
+  omissions := ["分居、分报、部分年度居民、表格要求、年调过程和后续年度金额、报告另核。", "他人可申报但未实际申报，或居住月数与实际租住月份不同的，应另核资格表问 4–5 及 540NR 问 11 的口径。"]
   lemma := "TaxLaw.CheckCalifornia.Recent.rent_agrees"
   rule := TaxLaw.CheckCalifornia.Recent.rent
+  worksheet := some ⟨"合报、户主及合格丧偶者的租房抵免收入上限为 107,988 美元。先将 52,421 美元按 3% 调整并取整，再翻倍。条文按实际申报受扶养人核对，540 和 540NR 资格表问他人能否申报。在同住 183 天、可以但未实际申报的单身算例中，可抵 60 美元或零。部分年度居民按 9 个居住整月或 6 个兼有付租的整月计，单身例的抵免为 45 或 30 美元。", ["TaxLaw.AmountRecheck.indexed", "TaxLaw.AmountRecheck.rent_credit", "TaxLaw.AmountRecheck.months", "TaxLaw.AmountRecheck.only_one_dollar", "TaxLaw.AmountRecheck.competing_rental_readings"]⟩
 
 def «CA:17053.71@RTC17053.71.20227372» : Site where
   anchor := ⟨"CA:17053.71@RTC17053.71.20227372", "6479e79519e3236bb7b9ca2def277d63405adc83c58cf7f9bb57ddcb57f5d9c0"⟩
@@ -4291,11 +4296,12 @@ def «CA:17077@RTC17077.20262363» : Site where
     ⟨"CA:17077@RTC17077.20262363/2", "(b) Section 68(b)(1) of the Internal Revenue Code shall not apply and in lieu thereof the term “applicable amount” in each place it appears in Section 68(a) of the Internal Revenue Code means one hundred thousand dollars ($100,000) in the case of a single individual, or a spouse filing a separate return, one hundred fifty thousand dollars ($150,000) in the case of a head of household, and two hundred thousand dollars ($200,000) in the case of a surviving spouse, or spouses filing a joint return.", "法定基数 100,000、150,000、200,000 美元，分别对应单身或分报、户主、合报或合格丧偶者。"⟩,
     ⟨"CA:17077@RTC17077.20262363/3", "(c) Section 68(b)(2) of the Internal Revenue Code, relating to inflation adjustments, shall not apply. However, for any taxable year beginning on or after January 1, 1992, the applicable amounts specified in subdivision (b) shall be recomputed annually in the same manner as the recomputation of income tax brackets under subdivision (h) of Section 17041.", "依 §17041(h) 的州指数方法，从 1992 年开始重算。2025 年的对应额为 252,203、378,310、504,411 美元。"⟩,
     ⟨"CA:17077@RTC17077.20262363/4", "(d) Section 68(f) of the Internal Revenue Code, relating to section not to apply, shall not apply.", "明确排除旧 §68(f) 的暂停条款，州计算继续。"⟩]
-  sources := ["https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17077.", "https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapB-partI-sec68.htm", "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17024.5.", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17041.", "https://www.ftb.ca.gov/forms/2025/2025-540-ca-instructions.html", "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260SB1435"]
-  assumptions := ["每侧各自先算完其他限制。采用整美元，与 2025 Schedule CA (540) Part II 第 29 行工作表一致。", "联算以加州居民个人为例，输入其联邦 AGI、两地分别准予的分项总额和 Schedule A 的保护项目。遗产信托只示范 §68(e) 的排除。"]
+  sources := ["https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17077.", "https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapB-partI-sec68.htm", "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17024.5.", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17041.", "https://www.ftb.ca.gov/forms/2025/2025-540-ca-instructions.html", "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260SB1435", "https://www.ftb.ca.gov/forms/2025/2025-540-p.pdf#page=1", "https://www.ftb.ca.gov/forms/2025/2025-540-p-instructions.html"]
+  assumptions := ["每侧各自先算完其他限制。采用整美元，与 2025 Schedule CA (540) Part II 第 29 行工作表一致。", "联算以加州居民个人为例，输入其联邦 AGI、两地分别准予的分项总额和 Schedule A 的保护项目。遗产信托只示范 §68(e) 的排除。", "按 FTB 居民工作表核验的部分，假定联邦保护额不超过州分项扣除总额。工作表明确差额为零时停止。差额为负时程序也按零处理，届时须核实该口径。"]
   omissions := []
   lemma := "TaxLaw.CheckItemization.agrees"
   rule := TaxLaw.CheckItemization.itemizers
+  worksheet := some ⟨"按 FTB 居民表，在州分项扣除总额内单列 HSA 带来的医疗费增额。扣除削减工作表第 2 行与 AMT 表第 2 行都取联邦 Schedule A 第 4 行。例中原程序把 25,000 美元州医疗费算入联邦保护项目，州净税少计 748 美元。修正后州分项扣除 18,132 美元，州净税 32,056 美元。联邦净税 100,147 美元，两地的实际 AMT 都为零。", ["TaxLaw.CheckWorksheetItemizers.both_schedules", "TaxLaw.CheckWorksheetItemizers.line540", "TaxLaw.CheckWorksheetItemizers.hsa_excess", "TaxLaw.CheckWorksheetItemizers.retains_column_c", "TaxLaw.CheckWorksheetItemizers.hsa_worksheet", "TaxLaw.CheckWorksheetItemizers.protected_interest", "TaxLaw.CheckWorksheetItemizers.qualified_disaster", "TaxLaw.CheckWorksheetItemizers.joint_return"]⟩
 
 def «CA:17082@RTC17082.20254102» : Site where
   anchor := ⟨"CA:17082@RTC17082.20254102", "db7ade3ed60a5eddc3155bca8d23b2caa4f63a1498d902a58ddee981aa92b057"⟩
@@ -14938,11 +14944,12 @@ def «CA:23809@RTC23809.202523187» : Site where
     ⟨"CA:23809@RTC23809.202523187/6", "(2) This subdivision applies to a corporation that, for its last taxable year beginning before January 1, 2002, was an “S” corporation for federal tax purposes and a “C” corporation for purposes of Part 10 (commencing with Section 17001), Part 10.2 (commencing with Section 18401), and this part, and, as a result of the enactment of Chapter 35 of the Statutes of 2002, is an “S” corporation for the corporation’s taxable years beginning on or after January 1, 2002.", "须于 2002 前最后一年联邦列为 S、州列为 C 且由第 35 章转换。"⟩,
     ⟨"CA:23809@RTC23809.202523187/7", "(e) Section 1374(d)(7)(A) of the Internal Revenue Code, relating to recognition period, is modified by substituting “10-year” in lieu of “5-year.”", "州认列期为 10 年。"⟩,
     ⟨"CA:23809@RTC23809.202523187/8", "(f) The amendments to this section made by Section 1 of Chapter 782 of the Statutes of 2004 shall apply to taxable years beginning on or after January 1, 2002.", "2004 修订自 2002 税年实施。"⟩]
-  sources := ["https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=23809.", "https://www.ftb.ca.gov/tax-pros/law/legislation/2025-2026/SB711-FINAL.pdf", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=23151.", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=23183.", "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260SB711"]
-  assumptions := ["输入同一认列期内 2025 年实现且可归属于加州的净项、余额、限额与可用 C 亏损。资产单列起日时不勾选公司转换日期覆盖。递延额只列因当期应税所得上限暂未认列的净额。"]
-  omissions := []
+  sources := ["https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=23809.", "https://www.ftb.ca.gov/tax-pros/law/legislation/2025-2026/SB711-FINAL.pdf", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=23151.", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=23183.", "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260SB711", "https://www.govinfo.gov/content/pkg/CFR-2025-title26-vol13/xhtml/CFR-2025-title26-vol13-sec1-1374-2.html", "https://www.govinfo.gov/content/pkg/CFR-2025-title26-vol13/xhtml/CFR-2025-title26-vol13-sec1-1374-10.html", "https://www.ftb.ca.gov/tax-pros/procedures/s-corp-handbook/s-corp-chapter-5.pdf#page=27", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=23051.5.", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17024.5."]
+  assumptions := ["同一资产组在 2025 年的收益、损失、未认列余额、非负应税所得上限以及可用 C 年度亏损均已按加州口径确定和分摊。输入整美元。special593 仅用于 §593(e) 分配计入的金额。资产单列起日时不勾选公司转换日期覆盖。", "假定资产组起日与 S 选择或转移发生日同在 1994 年 12 月 27 日以前，或均在该日及以后。前者只列法条超额。后者适用本年净认列额等于所得上限的结转条件，余额与所得上限相等时也适用。"]
+  omissions := ["历史选择、跨过渡日期、分期出售、混合资产组、负应税所得及以后年度可实际认列的结转额另核。"]
   lemma := "TaxLaw.CheckStateEnterprise.state_tax"
   rule := TaxLaw.CheckStateEnterprise.corporation
+  worksheet := some ⟨"对于条例适用的资产组，仅当实际认列额等于应税所得上限时，才列出限额引起的超额结转。限额 10,000 美元、当期净额 20,000 美元、尚未认列余额 5,000 美元时，州一般公司税为 442 美元，结转为零。余额等于 10,000 美元时，本年税为 884 美元、可列结转 10,000 美元。次年仍须检验剩余额度。", ["TaxLaw.AmountRecheck.state_entry", "TaxLaw.AmountRecheck.previous_entry", "TaxLaw.AmountRecheck.scheduleD", "TaxLaw.AmountRecheck.modern_carry", "TaxLaw.AmountRecheck.expires_on_anniversary", "TaxLaw.CheckStateEnterprise.carry_requires_binding_income_limit"]⟩
 
 def «CA:23@RTC23.1939154» : Site where
   anchor := ⟨"CA:23@RTC23.1939154", "89bd8579e1134622fc751f552f9f476661733bced7acdc84c9d9b6e2ba90537c"⟩
@@ -33786,6 +33793,61 @@ def «US:1371» : Site where
   lemma := "TaxLaw.CheckCorporate.InvestmentElections.Recapture.agrees"
   rule := TaxLaw.CheckCorporate.InvestmentElections.Recapture.regime
 
+def «US:1374» : Site where
+  anchor := ⟨"US:1374", "8c5ffb17e7be7cc7709abd23073665e3db68ee59be0c9c4d3ff89c28109f0032"⟩
+  yearBasis := "2024 联邦年版与 119-138 的 §1374 正文相同。P.L.114-113 Q 部 §127 将五年期适用于 2014 年底以后开始的税年。P.L.115-97 §§12002(c)、13001 修改抵免和税率。2025 的 1120-S Schedule D 第 16–23 行按 21% 计税，五年期以现行 §1374(d)(7) 为准。§1.1374-10(a) 一般以 1994-12-27 当日或以后发生的 S 选择或 §1374(d)(8) 交易为条件。"
+  paragraphs := [
+    ⟨"US:1374/a", "If for any taxable year beginning in the recognition period an S corporation has a net recognized built-in gain, there is hereby imposed a tax (computed under subsection (b)) on the income of such corporation for such taxable year.", "单一资产组的 S 公司对 2025 年认列的净内含收益缴税。期内日逐笔判断，年中届满按届满前关账。"⟩,
+    ⟨"US:1374/b/1", "The amount of the tax imposed by subsection (a) shall be computed by applying the highest rate of tax specified in section 11(b) to the net recognized built-in gain of the S corporation for the taxable year.", "适用 §11(b) 的 21%。整美元税额按最近美元取整。"⟩,
+    ⟨"US:1374/b/2", "Notwithstanding section 1371(b)(1), any net operating loss carryforward arising in a taxable year for which the corporation was a C corporation shall be allowed for purposes of this section as a deduction against the net recognized built-in gain of the S corporation for the taxable year. For purposes of determining the amount of any such loss which may be carried to subsequent taxable years, the amount of the net recognized built-in gain shall be treated as taxable income. Rules similar to the rules of the preceding sentences of this paragraph shall apply in the case of a capital loss carryforward arising in a taxable year for which the corporation was a C corporation.", "可用 C 年净营业亏损和资本亏损由 usableCLoss 合计，在本年认列额内扣除并列实际使用额。"⟩,
+    ⟨"US:1374/b/3/A", "Except as provided in subparagraph (B), no credit shall be allowable under part IV of subchapter A of this chapter (other than under section 34) against the tax imposed by subsection (a).", "准许 §34 的本组可用抵免，其余 Part IV 抵免仅接受 (B) 指定款。"⟩,
+    ⟨"US:1374/b/3/B", "Notwithstanding section 1371(b)(1), any business credit carryforward under section 39 arising in a taxable year for which the corporation was a C corporation shall be allowed as a credit against the tax imposed by subsection (a) in the same manner as if it were imposed by section 11.", "允许 C 年产生且经 §§38、39 限额核定的营业抵免。税款最低为零。"⟩,
+    ⟨"US:1374/c/1", "Subsection (a) shall not apply to any corporation if an election under section 1362(a) has been in effect with respect to such corporation for each of its taxable years. Except as provided in regulations, an S corporation and any predecessor corporation shall be treated as 1 corporation for purposes of the preceding sentence.", "计入前身的历年均为 S 者退出，一组受让 C 税基的资产单列例外。"⟩,
+    ⟨"US:1374/c/2", "The amount of the net recognized built-in gain taken into account under this section for any taxable year shall not exceed the excess (if any) of—", "全年上限为本组尚未认列的净内含收益余额。"⟩,
+    ⟨"US:1374/c/2/A", "the net unrealized built-in gain, over", "以本组期初净未实现内含收益为起点。"⟩,
+    ⟨"US:1374/c/2/B", "the net recognized built-in gain for prior taxable years beginning in the recognition period.", "扣除同一认列期以前年度已认列净额。"⟩,
+    ⟨"US:1374/d", "For purposes of this section—", "以下定义用于逐资产及全组计算。"⟩,
+    ⟨"US:1374/d/1", "The term “net unrealized built-in gain” means the amount (if any) by which—", "净未实现收益以期初市价超过调整后税基的正数为基础。"⟩,
+    ⟨"US:1374/d/1/A", "the fair market value of the assets of the S corporation as of the beginning of its 1st taxable year for which an election under section 1362(a) is in effect, exceeds", "totalEntryFMV 为期初本组市价合计。"⟩,
+    ⟨"US:1374/d/1/B", "the aggregate adjusted bases of such assets at such time.", "totalBasisAtEntry 为同日期调整后税基合计。"⟩,
+    ⟨"US:1374/d/2/A", "The term “net recognized built-in gain” means, with respect to any taxable year in the recognition period, the lesser of—", "取本组限额前净项、应税所得上限与 (c)(2) 余额中的最小值。"⟩,
+    ⟨"US:1374/d/2/A/i", "the amount which would be the taxable income of the S corporation for such taxable year if only recognized built-in gains and recognized built-in losses were taken into account, or", "逐笔计入期内内含收益和损失，加入以前年度有效递延额，得到限额前净项。"⟩,
+    ⟨"US:1374/d/2/A/ii", "such corporation’s taxable income for such taxable year (determined as provided in section 1375(b)(1)(B)).", "taxableLimitOfGroup 为按 §1375(b)(1)(B) 计算并分摊的非负应税所得上限。"⟩,
+    ⟨"US:1374/d/2/B", "If, for any taxable year described in subparagraph (A), the amount referred to in clause (i) of subparagraph (A) exceeds the amount referred to in clause (ii) of subparagraph (A), such excess shall be treated as a recognized built-in gain in the succeeding taxable year.", "法条以限额前金额与应税所得之差界定超额。依 §1.1374-2(a)、(c)，现制下实际认列额等于应税所得上限才将正差额列为次年递延，含两上限相等。次年能认列多少仍受剩余额度限制。"⟩,
+    ⟨"US:1374/d/3", "The term “recognized built-in gain” means any gain recognized during the recognition period on the disposition of any asset except to the extent that the S corporation establishes that—", "期内处置所得原则上全部计入。notEstablished 代表反证不能成立，uncertain 代表证据待核。"⟩,
+    ⟨"US:1374/d/3/A", "such asset was not held by the S corporation as of the beginning of the 1st taxable year for which it was an S corporation, or", "能够证明期初未持有时，该笔处置收益为零。"⟩,
+    ⟨"US:1374/d/3/B", "such gain exceeds the excess (if any) of—", "市价及税基有证据时，所得不得超过期初正差额。"⟩,
+    ⟨"US:1374/d/3/B/i", "the fair market value of such asset as of the beginning of such 1st taxable year, over", "取期初市价。"⟩,
+    ⟨"US:1374/d/3/B/ii", "the adjusted basis of the asset as of such time.", "减去期初调整后税基。"⟩,
+    ⟨"US:1374/d/4", "The term “recognized built-in loss” means any loss recognized during the recognition period on the disposition of any asset to the extent that the S corporation establishes that—", "期内处置损失须有证明方可计入。"⟩,
+    ⟨"US:1374/d/4/A", "such asset was held by the S corporation as of the beginning of the 1st taxable year referred to in paragraph (3), and", "须证明期初持有。未能证明则损失计零。"⟩,
+    ⟨"US:1374/d/4/B", "such loss does not exceed the excess of—", "可计损失以期初反向正差额为限。"⟩,
+    ⟨"US:1374/d/4/B/i", "the adjusted basis of such asset as of the beginning of such 1st taxable year, over", "取期初调整后税基。"⟩,
+    ⟨"US:1374/d/4/B/ii", "the fair market value of such asset as of such time.", "减去同日市价。"⟩,
+    ⟨"US:1374/d/5/A", "Any item of income which is properly taken into account during the recognition period but which is attributable to periods before the 1st taxable year for which the corporation was an S corporation shall be treated as a recognized built-in gain for the taxable year in which it is properly taken into account.", "beforeConversion 正金额为认列期内计入且应归期初以前的所得。"⟩,
+    ⟨"US:1374/d/5/B", "Any amount which is allowable as a deduction during the recognition period (determined without regard to any carryover) but which is attributable to periods before the 1st taxable year referred to in subparagraph (A) shall be treated as a recognized built-in loss for the taxable year for which it is allowable as a deduction.", "beforeConversion 负金额为认列期内准扣且应归期初以前的金额。"⟩,
+    ⟨"US:1374/d/5/C", "The amount of the net unrealized built-in gain shall be properly adjusted for amounts which would be treated as recognized built-in gains or losses under this paragraph if such amounts were properly taken into account (or allowable as a deduction) during the recognition period.", "期初未实现额计入 adjustmentsOldAccrualItems 的相关调整。"⟩,
+    ⟨"US:1374/d/6", "If the adjusted basis of any asset is determined (in whole or in part) by reference to the adjusted basis of any other asset held by the S corporation as of the beginning of the 1st taxable year referred to in paragraph (3)—", "substitutedFor 表示按期初资产税基确定的替代资产。"⟩,
+    ⟨"US:1374/d/6/A", "such asset shall be treated as held by the S corporation as of the beginning of such 1st taxable year, and", "按期初已持有处理。"⟩,
+    ⟨"US:1374/d/6/B", "any determination under paragraph (3)(B) or (4)(B) with respect to such asset shall be made by reference to the fair market value and adjusted basis of such other asset as of the beginning of such 1st taxable year.", "用原资产期初市价和税基确定计入范围。"⟩,
+    ⟨"US:1374/d/7/A", "The term “recognition period” means the 5-year period beginning with the 1st day of the 1st taxable year for which the corporation was an S corporation. For purposes of applying this section to any amount includible in income by reason of distributions to shareholders pursuant to section 593(e), the preceding sentence shall be applied without regard to the phrase “5-year”.", "逐笔计时，自起日含当日起至五周年日之前。只有 §593(e) 分配计入的所得突破期限。"⟩,
+    ⟨"US:1374/d/7/B", "If an S corporation sells an asset and reports the income from the sale using the installment method under section 453, the treatment of all payments received shall be governed by the provisions of this paragraph applicable to the taxable year in which such sale was made.", "分期付款按出售年度规定。输入 installmentSoldOn 即提示另核出售年度法律与 §1.1374-4(h)。"⟩,
+    ⟨"US:1374/d/8/A", "Except to the extent provided in regulations, if—", "受让组按 (d)(8) 独立计税，法定及条例例外须预先核定。"⟩,
+    ⟨"US:1374/d/8/A/i", "an S corporation acquires any asset, and", "acquiredWithCBasis 记录受让日期。"⟩,
+    ⟨"US:1374/d/8/A/ii", "the S corporation’s basis in such asset is determined (in whole or in part) by reference to the basis of such asset (or any other property) in the hands of a C corporation,", "只填写全部或部分承继 C 公司资产税基的独立组。"⟩,
+    ⟨"US:1374/d/8/A", "then a tax is hereby imposed on any net recognized built-in gain attributable to any such assets for any taxable year beginning in the recognition period. The amount of such tax shall be determined under the rules of this section as modified by subparagraph (B).", "对该组净认列额计税，列为 special。"⟩,
+    ⟨"US:1374/d/8/B", "For purposes of this paragraph, the modifications of this subparagraph are as follows:", "本组采用以下两项变更。"⟩,
+    ⟨"US:1374/d/8/B/i", "The preceding paragraphs of this subsection shall be applied by taking into account the day on which the assets were acquired by the S corporation in lieu of the beginning of the 1st taxable year for which the corporation was an S corporation.", "该组以受让日期作为起点。"⟩,
+    ⟨"US:1374/d/8/B/ii", "Subsection (c)(1) shall not apply.", "历年均为 S 的排除不适用于该组。"⟩,
+    ⟨"US:1374/d/9", "Any reference in this section to the 1st taxable year for which the corporation was an S corporation shall be treated as a reference to the 1st taxable year for which the corporation was an S corporation pursuant to its most recent election under section 1362.", "latestFirstSYear 取最近一次 §1362 选择下的首个 S 税年的第一日。"⟩,
+    ⟨"US:1374/e", "The Secretary shall prescribe such regulations as may be necessary to carry out the purposes of this section including regulations providing for the appropriate treatment of successor corporations.", "财政部订例授权包括继受人。核算采用 §1.1374-2 的三项限额和 §1.1374-10(a) 起算条件。"⟩]
+  sources := ["https://uscode.house.gov/us/usc/119-138/t26/s1374/", "https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapS-partIII-sec1374.htm", "https://uscode.house.gov/us/usc/119-138/t26/s11/", "https://www.govinfo.gov/content/pkg/PLAW-114publ113/html/PLAW-114publ113.htm", "https://www.govinfo.gov/content/pkg/PLAW-115publ97/html/PLAW-115publ97.htm", "https://www.irs.gov/pub/irs-prior/f1120ssd--2025.pdf", "https://www.irs.gov/instructions/i1120ssd", "https://www.govinfo.gov/content/pkg/CFR-2025-title26-vol13/xhtml/CFR-2025-title26-vol13-sec1-1374-1.html", "https://www.govinfo.gov/content/pkg/CFR-2025-title26-vol13/xhtml/CFR-2025-title26-vol13-sec1-1374-2.html", "https://www.govinfo.gov/content/pkg/CFR-2025-title26-vol13/xhtml/CFR-2025-title26-vol13-sec1-1374-4.html", "https://www.govinfo.gov/content/pkg/CFR-2025-title26-vol13/xhtml/CFR-2025-title26-vol13-sec1-1374-5.html", "https://www.govinfo.gov/content/pkg/CFR-2025-title26-vol13/xhtml/CFR-2025-title26-vol13-sec1-1374-6.html", "https://www.govinfo.gov/content/pkg/CFR-2025-title26-vol13/xhtml/CFR-2025-title26-vol13-sec1-1374-8.html", "https://www.govinfo.gov/content/pkg/CFR-2025-title26-vol13/xhtml/CFR-2025-title26-vol13-sec1-1374-10.html"]
+  assumptions := ["仅算 2025 日历年的一个 S 公司资产组，最近一次选择有效。输入选择日、首个 S 税年起日、包含前身在内的 C 年情况。受让 C 税基组填写该次受让日，已经排除适用条例的其他例外。", "逐笔输入应认列日期和依 C 公司规则计量的所得或损失。期初持有与估值证据、替代资产来源、§593(e) 分配所计入的金额及期初以前应计项目均需有外部依据。各项目净额已满足所得性质和损失相抵限制。", "美元整数。期初市价、税基、应计调整和既往认列额属于同组。以前年度可用递延、按 §1375(b)(1)(B) 分摊的非负所得上限、可用 C 年亏损和 §§34、39 抵免已另核，适用的 §§38、172、382–384 与资本亏损限制已先处理。"]
+  omissions := ["§453 分期收入、较早选择的过渡规则、负应税所得、非日历年、继受或多组资产之间的分摊、§1.1374-2(b) 按性质拆分、股东及以后年度申报另核。", "尚未从账簿推导资产市价、税基、§593(e) 所得、应计项目、抵免和亏损有效额。§1.1374-6(b) 与 IRS 说明仍提旧 §53，遇历史最低税抵免须另查生效规则。"]
+  lemma := "TaxLaw.CheckWorksheetFirm.federal_agrees"
+  rule := TaxLaw.CheckWorksheetFirm.federalGains
+  worksheet := some ⟨"对日历年中的同一资产组，逐笔核对认列日和原有或替代资产的内含收益，再比较三项上限。例中 44,000 美元处置收益受期初市价与税基差额限制，认列 20,000 美元。减去合格 C 年度亏损 3,000 和抵免 170 后，税额为 3,400 美元。跨年分期付款转入待核。", ["TaxLaw.AmountRecheck.scheduleD", "TaxLaw.AmountRecheck.modern_carry", "TaxLaw.AmountRecheck.previous_entry", "TaxLaw.AmountRecheck.expires_on_anniversary", "TaxLaw.CheckWorksheetFirm.entry_values", "TaxLaw.CheckWorksheetFirm.income_and_unrealized_ceilings", "TaxLaw.CheckWorksheetFirm.taxable_entry_and_unknowns", "TaxLaw.CheckWorksheetFirm.new_group_and_thrift_exception", "TaxLaw.CheckWorksheetFirm.in_year_close_and_substitution"]⟩
+
 def «US:139J» : Site where
   anchor := ⟨"US:139J", "8abe0a68666d738c9a2adac4e5f4d772e325077a8130af48914bf75832507864"⟩
   yearBasis := "P.L. 119-21 §70204(e) 适用于 2025-12-31 后起算的税年。§530A(b)(1)(C)(i)(I) 禁止在 2026-07-04 前收取供款。"
@@ -34762,11 +34824,12 @@ def «US:151» : Site where
     ⟨"US:151/d/5/C/iv/II", "For purposes of subclause (I), the term “social security number” has the meaning given such term in section 24(h)(7).", "§24(h)(7) 所称公民或符合工作资格的号码须在含延期的申报截止日前签发。"⟩,
     ⟨"US:151/d/5/C/v", "If the taxpayer is a married individual (within the meaning of section 7703), this subparagraph shall apply only if the taxpayer and the taxpayer’s spouse file a joint return for the taxable year.", "按 §7703 推导婚姻。已婚未联报的人数为零。"⟩,
     ⟨"US:151/e", "No exemption shall be allowed under this section with respect to any individual unless the TIN of such individual is included on the return claiming the exemption.", "未列 TIN 的人不计普通豁免资格。依 1040 说明保留有证明材料的当年出生又死亡子女。"⟩]
-  sources := ["https://uscode.house.gov/us/usc/t26/s151/", "https://uscode.house.gov/us/usc/t26/s24/", "https://uscode.house.gov/us/usc/t26/s152/", "https://uscode.house.gov/us/usc/t26/s7703/", "https://uscode.house.gov/us/usc/t26/s873/", "https://www.irs.gov/pub/irs-prior/f1040s1a--2025.pdf", "https://www.irs.gov/pub/irs-prior/i1040gi--2025.pdf", "https://www.irs.gov/pub/irs-prior/p501--2025.pdf", "https://www.irs.gov/pub/irs-prior/p519--2025.pdf", "https://www.irs.gov/pub/irs-prior/f2555--2025.pdf", "https://uscode.house.gov/us/usc/t26/s911/"]
+  sources := ["https://uscode.house.gov/us/usc/t26/s151/", "https://uscode.house.gov/us/usc/t26/s24/", "https://uscode.house.gov/us/usc/t26/s152/", "https://uscode.house.gov/us/usc/t26/s7703/", "https://uscode.house.gov/us/usc/t26/s873/", "https://www.irs.gov/pub/irs-prior/f1040s1a--2025.pdf", "https://www.irs.gov/pub/irs-prior/i1040gi--2025.pdf", "https://www.irs.gov/pub/irs-prior/p501--2025.pdf", "https://www.irs.gov/pub/irs-prior/p519--2025.pdf", "https://www.irs.gov/pub/irs-prior/f2555--2025.pdf", "https://uscode.house.gov/us/usc/t26/s911/", "https://www.irs.gov/pub/irs-prior/f2555--2025.pdf#page=3"]
   assumptions := ["以 §§2、6013、7703、873 和适用条约确定可报身份、联报有效性及特别家庭成员资格。依 §152 先排除不合格的家庭成员，同一人只列一次。另报配偶的应税收入分类在共同财产分配之后确定。", "各人依法确定的第 65 个生日、逝世日期、申报的证件类别及及时性由户籍与申报资料支持。无需输入证件号码。", "总收入、计算 AGI 的扣除和境外排除额由各自条款确定，输入单位美分。老年扣除输出单位 1/100 美分，申报时再取整。", "section911AdjustmentCents 填 §911(a) 从总收入排除的金额，即 2555 第 43 行。2025 Schedule 1-A 第 2b、2c 行所用的第 45、50 行之和可能不同。第 44 行禁扣额恰等于第 50 行住房扣除时两法相等。此程序按法条计算，使用不同的税表金额时须核实申报口径。"]
   omissions := []
   lemma := "TaxLaw.CheckFederalSenior.agrees"
   rule := TaxLaw.CheckFederalSenior.exemptions
+  worksheet := some ⟨"Schedule 1-A 第 35 行按每名合格者 6,000 美元扣除。MAGI 超过 75,000 美元（合报 150,000 美元）后，每人按超额的 6% 递减。每人分别核查年龄和证号。合报算例中，Form 2555 第 44 行比第 50 行高 1,000 美元。按第 43 行加回可扣 5,880 美元，按税表第 45、50 行加回可扣 6,000 美元。", ["TaxLaw.CheckWorksheetSchedule1A.section151", "TaxLaw.CheckWorksheetSchedule1A.seniorSlope", "TaxLaw.CheckWorksheetSchedule1A.seniorEnd", "TaxLaw.CheckWorksheetSchedule1A.magiGap", "TaxLaw.CheckWorksheetSchedule1A.household", "TaxLaw.CheckWorksheetSchedule1A.oneNumber", "TaxLaw.CheckWorksheetSchedule1A.missedBirthday", "TaxLaw.CheckWorksheetSchedule1A.taxableIncome"]⟩
 
 def «US:152» : Site where
   anchor := ⟨"US:152", "adf17ce4daaa7f9b02c6e4b69a5a6558ea96b65a52678af02e585c2cdc92b032"⟩
@@ -35502,11 +35565,12 @@ def «US:164» : Site where
     ⟨"US:164/f/2", "For purposes of this chapter, the deduction allowed by paragraph (1) shall be treated as attributable to a trade or business carried on by the taxpayer which does not consist of the performance of services by the taxpayer as an employee.", "该项归属非雇佣经营活动"⟩,
     ⟨"US:164/g/1", "For provisions disallowing any deduction for certain taxes, see section 275.", "引用并适用 US:275"⟩,
     ⟨"US:164/g/2", "For treatment of taxes imposed by Indian tribal governments (or their subdivisions), see section 7871.", "符合 US:7871 的部落或分区列为州税"⟩]
-  sources := ["https://uscode.house.gov/us/usc/t26/s164/", "https://www.congress.gov/119/plaws/publ21/PLAW-119publ21.pdf", "https://www.irs.gov/pub/irs-prior/f1040sa--2025.pdf", "https://www.irs.gov/pub/irs-prior/i1040sca--2025.pdf", "https://www.irs.gov/pub/irs-prior/i1041--2025.pdf", "https://www.irs.gov/pub/irs-prior/f1040sse--2025.pdf", "https://www.ecfr.gov/current/title-26/section-1.164-4", "https://www.ecfr.gov/current/title-26/section-1.164-6", "https://www.ecfr.gov/current/title-26/section-1.164-7", "https://uscode.house.gov/us/usc/t26/s275/", "https://uscode.house.gov/us/usc/t26/s461/", "https://uscode.house.gov/us/usc/t26/s641/", "https://uscode.house.gov/us/usc/t26/s7871/", "https://uscode.house.gov/us/usc/t26/s901/", "https://uscode.house.gov/us/usc/t26/s1401/", "https://uscode.house.gov/us/usc/t26/s911/", "https://www.irs.gov/pub/irs-prior/f2555--2025.pdf"]
+  sources := ["https://uscode.house.gov/us/usc/t26/s164/", "https://www.congress.gov/119/plaws/publ21/PLAW-119publ21.pdf", "https://www.irs.gov/pub/irs-prior/f1040sa--2025.pdf", "https://www.irs.gov/pub/irs-prior/i1040sca--2025.pdf", "https://www.irs.gov/pub/irs-prior/i1041--2025.pdf", "https://www.irs.gov/pub/irs-prior/f1040sse--2025.pdf", "https://www.ecfr.gov/current/title-26/section-1.164-4", "https://www.ecfr.gov/current/title-26/section-1.164-6", "https://www.ecfr.gov/current/title-26/section-1.164-7", "https://uscode.house.gov/us/usc/t26/s275/", "https://uscode.house.gov/us/usc/t26/s461/", "https://uscode.house.gov/us/usc/t26/s641/", "https://uscode.house.gov/us/usc/t26/s7871/", "https://uscode.house.gov/us/usc/t26/s901/", "https://uscode.house.gov/us/usc/t26/s1401/", "https://uscode.house.gov/us/usc/t26/s911/", "https://www.irs.gov/pub/irs-prior/f2555--2025.pdf", "https://www.irs.gov/pub/irs-prior/i1040sca--2025.pdf#page=7", "https://www.irs.gov/pub/irs-prior/f2555--2025.pdf#page=3"]
   assumptions := ["逐项输入本人的税款、用途、应计或支付税年、法定征收权、§212 经营或收入活动、§7871 部落资格及 §901 选择。地方受益款中的维护和利息已剔除他人份额。分开列股东代付款和补偿。其他独立禁扣、资本化或抵免规则及标准扣除选择由各条处理。", "2025 年申报 AGI 为整美元。州、地方和外国税款以美分输入。个人消费逐张税单核对使用或零售、购买方承担或单列支付、适用税率及退款。经营性采购税以业务税款或取得成本处理。销售税可选表复用年度公开表、居住地及日期。分报双方都选销售税时统一方法。", "原始 GST 分配的可计所得对应税额及 §666、法定延期、§1401 附加税单列。房地产按均匀税期核算每宗转移的分割点，多次出售按各自持有段取差。留置权设立时所有人及应计法会永久损失的额度以当地法律和会计纪录为据。", "给出 §164 本条金额、房产税分摊比例和转移日视同支付或计提数。最终准抵额取决于纳税人采用的扣除方式。", "迁居按 2025 Schedule A 说明第 4 至 6 页填写。州外地区税率若年内调整，按每档全年有效天数加权后录入该地区实际年率。加州用四个季度的公开税率。不同地方分别录入住址与迁居日。未发生迁居的年中税率改变计入该年率。工作表保留分数至总额再取整美元。", "excluded911Cents 填 §911(a) 从总收入排除的金额，即 2555 第 43 行。2025 Schedule A 州地税上限工作表第 3b、3c 行所用的第 45、50 行之和可能不同。第 44 行禁扣额恰等于第 50 行住房扣除时两法相等。此程序按法条计算，使用不同的税表金额时须核实申报口径。"]
   omissions := []
   lemma := "TaxLaw.CheckFederalTaxes.agrees"
   rule := TaxLaw.CheckFederalTaxes.taxes
+  worksheet := some ⟨"一般申报人的州和地方税扣除上限从 MAGI 500,000 美元起按 30% 从 40,000 降至 10,000 美元。夫妻分报从 250,000 起按 15% 从 20,000 降至 5,000 美元。相同的整美元输入逐行舍入与最后只舍入一次相差最多 1 美元。境外排除按 Form 2555 第 43 行或第 45、50 行之和加回，单身算例的上限分别为 25,000 与 28,000 美元。", ["TaxLaw.CheckWorksheetItemizers.section164", "TaxLaw.CheckWorksheetItemizers.all_cents", "TaxLaw.CheckWorksheetItemizers.capped_basket", "TaxLaw.CheckWorksheetItemizers.whole_dollar_error", "TaxLaw.CheckWorksheetItemizers.federal_election", "TaxLaw.CheckWorksheetItemizers.form6251_addback", "TaxLaw.CheckWorksheetItemizers.form2555_match", "TaxLaw.CheckWorksheetItemizers.exclusions_matter", "TaxLaw.CheckWorksheetItemizers.rounding_matters"]⟩
 
 def «US:165» : Site where
   anchor := ⟨"US:165", "084f61d5b95cdf1b8b96c5b65215443c7439d31277b459e848a4098a2231da0c"⟩
@@ -37453,6 +37517,48 @@ def «US:2203» : Site where
   lemma := "TaxLaw.CheckCorporate.record_finding"
   rule := TaxLaw.CheckCorporate.EstateOfficers.representative true
 
+def «US:221» : Site where
+  anchor := ⟨"US:221", "9574681d98852dad5a093e3c4c74b04f13f427bb350759cdeb6913da8707eb29"⟩
+  yearBasis := "2025 年起算税年。对照 2024 年版 §221 和第 119 届国会修法表。两版在第 18 段的 20 USC §1087ll 只差条号排版。2001 年修法原有的到期规定经延长后，由 P.L. 112-240 §101(a)(1) 删除。适用 IRS 2025 年 Pub. 970 第 4 章、Rev. Proc. 2024-40 §2.30 公布的收入门槛，以及 Schedule 1 第 21 行的计算顺序。"
+  paragraphs := [
+    ⟨"US:221/a", "In the case of an individual, there shall be allowed as a deduction for the taxable year an amount equal to the interest paid by the taxpayer during the taxable year on any qualified education loan.", "申报人须是负有付息义务的个人。逐笔计入当年实际支付或由他人代付而视同本人支付的合格贷款利息。"⟩,
+    ⟨"US:221/b/1", "Except as provided in paragraph (2), the deduction allowed by subsection (a) for the taxable year shall not exceed $2,500.", "先计算本年合格净利息，再按每张申报表最多 2,500 美元封顶。"⟩,
+    ⟨"US:221/b/2/A", "The amount which would (but for this paragraph) be allowable as a deduction under this section shall be reduced (but not below zero) by the amount determined under subparagraph (B).", "超过收入门槛才削减，扣除额最低为零。"⟩,
+    ⟨"US:221/b/2/B", "The amount determined under this subparagraph is the amount which bears the same ratio to the amount which would be so taken into account as—", "用收入距递减终点的差额计算应保留的比例。schedule1 证明它和原程序先算削减额的算法在相同舍入口径下对所有金额一致。"⟩,
+    ⟨"US:221/b/2/B/i", "the excess of—", "计算超过门槛的部分，低于门槛时削减额为零。"⟩,
+    ⟨"US:221/b/2/B/i/I", "the taxpayer’s modified adjusted gross income for such taxable year, over", "采用先扣传统 IRA 等项目后得到的修正后调整总收入（MAGI）。"⟩,
+    ⟨"US:221/b/2/B/i/II", "$50,000 ($100,000 in the case of a joint return), bears to", "基础金额单人 50,000、合报 100,000 美元。2025 年调整后分别为 85,000 和 170,000 美元。"⟩,
+    ⟨"US:221/b/2/B/ii", "$15,000 ($30,000 in the case of a joint return).", "递减区间宽度单人 15,000、合报 30,000 美元。MAGI 达 100,000 或 200,000 美元时，扣除额归零。"⟩,
+    ⟨"US:221/b/2/C", "The term “modified adjusted gross income” means adjusted gross income determined—", "magiLoan 从当年收入和 IRA 供款记录计算本项的 MAGI。"⟩,
+    ⟨"US:221/b/2/C/i", "without regard to this section and sections 85(c) 1 1 So in original. Probably should be followed by a comma. 911, 931, and 933, and", "输入收入在扣本项及 §§85(c)、911、931、933 的排除额之前确定。§85(c) 是 2020 年规则。"⟩,
+    ⟨"US:221/b/2/C/ii", "after application of sections 86, 135, 137, 219, and 469.", "先处理 §§86、135、137、469。程序核对同年、同申报身份的 §219 供款后减去可扣额。"⟩,
+    ⟨"US:221/c", "No deduction shall be allowed by this section to an individual for the taxable year if a deduction under section 151 with respect to such individual is allowed to another taxpayer for the taxable year beginning in the calendar year in which such individual’s taxable year begins.", "本人或联报配偶在同一日历年开始的税年被另一纳税人合法列为受扶养人时，扣除额为零。§151 的豁免金额为零仍须判断是否允许申报。"⟩,
+    ⟨"US:221/d", "For purposes of this section—", "以下条件用于判断借款时各笔原始贷款的用途。"⟩,
+    ⟨"US:221/d/1", "The term “qualified education loan” means any indebtedness incurred by the taxpayer solely to pay qualified higher education expenses—", "全部借款须专用于合格高等教育费用。混合用途、无付息义务的借款均排除。"⟩,
+    ⟨"US:221/d/1/A", "which are incurred on behalf of the taxpayer, the taxpayer’s spouse, or any dependent of the taxpayer as of the time the indebtedness was incurred,", "受教育者限本人或借款时的配偶、受扶养人。"⟩,
+    ⟨"US:221/d/1/B", "which are paid or incurred within a reasonable period of time before or after the indebtedness is incurred, and", "联邦高等教育贷款或特定学期开始前第 90 天至结束后第 90 天（含首尾）拨款的情形符合时间要求。其他情形依全部事实判断，缺该项判断时要求补核。"⟩,
+    ⟨"US:221/d/1/C", "which are attributable to education furnished during a period during which the recipient was an eligible student.", "教育须发生在学生符合资格的学期。"⟩,
+    ⟨"US:221/d/1", "Such term includes indebtedness used to refinance indebtedness which qualifies as a qualified education loan. The term “qualified education loan” shall not include any indebtedness owed to a person who is related (within the meaning of section 267(b) or 707(b)(1)) to the taxpayer or to any person by reason of a loan under any qualified employer plan (as defined in section 72(p)(4)) or under any contract referred to in section 72(p)(5).", "纯再融资或合并贷款逐笔检查原用途。原借款或后续借款涉及 §§267(b)、707(b)(1) 的关联方，或 §72(p)(4)、(5) 的雇主计划或合同时排除。"⟩,
+    ⟨"US:221/d/2", "The term “qualified higher education expenses” means the cost of attendance (as defined in section 472 of the Higher Education Act of 1965, 20 U.S.C. 1087 ll , as in effect on the day before the date of the enactment of the Taxpayer Relief Act of 1997) at an eligible educational institution, reduced by the sum of—", "院校认定的就学成本采用 1997 年 8 月 4 日版《高等教育法》§472。逐项比对实际借款和扣除其他资助后的成本。"⟩,
+    ⟨"US:221/d/2/A", "the amount excluded from gross income under section 127, 135, 529, or 530 by reason of such expenses, and", "同一费用中按 §§127、135、529、530 取得的免税资助先减去。"⟩,
+    ⟨"US:221/d/2/B", "the amount of any scholarship, allowance, or payment described in section 25A(g)(2).", "再减去 §25A(g)(2) 所列奖学金、津贴及其他资助，重合金额只列一次。"⟩,
+    ⟨"US:221/d/2", "For purposes of the preceding sentence, the term “eligible educational institution” has the same meaning given such term by section 25A(f)(2), except that such term shall also include an institution conducting an internship or residency program leading to a degree or certificate awarded by an institution of higher education, a hospital, or a health care facility which offers postgraduate training.", "包括 §25A(f)(2) 院校，另包括可取得规定学位或证书的实习或住院医师培训机构。"⟩,
+    ⟨"US:221/d/3", "The term “eligible student” has the meaning given such term by section 25A(b)(3).", "核对 §25A(b)(3) 学生的课程及证书资格。学期课业量至少达到该课程普通全日制的一半。"⟩,
+    ⟨"US:221/d/4", "The term “dependent” has the meaning given such term by section 152 (determined without regard to subsections (b)(1), (b)(2), and (d)(1)(B) thereof).", "借款时的受扶养人按 §152 判定，排除其 (b)(1)、(b)(2)、(d)(1)(B) 限制。此人与当年申报受扶养人的限制分开判断。"⟩,
+    ⟨"US:221/e/1", "No deduction shall be allowed under this section for any amount for which a deduction is allowable under any other provision of this chapter, or for which an exclusion is allowable under section 127 to the taxpayer by reason of the payment by the taxpayer’s employer of any indebtedness on a qualified education loan of the taxpayer. The deduction otherwise allowable under subsection (a) (prior to the application of subsection (b)) to the taxpayer for any taxable year shall be reduced (but not below zero) by so much of the distributions treated as a qualified higher education expense under section 529(c)(9) with respect to loans of the taxpayer as would be includible in gross income under section 529(c)(3)(A) for such taxable year but for such treatment.", "逐笔剔除可在其他条款扣除或依 §127 排除的利息。再按全年所有合格贷款减去 §529(c)(9) 还款分配中获排除的收益，最低为零。最后才用 2,500 美元上限和收入递减。"⟩,
+    ⟨"US:221/e/2", "If the taxpayer is married at the close of the taxable year, the deduction shall be allowed under subsection (a) only if the taxpayer and the taxpayer’s spouse file a joint return for the taxable year.", "已婚且不按规定视为未婚的须夫妻联报。按 2025 年申报说明，分报身份不得扣除。"⟩,
+    ⟨"US:221/e/3", "Marital status shall be determined in accordance with section 7703.", "采用 §7703 的婚姻认定，包括配偶年内去世时的认定日和符合 (b) 的分居情形。日期、婚姻与联报事实冲突时要求补核。"⟩,
+    ⟨"US:221/f/1", "In the case of a taxable year beginning after 2002, the $50,000 and $100,000 amounts in subsection (b)(2) shall each be increased by an amount equal to—", "递减起点按年度调增。2025 年取 IRS 公布值。"⟩,
+    ⟨"US:221/f/1/A", "such dollar amount, multiplied by", "调整额按基础门槛乘生活成本调整率确定。"⟩,
+    ⟨"US:221/f/1/B", "the cost-of-living adjustment determined under section 1(f)(3) for the calendar year in which the taxable year begins, determined by substituting “calendar year 2001” for “calendar year 2016” in subparagraph (A)(ii) thereof.", "§1(f)(3) 的基年替换为 2001 年，本例使用 2025 年的官方调整结果。"⟩,
+    ⟨"US:221/f/2", "If any amount as adjusted under paragraph (1) is not a multiple of $5,000, such amount shall be rounded to the next lowest multiple of $5,000.", "每项调整后的门槛向下取到 5,000 美元的倍数。2025 年分别采用 85,000、170,000。"⟩]
+  sources := ["https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapB-partVII-sec221.htm", "https://www.govinfo.gov/content/pkg/CFR-2025-title26-vol4/xhtml/CFR-2025-title26-vol4-sec1-221-1.html", "https://www.govinfo.gov/content/pkg/PLAW-112publ240/html/PLAW-112publ240.htm", "https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleF-chap79-sec7703.htm", "https://www.irs.gov/pub/irs-prior/p970--2025.pdf#page=30", "https://www.irs.gov/pub/irs-prior/i1040gi--2025.pdf#page=99", "https://www.irs.gov/pub/irs-drop/rp-24-40.pdf#page=16", "https://www.irs.gov/pub/irs-prior/p590a--2025.pdf#page=14"]
+  assumptions := ["按 2025 年个人申报。依 §7703 的认定日录婚姻，按 §6013 和其他身份规则先核定 filing。claimedByAnother 指本人或联报配偶被他人实际合法申报。若被申报资格或分居身份有争议，须先核实。", "每一贷款列全借款时的用途及再融资来源，原费用在不同贷款之间分配且只记一次。先按法律和院校材料核实 §25A、§152、§267(b)、§707(b)(1)、§72(p) 的身份和类别，按 1997 年适用版本认定就学成本。用同一单位填修读量与全日制量。", "代付、发行折价、资本化利息、债务本金及利息的付款分摊先依适用规则核定。金额为美元。§529 只填依法获排除的还款收益，核对每人累计还贷分配限额。逐账户核对 §127、其他扣除及资助，重合金额去重。", "beforeIRAAndForeignExclusions 填已适用 §§86、135、137、469，但尚未扣除 §§219、221 或实施有关境外排除的数额。各人的传统 IRA 供款和限额计算所需事实须同年、同身份并彼此一致。", "采用 IRS 公布的指数化门槛。第 7 行使用全精度比例，第 8 行的削减额四舍五入至整美元后相减。若工作表另选精度或舍入时点，须核对边界。"]
+  omissions := []
+  lemma := "TaxLaw.CheckWorksheetEducation.annual_deduction"
+  rule := TaxLaw.CheckWorksheetEducation.studentInterest
+  worksheet := some ⟨"原试算的年度是 2026，且先扣 IRA 后，收入仍在递减起点以下。按 2025 年事实重算，50 岁单身雇员工资 86,000 美元，传统 IRA 可扣 2,400 美元，学生贷款利息可扣 2,500 美元。同工资无 IRA 扣除时，利息只可扣 2,333 美元。工资增至 87,000 且计入同年的 IRA 后，利息扣除为 2,433 美元。", ["TaxLaw.CheckWorksheetEducation.household_bar", "TaxLaw.CheckWorksheetEducation.every_source", "TaxLaw.CheckWorksheetEducation.schedule1", "TaxLaw.CheckWorksheetEducation.payments_across_accounts", "TaxLaw.CheckWorksheetEducation.form_matches", "TaxLaw.CheckWorksheetEducation.ira_and_interest", "TaxLaw.CheckWorksheetEducation.form21_edges", "TaxLaw.CheckWorksheetEducation.all_origins_and_ninety_days", "TaxLaw.CheckWorksheetEducation.qtp_repayment_before_cap"]⟩
+
 def «US:223» : Site where
   anchor := ⟨"US:223", "ff8e7e5c1f740df7f0ea88495fc72022b708f21d2092d351c4fde15bfb1b5320"⟩
   yearBasis := "P.L.119-21 §71306 的远程医疗安全港适用于 2025 起的计划年。§§71307–71308 的铜级、灾难与直接基础医疗方案从 2026 年 1 月起处理。"
@@ -37628,11 +37734,12 @@ def «US:224» : Site where
     ⟨"US:224/f", "If the taxpayer is a married individual (within the meaning of section 7703), this section shall apply only if the taxpayer and the taxpayer’s spouse file a joint return for the taxable year.", "§7703 认定已婚须联报。"⟩,
     ⟨"US:224/g", "The Secretary shall prescribe such regulations or other guidance as may be necessary to prevent reclassification of income as qualified tips, including regulations or other guidance to prevent abuse of the deduction allowed by this section.", "秘书防滥用授权落实于 26 CFR 1.224-1(c)(11)，包含严格的关联支付人禁则。"⟩,
     ⟨"US:224/h", "No deduction shall be allowed under this section for any taxable year beginning after December 31, 2028 .", "2025 在 2028 年末届满前。"⟩]
-  sources := ["https://uscode.house.gov/us/usc/t26/s224/", "https://uscode.house.gov/us/usc/t26/s24/", "https://uscode.house.gov/us/usc/t26/s63/", "https://uscode.house.gov/us/usc/t26/s7703/", "https://www.irs.gov/pub/irs-prior/f1040s1a--2025.pdf", "https://www.irs.gov/pub/irs-prior/i1040gi--2025.pdf", "https://www.irs.gov/pub/irs-drop/n-25-69.pdf", "https://uscode.house.gov/us/usc/t26/s199A/", "https://www.irs.gov/irb/2026-18_IRB", "https://www.ecfr.gov/current/title-26/section-1.224-1", "https://www.irs.gov/forms-pubs/occupations-that-customarily-and-regularly-received-tips-on-or-before-december-31-2024", "https://uscode.house.gov/us/usc/t26/s911/", "https://www.irs.gov/pub/irs-prior/f2555--2025.pdf"]
+  sources := ["https://uscode.house.gov/us/usc/t26/s224/", "https://uscode.house.gov/us/usc/t26/s24/", "https://uscode.house.gov/us/usc/t26/s63/", "https://uscode.house.gov/us/usc/t26/s7703/", "https://www.irs.gov/pub/irs-prior/f1040s1a--2025.pdf", "https://www.irs.gov/pub/irs-prior/i1040gi--2025.pdf", "https://www.irs.gov/pub/irs-drop/n-25-69.pdf", "https://uscode.house.gov/us/usc/t26/s199A/", "https://www.irs.gov/irb/2026-18_IRB", "https://www.ecfr.gov/current/title-26/section-1.224-1", "https://www.irs.gov/forms-pubs/occupations-that-customarily-and-regularly-received-tips-on-or-before-december-31-2024", "https://uscode.house.gov/us/usc/t26/s911/", "https://www.irs.gov/pub/irs-prior/f2555--2025.pdf", "https://www.irs.gov/pub/irs-prior/f2555--2025.pdf#page=3"]
   assumptions := ["依 §7703 家庭事实推导婚姻，§6013 联报资格另依该条，§24(h)(7) 的个人证号只填分类，须在含延期的截止日前签发。按 §151 同一套收入数据计算 MAGI。", "申报年度为 2025。按收入人分别记账，每笔只列一次。金额为美分，保留到 1/12 美分后再四舍五入至美分。complete 用同一人、同一年度的收入填入 §63。", "TTOC 与实际服务的匹配、§199A(d)(2) 行业、雇佣关系和依全部事实对工资等收入的重新定性需相应职业和交易资料支持。付款人是最终服务接受人。持有比例取收入当天法定穿透后的较高投票权、价值、资本或利润份额。合伙 5% 按达标理解，其他实益持有须超过 5%。", "W-2、4070、TRDA/GITCA、4137 和各 1099 用可核对且去重的凭证金额。营业记录把法定强制收费计入 otherGrossCents，可分摊扣除包含适用的 §164(f)。交叠的多来源记录先按每个营业统一归集。", "section911AdjustmentCents 填 §911(a) 从总收入排除的金额，即 2555 第 43 行。2025 Schedule 1-A 第 2b、2c 行所用的第 45、50 行之和可能不同。第 44 行禁扣额恰等于第 50 行住房扣除时两法相等。此程序按法条计算，使用不同的税表金额时须核实申报口径。"]
   omissions := []
   lemma := "TaxLaw.CheckFederalPay.tips_agree"
   rule := TaxLaw.CheckFederalPay.tips
+  worksheet := some ⟨"给定合格小费、身份和凭证，先对合报双方合并封顶 25,000 美元。MAGI 超过 150,000 美元（合报 300,000 美元）后，每满 1,000 美元减 100 美元。Form 2555 两种加回口径使合报算例的 MAGI 分别为 301,000 和 300,000 美元，扣除额分别为 24,900 和 25,000 美元。", ["TaxLaw.CheckWorksheetSchedule1A.sections224and225", "TaxLaw.CheckWorksheetSchedule1A.payBand", "TaxLaw.CheckWorksheetSchedule1A.payEnd", "TaxLaw.CheckWorksheetSchedule1A.magiGap", "TaxLaw.CheckWorksheetSchedule1A.household", "TaxLaw.CheckWorksheetSchedule1A.oneNumber", "TaxLaw.CheckWorksheetSchedule1A.taxableIncome"]⟩
 
 def «US:225» : Site where
   anchor := ⟨"US:225", "79658e8a45098a76e740c0de91356b1102c2bf1affb687f19ef6ba87595920da"⟩
@@ -37649,11 +37756,12 @@ def «US:225» : Site where
     ⟨"US:225/e", "If the taxpayer is a married individual (within the meaning of section 7703), this section shall apply only if the taxpayer and the taxpayer’s spouse file a joint return for the taxable year.", "§7703 下已婚须联报。"⟩,
     ⟨"US:225/f", "The Secretary shall issue such regulations or other guidance as may be necessary or appropriate to carry out the purposes of this section, including regulations or other guidance to prevent abuse of the deduction allowed by this section.", "按首年工资单过渡指引，排除州法独有加班、豁免职位和未支付的补休。"⟩,
     ⟨"US:225/g", "No deduction shall be allowed under this section for any taxable year beginning after December 31, 2028 .", "2025 在 2028 年末届满前。"⟩]
-  sources := ["https://uscode.house.gov/us/usc/t26/s225/", "https://uscode.house.gov/us/usc/t26/s24/", "https://uscode.house.gov/us/usc/t26/s63/", "https://uscode.house.gov/us/usc/t26/s7703/", "https://www.irs.gov/pub/irs-prior/f1040s1a--2025.pdf", "https://www.irs.gov/pub/irs-prior/i1040gi--2025.pdf", "https://www.irs.gov/pub/irs-drop/n-25-69.pdf", "https://uscode.house.gov/us/usc/t29/s207/", "https://uscode.house.gov/us/usc/t29/s213/", "https://uscode.house.gov/us/usc/t26/s224/", "https://uscode.house.gov/us/usc/t26/s911/", "https://www.irs.gov/pub/irs-prior/f2555--2025.pdf"]
+  sources := ["https://uscode.house.gov/us/usc/t26/s225/", "https://uscode.house.gov/us/usc/t26/s24/", "https://uscode.house.gov/us/usc/t26/s63/", "https://uscode.house.gov/us/usc/t26/s7703/", "https://www.irs.gov/pub/irs-prior/f1040s1a--2025.pdf", "https://www.irs.gov/pub/irs-prior/i1040gi--2025.pdf", "https://www.irs.gov/pub/irs-drop/n-25-69.pdf", "https://uscode.house.gov/us/usc/t29/s207/", "https://uscode.house.gov/us/usc/t29/s213/", "https://uscode.house.gov/us/usc/t26/s224/", "https://uscode.house.gov/us/usc/t26/s911/", "https://www.irs.gov/pub/irs-prior/f2555--2025.pdf", "https://www.irs.gov/pub/irs-prior/f2555--2025.pdf#page=3"]
   assumptions := ["依 §7703 家庭事实推导婚姻，§6013 联报资格另依该条，§24(h)(7) 的个人证号只填分类，须在含延期的截止日前签发。按 §151 同一套收入数据计算 MAGI。", "申报年度为 2025。按收入人分别记账，每笔只列一次。金额为美分，保留到 1/12 美分后再四舍五入至美分。complete 用同一人、同一年度的收入填入 §63。", "劳动关系、FLSA 覆盖和豁免、常规工资及特殊周期应付金额按 29 USC §§207、213 确定。普通周可直接填小时、常规时薪及实付加价。奖金调整、零碎工时、特殊公共部门周期和其他工资倍数可按 otherSection7Period 输入适用总额、对应常规额及实付加价。", "明细记录只包括 FLSA 工时。雇主合计中混有自愿超额加价、单纯周末加价或小费的，先分列。包括 1040 说明允许的退休计划递延等 W-2 工资项目。", "section911AdjustmentCents 填 §911(a) 从总收入排除的金额，即 2555 第 43 行。2025 Schedule 1-A 第 2b、2c 行所用的第 45、50 行之和可能不同。第 44 行禁扣额恰等于第 50 行住房扣除时两法相等。此程序按法条计算，使用不同的税表金额时须核实申报口径。"]
   omissions := []
   lemma := "TaxLaw.CheckFederalPay.overtime_agrees"
   rule := TaxLaw.CheckFederalPay.overtime
+  worksheet := some ⟨"给定合格加班溢价、身份和凭证，先封顶 12,500 美元（合报 25,000 美元）。MAGI 超过 150,000 美元（合报 300,000 美元）后，每满 1,000 美元减 100 美元。合报算例的合格溢价为 15,000 美元，依两种境外收入加回口径可扣 14,900 或 15,000 美元。", ["TaxLaw.CheckWorksheetSchedule1A.sections224and225", "TaxLaw.CheckWorksheetSchedule1A.payBand", "TaxLaw.CheckWorksheetSchedule1A.payEnd", "TaxLaw.CheckWorksheetSchedule1A.magiGap", "TaxLaw.CheckWorksheetSchedule1A.household", "TaxLaw.CheckWorksheetSchedule1A.oneNumber", "TaxLaw.CheckWorksheetSchedule1A.taxableIncome"]⟩
 
 def «US:226» : Site where
   anchor := ⟨"US:226", "fc81c7b39eaa4911eb4e94345d4b7b0542ea345f78872f12687ac56e899e2231"⟩
@@ -47945,11 +48053,12 @@ def «US:68» : Site where
     ⟨"US:68/a/1", "such amount of itemized deductions, or", "该调减的第一上限是其他限制后的分项扣除额。"⟩,
     ⟨"US:68/a/2", "so much of the taxable income of the taxpayer for the taxable year (determined without regard to this section and increased by such amount of itemized deductions) as exceeds the dollar amount at which the 37 percent rate bracket under section 1 begins with respect to the taxpayer.", "另一上限使用加回分项扣除额后落入 37% 档的部分。"⟩,
     ⟨"US:68/b", "This section shall be applied after the application of any other limitation on the allowance of any itemized deduction.", "该顺序要求随新规则开始。加州对旧条号的采用另依 RTC §17077 计算。"⟩]
-  sources := ["https://uscode.house.gov/us/usc/119-138/t26/s68/", "https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapB-partI-sec68.htm", "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17077.", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17024.5.", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17041.", "https://www.ftb.ca.gov/forms/2025/2025-540-ca-instructions.html", "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260SB1435"]
+  sources := ["https://uscode.house.gov/us/usc/119-138/t26/s68/", "https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapB-partI-sec68.htm", "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17077.", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17024.5.", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17041.", "https://www.ftb.ca.gov/forms/2025/2025-540-ca-instructions.html", "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260SB1435", "https://www.irs.gov/pub/irs-prior/i1040sca--2025.pdf"]
   assumptions := ["每侧各自先算完其他限制。采用整美元，与 2025 Schedule CA (540) Part II 第 29 行工作表一致。", "联算以加州居民个人为例，输入其联邦 AGI、两地分别准予的分项总额和 Schedule A 的保护项目。遗产信托只示范 §68(e) 的排除。"]
   omissions := []
   lemma := "TaxLaw.CheckItemization.agrees"
   rule := TaxLaw.CheckItemization.itemizers
+  worksheet := some ⟨"§68 的整体分项扣除削减在 2025 年起算的税年暂停。合报算例联邦 AGI 550,000 美元，联邦各项扣除合计 55,000 美元。加州先算本州合计 48,000 美元，再按 §17077 减少 2,735 美元，余 45,265 美元。", ["TaxLaw.CheckWorksheetItemizers.year_required", "TaxLaw.CheckWorksheetItemizers.section68_suspended", "TaxLaw.CheckWorksheetItemizers.both_schedules", "TaxLaw.CheckWorksheetItemizers.joint_return"]⟩
 
 def «US:681» : Site where
   anchor := ⟨"US:681", "5eb4399d4e9a6e10e1f608269977d2cd4b67976bf484c8f395515bd359d98844"⟩
@@ -53549,6 +53658,7 @@ private def sites32 : List Site := [
   «US:129»,
   «US:132»,
   «US:1371»,
+  «US:1374»,
   «US:139J»,
   «US:139K»,
   «US:139L»,
@@ -53588,15 +53698,16 @@ private def sites32 : List Site := [
   «US:211»,
   «US:217»,
   «US:2203»,
+  «US:221»,
   «US:223»,
   «US:224»,
   «US:225»,
   «US:226»,
-  «US:23»,
-  «US:24»,
-  «US:241»]
+  «US:23»]
 
 private def sites33 : List Site := [
+  «US:24»,
+  «US:241»,
   «US:25»,
   «US:250»,
   «US:25A»,
@@ -53658,11 +53769,11 @@ private def sites33 : List Site := [
   «US:45L»,
   «US:45Q»,
   «US:45S»,
-  «US:45U»,
-  «US:45V»,
-  «US:45W»]
+  «US:45U»]
 
 private def sites34 : List Site := [
+  «US:45V»,
+  «US:45W»,
   «US:45X»,
   «US:45Y»,
   «US:45Z»,
@@ -53724,11 +53835,11 @@ private def sites34 : List Site := [
   «US:6213»,
   «US:6216»,
   «US:63»,
-  «US:6303»,
-  «US:6327»,
-  «US:6411»]
+  «US:6303»]
 
 private def sites35 : List Site := [
+  «US:6327»,
+  «US:6411»,
   «US:6417»,
   «US:6418»,
   «US:6422»,
@@ -53790,11 +53901,11 @@ private def sites35 : List Site := [
   «US:878»,
   «US:885»,
   «US:898»,
-  «US:9001»,
-  «US:9031»,
-  «US:904»]
+  «US:9001»]
 
 private def sites36 : List Site := [
+  «US:9031»,
+  «US:904»,
   «US:9500»,
   «US:9501»,
   «US:9503»,
@@ -53815,6 +53926,17 @@ private def sites36 : List Site := [
 def sites : List Site := [sites0, sites1, sites2, sites3, sites4, sites5, sites6, sites7, sites8, sites9, sites10, sites11, sites12, sites13, sites14, sites15, sites16, sites17, sites18, sites19, sites20, sites21, sites22, sites23, sites24, sites25, sites26, sites27, sites28, sites29, sites30, sites31, sites32, sites33, sites34, sites35, sites36].flatten
 
 private def theorems0 : List String := [
+  "TaxLaw.AmountRecheck.competing_rental_readings",
+  "TaxLaw.AmountRecheck.expires_on_anniversary",
+  "TaxLaw.AmountRecheck.indexed",
+  "TaxLaw.AmountRecheck.modern_carry",
+  "TaxLaw.AmountRecheck.months",
+  "TaxLaw.AmountRecheck.only_one_dollar",
+  "TaxLaw.AmountRecheck.previous_entry",
+  "TaxLaw.AmountRecheck.rent_credit",
+  "TaxLaw.AmountRecheck.scheduleD",
+  "TaxLaw.AmountRecheck.state_entry",
+  "TaxLaw.AmountRecheck.window",
   "TaxLaw.CheckAdvocate.agrees",
   "TaxLaw.CheckAdvocate.personnel_authority_added",
   "TaxLaw.CheckAdvocate.responsibilities",
@@ -53867,7 +53989,9 @@ private def theorems0 : List String := [
   "TaxLaw.CheckCalifornia.Amendment.market_agrees",
   "TaxLaw.CheckCalifornia.Amendment.new_tax_and_penalty_floor",
   "TaxLaw.CheckCalifornia.Amendment.no_early_rate",
-  "TaxLaw.CheckCalifornia.Amendment.opening_agrees",
+  "TaxLaw.CheckCalifornia.Amendment.opening_agrees"]
+
+private def theorems1 : List String := [
   "TaxLaw.CheckCalifornia.Amendment.operation_agrees",
   "TaxLaw.CheckCalifornia.Amendment.ordinance_agrees",
   "TaxLaw.CheckCalifornia.Amendment.ordinary_and_electronic_caps",
@@ -53878,9 +54002,7 @@ private def theorems0 : List String := [
   "TaxLaw.CheckCalifornia.Amendment.presumption_agrees",
   "TaxLaw.CheckCalifornia.Amendment.quarter_agrees",
   "TaxLaw.CheckCalifornia.Amendment.rate_agrees",
-  "TaxLaw.CheckCalifornia.Amendment.receiptMethod_agrees"]
-
-private def theorems1 : List String := [
+  "TaxLaw.CheckCalifornia.Amendment.receiptMethod_agrees",
   "TaxLaw.CheckCalifornia.Amendment.receipts_agree",
   "TaxLaw.CheckCalifornia.Amendment.refusal_date_and_fallback",
   "TaxLaw.CheckCalifornia.Amendment.retailer_agrees",
@@ -53933,7 +54055,9 @@ private def theorems1 : List String := [
   "TaxLaw.CheckCalifornia.ElectionResult.rooted_palm",
   "TaxLaw.CheckCalifornia.Recent.additionalRate_agrees",
   "TaxLaw.CheckCalifornia.Recent.agency_agrees",
-  "TaxLaw.CheckCalifornia.Recent.alcohol_nonfiling_adds_ten",
+  "TaxLaw.CheckCalifornia.Recent.alcohol_nonfiling_adds_ten"]
+
+private def theorems2 : List String := [
   "TaxLaw.CheckCalifornia.Recent.apportion_agrees",
   "TaxLaw.CheckCalifornia.Recent.audit_agrees",
   "TaxLaw.CheckCalifornia.Recent.burn_agrees",
@@ -53944,9 +54068,7 @@ private def theorems1 : List String := [
   "TaxLaw.CheckCalifornia.Recent.costGoal_agrees",
   "TaxLaw.CheckCalifornia.Recent.county_begins_next_quarter",
   "TaxLaw.CheckCalifornia.Recent.custody_agrees",
-  "TaxLaw.CheckCalifornia.Recent.dealer_agrees"]
-
-private def theorems2 : List String := [
+  "TaxLaw.CheckCalifornia.Recent.dealer_agrees",
   "TaxLaw.CheckCalifornia.Recent.debt_agrees",
   "TaxLaw.CheckCalifornia.Recent.deedPresumption_agrees",
   "TaxLaw.CheckCalifornia.Recent.deposit_agrees",
@@ -53999,7 +54121,9 @@ private def theorems2 : List String := [
   "TaxLaw.CheckCalifornia.Recent.supplement_agrees",
   "TaxLaw.CheckCalifornia.Recent.suspendCollection_agrees",
   "TaxLaw.CheckCalifornia.Recent.transit_agrees",
-  "TaxLaw.CheckCalifornia.Recent.transition_agrees",
+  "TaxLaw.CheckCalifornia.Recent.transition_agrees"]
+
+private def theorems3 : List String := [
   "TaxLaw.CheckCalifornia.Recent.transmission_agrees",
   "TaxLaw.CheckCalifornia.Recent.trigger_agrees",
   "TaxLaw.CheckCalifornia.Recent.veterans_not_subject_to_small_amount_ceiling",
@@ -54010,9 +54134,7 @@ private def theorems2 : List String := [
   "TaxLaw.CheckCalifornia.Recent.years_agree",
   "TaxLaw.CheckCalifornia.abatement_requires_a_timely_writing",
   "TaxLaw.CheckCalifornia.abstractChosen_agrees",
-  "TaxLaw.CheckCalifornia.abstract_agrees"]
-
-private def theorems3 : List String := [
+  "TaxLaw.CheckCalifornia.abstract_agrees",
   "TaxLaw.CheckCalifornia.access_agrees",
   "TaxLaw.CheckCalifornia.accountTerms_agree",
   "TaxLaw.CheckCalifornia.activity_agrees",
@@ -54065,7 +54187,9 @@ private def theorems3 : List String := [
   "TaxLaw.CheckCalifornia.cancellation_agrees",
   "TaxLaw.CheckCalifornia.car_agrees",
   "TaxLaw.CheckCalifornia.cases_agree",
-  "TaxLaw.CheckCalifornia.certificate_agrees",
+  "TaxLaw.CheckCalifornia.certificate_agrees"]
+
+private def theorems4 : List String := [
   "TaxLaw.CheckCalifornia.certifiedSource_agrees",
   "TaxLaw.CheckCalifornia.certifyLoss_agrees",
   "TaxLaw.CheckCalifornia.changedFederal_agrees",
@@ -54076,9 +54200,7 @@ private def theorems3 : List String := [
   "TaxLaw.CheckCalifornia.charge_date_or_levy_date",
   "TaxLaw.CheckCalifornia.chargedShare_agrees",
   "TaxLaw.CheckCalifornia.city_agrees",
-  "TaxLaw.CheckCalifornia.claimDates_agrees"]
-
-private def theorems4 : List String := [
+  "TaxLaw.CheckCalifornia.claimDates_agrees",
   "TaxLaw.CheckCalifornia.claimPrecedes_agrees",
   "TaxLaw.CheckCalifornia.claim_agrees",
   "TaxLaw.CheckCalifornia.collector_agrees",
@@ -54131,7 +54253,9 @@ private def theorems4 : List String := [
   "TaxLaw.CheckCalifornia.disclosed_basis_still_counts_above_one_quarter",
   "TaxLaw.CheckCalifornia.disclosure_can_precede_complete_examination",
   "TaxLaw.CheckCalifornia.discounted_agrees",
-  "TaxLaw.CheckCalifornia.docketDays_agree",
+  "TaxLaw.CheckCalifornia.docketDays_agree"]
+
+private def theorems5 : List String := [
   "TaxLaw.CheckCalifornia.donation_agrees",
   "TaxLaw.CheckCalifornia.donation_match_boundary",
   "TaxLaw.CheckCalifornia.donor_agrees",
@@ -54142,9 +54266,7 @@ private def theorems4 : List String := [
   "TaxLaw.CheckCalifornia.early_joint_and_later_separate",
   "TaxLaw.CheckCalifornia.education_agrees",
   "TaxLaw.CheckCalifornia.effect_agrees",
-  "TaxLaw.CheckCalifornia.effectiveFiled_agrees"]
-
-private def theorems5 : List String := [
+  "TaxLaw.CheckCalifornia.effectiveFiled_agrees",
   "TaxLaw.CheckCalifornia.effective_waiver_only",
   "TaxLaw.CheckCalifornia.electronic_agrees",
   "TaxLaw.CheckCalifornia.eligible_agrees",
@@ -54197,7 +54319,9 @@ private def theorems5 : List String := [
   "TaxLaw.CheckCalifornia.grantWindow_agrees",
   "TaxLaw.CheckCalifornia.greatest_agrees",
   "TaxLaw.CheckCalifornia.grossCase_agrees",
-  "TaxLaw.CheckCalifornia.grossRecovery_agrees",
+  "TaxLaw.CheckCalifornia.grossRecovery_agrees"]
+
+private def theorems6 : List String := [
   "TaxLaw.CheckCalifornia.groupLoss_agrees",
   "TaxLaw.CheckCalifornia.halves_agree",
   "TaxLaw.CheckCalifornia.hardship_agrees",
@@ -54208,9 +54332,7 @@ private def theorems5 : List String := [
   "TaxLaw.CheckCalifornia.hearingCosts_agree",
   "TaxLaw.CheckCalifornia.hearing_agrees",
   "TaxLaw.CheckCalifornia.hearing_count_agrees",
-  "TaxLaw.CheckCalifornia.historic_certificates_only"]
-
-private def theorems6 : List String := [
+  "TaxLaw.CheckCalifornia.historic_certificates_only",
   "TaxLaw.CheckCalifornia.holiday_agrees",
   "TaxLaw.CheckCalifornia.holiday_and_hazardous_waste_classification",
   "TaxLaw.CheckCalifornia.household_depends_on_federal_and_state_tests",
@@ -54263,7 +54385,9 @@ private def theorems6 : List String := [
   "TaxLaw.CheckCalifornia.missed_agrees",
   "TaxLaw.CheckCalifornia.mistaken_agrees",
   "TaxLaw.CheckCalifornia.modified_agrees",
-  "TaxLaw.CheckCalifornia.nextDay_agrees",
+  "TaxLaw.CheckCalifornia.nextDay_agrees"]
+
+private def theorems7 : List String := [
   "TaxLaw.CheckCalifornia.ninety_agrees",
   "TaxLaw.CheckCalifornia.noCurrentFiscalAwards",
   "TaxLaw.CheckCalifornia.no_accounts_receivable_exception_for_oil",
@@ -54274,9 +54398,7 @@ private def theorems6 : List String := [
   "TaxLaw.CheckCalifornia.normalExpense_agrees",
   "TaxLaw.CheckCalifornia.noticeDetails_agrees",
   "TaxLaw.CheckCalifornia.noticeEvidence_agrees",
-  "TaxLaw.CheckCalifornia.noticeException_agrees"]
-
-private def theorems7 : List String := [
+  "TaxLaw.CheckCalifornia.noticeException_agrees",
   "TaxLaw.CheckCalifornia.officer_agrees",
   "TaxLaw.CheckCalifornia.offsetRequired_agrees",
   "TaxLaw.CheckCalifornia.oil_fee_alternatives",
@@ -54329,7 +54451,9 @@ private def theorems7 : List String := [
   "TaxLaw.CheckCalifornia.process_agrees",
   "TaxLaw.CheckCalifornia.programUses_agrees",
   "TaxLaw.CheckCalifornia.propertyOffset_agrees",
-  "TaxLaw.CheckCalifornia.propertyReturn_agrees",
+  "TaxLaw.CheckCalifornia.propertyReturn_agrees"]
+
+private def theorems8 : List String := [
   "TaxLaw.CheckCalifornia.property_bill_relief_agrees",
   "TaxLaw.CheckCalifornia.proposed_award_needs_ten_days",
   "TaxLaw.CheckCalifornia.prorated_parks_entitlement",
@@ -54340,9 +54464,7 @@ private def theorems7 : List String := [
   "TaxLaw.CheckCalifornia.published_minima",
   "TaxLaw.CheckCalifornia.qualifiedReturn_agrees",
   "TaxLaw.CheckCalifornia.qualifiedUse_agrees",
-  "TaxLaw.CheckCalifornia.reasonableFailure_agrees"]
-
-private def theorems8 : List String := [
+  "TaxLaw.CheckCalifornia.reasonableFailure_agrees",
   "TaxLaw.CheckCalifornia.rebates_agree",
   "TaxLaw.CheckCalifornia.receiptPlace_agrees",
   "TaxLaw.CheckCalifornia.receipt_agrees",
@@ -54395,7 +54517,9 @@ private def theorems8 : List String := [
   "TaxLaw.CheckCalifornia.selection_agrees",
   "TaxLaw.CheckCalifornia.seller_permit_not_diesel_application",
   "TaxLaw.CheckCalifornia.seniorBudget_agrees",
-  "TaxLaw.CheckCalifornia.seniorGiver_agrees",
+  "TaxLaw.CheckCalifornia.seniorGiver_agrees"]
+
+private def theorems9 : List String := [
   "TaxLaw.CheckCalifornia.senior_appropriation_conserved",
   "TaxLaw.CheckCalifornia.senior_funding_and_joint_rounding",
   "TaxLaw.CheckCalifornia.separateGround_agrees",
@@ -54406,9 +54530,7 @@ private def theorems8 : List String := [
   "TaxLaw.CheckCalifornia.settlementDay_agrees",
   "TaxLaw.CheckCalifornia.severity_agrees",
   "TaxLaw.CheckCalifornia.signature_rule",
-  "TaxLaw.CheckCalifornia.signatures_agree"]
-
-private def theorems9 : List String := [
+  "TaxLaw.CheckCalifornia.signatures_agree",
   "TaxLaw.CheckCalifornia.signed_admission_only_moves_floor_for_excess",
   "TaxLaw.CheckCalifornia.silence_agrees",
   "TaxLaw.CheckCalifornia.silentDate_agrees",
@@ -54461,7 +54583,9 @@ private def theorems9 : List String := [
   "TaxLaw.CheckCalifornia.threat_agrees",
   "TaxLaw.CheckCalifornia.threshold_reached_or_missed",
   "TaxLaw.CheckCalifornia.timelyRelief_agrees",
-  "TaxLaw.CheckCalifornia.timely_part_and_2025_suspension",
+  "TaxLaw.CheckCalifornia.timely_part_and_2025_suspension"]
+
+private def theorems10 : List String := [
   "TaxLaw.CheckCalifornia.timely_renewal_not_lapse",
   "TaxLaw.CheckCalifornia.title11_during_weekend_extension",
   "TaxLaw.CheckCalifornia.transferDates_agree",
@@ -54472,9 +54596,7 @@ private def theorems9 : List String := [
   "TaxLaw.CheckCalifornia.unknown_final_day_differs_from_absent_proceeding",
   "TaxLaw.CheckCalifornia.valuation_agrees",
   "TaxLaw.CheckCalifornia.venue_and_agreement_requirements",
-  "TaxLaw.CheckCalifornia.wage_agrees"]
-
-private def theorems10 : List String := [
+  "TaxLaw.CheckCalifornia.wage_agrees",
   "TaxLaw.CheckCalifornia.wage_consent_direction",
   "TaxLaw.CheckCalifornia.waiveFinality_agrees",
   "TaxLaw.CheckCalifornia.waiverScope_agrees",
@@ -54527,7 +54649,9 @@ private def theorems10 : List String := [
   "TaxLaw.CheckCorporate.AnimalAdditive.qualified",
   "TaxLaw.CheckCorporate.AviationFuel.qualified",
   "TaxLaw.CheckCorporate.CapElection.after_adjustment",
-  "TaxLaw.CheckCorporate.CapElection.amended_return_does_not_cancel_choice",
+  "TaxLaw.CheckCorporate.CapElection.amended_return_does_not_cancel_choice"]
+
+private def theorems11 : List String := [
   "TaxLaw.CheckCorporate.CapElection.corrected_lot",
   "TaxLaw.CheckCorporate.CapElection.elect_all",
   "TaxLaw.CheckCorporate.CapElection.elected_under_sb175",
@@ -54538,9 +54662,7 @@ private def theorems10 : List String := [
   "TaxLaw.CheckCorporate.CapElection.prior_obligations",
   "TaxLaw.CheckCorporate.CapElection.returned_rights",
   "TaxLaw.CheckCorporate.CharityHealthLiterature.qualified",
-  "TaxLaw.CheckCorporate.CollectionContainers.qualified"]
-
-private def theorems11 : List String := [
+  "TaxLaw.CheckCorporate.CollectionContainers.qualified",
   "TaxLaw.CheckCorporate.CollectionDates.allocation",
   "TaxLaw.CheckCorporate.CollectionDates.collection_order",
   "TaxLaw.CheckCorporate.CollectionDates.designation_and_new_rank",
@@ -54593,7 +54715,9 @@ private def theorems11 : List String := [
   "TaxLaw.CheckCorporate.ConservationGift.organization_paths",
   "TaxLaw.CheckCorporate.ConservationGift.other_exceptions_survive",
   "TaxLaw.CheckCorporate.ConservationGift.purposes_shown",
-  "TaxLaw.CheckCorporate.ConservationGift.qualify_if_complete",
+  "TaxLaw.CheckCorporate.ConservationGift.qualify_if_complete"]
+
+private def theorems12 : List String := [
   "TaxLaw.CheckCorporate.ConservationGift.required_attachments",
   "TaxLaw.CheckCorporate.ConservationGift.retained_rights",
   "TaxLaw.CheckCorporate.ConservationGift.year_end_and_use",
@@ -54604,9 +54728,7 @@ private def theorems11 : List String := [
   "TaxLaw.CheckCorporate.CorporateAMT.even_identical_bases_produce_different_tax",
   "TaxLaw.CheckCorporate.CorporateAMT.excess_only",
   "TaxLaw.CheckCorporate.CorporateAMT.exemption_by_slice",
-  "TaxLaw.CheckCorporate.CorporateAMT.federal_date"]
-
-private def theorems12 : List String := [
+  "TaxLaw.CheckCorporate.CorporateAMT.federal_date",
   "TaxLaw.CheckCorporate.CorporateAMT.half_year_at_full_phaseout",
   "TaxLaw.CheckCorporate.CorporateAMT.lawful_comparator",
   "TaxLaw.CheckCorporate.CorporateAMT.particular_member",
@@ -54659,7 +54781,9 @@ private def theorems12 : List String := [
   "TaxLaw.CheckCorporate.EmergencyLoss.last_day_inclusive",
   "TaxLaw.CheckCorporate.EmergencyLoss.last_report_before_repeal",
   "TaxLaw.CheckCorporate.EmergencyLoss.loss_and_public_account",
-  "TaxLaw.CheckCorporate.EmergencyLoss.ordinary_carryover_rules_preserved",
+  "TaxLaw.CheckCorporate.EmergencyLoss.ordinary_carryover_rules_preserved"]
+
+private def theorems13 : List String := [
   "TaxLaw.CheckCorporate.EmergencyLoss.proclaimed_area",
   "TaxLaw.CheckCorporate.EmergencyLoss.protection_survives_late_election",
   "TaxLaw.CheckCorporate.EnergyClaimYears.Deficiency.agrees",
@@ -54670,9 +54794,7 @@ private def theorems12 : List String := [
   "TaxLaw.CheckCorporate.EnergyClaimYears.Notice.effect",
   "TaxLaw.CheckCorporate.EnergyClaimYears.PenaltyProcedure.agrees",
   "TaxLaw.CheckCorporate.EnergyClaimYears.PenaltyProcedure.effect",
-  "TaxLaw.CheckCorporate.EnergyClaimYears.Supplier.agrees"]
-
-private def theorems13 : List String := [
+  "TaxLaw.CheckCorporate.EnergyClaimYears.Supplier.agrees",
   "TaxLaw.CheckCorporate.EnergyClaimYears.Supplier.effect",
   "TaxLaw.CheckCorporate.EnergyClaimYears.Supplier.issue_date_controls",
   "TaxLaw.CheckCorporate.EnergyClaimYears.Supplier.two_effective_dates",
@@ -54725,7 +54847,9 @@ private def theorems13 : List String := [
   "TaxLaw.CheckCorporate.ForeignCompanyDates.PriorDividend.same_day_sale",
   "TaxLaw.CheckCorporate.ForeignEnergyLimits.Capture.agrees",
   "TaxLaw.CheckCorporate.ForeignEnergyLimits.Capture.effect",
-  "TaxLaw.CheckCorporate.ForeignEnergyLimits.Capture.service_cliff",
+  "TaxLaw.CheckCorporate.ForeignEnergyLimits.Capture.service_cliff"]
+
+private def theorems14 : List String := [
   "TaxLaw.CheckCorporate.ForeignEnergyLimits.ExistingProduction.agrees",
   "TaxLaw.CheckCorporate.ForeignEnergyLimits.ExistingProduction.effect",
   "TaxLaw.CheckCorporate.ForeignEnergyLimits.Status.agrees",
@@ -54736,9 +54860,7 @@ private def theorems13 : List String := [
   "TaxLaw.CheckCorporate.ForeignEnergyLimits.specified_entity",
   "TaxLaw.CheckCorporate.FourthFilm.certificate_use",
   "TaxLaw.CheckCorporate.FourthFilm.effective_year_refund",
-  "TaxLaw.CheckCorporate.FourthFilm.line_twenty_two"]
-
-private def theorems14 : List String := [
+  "TaxLaw.CheckCorporate.FourthFilm.line_twenty_two",
   "TaxLaw.CheckCorporate.FourthFilm.preliminary_reservation_and_buyer",
   "TaxLaw.CheckCorporate.FourthFilm.refund_fractions",
   "TaxLaw.CheckCorporate.FourthFilm.year_and_election",
@@ -54791,7 +54913,9 @@ private def theorems14 : List String := [
   "TaxLaw.CheckCorporate.InvestmentYear.Construction.contract_entry_year",
   "TaxLaw.CheckCorporate.InvestmentYear.Construction.effect",
   "TaxLaw.CheckCorporate.InvestmentYear.Expensing.agrees",
-  "TaxLaw.CheckCorporate.InvestmentYear.Expensing.both_ceilings",
+  "TaxLaw.CheckCorporate.InvestmentYear.Expensing.both_ceilings"]
+
+private def theorems15 : List String := [
   "TaxLaw.CheckCorporate.InvestmentYear.Expensing.calculation",
   "TaxLaw.CheckCorporate.InvestmentYear.Expensing.effect",
   "TaxLaw.CheckCorporate.InvestmentYear.Expensing.unique",
@@ -54802,9 +54926,7 @@ private def theorems14 : List String := [
   "TaxLaw.CheckCorporate.LaterYears.personal_liability_date",
   "TaxLaw.CheckCorporate.LaterYears.purchase_then_later_entry",
   "TaxLaw.CheckCorporate.LaterYears.tax_year_begins",
-  "TaxLaw.CheckCorporate.LossThreshold.both_tests"]
-
-private def theorems15 : List String := [
+  "TaxLaw.CheckCorporate.LossThreshold.both_tests",
   "TaxLaw.CheckCorporate.LossThreshold.by_vintage",
   "TaxLaw.CheckCorporate.LossThreshold.company_threshold",
   "TaxLaw.CheckCorporate.LossThreshold.disaster_exception",
@@ -54857,7 +54979,9 @@ private def theorems15 : List String := [
   "TaxLaw.CheckCorporate.PatientCard.qualified",
   "TaxLaw.CheckCorporate.PollutionFacility.assessment_and_payment",
   "TaxLaw.CheckCorporate.PollutionFacility.facility_payment",
-  "TaxLaw.CheckCorporate.PollutionFacility.use_paid_not_assessed",
+  "TaxLaw.CheckCorporate.PollutionFacility.use_paid_not_assessed"]
+
+private def theorems16 : List String := [
   "TaxLaw.CheckCorporate.PoultryProducts.qualified",
   "TaxLaw.CheckCorporate.PovertySales.qualified",
   "TaxLaw.CheckCorporate.PowerDates.Area.agrees",
@@ -54868,9 +54992,7 @@ private def theorems15 : List String := [
   "TaxLaw.CheckCorporate.PowerDates.Electricity.dual_thresholds",
   "TaxLaw.CheckCorporate.PowerDates.Electricity.effect",
   "TaxLaw.CheckCorporate.PowerDates.Electricity.later_closure",
-  "TaxLaw.CheckCorporate.PowerDates.Electricity.nuclear_employment_output_only"]
-
-private def theorems16 : List String := [
+  "TaxLaw.CheckCorporate.PowerDates.Electricity.nuclear_employment_output_only",
   "TaxLaw.CheckCorporate.PowerDates.Electricity.survives_sunset",
   "TaxLaw.CheckCorporate.PowerDates.Legacy.agrees",
   "TaxLaw.CheckCorporate.PowerDates.Legacy.effect",
@@ -54923,7 +55045,9 @@ private def theorems16 : List String := [
   "TaxLaw.CheckCorporate.ReservationData.first_come",
   "TaxLaw.CheckCorporate.ReservationData.hiring_request",
   "TaxLaw.CheckCorporate.ReservationData.independent_basis",
-  "TaxLaw.CheckCorporate.ReservationData.no_new_reservations",
+  "TaxLaw.CheckCorporate.ReservationData.no_new_reservations"]
+
+private def theorems17 : List String := [
   "TaxLaw.CheckCorporate.ReservationData.original_amount",
   "TaxLaw.CheckCorporate.ReservationData.receipt_time_only",
   "TaxLaw.CheckCorporate.ReservationData.release_and_revision_expire_separately",
@@ -54934,9 +55058,7 @@ private def theorems16 : List String := [
   "TaxLaw.CheckCorporate.ReservationData.verification_then_balance",
   "TaxLaw.CheckCorporate.Returnables.qualified",
   "TaxLaw.CheckCorporate.SchoolClothing.qualified",
-  "TaxLaw.CheckCorporate.SchoolFriends.qualified"]
-
-private def theorems17 : List String := [
+  "TaxLaw.CheckCorporate.SchoolFriends.qualified",
   "TaxLaw.CheckCorporate.ScienceExhibit.qualified",
   "TaxLaw.CheckCorporate.ShelterAuction.qualified",
   "TaxLaw.CheckCorporate.SingleMailing.qualified",
@@ -54989,7 +55111,9 @@ private def theorems17 : List String := [
   "TaxLaw.CheckCorporate.VehicleDeadlines.possession_year",
   "TaxLaw.CheckCorporate.WelfareStore.qualified",
   "TaxLaw.CheckCorporate.Workplaces2025.Leave.agrees",
-  "TaxLaw.CheckCorporate.Workplaces2025.Leave.effect",
+  "TaxLaw.CheckCorporate.Workplaces2025.Leave.effect"]
+
+private def theorems18 : List String := [
   "TaxLaw.CheckCorporate.Workplaces2025.Leave.eligible",
   "TaxLaw.CheckCorporate.Workplaces2025.Leave.no_twenty_hour_floor",
   "TaxLaw.CheckCorporate.Workplaces2025.Port.agrees",
@@ -55000,9 +55124,7 @@ private def theorems17 : List String := [
   "TaxLaw.CheckCorporate.Writeoff.repeal_and_recovery",
   "TaxLaw.CheckCorporate.Writeoff.substituted_deductions",
   "TaxLaw.CheckCorporate.YearExcise.Excess.agrees",
-  "TaxLaw.CheckCorporate.YearExcise.Excess.distinct_claim_and_payment"]
-
-private def theorems18 : List String := [
+  "TaxLaw.CheckCorporate.YearExcise.Excess.distinct_claim_and_payment",
   "TaxLaw.CheckCorporate.YearExcise.Excess.effect",
   "TaxLaw.CheckCorporate.YearExcise.Refund.agrees",
   "TaxLaw.CheckCorporate.YearExcise.Refund.effect",
@@ -55055,7 +55177,9 @@ private def theorems18 : List String := [
   "TaxLaw.CheckCorporate.attribution_then_majority",
   "TaxLaw.CheckCorporate.authorities_agree",
   "TaxLaw.CheckCorporate.authorized_in_either_capacity",
-  "TaxLaw.CheckCorporate.authorized_payment_and_limited_return",
+  "TaxLaw.CheckCorporate.authorized_payment_and_limited_return"]
+
+private def theorems19 : List String := [
   "TaxLaw.CheckCorporate.band_after_revivor",
   "TaxLaw.CheckCorporate.bank_in_lieu",
   "TaxLaw.CheckCorporate.before_authority_change",
@@ -55066,9 +55190,7 @@ private def theorems18 : List String := [
   "TaxLaw.CheckCorporate.board_must_have_majority",
   "TaxLaw.CheckCorporate.book_charged_once",
   "TaxLaw.CheckCorporate.both_transfers_and_rebuttal",
-  "TaxLaw.CheckCorporate.both_transitions_end_after_one_year"]
-
-private def theorems19 : List String := [
+  "TaxLaw.CheckCorporate.both_transitions_end_after_one_year",
   "TaxLaw.CheckCorporate.both_vehicle_measures",
   "TaxLaw.CheckCorporate.both_years_required",
   "TaxLaw.CheckCorporate.buyer_and_retailer_are_distinct",
@@ -55121,7 +55243,9 @@ private def theorems19 : List String := [
   "TaxLaw.CheckCorporate.determines",
   "TaxLaw.CheckCorporate.diesel_and_quarterly_estimate",
   "TaxLaw.CheckCorporate.different_member_organization",
-  "TaxLaw.CheckCorporate.discretionary_authority",
+  "TaxLaw.CheckCorporate.discretionary_authority"]
+
+private def theorems20 : List String := [
   "TaxLaw.CheckCorporate.disjoint_windows",
   "TaxLaw.CheckCorporate.disposing_of_goods",
   "TaxLaw.CheckCorporate.dissolution_before_abatement",
@@ -55132,9 +55256,7 @@ private def theorems19 : List String := [
   "TaxLaw.CheckCorporate.domestic_mining",
   "TaxLaw.CheckCorporate.donation_of_inventory",
   "TaxLaw.CheckCorporate.dormant_period_preserves_relief",
-  "TaxLaw.CheckCorporate.duty_despite_excluded_exchange"]
-
-private def theorems20 : List String := [
+  "TaxLaw.CheckCorporate.duty_despite_excluded_exchange",
   "TaxLaw.CheckCorporate.earlier_start_later_stop",
   "TaxLaw.CheckCorporate.edition",
   "TaxLaw.CheckCorporate.effective_years_and_separate_fee",
@@ -55187,7 +55309,9 @@ private def theorems20 : List String := [
   "TaxLaw.CheckCorporate.four_strict_three_inclusive",
   "TaxLaw.CheckCorporate.four_triggers_and_exclusions",
   "TaxLaw.CheckCorporate.fractional_at_transition",
-  "TaxLaw.CheckCorporate.franchise_taxpayer",
+  "TaxLaw.CheckCorporate.franchise_taxpayer"]
+
+private def theorems21 : List String := [
   "TaxLaw.CheckCorporate.fuel_certification",
   "TaxLaw.CheckCorporate.grandfather_date",
   "TaxLaw.CheckCorporate.grant_iff_criteria",
@@ -55198,9 +55322,7 @@ private def theorems20 : List String := [
   "TaxLaw.CheckCorporate.half_of_reserves_is_insufficient",
   "TaxLaw.CheckCorporate.half_plus_interest",
   "TaxLaw.CheckCorporate.hay_license_alone",
-  "TaxLaw.CheckCorporate.ibf_books"]
-
-private def theorems21 : List String := [
+  "TaxLaw.CheckCorporate.ibf_books",
   "TaxLaw.CheckCorporate.imposed_in_period",
   "TaxLaw.CheckCorporate.in_state_and_in_time",
   "TaxLaw.CheckCorporate.inactive_source_after_cessation",
@@ -55253,7 +55375,9 @@ private def theorems21 : List String := [
   "TaxLaw.CheckCorporate.notice_rolls_to_next_quarter",
   "TaxLaw.CheckCorporate.occasional_and_specific_exemptions",
   "TaxLaw.CheckCorporate.office_and_defaults",
-  "TaxLaw.CheckCorporate.office_terms",
+  "TaxLaw.CheckCorporate.office_terms"]
+
+private def theorems22 : List String := [
   "TaxLaw.CheckCorporate.offset_and_reposting",
   "TaxLaw.CheckCorporate.offset_without_double_counting",
   "TaxLaw.CheckCorporate.once_per_change",
@@ -55264,9 +55388,7 @@ private def theorems21 : List String := [
   "TaxLaw.CheckCorporate.only_one_income_tax",
   "TaxLaw.CheckCorporate.only_untaxed_cessation",
   "TaxLaw.CheckCorporate.opposite_state_parts",
-  "TaxLaw.CheckCorporate.option_without_exercise"]
-
-private def theorems22 : List String := [
+  "TaxLaw.CheckCorporate.option_without_exercise",
   "TaxLaw.CheckCorporate.ordinary_products_and_intended_food",
   "TaxLaw.CheckCorporate.original_loan_and_last_day",
   "TaxLaw.CheckCorporate.other_party_only",
@@ -55319,7 +55441,9 @@ private def theorems22 : List String := [
   "TaxLaw.CheckCorporate.regular_seller",
   "TaxLaw.CheckCorporate.related_authorities",
   "TaxLaw.CheckCorporate.related_person_and_covered_fee",
-  "TaxLaw.CheckCorporate.relates_back",
+  "TaxLaw.CheckCorporate.relates_back"]
+
+private def theorems23 : List String := [
   "TaxLaw.CheckCorporate.relief_and_certificate",
   "TaxLaw.CheckCorporate.remove_only_exempt_components",
   "TaxLaw.CheckCorporate.renewal_and_resumption",
@@ -55330,9 +55454,7 @@ private def theorems22 : List String := [
   "TaxLaw.CheckCorporate.residence_selects_the_base",
   "TaxLaw.CheckCorporate.resident_or_actual_use",
   "TaxLaw.CheckCorporate.residential_installation",
-  "TaxLaw.CheckCorporate.retailer_facts_control"]
-
-private def theorems23 : List String := [
+  "TaxLaw.CheckCorporate.retailer_facts_control",
   "TaxLaw.CheckCorporate.retain_the_signed_statement",
   "TaxLaw.CheckCorporate.retained_thirteen_fifteenths",
   "TaxLaw.CheckCorporate.retroactive_for_amount_reported",
@@ -55385,7 +55507,9 @@ private def theorems23 : List String := [
   "TaxLaw.CheckCorporate.timely_mailing",
   "TaxLaw.CheckCorporate.title_back_after_ninety_day_acquisition",
   "TaxLaw.CheckCorporate.trade_or_situs",
-  "TaxLaw.CheckCorporate.trade_show_at_fiscal_boundary",
+  "TaxLaw.CheckCorporate.trade_show_at_fiscal_boundary"]
+
+private def theorems24 : List String := [
   "TaxLaw.CheckCorporate.trailer_alone_excluded_and_special_relief_preserved",
   "TaxLaw.CheckCorporate.transaction_after_order_expired",
   "TaxLaw.CheckCorporate.transaction_roles",
@@ -55396,9 +55520,7 @@ private def theorems23 : List String := [
   "TaxLaw.CheckCorporate.transition_rule",
   "TaxLaw.CheckCorporate.travel_time_included",
   "TaxLaw.CheckCorporate.trust_independent_of_family_and_business",
-  "TaxLaw.CheckCorporate.twenty_one"]
-
-private def theorems24 : List String := [
+  "TaxLaw.CheckCorporate.twenty_one",
   "TaxLaw.CheckCorporate.two_points",
   "TaxLaw.CheckCorporate.ubit_overrides_minimum",
   "TaxLaw.CheckCorporate.unanswered",
@@ -55451,7 +55573,9 @@ private def theorems24 : List String := [
   "TaxLaw.CheckFederalCaliforniaAgency.annual_signature_survives_change",
   "TaxLaw.CheckFederalCaliforniaAgency.five_lines",
   "TaxLaw.CheckFederalCaliforniaAgency.instructions_agree",
-  "TaxLaw.CheckFederalCaliforniaAgency.procedure_agrees",
+  "TaxLaw.CheckFederalCaliforniaAgency.procedure_agrees"]
+
+private def theorems25 : List String := [
   "TaxLaw.CheckFederalCaliforniaAgency.procedure_date_controls",
   "TaxLaw.CheckFederalCaliforniaAwards.award_agrees",
   "TaxLaw.CheckFederalCaliforniaAwards.competition_has_two_caps",
@@ -55462,9 +55586,7 @@ private def theorems24 : List String := [
   "TaxLaw.CheckFederalCaliforniaAwards.state_election_starts_in_2025",
   "TaxLaw.CheckFederalCaliforniaCosts.bonus_excluded",
   "TaxLaw.CheckFederalCaliforniaCosts.business_agrees",
-  "TaxLaw.CheckFederalCaliforniaCosts.capital_agrees"]
-
-private def theorems25 : List String := [
+  "TaxLaw.CheckFederalCaliforniaCosts.capital_agrees",
   "TaxLaw.CheckFederalCaliforniaCosts.different_treatment_of_wells",
   "TaxLaw.CheckFederalCaliforniaCosts.excess_fields",
   "TaxLaw.CheckFederalCaliforniaCosts.expense_agrees",
@@ -55517,7 +55639,9 @@ private def theorems25 : List String := [
   "TaxLaw.CheckFederalCapitalCharacter.attributed",
   "TaxLaw.CheckFederalCapitalCharacter.per_payment",
   "TaxLaw.CheckFederalCapitalCharacter.rate_characters",
-  "TaxLaw.CheckFederalCapitalCharacter.recharacterized",
+  "TaxLaw.CheckFederalCapitalCharacter.recharacterized"]
+
+private def theorems26 : List String := [
   "TaxLaw.CheckFederalCapitalCharacter.short_long_interaction",
   "TaxLaw.CheckFederalCarBalance.allocated",
   "TaxLaw.CheckFederalCarBalance.apply_to_negative_equity_first",
@@ -55528,9 +55652,7 @@ private def theorems25 : List String := [
   "TaxLaw.CheckFederalCarCollectors.exceptions_are_local",
   "TaxLaw.CheckFederalCarCollectors.jan16_requires_whole_period_split",
   "TaxLaw.CheckFederalCarCollectors.location_and_agent",
-  "TaxLaw.CheckFederalCarCollectors.per_receipt"]
-
-private def theorems26 : List String := [
+  "TaxLaw.CheckFederalCarCollectors.per_receipt",
   "TaxLaw.CheckFederalCarCollectors.single_reporter",
   "TaxLaw.CheckFederalCarDeductions.agrees",
   "TaxLaw.CheckFederalCarDeductions.annual",
@@ -55583,7 +55705,9 @@ private def theorems26 : List String := [
   "TaxLaw.CheckFederalChildIncome.sum_all_siblings",
   "TaxLaw.CheckFederalChildWorksheet.amounts_exact",
   "TaxLaw.CheckFederalChildWorksheet.annual_exclusions_agree",
-  "TaxLaw.CheckFederalChildWorksheet.exact_step_at_one_cent",
+  "TaxLaw.CheckFederalChildWorksheet.exact_step_at_one_cent"]
+
+private def theorems27 : List String := [
   "TaxLaw.CheckFederalChildWorksheet.increase_exact",
   "TaxLaw.CheckFederalChildWorksheet.increase_in_combined_credits",
   "TaxLaw.CheckFederalChildWorksheet.neither_extra_credit_nor_double_count",
@@ -55594,9 +55718,7 @@ private def theorems26 : List String := [
   "TaxLaw.CheckFederalClaimProcedure.delinquent_agrees",
   "TaxLaw.CheckFederalClaimProcedure.errorNotice_agrees",
   "TaxLaw.CheckFederalClaimProcedure.postmark_and_minimum",
-  "TaxLaw.CheckFederalCleanCredit.agrees"]
-
-private def theorems27 : List String := [
+  "TaxLaw.CheckFederalCleanCredit.agrees",
   "TaxLaw.CheckFederalCleanCredit.balance_exact",
   "TaxLaw.CheckFederalCleanCredit.battery_and_linear_generator",
   "TaxLaw.CheckFederalCleanCredit.first_use_and_next_year",
@@ -55649,7 +55771,9 @@ private def theorems27 : List String := [
   "TaxLaw.CheckFederalDisputes.Nonresident.unequal_columns",
   "TaxLaw.CheckFederalDisputes.Redetermined.billing_agrees",
   "TaxLaw.CheckFederalDisputes.Redetermined.charge_amount",
-  "TaxLaw.CheckFederalDisputes.Redetermined.independent_safe_harbors",
+  "TaxLaw.CheckFederalDisputes.Redetermined.independent_safe_harbors"]
+
+private def theorems28 : List String := [
   "TaxLaw.CheckFederalDisputes.Redetermined.partial_comparison",
   "TaxLaw.CheckFederalDisputes.Redetermined.small_iff",
   "TaxLaw.CheckFederalDividendCredit.adjustment_only",
@@ -55660,9 +55784,7 @@ private def theorems27 : List String := [
   "TaxLaw.CheckFederalEducationChanges.expenses_agree",
   "TaxLaw.CheckFederalEducationChanges.id_agrees",
   "TaxLaw.CheckFederalEducationChanges.mcc_agrees",
-  "TaxLaw.CheckFederalEducationChanges.study_agrees"]
-
-private def theorems28 : List String := [
+  "TaxLaw.CheckFederalEducationChanges.study_agrees",
   "TaxLaw.CheckFederalEmployeeExpenses.commuting_agrees",
   "TaxLaw.CheckFederalEmployeeExpenses.moving_agrees",
   "TaxLaw.CheckFederalEmployeeExpenses.service_agrees",
@@ -55715,7 +55837,9 @@ private def theorems28 : List String := [
   "TaxLaw.CheckFederalHomeAcquisition.couple_and_beneficiary",
   "TaxLaw.CheckFederalHomeAcquisition.each_refinance_cap",
   "TaxLaw.CheckFederalHomeEquipment.charge_exact",
-  "TaxLaw.CheckFederalHomeEquipment.eligibility_exact",
+  "TaxLaw.CheckFederalHomeEquipment.eligibility_exact"]
+
+private def theorems29 : List String := [
   "TaxLaw.CheckFederalHomeEquipment.home_exact",
   "TaxLaw.CheckFederalHomeEquipment.panel_exact",
   "TaxLaw.CheckFederalHomeEquipment.same_or_later_year",
@@ -55726,9 +55850,7 @@ private def theorems28 : List String := [
   "TaxLaw.CheckFederalHomeInterest.tenant_and_trust_limit",
   "TaxLaw.CheckFederalHouseholdCoverage.death_agrees",
   "TaxLaw.CheckFederalHouseholdCoverage.educationDebt_agrees",
-  "TaxLaw.CheckFederalHouseholdCoverage.hctc_agrees"]
-
-private def theorems29 : List String := [
+  "TaxLaw.CheckFederalHouseholdCoverage.hctc_agrees",
   "TaxLaw.CheckFederalHouseholdCoverage.hsa_agrees",
   "TaxLaw.CheckFederalHouseholdCoverage.premium_agrees",
   "TaxLaw.CheckFederalHouseholdCoverage.repay_and_eligible",
@@ -55781,7 +55903,9 @@ private def theorems29 : List String := [
   "TaxLaw.CheckFederalIssuer.parent_link",
   "TaxLaw.CheckFederalIssuer.qualification",
   "TaxLaw.CheckFederalIssuer.size_uses_issue_date",
-  "TaxLaw.CheckFederalIssuer.substantial_intervals",
+  "TaxLaw.CheckFederalIssuer.substantial_intervals"]
+
+private def theorems30 : List String := [
   "TaxLaw.CheckFederalIssuer.thresholds",
   "TaxLaw.CheckFederalIssuerDiscount.agrees",
   "TaxLaw.CheckFederalIssuerDiscount.daily_portions",
@@ -55792,9 +55916,7 @@ private def theorems29 : List String := [
   "TaxLaw.CheckFederalJulyClaims.new_claim_cutoff",
   "TaxLaw.CheckFederalJulyClaims.refund_agrees",
   "TaxLaw.CheckFederalJulyClaims.retention_agrees",
-  "TaxLaw.CheckFederalJulyTransactions.cost_agrees"]
-
-private def theorems30 : List String := [
+  "TaxLaw.CheckFederalJulyTransactions.cost_agrees",
   "TaxLaw.CheckFederalJulyTransactions.production_caps",
   "TaxLaw.CheckFederalJulyTransactions.rate_agrees",
   "TaxLaw.CheckFederalJulyTransactions.transfers_agree",
@@ -55847,7 +55969,9 @@ private def theorems30 : List String := [
   "TaxLaw.CheckFederalMinimumReturn.before_exemption",
   "TaxLaw.CheckFederalMinimumReturn.deduction_and_status",
   "TaxLaw.CheckFederalMinimumReturn.full_year",
-  "TaxLaw.CheckFederalMinimumReturn.held_only",
+  "TaxLaw.CheckFederalMinimumReturn.held_only"]
+
+private def theorems31 : List String := [
   "TaxLaw.CheckFederalMinimumReturn.ordinary_comparison",
   "TaxLaw.CheckFederalMinimumScope.annual_tests",
   "TaxLaw.CheckFederalMinimumScope.foreign_floor_and_safe_harbor",
@@ -55858,9 +55982,7 @@ private def theorems30 : List String := [
   "TaxLaw.CheckFederalOrdinary.both_statuses_and_last_row",
   "TaxLaw.CheckFederalOrdinary.ordinary_exact",
   "TaxLaw.CheckFederalOrdinary.taxable_basis",
-  "TaxLaw.CheckFederalOrdinaryInterest.agrees"]
-
-private def theorems31 : List String := [
+  "TaxLaw.CheckFederalOrdinaryInterest.agrees",
   "TaxLaw.CheckFederalOrdinaryInterest.annual",
   "TaxLaw.CheckFederalOrdinaryInterest.annual_charges_cap",
   "TaxLaw.CheckFederalOrdinaryInterest.distinct_limits",
@@ -55913,7 +56035,9 @@ private def theorems31 : List String := [
   "TaxLaw.CheckFederalPlacement2025.special_needs_and_phaseout",
   "TaxLaw.CheckFederalRateBands.all_filers",
   "TaxLaw.CheckFederalRateBands.full_rates",
-  "TaxLaw.CheckFederalRateBands.indexed_edges",
+  "TaxLaw.CheckFederalRateBands.indexed_edges"]
+
+private def theorems32 : List String := [
   "TaxLaw.CheckFederalRateBands.multiple_rates",
   "TaxLaw.CheckFederalRateBands.smaller_amount",
   "TaxLaw.CheckFederalRateBands.trust_layers",
@@ -55924,9 +56048,7 @@ private def theorems31 : List String := [
   "TaxLaw.CheckFederalRecovery.recoverable",
   "TaxLaw.CheckFederalRecovery.survival",
   "TaxLaw.CheckFederalReplacements.basis_by_purchase",
-  "TaxLaw.CheckFederalReplacements.conservation"]
-
-private def theorems32 : List String := [
+  "TaxLaw.CheckFederalReplacements.conservation",
   "TaxLaw.CheckFederalReplacements.count_sale_day",
   "TaxLaw.CheckFederalReplacements.earliest_first",
   "TaxLaw.CheckFederalReplacements.edges",
@@ -55979,7 +56101,9 @@ private def theorems32 : List String := [
   "TaxLaw.CheckFederalSavingsChanges.excise_agrees",
   "TaxLaw.CheckFederalSavingsChanges.saver_agrees",
   "TaxLaw.CheckFederalSecurityAccounts.accounts_separate_unless_elected",
-  "TaxLaw.CheckFederalSecurityAccounts.another_owner_never_pooled",
+  "TaxLaw.CheckFederalSecurityAccounts.another_owner_never_pooled"]
+
+private def theorems33 : List String := [
   "TaxLaw.CheckFederalSenior.age_and_number",
   "TaxLaw.CheckFederalSenior.agrees",
   "TaxLaw.CheckFederalSenior.compute_exact",
@@ -55990,9 +56114,7 @@ private def theorems32 : List String := [
   "TaxLaw.CheckFederalSenior.units_match",
   "TaxLaw.CheckFederalShareHistory.counted_days",
   "TaxLaw.CheckFederalShareHistory.first_transfer",
-  "TaxLaw.CheckFederalShareHistory.later_floor"]
-
-private def theorems33 : List String := [
+  "TaxLaw.CheckFederalShareHistory.later_floor",
   "TaxLaw.CheckFederalShareHistory.pass_through_limit",
   "TaxLaw.CheckFederalShareHistory.path_exact",
   "TaxLaw.CheckFederalShareHistory.transfer_exact",
@@ -56045,7 +56167,9 @@ private def theorems33 : List String := [
   "TaxLaw.CheckFederalStandard.consent_exact",
   "TaxLaw.CheckFederalStandard.dependent_ceiling",
   "TaxLaw.CheckFederalStandard.disaster_deducted_once",
-  "TaxLaw.CheckFederalStandard.election_exact",
+  "TaxLaw.CheckFederalStandard.election_exact"]
+
+private def theorems34 : List String := [
   "TaxLaw.CheckFederalStandard.gross_and_adjusted",
   "TaxLaw.CheckFederalStandard.standard_exact",
   "TaxLaw.CheckFederalStandard.vision_exact",
@@ -56056,9 +56180,7 @@ private def theorems33 : List String := [
   "TaxLaw.CheckFederalStartupGains.lot_exact",
   "TaxLaw.CheckFederalStartupGains.new_stock_not_mature",
   "TaxLaw.CheckFederalStartupGains.sum_columns",
-  "TaxLaw.CheckFederalStatus.agrees"]
-
-private def theorems34 : List String := [
+  "TaxLaw.CheckFederalStatus.agrees",
   "TaxLaw.CheckFederalStatus.filing_categories",
   "TaxLaw.CheckFederalStatus.half_of_time_alive",
   "TaxLaw.CheckFederalStatus.home_exact",
@@ -56111,7 +56233,9 @@ private def theorems34 : List String := [
   "TaxLaw.CheckFederalTips.direct_platform_tip",
   "TaxLaw.CheckFederalTips.eligible_sum",
   "TaxLaw.CheckFederalTips.limit_each_trade",
-  "TaxLaw.CheckFederalTips.occupation_exact",
+  "TaxLaw.CheckFederalTips.occupation_exact"]
+
+private def theorems35 : List String := [
   "TaxLaw.CheckFederalTips.ownership_exact",
   "TaxLaw.CheckFederalTips.ownership_pool_and_loss",
   "TaxLaw.CheckFederalTips.statement_exact",
@@ -56122,9 +56246,7 @@ private def theorems34 : List String := [
   "TaxLaw.CheckFederalWashEvents.transfer_basis",
   "TaxLaw.CheckFederalWashes.agrees",
   "TaxLaw.CheckFederalWashes.chronological",
-  "TaxLaw.CheckFederalWashes.matching_order"]
-
-private def theorems35 : List String := [
+  "TaxLaw.CheckFederalWashes.matching_order",
   "TaxLaw.CheckFederalWashes.proceeds_order_and_ira",
   "TaxLaw.CheckFederalWashes.quantities_reconcile",
   "TaxLaw.CheckFederalYieldTest.after_five",
@@ -56177,7 +56299,9 @@ private def theorems35 : List String := [
   "TaxLaw.CheckHabitat.acreage",
   "TaxLaw.CheckHabitat.agrees",
   "TaxLaw.CheckHabitat.reading",
-  "TaxLaw.CheckIncompleteGift.agrees",
+  "TaxLaw.CheckIncompleteGift.agrees"]
+
+private def theorems36 : List String := [
   "TaxLaw.CheckIncompleteGift.credited_iff",
   "TaxLaw.CheckIncompleteGift.included_portion",
   "TaxLaw.CheckIncompleteGift.move_one_day",
@@ -56188,9 +56312,7 @@ private def theorems35 : List String := [
   "TaxLaw.CheckLastDay.first_iff",
   "TaxLaw.CheckLastDay.open_iff",
   "TaxLaw.CheckLastDay.timely",
-  "TaxLaw.CheckLaterLaw.agrees"]
-
-private def theorems36 : List String := [
+  "TaxLaw.CheckLaterLaw.agrees",
   "TaxLaw.CheckLosses.applicable_editions",
   "TaxLaw.CheckLosses.disaster_net_2025",
   "TaxLaw.CheckLosses.loss_agrees",
@@ -56243,7 +56365,9 @@ private def theorems36 : List String := [
   "TaxLaw.CheckPublicAppropriations.same_total",
   "TaxLaw.CheckRecentFederal.before_preschool",
   "TaxLaw.CheckRecentFederal.before_revocation",
-  "TaxLaw.CheckRecentFederal.changed_issuance",
+  "TaxLaw.CheckRecentFederal.changed_issuance"]
+
+private def theorems37 : List String := [
   "TaxLaw.CheckRecentFederal.declaration_and_claim",
   "TaxLaw.CheckRecentFederal.no_retroaction",
   "TaxLaw.CheckRecentFederal.preschool_change",
@@ -56254,9 +56378,7 @@ private def theorems36 : List String := [
   "TaxLaw.CheckReportingYear.day_ninety",
   "TaxLaw.CheckReportingYear.old_bank_exception",
   "TaxLaw.CheckReportingYear.prior_wording",
-  "TaxLaw.CheckReportingYear.protection"]
-
-private def theorems37 : List String := [
+  "TaxLaw.CheckReportingYear.protection",
   "TaxLaw.CheckReportingYear.total_for_year",
   "TaxLaw.CheckRetirementCare.benefit_agrees",
   "TaxLaw.CheckRetirementCare.binding_limit",
@@ -56278,6 +56400,7 @@ private def theorems37 : List String := [
   "TaxLaw.CheckStateAllowances.separate_taxes",
   "TaxLaw.CheckStateAllowances.worksheet",
   "TaxLaw.CheckStateEnterprise.allocate_once",
+  "TaxLaw.CheckStateEnterprise.carry_requires_binding_income_limit",
   "TaxLaw.CheckStateEnterprise.commercial_agrees",
   "TaxLaw.CheckStateEnterprise.old_method",
   "TaxLaw.CheckStateEnterprise.reduce_or_offset",
@@ -56308,7 +56431,9 @@ private def theorems37 : List String := [
   "TaxLaw.CheckStateSchedule.local_levy",
   "TaxLaw.CheckStateSchedule.selected",
   "TaxLaw.CheckStateSchedule.table_domain",
-  "TaxLaw.CheckStateTransitions.applicable_edition",
+  "TaxLaw.CheckStateTransitions.applicable_edition"]
+
+private def theorems38 : List String := [
   "TaxLaw.CheckStateTransitions.april_one",
   "TaxLaw.CheckStateTransitions.both_sides",
   "TaxLaw.CheckStateTransitions.compensation",
@@ -56320,9 +56445,7 @@ private def theorems37 : List String := [
   "TaxLaw.CheckTrustAllocation.known_roles",
   "TaxLaw.CheckTrustAllocation.nonresident_limit",
   "TaxLaw.CheckTrustAllocation.totals",
-  "TaxLaw.CheckTrustAllocation.vesting_and_interests"]
-
-private def theorems38 : List String := [
+  "TaxLaw.CheckTrustAllocation.vesting_and_interests",
   "TaxLaw.CheckTrustDeductions.both_limits",
   "TaxLaw.CheckTrustDeductions.charity_agrees",
   "TaxLaw.CheckTrustDeductions.spouse_agrees",
@@ -56356,6 +56479,66 @@ private def theorems38 : List String := [
   "TaxLaw.CheckWildfire.grant_agrees",
   "TaxLaw.CheckWildfire.old_payment_agrees",
   "TaxLaw.CheckWildfire.separate_sources",
+  "TaxLaw.CheckWorksheetEducation.academic_days",
+  "TaxLaw.CheckWorksheetEducation.accepted_account",
+  "TaxLaw.CheckWorksheetEducation.all_origins_and_ninety_days",
+  "TaxLaw.CheckWorksheetEducation.annual_deduction",
+  "TaxLaw.CheckWorksheetEducation.every_source",
+  "TaxLaw.CheckWorksheetEducation.form21_edges",
+  "TaxLaw.CheckWorksheetEducation.form_matches",
+  "TaxLaw.CheckWorksheetEducation.household_bar",
+  "TaxLaw.CheckWorksheetEducation.ira_and_interest",
+  "TaxLaw.CheckWorksheetEducation.original_receives_qualified_loans",
+  "TaxLaw.CheckWorksheetEducation.payments_across_accounts",
+  "TaxLaw.CheckWorksheetEducation.qtp_repayment_before_cap",
+  "TaxLaw.CheckWorksheetEducation.qualified_expenses",
+  "TaxLaw.CheckWorksheetEducation.schedule1",
+  "TaxLaw.CheckWorksheetEducation.unmarried_when_living_apart",
+  "TaxLaw.CheckWorksheetFirm.entry_values",
+  "TaxLaw.CheckWorksheetFirm.federal_agrees",
+  "TaxLaw.CheckWorksheetFirm.in_year_close_and_substitution",
+  "TaxLaw.CheckWorksheetFirm.income_and_unrealized_ceilings"]
+
+private def theorems39 : List String := [
+  "TaxLaw.CheckWorksheetFirm.new_group_and_thrift_exception",
+  "TaxLaw.CheckWorksheetFirm.taxable_entry_and_unknowns",
+  "TaxLaw.CheckWorksheetItemizers.all_cents",
+  "TaxLaw.CheckWorksheetItemizers.both_schedules",
+  "TaxLaw.CheckWorksheetItemizers.capped_basket",
+  "TaxLaw.CheckWorksheetItemizers.dollars_exact",
+  "TaxLaw.CheckWorksheetItemizers.exclusions_matter",
+  "TaxLaw.CheckWorksheetItemizers.federal_election",
+  "TaxLaw.CheckWorksheetItemizers.form2555_match",
+  "TaxLaw.CheckWorksheetItemizers.form6251_addback",
+  "TaxLaw.CheckWorksheetItemizers.hsa_excess",
+  "TaxLaw.CheckWorksheetItemizers.hsa_worksheet",
+  "TaxLaw.CheckWorksheetItemizers.independent_federal",
+  "TaxLaw.CheckWorksheetItemizers.indexed_amount",
+  "TaxLaw.CheckWorksheetItemizers.joint_return",
+  "TaxLaw.CheckWorksheetItemizers.line29",
+  "TaxLaw.CheckWorksheetItemizers.line540",
+  "TaxLaw.CheckWorksheetItemizers.medical_boundary",
+  "TaxLaw.CheckWorksheetItemizers.personal_income_and_property",
+  "TaxLaw.CheckWorksheetItemizers.protected_interest",
+  "TaxLaw.CheckWorksheetItemizers.qualified_disaster",
+  "TaxLaw.CheckWorksheetItemizers.retains_column_c",
+  "TaxLaw.CheckWorksheetItemizers.rounding_matters",
+  "TaxLaw.CheckWorksheetItemizers.section164",
+  "TaxLaw.CheckWorksheetItemizers.section68_suspended",
+  "TaxLaw.CheckWorksheetItemizers.whole_dollar_error",
+  "TaxLaw.CheckWorksheetItemizers.year_required",
+  "TaxLaw.CheckWorksheetSchedule1A.household",
+  "TaxLaw.CheckWorksheetSchedule1A.line13or21",
+  "TaxLaw.CheckWorksheetSchedule1A.magiGap",
+  "TaxLaw.CheckWorksheetSchedule1A.missedBirthday",
+  "TaxLaw.CheckWorksheetSchedule1A.oneNumber",
+  "TaxLaw.CheckWorksheetSchedule1A.payBand",
+  "TaxLaw.CheckWorksheetSchedule1A.payEnd",
+  "TaxLaw.CheckWorksheetSchedule1A.section151",
+  "TaxLaw.CheckWorksheetSchedule1A.sections224and225",
+  "TaxLaw.CheckWorksheetSchedule1A.seniorEnd",
+  "TaxLaw.CheckWorksheetSchedule1A.seniorSlope",
+  "TaxLaw.CheckWorksheetSchedule1A.taxableIncome",
   "TaxLaw.StatutoryBasis.indexed",
   "TaxLaw.StatutoryBasis.lookup_gap_explained",
   "TaxLaw.StatutoryBasis.occurrence",
@@ -56370,6 +56553,6 @@ private def theorems38 : List String := [
   "TaxLaw.StatutoryQuestion.count_groups",
   "TaxLaw.StatutoryQuestion.quoted"]
 
-def theorems : List String := [theorems0, theorems1, theorems2, theorems3, theorems4, theorems5, theorems6, theorems7, theorems8, theorems9, theorems10, theorems11, theorems12, theorems13, theorems14, theorems15, theorems16, theorems17, theorems18, theorems19, theorems20, theorems21, theorems22, theorems23, theorems24, theorems25, theorems26, theorems27, theorems28, theorems29, theorems30, theorems31, theorems32, theorems33, theorems34, theorems35, theorems36, theorems37, theorems38].flatten
+def theorems : List String := [theorems0, theorems1, theorems2, theorems3, theorems4, theorems5, theorems6, theorems7, theorems8, theorems9, theorems10, theorems11, theorems12, theorems13, theorems14, theorems15, theorems16, theorems17, theorems18, theorems19, theorems20, theorems21, theorems22, theorems23, theorems24, theorems25, theorems26, theorems27, theorems28, theorems29, theorems30, theorems31, theorems32, theorems33, theorems34, theorems35, theorems36, theorems37, theorems38, theorems39].flatten
 
 end TaxLaw.StatutoryCases

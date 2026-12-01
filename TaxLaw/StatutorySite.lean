@@ -10,6 +10,13 @@ structure Paragraph where
   interpretation : String
   deriving ToJson
 
+/-- Additional comparisons between a statutory calculation and a
+    particular year's filing instructions. -/
+structure Worksheet where
+  finding : String
+  lemmas : List String
+  deriving ToJson
+
 /-- The same 2025 question, its authorities, and the limits of the reading
     accompany every use of the computational rule. -/
 structure Site where
@@ -21,6 +28,7 @@ structure Site where
   omissions : List String
   lemma : String
   rule : Rule
+  worksheet : Option Worksheet := none
 
 def Rule.equal (r : Rule) (x : r.Facts) (y : Outcome r.Effect) :=
   @decide _ (r.equalResults (r.run x) y)
@@ -56,6 +64,7 @@ def Site.calculate (s : Site) (x : s.rule.Facts) (proof : Bool) : Json :=
 def Site.describe (s : Site) : Json :=
   Json.mkObj [("anchor", toJson s.anchor), ("year", toJson 2025), ("yearBasis", toJson s.yearBasis),
     ("paragraphs", toJson s.paragraphs), ("sources", toJson s.sources),
+    ("worksheet", toJson s.worksheet),
     ("assumptions", toJson s.assumptions), ("omissions", toJson s.omissions),
     ("lemma", toJson s.lemma), ("checked", toJson ("StatutoryChecks." ++ s.name)),
     ("template", s.input s.rule.sample), ("result", s.calculate s.rule.sample false)]

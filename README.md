@@ -81,15 +81,15 @@ Lean 核对登记的规范正文和顺序，证明每段至少有一个判断。
 
 | 2025 年条文版本 | 已核验所列范围 | 第二套规则有缺项 | 待建第二套规则 | 整条法律审定 |
 |---|---:|---:|---:|---:|
-| 联邦 1,900 个 | 121 | 162 | 1,617 | 0 |
-| 加州 7,384 个 | 1,821 | 216 | 5,347 | 0 |
-| 合计 9,284 个 | 1,942 | 378 | 6,964 | 0 |
+| 联邦 1,900 个 | 122 | 163 | 1,615 | 0 |
+| 加州 7,384 个 | 1,820 | 217 | 5,347 | 0 |
+| 合计 9,284 个 | 1,942 | 380 | 6,962 | 0 |
 
-已有第二套规则的 2,320 个版本共有 27,501 个正文位置，其中 14,044 个写有解释。其余 6,964 个版本的 60,146 个位置也有原规则和机器审读记录。按版本数计算，短条和有几百段的长条权重相同。
+已有第二套规则的 2,322 个版本共有 27,576 个正文位置，其中 14,119 个写有解释。其余 6,962 个版本的 60,071 个位置也有原规则和机器审读记录。按版本数计算，短条和有几百段的长条权重相同。
 
 第二套规则从事实计算结果，逐项列明前提、遗漏、法源和年度依据。Lean 核对版本摘要及每段原文的顺序，证明对任意输入，程序返回一个结果当且仅当它满足写明的法律关系。每段都附有解释且未列遗漏，才登记为 `withinStatedScope`。列有遗漏的标为 `partial`，暂缺第二套规则的标为 `unresolved`。解释是否充分、所依赖的法律和事实是否成立，仍需独立确认。[逐条规则](TaxLaw/StatutoryCases.lean) · [范围内的证明与登记条件](TaxLaw/StatutoryProof.lean) · [条文和算例核验](StatutoryChecks.lean)
 
-在原规则需要外部确认适用的 9,166 个版本中，1,874 个已有第二套规则并核验了所列范围，374 个有部分规则，6,918 个待建。上述 1,874 个版本中，1,774 个另列有前提。原算例出现文字指引的 4,759 个版本中，对应的数目是 1,262、273 和 3,224。原算例的 25,181 项文字指引分布在 23,472 个正文位置，其中 18,151 个位置尚缺第二套解释，涉及 3,364 个版本。要查某条指引能否直接计算，须核对第二套规则对应段落的解释和前提。
+在原规则需要外部确认适用的 9,166 个版本中，1,874 个已有第二套规则并核验了所列范围，376 个有部分规则，6,916 个待建。上述 1,874 个版本中，1,774 个另列有前提。原算例出现文字指引的 4,759 个版本中，对应的数目是 1,262、274 和 3,223。原算例的 25,181 项文字指引分布在 23,472 个正文位置，其中 18,141 个位置尚缺第二套解释，涉及 3,363 个版本。要查某条指引能否直接计算，须核对第二套规则对应段落的解释和前提。
 
 使用第二套规则时，从 `statutoryReading.template` 取事实，保留年份、版本及摘要。例中 `US:55` 复算一笔股票出售的联邦常规税、净投资所得税和最低税。可以改查加州非居民税额 `CA:17041` 或两地分项扣除 `CA:17077`。
 
@@ -126,7 +126,9 @@ LEAN
 
 在相对引用中，26,299 处的各编号都有一个候选范围，777 处缺编号，33 处有歧义，908 处需查被引版本，260 处需查上下文。156 处款项范围按本版顺序展开，另有 5 处找到别部法典或历史版本中的编号。加州 §17053.98.1(l)(2)(G) 引用的数字 (1) 至 (6) 与同段前面六项绩效指标的字母编号有出入，分别保留原句及候选条款。定位结果仍须结合适用版本、州法修改和转引效力判断。[加州原文](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17053.98.1.)
 
-第 119 届国会立法对照表涉及 185 个联邦版本，加州颁布法对照涉及 481 个版本。对照记录也包括注记、拨款和编排调整。`LawAudit` 逐项核对这 666 个版本都有第二套规则。其中 333 个已核验所列范围，333 个列明缺项。
+在 1,942 个核验了所列范围的版本中，422 个有被引条文换版提示，168 个有相对引用需要结合上下文或被引条文再定位，去重后共 474 个。已核验一个具体问题的答案，引用另一条来处理其他问题时仍须核对适用版本。13 处疑似错引涉及的 12 个版本均列在「第二套规则有缺项」中。
+
+第 119 届国会立法对照表涉及 185 个联邦版本，加州颁布法对照涉及 481 个版本。对照记录也包括注记、拨款和编排调整。`LawAudit` 逐项核对这 666 个版本都有第二套规则。其中 332 个已核验所列范围，334 个列明缺项。
 
 - 加州租房抵免。`CA:17053.5` 采用 2025 年 Form 540 表册的合报门槛，FTB 的抵免简介低 1 美元。合报且满足其他条件、剩余税额足够时，调整后总收入 107,988 美元可抵 120 美元，107,989 美元超限。[2025 年 Form 540](https://www.ftb.ca.gov/forms/2025/2025-540-booklet.html) · [FTB 抵免简介](https://www.ftb.ca.gov/file/personal/credits/nonrefundable-renters-credit.html)
 - S 公司内含收益税。`CA:23809` 算例中，一家非金融 C 公司于 2019 年 1 月 1 日转为 S 公司，2025 年 2 月 1 日出售资产。2 万美元内含收益已过联邦五年认列期，还在加州十年期内。该笔收益的公司层面内含收益税分别为 0 和 1,768 美元。[联邦申报说明](https://www.irs.gov/instructions/i1120ssd) · [加州 2025 年 Form 100S](https://www.ftb.ca.gov/forms/2025/2025-100s-booklet.html)
@@ -139,11 +141,51 @@ LEAN
 
 例如，`assess US:68` 列出原算例实际计算的年份 2026，以及适用于 2025 年的旧法。`assess CA:17077` 按加州指定日期核对旧版 §68，并处理州法修改。两地使用同一组夫妻合报事实，联邦分项扣除额为 42,000 美元，加州按适用门槛和受保护项目计算后扣减 6,000 美元，余 19,000 美元。[计算和证明](TaxLaw/CheckItemization.lean) · [联邦修法 §70111](https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm) · [加州工作表](https://www.ftb.ca.gov/forms/2025/2025-540-ca-instructions.html)
 
+### 普通所得税表和抵免表
+
+**应税所得恰为 100,000 美元时，联邦改用计算工作表，加州仍查税额表。** 重新读取 2025 年官方原表，联邦 2,062 行、加州 1,001 行逐格一致。联邦高收入工作表列出 20 个区间，合报和合格丧偶者共用一栏。将公布的区间、税率和减数直接从 PDF 读入，生成 25 个命题，分别在 macOS 和 Linux 验证 5 种申报身份在各档内任意整美元应税所得的税额。加州 3 组高收入税率表共 27 档也与公开数值相同。查表资格、优惠税率、抵免和附加税按各自条文处理。[IRS 1040 税额表](https://www.irs.gov/pub/irs-prior/i1040gi--2025.pdf#page=68) · [联邦高收入工作表](https://www.irs.gov/pub/irs-prior/i1040gi--2025.pdf#page=80) · [FTB 540 税额表](https://www.ftb.ca.gov/forms/2025/2025-540-taxtable.pdf) · [加州税率表](https://www.ftb.ca.gov/forms/2025/2025-540-booklet.html)
+
+另核对联邦劳动所得抵免表的 1,382 个区间、8 列金额及 8 项表注，加州劳动所得抵免表的 658 行，以及 IRS 州和地方销售税可选表的 5,700 个金额。[IRS Pub. 596](https://www.irs.gov/pub/irs-prior/p596--2025.pdf#page=29) · [FTB 3514](https://www.ftb.ca.gov/forms/2025/2025-3514-booklet.html) · [IRS Schedule A](https://www.irs.gov/pub/irs-prior/i1040sca--2025.pdf#page=13)
+
+联邦的 `tcw_eq_schedule` 证明工作表金额等于各档税额之和，精确到美分。`TaxLaw.Printed.paired` 把两地税额表与联算结果联系起来。[联邦工作表与分档公式](vendor/TaxCode/Individual/C/Schedule.lean) · [加州税表](California/FTB.lean) · [联算证明](TaxLaw/TableReading.lean)
+
+### 按 2025 年税表核对金额
+
+10 个条文版本的 `statutoryReading.worksheet` 列出金额核对结果和 Lean 命题。它们涵盖两地的分项扣除、学生贷款利息、老年人扣除、小费、加班费、租房抵免和 S 公司内含收益税。以下金额来自合成算例。
+
+- **加州居民的 HSA 医疗支出。** 州扣除额可以计入合格的州医疗费增额。计算高收入扣除削减和 AMT 调整时，两张工作表第 2 行都使用联邦 Schedule A 的医疗费。55 岁单身居民的工资为 400,000 美元，已付州和地方税 32,000，其中房产税 2,000，合格 HSA 医疗支出为 55,000。修正前多保护了 25,000 美元的医疗费。修正后州分项扣除从 25,400 降至 18,132，州净税从 31,308 升至 32,056，增加 748 美元。联邦净税为 100,147，两地实际 AMT 均为零。[FTB 分项扣除工作表](https://www.ftb.ca.gov/forms/2025/2025-540-ca-instructions.html) · [Schedule P 第 2 行](https://www.ftb.ca.gov/forms/2025/2025-540-p.pdf#page=1) · [证明](TaxLaw/CheckWorksheetItemizers.lean)
+- **S 公司收益结转。** 对适用财政部条例的资产组，只有实际认列额达到应税所得上限，才列出因该上限而结转的超额。净内含收益 20,000 美元、应税所得上限 10,000 美元、未认列余额 5,000 美元时，加州一般公司税为 442 美元，结转由 10,000 修正为零。余额与上限同为 10,000 时，结转为 10,000。次年使用仍须核对剩余额度。分期收款、过渡期选举与多组分摊列为缺项。[财政部条例第 (c) 款](https://www.govinfo.gov/content/pkg/CFR-2025-title26-vol13/xhtml/CFR-2025-title26-vol13-sec1-1374-2.html) · [FTB 征管手册第 5 章](https://www.ftb.ca.gov/tax-pros/procedures/s-corp-handbook/s-corp-chapter-5.pdf#page=27) · [证明](TaxLaw/CheckWorksheetFirm.lean)
+- **联邦学生贷款利息。** 一名单身雇员有 86,000 美元工资、2,500 美元合格利息，先扣 2,400 美元传统 IRA 缴款后，利息可全额扣除。取消同一笔 IRA 缴款，利息扣除为 2,333。第二套规则逐笔核对原贷款用途、日期和重融资，证明在指定取整方式下，递减公式与按剩余比例算出的扣除额一致。[Schedule 1 第 21 行](https://www.irs.gov/pub/irs-prior/i1040gi--2025.pdf#page=99) · [IRS 学生贷款说明](https://www.irs.gov/pub/irs-prior/p970--2025.pdf#page=30) · [证明](TaxLaw/CheckWorksheetEducation.lean)
+- **境外收入加回。** 依 §911 排除额取 Form 2555 第 43 行，与依税表取第 45、50 行之和，在第 44、50 行不等时会有差异。按这两种口径，一对夫妻的老年人扣除分别为 5,880 和 6,000 美元。另一合报算例的小费和加班扣除各差 100 美元。单身算例的州和地方税扣除上限分别为 25,000 和 28,000 美元。逐条记录保留两种结果及前提。[Form 2555](https://www.irs.gov/pub/irs-prior/f2555--2025.pdf#page=3) · [Schedule 1-A](https://www.irs.gov/pub/irs-prior/f1040s1a--2025.pdf) · [Schedule A](https://www.irs.gov/pub/irs-prior/i1040sca--2025.pdf#page=7) · [证明](TaxLaw/CheckWorksheetSchedule1A.lean)
+- **加州租房抵免。** 对一位可被他人申报为受扶养人、但实际无人申报的单身租户，按条文与申报表问法分别得 60 美元和零。只在加州居住部分年度的另一位单身租户，按 9 个居住整月或其中 6 个付租整月计算，抵免分别为 45 和 30 美元。[加州 §17053.5](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17053.5.) · [FTB 540NR 表册](https://www.ftb.ca.gov/forms/2025/2025-540nr-booklet.html) · [证明](TaxLaw/CheckWorksheetFirm.lean)
+
+```sh
+.lake/build/bin/taxlaw assess US:221 | jq '.statutoryReading.worksheet'
+.lake/build/bin/taxlaw assess US:1374 | jq '.statutoryReading | {template, result, omissions}'
+```
+
+可以单独编译两个模块，复算州税差额并查看结转额在三种余额下的证明。
+
+```sh
+lake build +TaxLaw.CheckWorksheetItemizers +TaxLaw.CheckStateEnterprise
+lake env lean --stdin <<'LEAN'
+import TaxLaw.CheckWorksheetItemizers
+import TaxLaw.CheckStateEnterprise
+open TaxLaw
+#eval CheckWorksheetItemizers.hsaLines.toOption.map (·.2.2.2)
+#print axioms CheckWorksheetItemizers.hsa_worksheet
+#check CheckStateEnterprise.carry_requires_binding_income_limit
+#print axioms CheckStateEnterprise.carry_requires_binding_income_limit
+LEAN
+```
+
 ### 依全文独立核对所有输入
 
 在已核验所列范围的 1,942 个版本中，第二套规则有 100 个既未另列前提，也未列缺项。由其他 AI 从公开法源另行核对全文、目录、年度和交叉引用，并写出独立的判断。联邦 48 个，加州 52 个，共 200 个正文位置。
 
 这 100 个版本涉及 42 条联邦查阅指引、51 条法定名称、4 项加州销售和使用税定义、1 项议会征管义务，以及加州第 15 号提案未获通过而未施行的 2 个候选版本。Lean 逐条核对摘要、正文和顺序，证明在所问的范围内，两种判断对每个输入都给出同一结果。每条都记录需另核的法律和事实。外部专业人士的整条审定单独计数。
+
+这 100 个版本的原规则都要求先确认适用性。54 个原算例曾返回文字指引。第二套规则可直接回答其中 43 个名称问题、10 个转引问题和 1 个关于加州议会是否负有征管义务的问题。
 
 - **条号找得到，所指事项仍可能改过位置。** 联邦 §7103(a)(4) 关于暂缓征收罚款的担保仍指向 §6672(b)。1996 年改号后，(b) 是预先通知，担保在 (c)。依 §7806(a)，原句中的 `see` 只供查阅。将原句和改号依据一同列在 `US:7103`。[§7103](https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleF-chap73-sec7103.htm) · [§6672 及修法注记](https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleF-chap68-subchapB-partI-sec6672.htm) · [§7806](https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleF-chap80-subchapA-sec7806.htm)
 - **定义中的否定结果有适用边界。** 加州 §§6005、6013 采用开放列举，`false` 只表示这项事实未满足本条列明的条件。2025 年的 §6016 核对动产是否可由感官感知，租赁固定装置、已安装的公共事业线路等还要分别核对特别规定。[§6002](https://cdtfa.ca.gov/lawguides/vol1/sutl/6002.html) · [§6016.3](https://cdtfa.ca.gov/lawguides/vol1/sutl/6016-3.html) · [§6016.5](https://cdtfa.ca.gov/lawguides/vol1/sutl/6016-5.html)
@@ -296,6 +338,24 @@ LEAN
 ```
 
 </details>
+
+### 季度交界的加州零售税
+
+CDTFA 的 2025 年四份季度表按县和计税地区配对，共 483 组、1,932 个税率。逐项比对时有 161 个地区年内改过税率。以 Humboldt 县的 Arcata 为例，已核定在当地纳税的普通零售，税前价 10,000 美元，3 月 31 日税额为 850 美元，4 月 1 日为 1,025 美元。地址归属、计税价、卖方征收义务和豁免条件须先核实。[第一季度](https://cdtfa.ca.gov/taxes-and-fees/archivesrates01-01-2025-03-31-2025.pdf#page=1) · [第二季度](https://cdtfa.ca.gov/taxes-and-fees/archivesrates-04-01-2025-06-30-2025.pdf#page=1) · [第三季度](https://cdtfa.ca.gov/taxes-and-fees/archivesrates-07-01-2025-09-30-2025.pdf) · [第四季度](https://cdtfa.ca.gov/taxes-and-fees/archivesrates-10-01-2025-12-31-2025.pdf)
+
+```sh
+lake build +California.Sales
+lake env lean --stdin <<'LEAN'
+import California.Sales
+open California California.Sales
+set_option maxRecDepth 20000
+def arcata (d : Date) :=
+  (compute ⟨d, .verifiedCity "Humboldt" "Arcata", .retailSale, 1000000, .ordinary, 0⟩).toOption.map Receipt.netCents
+theorem localChange : arcata ⟨2025,3,31⟩ = some 85000 ∧
+    arcata ⟨2025,4,1⟩ = some 102500 := by decide +kernel
+#print axioms localChange
+LEAN
+```
 
 ### 平台代收与买方申报
 

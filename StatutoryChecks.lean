@@ -33084,6 +33084,22 @@ end «US:1371»
 theorem «US:1371» : Checked TaxLaw.StatutoryCases.«US:1371» Registered.positions7529 :=
   ⟨rfl, rfl, rfl, by decide +kernel, TaxLaw.StatutoryCases.«US:1371».rule.agrees⟩
 
+namespace «US:1374»
+def site := TaxLaw.StatutoryCases.«US:1374»
+theorem version : site.anchor = { key := "US:1374", digest := "8c5ffb17e7be7cc7709abd23073665e3db68ee59be0c9c4d3ff89c28109f0032" } := rfl
+def input : site.rule.Facts := by
+  conv => whnf
+  exact { latestSElectionMade := { year := 2020, month := 12, day := 15 }, latestFirstSYear := { year := 2021, month := 1, day := 1 }, formerlyCIncludingPredecessor := true, acquiredWithCBasis := none, values := { totalEntryFMV := 120000, totalBasisAtEntry := 20000, adjustmentsOldAccrualItems := 0, netRecognizedEarlier := 0 }, entries := [{ day := { year := 2025, month := 5, day := 1 }, item := TaxLaw.CheckWorksheetFirm.Item.sale (TaxLaw.SubSLaw.EntryProof.presentWithValues 30000 10000) 44000 }], earlierCarryTo2025 := 0, taxableLimitOfGroup := 50000, usableCLoss := 3000, allowed34 := 0, allowedCYear39 := 170, installmentSoldOn := none }
+def expected : TaxLaw.StatutoryCheck.Outcome site.rule.Effect := by
+  conv => arg 1; whnf
+  exact TaxLaw.StatutoryCheck.Outcome.ordinary { withinPeriod := true, recognized := 20000, usedNOL := 3000, taxable := 17000, deferredByIncomeLimit := 0, imposed := 3400 }
+theorem checked : site.rule.run input = expected ∧ site.rule.law input expected :=
+  site.rule.confirmed input expected (by decide +kernel)
+
+end «US:1374»
+theorem «US:1374» : Checked TaxLaw.StatutoryCases.«US:1374» Registered.positions7532 :=
+  ⟨rfl, rfl, rfl, by decide +kernel, TaxLaw.StatutoryCases.«US:1374».rule.agrees⟩
+
 namespace «US:139J»
 def site := TaxLaw.StatutoryCases.«US:139J»
 theorem version : site.anchor = { key := "US:139J", digest := "8abe0a68666d738c9a2adac4e5f4d772e325077a8130af48914bf75832507864" } := rfl
@@ -33707,6 +33723,22 @@ theorem checked : site.rule.run input = expected ∧ site.rule.law input expecte
 end «US:2203»
 theorem «US:2203» : Checked TaxLaw.StatutoryCases.«US:2203» Registered.positions7701 :=
   ⟨rfl, rfl, rfl, by decide +kernel, TaxLaw.StatutoryCases.«US:2203».rule.agrees⟩
+
+namespace «US:221»
+def site := TaxLaw.StatutoryCases.«US:221»
+theorem version : site.anchor = { key := "US:221", digest := "9574681d98852dad5a093e3c4c74b04f13f427bb350759cdeb6913da8707eb29" } := rfl
+def input : site.rule.Facts := by
+  conv => whnf
+  exact { household := { firstDay := { year := 2025, month := 1, day := 1 }, lastDay := { year := 2025, month := 12, day := 31 }, spouseDeath := none, unionAtMeasurement := TaxLaw.CheckFederalMarriage.UnionRecord.noMarriage, separateReturn := false, maintainedAsTaxpayerHome := true, costsPaidByTaxpayerCents := 200000, costsPaidByOthersCents := 0, spouseMemberDaysInLastSixMonths := 0, children := [] }, filing := TaxCode.Individual.Filing.single, claimedByAnother := false, beforeIRAAndForeignExclusions := 86000, contributions := [{ year := 2025, purpose := TaxLaw.IncomeDeductionsLaw.IRAReceipt.traditionalCash, filing := TaxCode.Individual.Filing.single, livedApartAllYear := false, ageAtClose := 50, amounts := [(TaxLaw.RetirementLaw.SourceOfCash.wages, 86000)], spouseCompensation := 0, spouseDeductible := 0, spouseDesignated := 0, spouseRoth := 0, covered := [TaxLaw.RetirementLaw.CoveragePlan.qualified401aAnd501], spouseCovered := [], magiAfter86And469 := 86000, paid := 8000, employerPaidToNonselfEmployee := 0, lifeInsurancePart := 0, gross415 := 0, roth := 0, designated := 0, prior4973Eligible := 0, closedYearOverallowance := 0, paidOn := { year := 2026, month := 4, day := 15 }, originalReturnDeadline := { year := 2026, month := 4, day := 15 } }], debts := [{ legallyOwesInterest := true, useOfProceeds := TaxLaw.CheckWorksheetEducation.Use.educationOnly, barredBy267_707_72 := false, origins := [{ institution := TaxLaw.CheckWorksheetEducation.Institution.section25Af2, student := TaxLaw.CheckWorksheetEducation.Student.borrower, enrolledForCredential := true, courseLoad := 6, normalFullLoad := 12, costOfAttendance := 40000, excluded127_135_529_530 := 2000, otherAssistance25g2 := 1000, principalApplied := 36000, timing := TaxLaw.CheckWorksheetEducation.Timing.academicPeriod 120 (-90) none }], paidInterestIncludingPaymentsOnBehalf := 2800, otherDeductionOrEmployer127 := 100, excluded529RepaymentEarnings := 200 }] }
+def expected : TaxLaw.StatutoryCheck.Outcome site.rule.Effect := by
+  conv => arg 1; whnf
+  exact TaxLaw.StatutoryCheck.Outcome.ordinary 2500
+theorem checked : site.rule.run input = expected ∧ site.rule.law input expected :=
+  site.rule.confirmed input expected (by decide +kernel)
+
+end «US:221»
+theorem «US:221» : Checked TaxLaw.StatutoryCases.«US:221» Registered.positions7710 :=
+  ⟨rfl, rfl, rfl, by decide +kernel, TaxLaw.StatutoryCases.«US:221».rule.agrees⟩
 
 namespace «US:223»
 def site := TaxLaw.StatutoryCases.«US:223»
@@ -39301,6 +39333,7 @@ private def assessments42 : List Assessment := [
 private def assessments43 : List Assessment := [
   ⟨TaxLaw.StatutoryCases.«US:132», Registered.positions7508, «US:132»⟩,
   ⟨TaxLaw.StatutoryCases.«US:1371», Registered.positions7529, «US:1371»⟩,
+  ⟨TaxLaw.StatutoryCases.«US:1374», Registered.positions7532, «US:1374»⟩,
   ⟨TaxLaw.StatutoryCases.«US:139J», Registered.positions7566, «US:139J»⟩,
   ⟨TaxLaw.StatutoryCases.«US:139K», Registered.positions7567, «US:139K»⟩,
   ⟨TaxLaw.StatutoryCases.«US:139L», Registered.positions7568, «US:139L»⟩,
@@ -39340,15 +39373,16 @@ private def assessments43 : List Assessment := [
   ⟨TaxLaw.StatutoryCases.«US:211», Registered.positions7692, «US:211»⟩,
   ⟨TaxLaw.StatutoryCases.«US:217», Registered.positions7696, «US:217»⟩,
   ⟨TaxLaw.StatutoryCases.«US:2203», Registered.positions7701, «US:2203»⟩,
+  ⟨TaxLaw.StatutoryCases.«US:221», Registered.positions7710, «US:221»⟩,
   ⟨TaxLaw.StatutoryCases.«US:223», Registered.positions7711, «US:223»⟩,
   ⟨TaxLaw.StatutoryCases.«US:224», Registered.positions7712, «US:224»⟩,
   ⟨TaxLaw.StatutoryCases.«US:225», Registered.positions7713, «US:225»⟩,
   ⟨TaxLaw.StatutoryCases.«US:226», Registered.positions7714, «US:226»⟩,
-  ⟨TaxLaw.StatutoryCases.«US:23», Registered.positions7715, «US:23»⟩,
-  ⟨TaxLaw.StatutoryCases.«US:24», Registered.positions7716, «US:24»⟩,
-  ⟨TaxLaw.StatutoryCases.«US:241», Registered.positions7717, «US:241»⟩]
+  ⟨TaxLaw.StatutoryCases.«US:23», Registered.positions7715, «US:23»⟩]
 
 private def assessments44 : List Assessment := [
+  ⟨TaxLaw.StatutoryCases.«US:24», Registered.positions7716, «US:24»⟩,
+  ⟨TaxLaw.StatutoryCases.«US:241», Registered.positions7717, «US:241»⟩,
   ⟨TaxLaw.StatutoryCases.«US:25», Registered.positions7726, «US:25»⟩,
   ⟨TaxLaw.StatutoryCases.«US:250», Registered.positions7727, «US:250»⟩,
   ⟨TaxLaw.StatutoryCases.«US:25A», Registered.positions7744, «US:25A»⟩,
@@ -39394,11 +39428,11 @@ private def assessments44 : List Assessment := [
   ⟨TaxLaw.StatutoryCases.«US:41», Registered.positions7940, «US:41»⟩,
   ⟨TaxLaw.StatutoryCases.«US:4101», Registered.positions7942, «US:4101»⟩,
   ⟨TaxLaw.StatutoryCases.«US:4182», Registered.positions7961, «US:4182»⟩,
-  ⟨TaxLaw.StatutoryCases.«US:42», Registered.positions7965, «US:42»⟩,
-  ⟨TaxLaw.StatutoryCases.«US:4227», Registered.positions7977, «US:4227»⟩,
-  ⟨TaxLaw.StatutoryCases.«US:4405», Registered.positions8011, «US:4405»⟩]
+  ⟨TaxLaw.StatutoryCases.«US:42», Registered.positions7965, «US:42»⟩]
 
 private def assessments45 : List Assessment := [
+  ⟨TaxLaw.StatutoryCases.«US:4227», Registered.positions7977, «US:4227»⟩,
+  ⟨TaxLaw.StatutoryCases.«US:4405», Registered.positions8011, «US:4405»⟩,
   ⟨TaxLaw.StatutoryCases.«US:4414», Registered.positions8016, «US:4414»⟩,
   ⟨TaxLaw.StatutoryCases.«US:4461», Registered.positions8025, «US:4461»⟩,
   ⟨TaxLaw.StatutoryCases.«US:4471», Registered.positions8028, «US:4471»⟩,
@@ -39444,11 +39478,11 @@ private def assessments45 : List Assessment := [
   ⟨TaxLaw.StatutoryCases.«US:530A», Registered.positions8276, «US:530A»⟩,
   ⟨TaxLaw.StatutoryCases.«US:5403», Registered.positions8320, «US:5403»⟩,
   ⟨TaxLaw.StatutoryCases.«US:543», Registered.positions8331, «US:543»⟩,
-  ⟨TaxLaw.StatutoryCases.«US:55», Registered.positions8336, «US:55»⟩,
-  ⟨TaxLaw.StatutoryCases.«US:5512», Registered.positions8343, «US:5512»⟩,
-  ⟨TaxLaw.StatutoryCases.«US:5558», Registered.positions8351, «US:5558»⟩]
+  ⟨TaxLaw.StatutoryCases.«US:55», Registered.positions8336, «US:55»⟩]
 
 private def assessments46 : List Assessment := [
+  ⟨TaxLaw.StatutoryCases.«US:5512», Registered.positions8343, «US:5512»⟩,
+  ⟨TaxLaw.StatutoryCases.«US:5558», Registered.positions8351, «US:5558»⟩,
   ⟨TaxLaw.StatutoryCases.«US:56», Registered.positions8356, «US:56»⟩,
   ⟨TaxLaw.StatutoryCases.«US:5663», Registered.positions8379, «US:5663»⟩,
   ⟨TaxLaw.StatutoryCases.«US:56A», Registered.positions8394, «US:56A»⟩,
@@ -39494,11 +39528,11 @@ private def assessments46 : List Assessment := [
   ⟨TaxLaw.StatutoryCases.«US:6533», Registered.positions8709, «US:6533»⟩,
   ⟨TaxLaw.StatutoryCases.«US:6612», Registered.positions8716, «US:6612»⟩,
   ⟨TaxLaw.StatutoryCases.«US:663», Registered.positions8720, «US:663»⟩,
-  ⟨TaxLaw.StatutoryCases.«US:6651», Registered.positions8724, «US:6651»⟩,
-  ⟨TaxLaw.StatutoryCases.«US:6659», Registered.positions8732, «US:6659»⟩,
-  ⟨TaxLaw.StatutoryCases.«US:6662», Registered.positions8734, «US:6662»⟩]
+  ⟨TaxLaw.StatutoryCases.«US:6651», Registered.positions8724, «US:6651»⟩]
 
 private def assessments47 : List Assessment := [
+  ⟨TaxLaw.StatutoryCases.«US:6659», Registered.positions8732, «US:6659»⟩,
+  ⟨TaxLaw.StatutoryCases.«US:6662», Registered.positions8734, «US:6662»⟩,
   ⟨TaxLaw.StatutoryCases.«US:6671», Registered.positions8740, «US:6671»⟩,
   ⟨TaxLaw.StatutoryCases.«US:6675», Registered.positions8744, «US:6675»⟩,
   ⟨TaxLaw.StatutoryCases.«US:6676», Registered.positions8745, «US:6676»⟩,
@@ -39544,11 +39578,11 @@ private def assessments47 : List Assessment := [
   ⟨TaxLaw.StatutoryCases.«US:878», Registered.positions9148, «US:878»⟩,
   ⟨TaxLaw.StatutoryCases.«US:885», Registered.positions9155, «US:885»⟩,
   ⟨TaxLaw.StatutoryCases.«US:898», Registered.positions9164, «US:898»⟩,
-  ⟨TaxLaw.StatutoryCases.«US:9001», Registered.positions9166, «US:9001»⟩,
-  ⟨TaxLaw.StatutoryCases.«US:9031», Registered.positions9180, «US:9031»⟩,
-  ⟨TaxLaw.StatutoryCases.«US:904», Registered.positions9189, «US:904»⟩]
+  ⟨TaxLaw.StatutoryCases.«US:9001», Registered.positions9166, «US:9001»⟩]
 
 private def assessments48 : List Assessment := [
+  ⟨TaxLaw.StatutoryCases.«US:9031», Registered.positions9180, «US:9031»⟩,
+  ⟨TaxLaw.StatutoryCases.«US:904», Registered.positions9189, «US:904»⟩,
   ⟨TaxLaw.StatutoryCases.«US:9500», Registered.positions9206, «US:9500»⟩,
   ⟨TaxLaw.StatutoryCases.«US:9501», Registered.positions9207, «US:9501»⟩,
   ⟨TaxLaw.StatutoryCases.«US:9503», Registered.positions9209, «US:9503»⟩,
@@ -41720,6 +41754,7 @@ private def literals42 : List (Lean.Json × Lean.Json) := [
 private def literals43 : List (Lean.Json × Lean.Json) := [
   readBack «US:132».site «US:132».input «US:132».expected,
   readBack «US:1371».site «US:1371».input «US:1371».expected,
+  readBack «US:1374».site «US:1374».input «US:1374».expected,
   readBack «US:139J».site «US:139J».input «US:139J».expected,
   readBack «US:139K».site «US:139K».input «US:139K».expected,
   readBack «US:139L».site «US:139L».input «US:139L».expected,
@@ -41759,15 +41794,16 @@ private def literals43 : List (Lean.Json × Lean.Json) := [
   readBack «US:211».site «US:211».input «US:211».expected,
   readBack «US:217».site «US:217».input «US:217».expected,
   readBack «US:2203».site «US:2203».input «US:2203».expected,
+  readBack «US:221».site «US:221».input «US:221».expected,
   readBack «US:223».site «US:223».input «US:223».expected,
   readBack «US:224».site «US:224».input «US:224».expected,
   readBack «US:225».site «US:225».input «US:225».expected,
   readBack «US:226».site «US:226».input «US:226».expected,
-  readBack «US:23».site «US:23».input «US:23».expected,
-  readBack «US:24».site «US:24».input «US:24».expected,
-  readBack «US:241».site «US:241».input «US:241».expected]
+  readBack «US:23».site «US:23».input «US:23».expected]
 
 private def literals44 : List (Lean.Json × Lean.Json) := [
+  readBack «US:24».site «US:24».input «US:24».expected,
+  readBack «US:241».site «US:241».input «US:241».expected,
   readBack «US:25».site «US:25».input «US:25».expected,
   readBack «US:250».site «US:250».input «US:250».expected,
   readBack «US:25A».site «US:25A».input «US:25A».expected,
@@ -41813,11 +41849,11 @@ private def literals44 : List (Lean.Json × Lean.Json) := [
   readBack «US:41».site «US:41».input «US:41».expected,
   readBack «US:4101».site «US:4101».input «US:4101».expected,
   readBack «US:4182».site «US:4182».input «US:4182».expected,
-  readBack «US:42».site «US:42».input «US:42».expected,
-  readBack «US:4227».site «US:4227».input «US:4227».expected,
-  readBack «US:4405».site «US:4405».input «US:4405».expected]
+  readBack «US:42».site «US:42».input «US:42».expected]
 
 private def literals45 : List (Lean.Json × Lean.Json) := [
+  readBack «US:4227».site «US:4227».input «US:4227».expected,
+  readBack «US:4405».site «US:4405».input «US:4405».expected,
   readBack «US:4414».site «US:4414».input «US:4414».expected,
   readBack «US:4461».site «US:4461».input «US:4461».expected,
   readBack «US:4471».site «US:4471».input «US:4471».expected,
@@ -41863,11 +41899,11 @@ private def literals45 : List (Lean.Json × Lean.Json) := [
   readBack «US:530A».site «US:530A».input «US:530A».expected,
   readBack «US:5403».site «US:5403».input «US:5403».expected,
   readBack «US:543».site «US:543».input «US:543».expected,
-  readBack «US:55».site «US:55».input «US:55».expected,
-  readBack «US:5512».site «US:5512».input «US:5512».expected,
-  readBack «US:5558».site «US:5558».input «US:5558».expected]
+  readBack «US:55».site «US:55».input «US:55».expected]
 
 private def literals46 : List (Lean.Json × Lean.Json) := [
+  readBack «US:5512».site «US:5512».input «US:5512».expected,
+  readBack «US:5558».site «US:5558».input «US:5558».expected,
   readBack «US:56».site «US:56».input «US:56».expected,
   readBack «US:5663».site «US:5663».input «US:5663».expected,
   readBack «US:56A».site «US:56A».input «US:56A».expected,
@@ -41913,11 +41949,11 @@ private def literals46 : List (Lean.Json × Lean.Json) := [
   readBack «US:6533».site «US:6533».input «US:6533».expected,
   readBack «US:6612».site «US:6612».input «US:6612».expected,
   readBack «US:663».site «US:663».input «US:663».expected,
-  readBack «US:6651».site «US:6651».input «US:6651».expected,
-  readBack «US:6659».site «US:6659».input «US:6659».expected,
-  readBack «US:6662».site «US:6662».input «US:6662».expected]
+  readBack «US:6651».site «US:6651».input «US:6651».expected]
 
 private def literals47 : List (Lean.Json × Lean.Json) := [
+  readBack «US:6659».site «US:6659».input «US:6659».expected,
+  readBack «US:6662».site «US:6662».input «US:6662».expected,
   readBack «US:6671».site «US:6671».input «US:6671».expected,
   readBack «US:6675».site «US:6675».input «US:6675».expected,
   readBack «US:6676».site «US:6676».input «US:6676».expected,
@@ -41963,11 +41999,11 @@ private def literals47 : List (Lean.Json × Lean.Json) := [
   readBack «US:878».site «US:878».input «US:878».expected,
   readBack «US:885».site «US:885».input «US:885».expected,
   readBack «US:898».site «US:898».input «US:898».expected,
-  readBack «US:9001».site «US:9001».input «US:9001».expected,
-  readBack «US:9031».site «US:9031».input «US:9031».expected,
-  readBack «US:904».site «US:904».input «US:904».expected]
+  readBack «US:9001».site «US:9001».input «US:9001».expected]
 
 private def literals48 : List (Lean.Json × Lean.Json) := [
+  readBack «US:9031».site «US:9031».input «US:9031».expected,
+  readBack «US:904».site «US:904».input «US:904».expected,
   readBack «US:9500».site «US:9500».input «US:9500».expected,
   readBack «US:9501».site «US:9501».input «US:9501».expected,
   readBack «US:9503».site «US:9503».input «US:9503».expected,

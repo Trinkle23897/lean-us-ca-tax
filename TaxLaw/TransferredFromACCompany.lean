@@ -46,7 +46,9 @@ def PoolClaim (ca : Bool) (q : SpecialPool) (v : Special) :=
  checkedPool ca q ∧ (v.withinPeriod=true ↔ withinPeriod ca q) ∧
  v.recognized=min (min positive (ceiling q.values)) q.taxableLimit ∧
  v.usedNOL=min v.recognized q.cYearLossAndCapitalUsable ∧
- v.taxable+v.usedNOL=v.recognized ∧ v.deferredByIncomeLimit=positive-q.taxableLimit ∧
+ v.taxable+v.usedNOL=v.recognized ∧
+ v.deferredByIncomeLimit=(if (starts ca q).stamp<19941227 ∨ v.recognized=q.taxableLimit
+   then positive-q.taxableLimit else 0) ∧
  v.imposed=DRD.ratio (cRate ca q.financial) 10000 v.taxable-
      (if ca then 0 else q.credit34+q.cYear39Allowance)
 theorem two_periods (ca : Bool) (q : SpecialPool) (v : Special) :
