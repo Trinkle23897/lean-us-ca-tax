@@ -2,6 +2,8 @@
 
 本项目以 2025 纳税年度为主，包含美国《国内税收法典》（Title 26）与加州《税收法典》（RTC）的条文、计算规则、证明和合成算例。加州普通担保房产税算例采用 2025–26 财年。
 
+项目最初受 Alan Yahya 于 2026 年 11 月 10 日在 Lexifina 发表的《Formalizing the US tax code》启发。我们沿用了对照版本化法条、用 Lean 检验规则、用具体算例寻找分歧的思路，并把它用到联邦与加州税额的联算。[原文](https://lexifina.com/blog/formalizing-the-us-tax-code)
+
 ## 当前进度（2026 年 12 月 1 日）
 
 **整条法律解释经外部独立审定的有 0 / 9,284 个。** 第一批逐条复核正在进行。由另一位 AI 审读者先查官方原文和年度效力，记下完整判断与边界，再对照现有程序。
@@ -809,6 +811,8 @@ lake exe taxlaw example income-regular-stock-estimate
 联邦 §1 的 222 个正文位置包括历年税率的适用顺序、子女投资所得、信托和遗产、股息及特殊资本利得。Lean 证明任意输入下普通税档与五类资本利得档的合计恰等于应税所得。[逐段规则](TaxLaw/FederalIndividualRate.lean) · [税档求和定理](TaxLaw/FederalGainClasses.lean)
 
 ## 来源与许可
+
+本项目的原创代码、证明和文档采用 MIT 许可证。复用时保留版权声明与许可文本。Lexifina 博客页面标明网站保留版权。文章提及的 CC0 1.0 Universal 适用于配套的 `global-law` 仓库，包括下列联邦模型。加州历史库的编排、工具和文档采用 CC BY 4.0，依据原库许可署名并注明改动。美国联邦和加州的官方法条按其公有领域地位转载。[MIT 许可证](LICENSE) · [17 USC §105](https://uscode.house.gov/us/usc/t17/s105/) · [California Government Code §10248.5](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=10248.5.)
 
 联邦部分沿用 Lexifina 的个税和专题模型。上游源码与许可按版本保留。[个税模型](https://github.com/lexifina/global-law/tree/68189f1a5bfc4d8b157dc93fb5394f178fc2a21d/lean-proofs/TaxCode/Individual) · [专题库](https://github.com/lexifina/global-law/tree/7fbb46ab61a8ea07247584d2f9ae8479569e400a/lean-proofs) · [上游许可](vendor/LICENSE.md)
 
