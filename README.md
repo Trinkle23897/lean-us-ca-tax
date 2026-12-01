@@ -45,7 +45,7 @@ lake exe taxlaw example salt-january
 
 ## 核验范围
 
-共登记 15,442 个具名定理，公理依赖限于 `propext`、`Classical.choice` 和 `Quot.sound`。22,230 个基础算例和 696 个补充算例均有完整输入、输出和可由 Lean 内核复验的等式证明。
+整库已通过 `leanchecker --fresh LawAudit` 复验。共登记 15,442 个具名定理，公理依赖限于 `propext`、`Classical.choice` 和 `Quot.sound`。对 22,230 个基础算例及 696 个补充算例，macOS 和 Linux 生成的完整输入、答案和 Lean 等式证明源码逐字节一致。
 
 | 法典 | 有正文的版本 | 已有逐段证明 | 正文位置 | 默认算例含 `review` 的版本 | 补充算例 |
 |---|---:|---:|---:|---:|---:|
@@ -71,7 +71,7 @@ Lean 核对登记的规范正文和顺序，证明每段至少有一个判断。
 
 每个版本各跑一份默认输入，一共作出 110,138 项判断。49,907 项条件未满足，2,051 项触发例外，58,180 项给出后续结果，其中 25,181 项返回文字指引（`instruction`），696 项明确返回待核事项（`review`）。文字指引也可能要求补充事实或另查法源。以上数字取决于算例输入。
 
-`LawAudit` 从两部法典的正文清单出发，逐一运行各版本的默认输入，核对待核事项与补充规则是否一一对应。每份 `ReviewChecks.Corresponds` 证明把版本摘要、正文原句、原算例的待核判断与补充输入、完整输出关联起来。补充算例各自列明采用的事实。202 处专门核对联邦法中仅供查阅的转引。10 处补充算例仍显示法源或计算口径的分歧（`conflict`）。其他输入也可能返回缺项（`missing`）。[原文与补充规则](TaxLaw/ReviewCatalogue.lean) · [逐项证明](ReviewChecks.lean) · [转引的法律效力](https://uscode.house.gov/us/usc/119-138/t26/s7806/)
+`LawAudit` 从两部法典的正文清单出发，逐一运行各版本的默认输入，核对待核事项与补充规则是否一一对应。每份 `ReviewChecks.Corresponds` 证明把版本摘要、正文原句、原算例的待核判断与补充输入、完整输出关联起来。补充算例各自列明采用的事实。202 处专门核对联邦法中仅供查阅的转引。10 份补充算例仍显示法源或计算口径的分歧（`conflict`）。更换输入可能触发其他分歧或返回缺项（`missing`）。[原文与补充规则](TaxLaw/ReviewCatalogue.lean) · [逐项证明](ReviewChecks.lean) · [转引的法律效力](https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleF-chap80-subchapA-sec7806.htm)
 
 1,856 个单段版本复用了已有条文函数。新增的具名输入、条件分解和结果对应关系由通用定理核对。[单段函数与新问法的对应关系](TaxLaw/SingleRuleBinding.lean)
 
@@ -196,6 +196,19 @@ lake exe taxlaw example US:1446 |
 lake exe taxlaw reviews US:1446 | jq '.[] | {address, message, basis, checked}'
 lake exe taxlaw example US:668 1 1
 lake exe taxlaw reviews | jq '.[] | select(any(.result[]; .enacted?.effect.conflict?)) | .address'
+```
+
+`reviews` 输出中的 `checked` 是该项证明的名字，可以直接用于 `#check` 和 `#print axioms`。联邦 §668(a)(1) 的补充算例中，受益人在 2025 年底收到境外信托的一笔累积分配，选择按实际分配日计息。计息税额为 647 美元，731 天的利息为 104.70 美元。`dated_interest` 还证明，在这份算例中把往年资料标为不齐，计息函数会返回 `none`。[算例和证明](TaxLaw/ReviewIncomeTrust.lean) · [2025 年 Form 3520 第 51 行说明](https://www.irs.gov/pub/irs-prior/i3520--2025.pdf#page=13)
+
+```sh
+lake build +ReviewChecks
+lake env lean --stdin <<'LEAN'
+import ReviewChecks
+#check TaxLaw.TrustEvidence.dated_interest
+#check ReviewChecks.«US:668#1.1»
+#print axioms ReviewChecks.«US:668#1.1»
+#check TaxLaw.ReviewEvidence.outcome_at
+LEAN
 ```
 
 加州公园基金 2026 年的捐款门槛，FTB 汇总表列 343,190 美元，明细表列 343,194 美元。Lean 证明，只有预测总额为 343,190 至 343,193 美元时，两种门槛对是否达标的判断才有差别。下面把预测改为 343,191 美元，用 `calc` 查看结果，用 `witness` 生成并核验整份答案的证明。[证明](TaxLaw/ReviewIncomeContributions.lean) · [FTB 汇总表](https://www.ftb.ca.gov/file/personal/voluntary-contribution-funds/annual-contribution/index.html) · [公园基金明细](https://www.ftb.ca.gov/file/personal/voluntary-contribution-funds/annual-contribution/state-parks-protection-fund-parks-pass-purchase.html)
