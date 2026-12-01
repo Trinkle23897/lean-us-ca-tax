@@ -153,7 +153,7 @@ def prior7205 (x : EnergyProject) :=
 def room179D (x : EnergyProject) :=
   perFoot179D x * x.squareFeet - prior179D x
 def room7205 (x : EnergyProject) :=
-  let full := (indexed179D x.taxYear true).maximum
+  let full := (cents179D x).maximum
   min (perFoot179D x * x.squareFeet) (full*x.squareFeet-prior7205 x)
 def allowableEnergy (x : EnergyProject) (room : Nat) :=
   if !buildingDeductionAvailable x then 0
