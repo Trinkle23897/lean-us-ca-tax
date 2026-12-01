@@ -56539,6 +56539,7 @@ private def theorems39 : List String := [
   "TaxLaw.CheckWorksheetSchedule1A.seniorEnd",
   "TaxLaw.CheckWorksheetSchedule1A.seniorSlope",
   "TaxLaw.CheckWorksheetSchedule1A.taxableIncome",
+  "TaxLaw.StatutoryBasis.bounded_label",
   "TaxLaw.StatutoryBasis.indexed",
   "TaxLaw.StatutoryBasis.lookup_gap_explained",
   "TaxLaw.StatutoryBasis.occurrence",

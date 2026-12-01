@@ -76,7 +76,7 @@ structure Target where
   deriving FromJson
 
 def Target.gap (t : Target) : Bool :=
-  ["noCurrentSection","noBody","missingSubdivision","checkSubdivision","checkUnitStatus"].contains t.resolution
+  ["unassigned","noCurrentSection","noBody","missingSubdivision","checkSubdivision","checkUnitStatus"].contains t.resolution
 
 def Target.traced (t : Target) : Bool :=
   match t.identification with
