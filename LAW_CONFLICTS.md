@@ -8,7 +8,7 @@
 
 这里收录逐条审读和复算中已发现的分歧，包括条文互相抵触、条文与办税说明给出不同结果、疑似错引和已查明的改号。判断是否冲突，要先对齐税种、纳税人、事件和日期。核实了一项差异由例外、授权或生效日期解释的，保留原疑点和解决依据。
 
-联邦 1,900 个版本、加州 7,384 个版本均有原文、条号核对和机器审读记录。对 33,336 处带条号引用和 28,277 处相对引用核对过所在原句。第二套可执行规则涉及 2,322 个版本，其中 1,942 个在列明的前提下逐段有解释，380 个仍有缺项。整条法律解释的外部独立审定数为 0。尚未发现的冲突仍可能影响结论。[逐条复核范围](README.md) · [审定条件](TaxLaw/Whole.lean)
+联邦 1,900 个版本、加州 7,384 个版本均有原文、条号核对和机器审读记录。对 33,336 处带条号引用和 28,277 处相对引用核对过所在原句。第二套可执行规则涉及 2,383 个版本，其中 1,985 个在列明的前提下逐段有解释，398 个仍有缺项，另有 6,901 个待建第二套规则。整条法律解释的外部独立审定数为 0。尚未发现的冲突仍可能影响结论。[逐条复核范围](README.md) · [审定条件](TaxLaw/Whole.lean)
 
 后文标明哪一种解释有法规、判决或办税机关的具体支持。两套口径会改变结果而依据未定时，算例列出两个金额或返回待核。模型漏算、事实输入矛盾和联邦与加州有意采用不同税制，分别说明原因。涉及实际申报的未决解释，应由熟悉相应税种的专业人士结合交易资料核实。
 
@@ -31,6 +31,84 @@
 
 在编译好的 devbox 工程中运行 `.lake/build/bin/taxlaw reviews US:2031` 查看原文、来源和两种结果。运行 `.lake/build/bin/taxlaw example US:2031 5 2` 只查该例，用 `template` 取出可修改的输入。加州同号多版时用上面的完整版本号，省去 `#` 和其后的数字。其他条号用 `assess` 查全年适用依据和未决问题。[补充算例的证明](ReviewChecks.lean) · [冲突算例与条件证明](LawConflictExamples.lean)
 
+## 联邦同一事实下的相反规定和解释
+
+### IRC §401(a)(9)(C)(v)(I)、(II)　1959 年出生者同时落在 73 岁和 75 岁两档
+
+**两句法条对同一人指定不同年龄。** SECURE 2.0 Act §107 第 (I) 项要求在 2022 年后满 72 岁、2033 年前满 73 岁，适用年龄为 73 岁。第 (II) 项要求在 2032 年后满 74 岁，适用年龄为 75 岁。按生日所在年份求交，唯一重叠年份是 1959。立法直接写入这两项。2025 年适用的财政部最终条例把该年份留空，序言脚注 7 确认歧义。同日公布的拟议条例 REG-103529-23 选 73 岁。现用 `ageYear401` 也选 73。确定未来最低分配日时，仍需查该项最终条例和修法。[IRC §401 第 52、53 段](https://uscode.house.gov/us/usc/t26/s401/) · [P.L. 117-328，Division T §107](https://www.govinfo.gov/content/pkg/PLAW-117publ328/pdf/PLAW-117publ328.pdf) · [最终条例 (b)(2)(v)](https://www.ecfr.gov/current/title-26/section-1.401(a)(9)-2) · [T.D. 10001 脚注 7 与 REG-103529-23](https://www.irs.gov/irb/2024-33_IRB)
+
+同一人在 1959-06-15 出生，持有本人的传统 IRA，2025 年仍在世，供计算的上年末调整后余额为 $265,000。首年和法定起始日按这两项原文分别推算。[IRC §408(a)(6)](https://uscode.house.gov/us/usc/t26/s408/) · [26 CFR §1.408-8](https://www.ecfr.gov/current/title-26/section-1.408-8)
+
+| 年龄依据 | 首个分配年度 | 法定起始日（RBD） | 2025 年最低分配额 |
+|---|---:|---|---:|
+| 第 (I) 项与现用程序，73 岁 | 2032 | 2033-04-01 | $0 |
+| 第 (II) 项，75 岁 | 2034 | 2035-04-01 | $0 |
+
+若此人于 2025-11-01 去世，唯一指定受益人是 1960-05-02 出生的配偶，继续作为受益人持有账户并用预期寿命分配，开始分配可延至死者本应达到适用年龄之年的年底。两种解释分别得到 2032-12-31、2034-12-31。配偶改按本人账户处理、雇主计划在职延后、Roth 本人以及其他受益人另有条件。Lean 的 `same_employee_two_required_ages` 证明唯一重叠年，`ira_dates_differ_without_a_2025_draw` 与 `spouse_start_after_2025_death` 对照现有 `rbd401`、`ownerMinimum2025`、`startBeneficiaryBy`。[26 CFR §1.401(a)(9)-3(d)](https://www.ecfr.gov/current/title-26/section-1.401(a)(9)-3)
+
+Lean 证明　[same_employee_two_required_ages](LawConflictExamples.lean#L1228) · [ira_dates_differ_without_a_2025_draw](LawConflictExamples.lean#L1248) · [spouse_start_after_2025_death](LawConflictExamples.lean#L1256)
+
+### IRC §401(a)(9)(B)(i)、(H)(i)　继承 IRA 的十年期限内是否每年都要取款
+
+第 31 段要求已经开始的分配至少维持原有速度。第 69、70 段又把十年清空规则扩展到已开始分配的账户。财政部收到的不同解释中，一种允许十年内自行择时。**2025 年起适用的最终条例要求在特定情形同时遵守年度最低额与十年期限。** 2021 至 2024 年特定漏取的宽免到 2024 年止。[IRC §401(a)(9)](https://uscode.house.gov/us/usc/t26/s401/) · [T.D. 10001 对两项规定的解释](https://www.irs.gov/irb/2024-33_IRB) · [26 CFR §1.401(a)(9)-5(d)、(e)](https://www.ecfr.gov/current/title-26/section-1.401(a)(9)-5) · [Notice 2024-35 §§II–IV](https://www.irs.gov/pub/irs-drop/n-24-35.pdf)
+
+传统 IRA 原持有人在 2024-12-01 去世，指定其 1970-07-01 出生的成年子女为唯一受益人，未满足伤残、慢性病等特别受益人要件。受益人继续持有账户，2024 年底调整余额 $316,000。原持有人若生于 1950-06-01，死亡时已到 RBD。受益人 2025 年满 55 岁，适用较长的受益人预期寿命 31.6 年，须在 2025-12-31 前取出 $10,000。若生于 1951-06-01，死亡时未到 RBD，十年规则下 2025 年可取 $0。两例均须在 2034-12-31 前取清。首例全额漏取、未获减免时 §4974 税为 $2,500。按期补足并申报可降至 10%，符合合理失误等条件可申请豁免。现有 `startBeneficiaryBy`、`fullBeneficiaryBy` 和 `levy4974` 的对照见 `yearly_and_tenth_year`。本例另给已查表的 31.6。[2025 Pub. 590-B，第 1 章与附录 B 表 I](https://www.irs.gov/publications/p590b) · [IRC §4974](https://uscode.house.gov/us/usc/t26/s4974/)
+
+Lean 证明　[yearly_and_tenth_year](LawConflictExamples.lean#L1272)
+
+### IRC §§402(g)(1)、414(v)　401(k) 年龄追加额度与 Roth 要求
+
+SECURE 2.0 Act §603 自 2024 税年起删除 §402(g)(1)(C) 对年龄追加缴款的明示加额。单看 §402(g)(1)(A) 会把超出普通上限的税前递延额计入收入。IRS 按 §414(v)(3)(A)(i) 继续认可合格的追加额度。另据 §414(v)(7)，2024 年从该计划雇主领取的 §3121(a) 工资超过 $145,000 时，2025 年追加款原则上须指定为 Roth。IRS 给 2024、2025 两个税年行政过渡，即使追加款未指定为 Roth 或计划未向全部合格者开放 Roth 选项，也可视为满足相应要求。[IRC §402 第 119、120 段](https://uscode.house.gov/us/usc/t26/s402/) · [IRC §414 第 314、339、355–359 段](https://uscode.house.gov/us/usc/t26/s414/) · [Notice 2023-62 §§III、IV](https://www.irs.gov/pub/irs-drop/n-23-62.pdf#page=5) · [Notice 2024-80 年度金额](https://www.irs.gov/pub/irs-drop/n-24-80.pdf#page=1)
+
+2025 年底 55 岁，只有一份一般 401(k)，2024 年的上述工资和 2025 年合格薪酬均为 $200,000。计划允许追加并接受税前缴入。已递延 $23,500 后还可追加 $7,500，合计税前 $31,000。若追加款必须作为 Roth，$7,500 仍计入当年收入。`extra25` 与 `transition_catch_up_room` 算可追加的额度，`catchupEntitlementRows` 提示过渡。实际税前处理还取决于计划条款和缴款选择。2026 年起须另核工资门槛与适用日。[T.D. 10033 财政部最终条例](https://www.irs.gov/irb/2025-40_IRB)
+
+Lean 证明　[transition_catch_up_room](LawConflictExamples.lean#L1318)
+
+### IRC §§224(d)(2)、199A(d)(2)　特定服务业人员的小费
+
+§224 第 9、11 段排除在特定服务行业或业务（SSTB）中取得的小费，雇员要看其工作的雇主业务。**IRS 办理 2025 年扣除时，把列名职业的小费暂按在 SSTB 以外取得处理。** 过渡也适用于非雇员，终点取决于专门处理 SSTB 认定及相应雇主报告义务的最终条例。它只针对这项要件。[IRC §224(d)](https://uscode.house.gov/us/usc/t26/s224/) · [IRC §199A(d)(2)](https://uscode.house.gov/us/usc/t26/s199A/) · [Notice 2025-69 §III.A](https://www.irs.gov/irb/2025-50_IRB) · [财政部最终职业名单及 SSTB 说明](https://www.irs.gov/irb/2026-18_IRB)
+
+例如，调酒师（职业码 101）为已确认属 SSTB 的同一业务工作。收款 $7,600，剔除 $100 应转付金额后，其余 $7,500 均为自愿、未协商的小费并有合规 W-2。合报、证件合格、无其他小费、MAGI 低于 $300,000。依条文单独判断可扣 $0，依 IRS 过渡可扣 $7,500。`CheckFederalPay.resolve` 同时报两项，`complete` 按过渡金额带入应税所得。既有证明为 `CheckFederalPay.first_thousand_and_flsa`。
+
+与此相关，§6051(a)(18)、(19) 从 2025 年要求进一步列明小费、职业和合格加班报酬。Notice 2025-62 对符合条件的遗漏提供 §§6721、6722 罚款宽免。申报人可以依 Notice 2025-69 的凭证方法确定 §§224、225 的数额，例如 W-2 已计入收入，工资单列出按法定 1.5 倍支付的合格加班总额 $4,500，取其中 $1,500 为溢价。雇主报告、罚款宽免和个人扣除各有适用条件。[IRC §6051 第 20、21 段](https://uscode.house.gov/us/usc/t26/s6051/) · [IRC §225](https://uscode.house.gov/us/usc/t26/s225/) · [Notice 2025-62 §3](https://www.irs.gov/pub/irs-drop/n-25-62.pdf#page=8) · [Notice 2025-69 §III.B 及例 D](https://www.irs.gov/irb/2025-50_IRB)
+
+Lean 证明　[first_thousand_and_flsa](TaxLaw/CheckFederalPay.lean#L195)
+
+### IRC §6501(a)、(c)(1)　仅代报人有逃税故意时，三年评税期是否失效
+
+第 0 段规定一般三年期，第 5 段允许对有逃税故意的虚假或欺诈申报随时评税，但未指明须由谁怀有故意。第三巡回 2025 年在 *Murrin* 接受代报人有故意、纳税人无故意的情形。联邦巡回 2015 年 *BASR* 的主笔意见要求纳税人本人有故意。后案涉及旧合伙程序和外部顾问，另有仅同意判案结果的意见。最高法院于 2026-06-22 拒绝受理 *Murrin* 的复审申请。适用哪一解释取决于案件事实、法院和有约束力的判例。[IRC §6501](https://uscode.house.gov/us/usc/t26/s6501/) · [第三巡回 *Murrin*](https://www2.ca3.uscourts.gov/opinarch/242037p.pdf) · [联邦巡回 *BASR*](https://www.cafc.uscourts.gov/opinions-orders/14-5037.opinion.7-27-2015.1.pdf) · [最高法院案卷 25-988](https://www.supremecourt.gov/docket/docketfiles/html/public/25-988.html)
+
+同一份 2025 年个人申报表于 2026-06-18 提交，代报人蓄意虚增扣除，申报人不知情，无毛收入漏报、期限暂停、延期协议或其他例外。只看本人故意，名义届满日为 2029-06-18。计入代报人的故意，无一般评税截止日。`Remedy.canAssess` 的 `fraudWithIntent` 要在确定上述法律口径后输入，算例见 `limitation_changes_with_actor`。这里的时效结论也不直接决定个人须否承担欺诈罚款。
+
+Lean 证明　[limitation_changes_with_actor](LawConflictExamples.lean#L1298)
+
+### IRC §6213(a)　错过向税务法院提出欠税争议的期限
+
+普通欠税通知寄出后一般 90 日，通知发给美国境外人士一般 150 日。若对 2025 纳税年度的有效国内通知，在算清公告所列日期、邮寄、假日及法定延长后仍逾期一天，即使当事人尽力及时提出、主张有其无法控制的特殊阻碍，法院能否给予衡平法上的期限救济仍有分歧。`courtTiming` 计算普通法定日期，逾期救济须由法院判断。[IRC §6213(a) 第 0 段](https://uscode.house.gov/us/usc/t26/s6213/) · [IRC §7482(b) 上诉地](https://uscode.house.gov/us/usc/t26/s7482/)
+
+- 第九巡回 2020 年和税务法院 2022 年的判例把及时起诉视为法院管辖权的条件。第一巡回 2026 年认为该期限不决定管辖权，但同样排除衡平顺延。[第九巡回 *Organic Cannabis*](https://cdn.ca9.uscourts.gov/datastore/opinions/2020/06/18/17-72874.pdf) · [税务法院 *Hallmark*](https://www.ustaxcourt.gov/files/documents/159_TC_80-183.pdf#page=54) · [第一巡回 *Kyick*](https://www.ca1.uscourts.gov/sites/ca1/files/opnfiles/25-1429P-01A.pdf)
+- 第三巡回 2023 年、第二及第六巡回 2025 年、第八及第四巡回 2026 年允许考虑衡平顺延。个案仍须证明足够的理由。加州个人一般需核第九巡回的现行判例及实际的上诉地。[第三巡回 *Culp*](https://www2.ca3.uscourts.gov/opinarch/221789p.pdf) · [第二巡回 *Buller*](https://ww3.ca2.uscourts.gov/decisions/OPN/24-1557_opn.pdf) · [第六巡回 *Oquendo*](https://www.opn.ca6.uscourts.gov/opinions.pdf/25a0237p-06.pdf) · [第八巡回 *Maniktala*](https://ecf.ca8.uscourts.gov/opndir/26/08/251366P.pdf) · [第四巡回 *Laurenzano*](https://www.ca4.uscourts.gov/opinions/252020.P.pdf)
+
+### IRC §1402(a)(13)　参与经营的有限合伙人
+
+合伙业务的普通利润份额通常进入自雇税基，第 25 段排除以有限合伙人身份取得的份额，仍计本人提供服务所获的合格保证给付。争点在于州法列为有限合伙人、实际又参与业务的人。税务法院 *Soroban* 要求依实际职能判断是否为被动投资者。第五巡回在 2026-08-12 **撤回** 2026-01-16 的 *Sirius* 意见，以 *K Alain* 取代，要求判断当事人在管理或经营上是否发挥重要作用并发回重审。第二巡回在 2026-09-17 维持 *Soroban* 的征税结果。三名当事人实际经营并主导业务。法院指出，两案实际采用的测试可能差别很小。州法上的有限责任不足以单独定案。[IRC §1402(a)](https://uscode.house.gov/us/usc/t26/s1402/) · [税务法院 *Soroban*](https://ustaxcourt.gov/files/documents/161_TC_112-328.pdf#page=206) · [第五巡回 *K Alain*](https://www.ca5.uscourts.gov/opinions/pub/24/24-60240-CV1.pdf) · [第二巡回 *Soroban*，第 56–58 页及脚注 16](https://ww3.ca2.uscourts.gov/decisions/OPN/25-2079_opn.pdf#page=56)
+
+例如，有限合伙人常年提供专业服务但没有表决权。其服务、决策权和实际管理职责仍需依适用判例核定。若 2025 年单人归属普通业务利润 $20,000，无保证给付、其他薪资或自雇收入，已确认适用美国社保且无需特殊计算，满足例外时该份额的自雇税为 $0，计入时为 $20,000 × 92.35% × 15.3% = $2,825.91。`partner_classification_and_guarantee` 按两种身份调用 `SE.count`、`form30k`、`charge`。这是身份条件下的税差，法院对这个假设事实如何定性仍待判断。[2025 Schedule SE 说明，Partnership Income or Loss](https://www.irs.gov/pub/irs-prior/i1040sse--2025.pdf#page=5)
+
+Lean 证明　[partner_classification_and_guarantee](LawConflictExamples.lean#L1311)
+
+### IRC §§27、901、1411　法国及加拿大所得税能否抵净投资所得税
+
+§27 第 0 段和 §901(a) 把普通外国税额抵免限定在第 1 章。净投资所得税（NIIT）在第 2A 章。美国联邦索赔法院曾依美法税约第 24(2)(b) 条及美加税约第 XXIV 条接受独立抵免。**联邦巡回在 2026-08-31 分别推翻两案，认定这两项税约不能绕过国内法限制另给该抵免。** 美国公民涉及其他税约时仍需按相应文本、居民身份及所得核对。[IRC §27](https://uscode.house.gov/us/usc/t26/s27/) · [§901](https://uscode.house.gov/us/usc/t26/s901/) · [§1411 第 1–5 段](https://uscode.house.gov/us/usc/t26/s1411/) · [26 CFR §1.1411-1(e)](https://www.ecfr.gov/current/title-26/section-1.1411-1) · [美法 *Christensen*](https://www.cafc.uscourts.gov/opinions-orders/24-1284.OPINION.8-31-2026_2747783.pdf) · [美加 *Bruyea*](https://www.cafc.uscourts.gov/opinions-orders/25-1563.OPINION.8-31-2026_2747795.pdf)
+
+美国公民单身，全年税年，2025 年 MAGI 为 $300,000，净投资所得为境外股票利得 $100,000，全部同时在居住国纳税。若允许独立抵免且可用税额充足，$3,800 的 NIIT 可降至 $0。按上诉判决和现用程序仍为 $3,800。普通第 1 章抵免另算。`investment_surtax_before_treaty_claim` 用现有 `CheckFederalInvestment.personal` 计算本案抵免前税额。
+
+Lean 证明　[investment_surtax_before_treaty_claim](LawConflictExamples.lean#L1328)
+
+### 联邦检索范围
+
+本轮在 2025 年项目使用的联邦正文中检索 1,900 个版本、53,676 个位置。把允许与禁止、课征与豁免、计入与排除等相反谓语，以及金额、税率和日期差异作为线索。从同一条、相互引用或共享少见用词的段落选出 7,072 对。以实词逆文档频率加权计算余弦相似度，至少 0.70 且上级编号相同或跨节有直接引文的共 598 对。继续检查哪些可能约束同一人在同一期间的同一行为，并补查 IRS 过渡规则、财政部解释和法院对争议期限及税基的判决。上面按问题列出的法律依据与算例均经单项核对。分散于不同段落的条件、缺省编号和表达方式悬殊的条文仍可能遗漏。
+
 ## 联邦申报义务与夫妻合报
 
 ### §§6012(f)、63、7703　收入恰好达到门槛、失明和夫妻分报
@@ -52,7 +130,7 @@
 
 前款写夫妻合报排除扶养资格，后款对合格子女明列仅为退款的例外。已婚学生夫妇各自分报均无应纳税款，只为取回预扣或预缴款而合报。若把前款当作绝对禁令，父母失去扶养资格。Pub. 501 允许例外，其他要件齐备时仍是合格子女。IRS 2017 年拟议条例的说明引述国会协商报告，支持这一处理。程序的 `.pub501` 和 `.literal` 保留这对结果。还须核合报是否同时索取可退抵免。[§152](https://uscode.house.gov/us/usc/t26/s152/) [Pub. 501 的 Joint Return Test](https://www.irs.gov/pub/irs-prior/p501--2025.pdf) [REG-137604-07，Explanation §1.h](https://www.irs.gov/irb/2017-07_IRB)
 
-Lean 证明　[dependent_refund_only](LawConflictExamples.lean#L206)
+Lean 证明　[dependent_refund_only](LawConflictExamples.lean#L243)
 
 ## 联邦所得税计算
 
@@ -60,7 +138,7 @@ Lean 证明　[dependent_refund_only](LawConflictExamples.lean#L206)
 
 单身、只有 $70,000 合格股息，标准扣除 $15,750，应税所得 $54,250。§1(h)(1)(B)(ii) 的“应税所得减去调整后净资本利得”若保留负数，零税率档会覆盖 $54,250。IRS 工作表把该中间值截为零，零税率档只覆盖 $48,350，其余 $5,900 适用 15%，算得 **$885**。程序按工作表算税，另列有符号减法对零税率档的影响。此处的疑问只涉及负数能否进入差额计算。[§1(h)、(j)](https://uscode.house.gov/us/usc/t26/s1/) [1040 股息及资本利得工作表](https://www.irs.gov/pub/irs-prior/i1040gi--2025.pdf#page=38) [Schedule D Tax Worksheet](https://www.irs.gov/pub/irs-prior/i1040sd--2025.pdf)
 
-Lean 证明　[dividends_exceeding_taxable_income](LawConflictExamples.lean#L213)
+Lean 证明　[dividends_exceeding_taxable_income](LawConflictExamples.lean#L250)
 
 ### §911　修正后调整总收入（MAGI）中的境外所得
 
@@ -79,27 +157,27 @@ Lean 证明　[dividends_exceeding_taxable_income](LawConflictExamples.lean#L213
 - §221(b)(2)(C) 明定计算时整体不考虑 §911，因此可按 Pub. 970 工作表同时加回净排除额和住房扣除。在上述家庭，学贷的 MAGI 为 $185,000，扣除为 **$1,250**。§1411(d) 另有专门公式，只取 §911(a)(1) 超过相关 §911(d)(6) 不准扣除额的部分。[§221](https://uscode.house.gov/us/usc/t26/s221/) [Pub. 970 工作表 4-1](https://www.irs.gov/pub/irs-prior/p970--2025.pdf#page=35) [§1411](https://uscode.house.gov/us/usc/t26/s1411/)
 - 相同措辞还涉及 §§25E、30D 车辆抵免、§36B 医保保费抵免、§530(c) 教育储蓄账户。Form 8936 和 Form 8962 的说明明确加回第 45、50 行，Pub. 970 对教育项目列出住房扣除。车辆须同时检查上年 MAGI，医保须结合家庭收入，§530 须单独计算缴款限额。[§25E](https://uscode.house.gov/us/usc/t26/s25E/) [§30D](https://uscode.house.gov/us/usc/t26/s30D/) [Form 8936](https://www.irs.gov/pub/irs-prior/f8936--2025.pdf) [§36B](https://uscode.house.gov/us/usc/t26/s36B/) [Form 8962 工作表 1-1](https://www.irs.gov/pub/irs-prior/i8962--2025.pdf#page=8) [§530](https://uscode.house.gov/us/usc/t26/s530/) [Pub. 970 第 2、3、6 章](https://www.irs.gov/pub/irs-prior/p970--2025.pdf)
 
-Lean 证明　[car_deduction](LawConflictExamples.lean#L223) · [foreign_salt_limit](LawConflictExamples.lean#L231) · [foreign_tips_and_overtime](LawConflictExamples.lean#L237) · [foreign_child_ceiling](LawConflictExamples.lean#L243) · [foreign_tuition_phaseout](LawConflictExamples.lean#L249)
+Lean 证明　[car_deduction](LawConflictExamples.lean#L260) · [foreign_salt_limit](LawConflictExamples.lean#L268) · [foreign_tips_and_overtime](LawConflictExamples.lean#L274) · [foreign_child_ceiling](LawConflictExamples.lean#L280) · [foreign_tuition_phaseout](LawConflictExamples.lean#L286)
 
 ### §22(b)、(c)　夫妻均因伤残退休，仅一人领应税伤残收入
 
 夫妻均 58 岁，已因永久、完全伤残退休，并符合证明和退休年龄要求。一人领应税伤残收入 $8,000，另一人领 $0。§22(b) 的资格按退休和伤残事实判定，(c)(2)(B)(ii)(I) 以两人收入之和限制 $7,500 起算额。Schedule R 要求未满 65 岁的每名合格者有应税伤残收入，按仅一人合格起算 $5,000。另有 $4,000 利息、$1,500 合格慈善捐款。若依法选择列举扣除，应税所得 $10,500，抵免前税额 $1,053，两种 §22 抵免为 **$975 / $600**。若取标准扣除，两种实际抵免均为 **$0**。程序 `consideredR` 在实得抵免不同的情况下暂缓定额。[§22](https://uscode.house.gov/us/usc/t26/s22/) [Schedule R 说明](https://www.irs.gov/pub/irs-prior/i1040sr--2025.pdf) [Schedule A 第 18 行](https://www.irs.gov/pub/irs-prior/f1040sa--2025.pdf) [2025 税表](https://www.irs.gov/pub/irs-prior/i1040gi--2025.pdf#page=69)
 
-Lean 证明　[disability_on_joint_itemized_return](LawConflictExamples.lean#L257)
+Lean 证明　[disability_on_joint_itemized_return](LawConflictExamples.lean#L294)
 
 ### §24(d)、(h)、(k)　可退子女抵免
 
 - **另一名受抚养人的 $500。** 非合报，一名合格子女、另一名合格受抚养人，工资和 MAGI 均为 $240,000，其他抵免已耗尽可用税额，未选 §911。§24(h)(5) 算 (d)(1)(A) 时排除 (h)(4)，若先单独缩减子女抵免，剩 $2,200 − $2,000 = **$200**。Schedule 8812 第 16a 行从两项合计的余额计算，得 **$700**，低于本年每名合格子女 $1,700 的可退上限。争点是收入缩减如何分配。程序并列金额并要求复核。[§24(d)、(h)](https://uscode.house.gov/us/usc/t26/s24/) [Schedule 8812 第 8–17 行](https://www.irs.gov/pub/irs-prior/f1040s8--2025.pdf)
 - **波多黎各。** §24(k)(2)(B) 对当地真正居民放宽“三名子女”限制。§24(d) 比较劳动收入和净社保税两种金额，Schedule 8812 第 20–27 行有此比较，1040-SS 第二部分只算工资税等。设一名合格子女，当事人有权使用 1040-SS，另有可计入联邦劳动收入的工资 $10,000，净社保税 $765。两口径分别为 **$1,125 / $765**。须核工资来源、§933 排除、工资税证明及是否应报 1040。若工资全被 §933 排除，例中的劳动收入项归零。程序只在确用 1040-SS 时转入该比较。[§24(k)](https://uscode.house.gov/us/usc/t26/s24/) [§933](https://uscode.house.gov/us/usc/t26/s933/) [1040-SS 第二部分](https://www.irs.gov/pub/irs-prior/f1040ss--2025.pdf#page=3) [Pub. 570](https://www.irs.gov/pub/irs-prior/p570--2025.pdf#page=21)
 
-Lean 证明　[other_dependent_refund](LawConflictExamples.lean#L274) · [puerto_wages](LawConflictExamples.lean#L279)
+Lean 证明　[other_dependent_refund](LawConflictExamples.lean#L311) · [puerto_wages](LawConflictExamples.lean#L316)
 
 ### §§25A、1(g)　教育抵免的两处门槛
 
 - 18 岁、未婚、一方父母在世，未被父母申报为受抚养人，其他资格齐全，劳动收入 $10,000 恰为生活与教育总开支 $20,000 的一半。§25A(i) 引 §1(g)(2)，收入**不超过**一半时阻止退付，Form 8615 也含等号。Form 8863 第 7 行说明与 Pub. 970 使用**低于**一半。$2,500 美国机会抵免中可退部分为 **$0 / $1,000**。程序在 $9,999 和 $10,001 分别得一致结果，在 $10,000 要求核定。[2025 年适用的 §25A(i)](https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapA-partIV-subpartA-sec25A.htm) [§1(g)](https://uscode.house.gov/us/usc/t26/s1/) [Form 8863 说明](https://www.irs.gov/pub/irs-prior/i8863--2025.pdf) [Form 8615 说明](https://www.irs.gov/pub/irs-prior/i8615--2025.pdf)
 - 2025 年 §25A(g)(1) 对美国机会抵免明定税号取得期限。Form 8863 说明表 1 另把学生的期限列入终身学习抵免。学生在含延期的申报期限后才取得税号，随后填妥号码，其他资格齐全，合格学费 $8,000，申报后退回 $1,400。程序按旧法文字算本年抵免 $1,600、以后追回 $280，按指引均为 $0。2026 年起的新号码规则另行适用。[2025 年适用的 §25A(g)](https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapA-partIV-subpartA-sec25A.htm) [Form 8863 说明表 1](https://www.irs.gov/pub/irs-prior/i8863--2025.pdf#page=2) [§25A 修法及生效注](https://uscode.house.gov/us/usc/t26/s25A/)
 
-Lean 证明　[student_at_exact_half](LawConflictExamples.lean#L291) · [late_student_id](LawConflictExamples.lean#L297)
+Lean 证明　[student_at_exact_half](LawConflictExamples.lean#L328) · [late_student_id](LawConflictExamples.lean#L334)
 
 ## 联邦节能和经营项目
 
@@ -115,13 +193,13 @@ Form 5695 第二部分与条文有三处会改变金额。以下均假设 2025 �
 
 IRS 的说明网页也把 $600 写为每件限额。需先确认两套设备确为独立项目。第 25b 行的代码同样未列绝热材料，而该行前后的文字涵盖合格节能改善。第三行比较的是缺少代码时的办理后果，能否用补充说明申报仍待核实。[IRS 节能抵免说明](https://www.irs.gov/credits-deductions/energy-efficient-home-improvement-credit) [Form 5695 指引第 25a–25c 行](https://www.irs.gov/pub/irs-prior/i5695--2025.pdf#page=6)
 
-Lean 证明　[two_independent_air_conditioners](LawConflictExamples.lean#L306) · [oil_and_panel](LawConflictExamples.lean#L312)
+Lean 证明　[two_independent_air_conditioners](LawConflictExamples.lean#L343) · [oil_and_panel](LawConflictExamples.lean#L349)
 
 ### §30C(f)(1)(A)　两轮及三轮电动车充电设备
 
 被引的 §30C(a)(2) 缺失。财政部与 IRS 在拟议条例说明中认定这是笔误，明确表示适用时略过该条件，保留可折旧及其他资格要求。2025 Form 8911 说明也涵盖这类商用充电设备。设单项设备 2025 年启用，所在区域、工资和学徒条件均合格，成本 $320,000，已按 §179 扣 $20,000。程序依该处理算出可进入 §38 的抵免 **$90,000**，当年实际可用额另算。未采纳该解释时，程序保留待核状态。[§30C(f)](https://uscode.house.gov/us/usc/t26/s30C/) [拟议 §1.30C-2(b)(5) 说明](https://www.govinfo.gov/content/pkg/FR-2024-09-19/pdf/FR-2024-09-19.pdf#page=64) [Form 8911 说明](https://www.irs.gov/pub/irs-prior/i8911--2025.pdf)
 
-Lean 证明　[bike_charger_reference](LawConflictExamples.lean#L324)
+Lean 证明　[bike_charger_reference](LawConflictExamples.lean#L361)
 
 ### §179D(b)　商用建筑扣除的既往扣除额
 
@@ -135,7 +213,7 @@ Lean 证明　[bike_charger_reference](LawConflictExamples.lean#L324)
 - 复算时先核工资、学徒及开工时间例外。程序 `room7205` 取 `(cents179D x).maximum`，普通档必须用 $1.16。第二套规则 `Building.result` 返回两项金额和差异标记。两种方法若列入相同的 P，成本和分配额限制前的差恰为 `min(G,P,max(0,H−P),H−G)`。[RP 2024-40 §2.26](https://www.irs.gov/pub/irs-drop/rp-24-40.pdf) [Form 7205 第 2(b) 栏说明](https://www.irs.gov/instructions/i7205)
 - **既往年度也可能不同。** 条文对本人取紧前 3 个税年，对他人取截止本年末的 4 个税年内结束的税年。Form 7205 指引对本人及他人都写前 3 年，设计人用 4 年。设本年为 2025 日历年，另一纳税人的税年已于 2025 年结束且就同楼扣过 $1,000，程序按条文计入，按表的“前期”读法计入 $0。须核扣除归属、他人税年结束日和设计人分配。[§179D(b)(1)(B)](https://uscode.house.gov/us/usc/t26/s179D/) [第 2(a) 栏说明](https://www.irs.gov/instructions/i7205)
 
-Lean 证明　[ordinary_building_deduction](LawConflictExamples.lean#L331) · [enhanced_building_deduction](LawConflictExamples.lean#L338) · [preceding_four](LawConflictExamples.lean#L344) · [building_limit_gap](LawConflictExamples.lean#L352)
+Lean 证明　[ordinary_building_deduction](LawConflictExamples.lean#L368) · [enhanced_building_deduction](LawConflictExamples.lean#L375) · [preceding_four](LawConflictExamples.lean#L381) · [building_limit_gap](LawConflictExamples.lean#L389)
 
 ### §40A(b)(4)、(g)　小型农业生物柴油生产商上半年抵免
 
@@ -143,7 +221,7 @@ Lean 证明　[ordinary_building_deduction](LawConflictExamples.lean#L331) · [e
 
 §6426(k) 航空燃料混合物的时点已有明确协调依据。截至 2025-09-30 仍可抵消费税，§6427 直接退付截至 2024 年末。与 §45Z 重叠时，7 月 4 日前销售或使用且截至该日已支付或已准许的部分受过渡保护。IRS 两份表格和程序 `Mixture.run` 均按这一界限处理。[§6426(k)](https://uscode.house.gov/us/usc/t26/s6426/) [Form 4136 说明](https://www.irs.gov/pub/irs-prior/i4136--2025.pdf) [Form 7218 说明](https://www.irs.gov/pub/irs-prior/i7218--2025.pdf#page=3)
 
-Lean 证明　[june_producer](LawConflictExamples.lean#L365) · [producer_remaining_gallons_july](LawConflictExamples.lean#L373)
+Lean 证明　[june_producer](LawConflictExamples.lean#L402) · [producer_remaining_gallons_july](LawConflictExamples.lean#L410)
 
 ## 联邦税基、试点项目与征管
 
@@ -151,38 +229,38 @@ Lean 证明　[june_producer](LawConflictExamples.lean#L365) · [producer_remain
 
 §139L(d)(4) 写了 §265(b)(6)(A)(a)(ii)，美国法典编校注认为很可能多了一个 (a)。Notice 2025-71 就 §265 协调规则征求意见。设受 §265(b) 约束的合格贷款人在 2025-07-04 后新作合格贷款，贷款计税基础 $800,000，与之直接相关的负债本金 $200,000，其利息已按 §265(a) 限制扣除。采用编校意见，计入 §265(b) 利息分摊的免税资产余额为 **($800,000 − $200,000) × 25% = $150,000**。若该处替换指令因错引而未生效，先按 §139L(d)(3) 取 25% 的基础再减全部负债，余额 **$0**。程序 `carrying` 在指向未经核定且余额有差异时同时列示。最终不得扣除的利息还取决于机构的平均资产和利息开支。[§139L(d) 及编校脚注](https://uscode.house.gov/us/usc/t26/s139L/) [§265(b)(6)](https://uscode.house.gov/us/usc/t26/s265/) [Notice 2025-71 第 12 页](https://www.irs.gov/pub/irs-drop/n-25-71.pdf#page=12)
 
-Lean 证明　[adjusted_debt](LawConflictExamples.lean#L380)
+Lean 证明　[adjusted_debt](LawConflictExamples.lean#L417)
 
 ### §2031(c)(2)　保护地役权的估值精度
 
 2025 年死亡，遗产依法选择适用排除。捐赠时土地扣除保留开发权后的价值 $1,000,000，合格地役权 $299,999，占 29.9999%。按条文每低于 30% 一个百分点或其零头，排除率从 40% 减两个百分点，得 **38%**。Schedule U 第 11 行要求算到三位小数，未指定该行的舍入方向。若四舍五入成 0.300，后续得 **40%**。假设遗产中该地块可适用比例的价值为 $800,000，无其他地块占用 $500,000 总限额，排除额为 **$304,000 / $320,000**。差额 $16,000 影响遗产计税基础。程序保留精确比例，并证明第 11 行若截去三位以后的数字，再按第 12 行向上取整，总能重现条文比例。[§2031(c)](https://uscode.house.gov/us/usc/t26/s2031/) [Form 706 Schedule U 第 8–14 行](https://www.irs.gov/pub/irs-prior/f706su--2025.pdf)
 
-Lean 证明　[estate_easement_both_amounts](LawConflictExamples.lean#L385)
+Lean 证明　[estate_easement_both_amounts](LawConflictExamples.lean#L422)
 
 ### §§6434(c)、(e)、6659　儿童账户试点中的资格与处罚
 
 - §6434(c) 用实际合格子女、美国公民身份、2025 至 2028 年出生、此前无人作过选择来界定资格，(e) 另要求申请时填入**申请日前**已签发的合格社保号码。2026 年拟议 §301.6434-1(b) 用预期扶养事实、此前无人作过且已获处理的选择，并把号码要求纳入资格。拟议规则明定这些定义只在该节使用。已申请但未处理、预期与实际扶养身份不一致，以及号码签发日期，均可能改变资格判断。[§6434(c)、(e)](https://uscode.house.gov/us/usc/t26/s6434/) [拟议 §301.6434-1(b)、(d)、(e)](https://www.irs.gov/irb/2026-13_IRB) [Form 4547 指引](https://www.irs.gov/instructions/i4547)
 - 以 2025 年出生的合格公民子女为例，无先前选择，2026-04-15 首次申请，合格号码当天签发。试点给付金额均为 **$0**。假定确已作出法律上的选择且有过失，§6659 按 §6434(c) 的子女定义计罚 **$0**，若采用拟议定义计罚 **$500**。§6659 对欺诈另定 $1,000。拟议定义能否用于处罚、未获处理的申请是否构成选择、是否有归责事由，都须另核。程序 `pilotTerms` 对差额提示待核。另一例中号码已及时签发，但有一份尚未处理的先前选择。若它已构成法定选择，按条文失去资格。按拟议规则仍可能入账 **$1,000**，以账户启用及财政部确认为前提。**§6659 自 2025-12-31 后开始的税年适用。**[§6659 及生效日](https://uscode.house.gov/us/usc/t26/s6659/) [P.L. 119-21 §70204(e)](https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm)
 
-Lean 证明　[eligibility_for_penalty](LawConflictExamples.lean#L393) · [child_prior_election_unprocessed](LawConflictExamples.lean#L402)
+Lean 证明　[eligibility_for_penalty](LawConflictExamples.lean#L430) · [child_prior_election_unprocessed](LawConflictExamples.lean#L439)
 
 ### §§7429、6852　政治支出的紧急核税能否获快速复核
 
 §501(c)(3) 组织涉嫌严重违反政治支出禁令而被即时核税。§7429(a)(1)、(g) 明列 §6852，要求事先书面批准、向纳税人说明理由，并分别把措施合理性和金额适当性的举证责任交给政府及纳税人。(a)(3)(A)、(b)(3)(A) 规定行政及司法复核事项时却只列 §§6851、6861、6862。修法注显示 1987 年曾加进 §6852，1988 年重写复核事项时漏列。§6852(b)(2) 自身仅援用 §§6851(b)、6861(f)、(g)。程序 `assessmentIssues` 对及时提出的 §6852 复核要求标记争议，在诉讼分支列出举证责任。能否据此要求裁决合理性和金额，仍需法律判断。[§7429 及修法注](https://uscode.house.gov/us/usc/t26/s7429/) [§6852](https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleF-chap70-subchapA-partI-sec6852.htm)
 
-Lean 证明　[political_assessment_review_gap](LawConflictExamples.lean#L410)
+Lean 证明　[political_assessment_review_gap](LawConflictExamples.lean#L447)
 
 ### §§7436(b)(2)、(d)、6213(a)　境外雇主向税务法院起诉的期限
 
 §7436(b)(2) 要求在寄出身份认定通知后的第 91 天前起诉。§7436(d) 援用 §6213 的原则，IRS 对寄往境外的通知按 150 天办理。税务法院在 2025 年的 *Belagio* 案脚注 5 保留了 150 天是否适用的问题，并确认该期限可适用衡平中止。设 2025-07-25 向境外当事人寄出通知，无其他延期，90 天与 150 天分别至 **10-23 / 12-22**。当事人 11-03 起诉，程序 `workerLimit` 显示 IRS 期限，`petitionWithinLimit` 等法院结论。须核通知送达地址、通知所列期限、中止事由及法院裁定。[§7436](https://uscode.house.gov/us/usc/t26/s7436/) [§6213(a)](https://uscode.house.gov/us/usc/t26/s6213/) [RP 2022-13](https://www.irs.gov/pub/irs-drop/rp-22-13.pdf#page=9) [164 T.C. 163，第 170 页脚注 5](https://ustaxcourt.gov/files/documents/164_TC_163-174.pdf#page=14)
 
-Lean 证明　[foreign_petition_between_dates](LawConflictExamples.lean#L423)
+Lean 证明　[foreign_petition_between_dates](LawConflictExamples.lean#L460)
 
 ### §6081(a)、(b)　C 公司延期已有条例依据
 
 2025 日历年普通 C 公司按时以 Form 7004 申请延期且符合全部条件。§6081(b) 的过渡条款给 5 个月，单独据此算至 **2026-09-15**。财政部另依 (a) 授权在条例中给 6 个月，IRS 列明至 **2026-10-15**。程序 `corporation7004` 在核定表格适用后取后者。缴税期限另计，6 月末结账者也另有规则。[§6081](https://uscode.house.gov/us/usc/t26/s6081/) [26 CFR §1.6081-3](https://www.govinfo.gov/content/pkg/CFR-2025-title26-vol15/pdf/CFR-2025-title26-vol15-sec1-6081-3.pdf) [财政部对授权的说明](https://www.irs.gov/irb/2017-32_IRB) [Form 7004 说明](https://www.irs.gov/pub/irs-prior/i7004--2025.pdf)
 
-Lean 证明　[corporation_extension_under_regulation](LawConflictExamples.lean#L430)
+Lean 证明　[corporation_extension_under_regulation](LawConflictExamples.lean#L467)
 
 ## 联邦税额、计税基础与征收期限
 
@@ -212,7 +290,7 @@ Roth 例题在 MAGI 151,000 美元时，正文列 6,530 美元，填好的工作
 
 暂缓纳税的法条写低于里程线，26 CFR §41.4483-3 和 2025 年 Form 2290 采用不超过。`suspension_only_at_limit` 证明在其他要求都满足时，两者仅在预计行驶恰好 5,000 英里或合格农用车恰好 7,500 英里时不同。最终实际里程等于上限可免税。程序分别算暂缓、最终免税和退款，金额仍有差异时返回待核。[IRC §4483](https://uscode.house.gov/us/usc/t26/s4483/) · [财政部条例 §41.4483-3](https://www.govinfo.gov/content/pkg/CFR-2025-title26-vol18/pdf/CFR-2025-title26-vol18-part41-subpartB.pdf#page=10) · [Form 2290 说明](https://www.irs.gov/pub/irs-prior/i2290--2025.pdf#page=1) · [里程边界证明](LawConflictExamples.lean)
 
-Lean 证明　[suspension_only_at_limit](LawConflictExamples.lean#L136)
+Lean 证明　[suspension_only_at_limit](LawConflictExamples.lean#L173)
 
 ### IRC §6157　季度联邦失业税的 100 美元与 500 美元
 
@@ -237,7 +315,7 @@ Lean 证明　[suspension_only_at_limit](LawConflictExamples.lean#L136)
 - 2025 年地方政府拥有合格的 §48 财产，成本 $80,000，取得专用于该项购建的免税拨款 $60,000，原可得抵免 $40,000。按 §1.6417-2(c)(3) 的超额利益限制，选作支付的金额是 **$20,000**。例中预登记、按期选择和其余条件均满足。直接套用一般 §50 政府用途筛查会得 0。原程序的 `annualElection` 已另按 §6417 处理，以输入的可得抵免为起点。`grossShifting` 给出选作支付的毛额，实际现金退款还取决于本年税款和其他抵免。例子改用地方政府，金额沿用条例中公益慈善机构的例 3。[§1.6417-2(c)、(e)](https://www.irs.gov/irb/2024-15_IRB)
 - §1.6417-6(b)(3) 的政府实例于 2023 年 12 月投用，已收到 $100,000，按 §50(c) 减税基 $50,000。2025 年 7 月失去资格，追回 **$80,000**，恢复税基 **$40,000**，申报 Form 990-T 和所需附表（如 4255）。§6417(d)(6) 对原先超额支付加税是另一种事由。原程序分别提供追回和超额支付入口，需要给出相应事实。[§1.6417-6(a)、(b)](https://www.irs.gov/irb/2024-15_IRB)
 
-Lean 证明　[subdivision_elective_payment](LawConflictExamples.lean#L734) · [government_recapture_second_year](LawConflictExamples.lean#L740)
+Lean 证明　[subdivision_elective_payment](LawConflictExamples.lean#L771) · [government_recapture_second_year](LawConflictExamples.lean#L777)
 
 ### IRC §§48A(b)(2)、48B(b)(2) 项目融资（8、5）
 
@@ -257,7 +335,7 @@ Lean 证明　[subdivision_elective_payment](LawConflictExamples.lean#L734) · [
 
 §48A 例设 2021-03-01 申请，05-27 获接受，2022-04-08 举证，05-09 获认证，2025-06-03 投用。须核项目真实获批情况、协议、开工日、两年内举证和认证后五年内投用，以及额度、捕集及持续资格。§48B 发证期截至 2015-09-30，IRS 通常要求接受函起七年内投用。其旧项目例设 2014-04-06 接受、2021-04-06 投用，旧额累计已用 $30,000，2025 尚有 **$24,000** 待适用结转限额。晚一天投用或推至 2025，例中原额均为 0。按此期限，不能从上表推定 2025 仍有新获批的 §48B 抵免。[§48A](https://www.govinfo.gov/content/pkg/USCODE-2024-title26/pdf/USCODE-2024-title26-subtitleA-chap1-subchapA-partIV-subpartE.pdf#page=43) · [§48B(d)](https://uscode.house.gov/us/usc/t26/s48B/) · [IRS Publication 5615 第 18 页](https://www.irs.gov/pub/irs-pdf/p5615.pdf#page=18)
 
-Lean 证明　[coal_bonds_start_boundary](LawConflictExamples.lean#L767) · [coal_subsidy_bank_and_revoked_award](LawConflictExamples.lean#L772) · [gas_prior_credit_and_late_service](LawConflictExamples.lean#L778)
+Lean 证明　[coal_bonds_start_boundary](LawConflictExamples.lean#L804) · [coal_subsidy_bank_and_revoked_award](LawConflictExamples.lean#L809) · [gas_prior_credit_and_late_service](LawConflictExamples.lean#L815)
 
 ### IRC §45(b)(7) 工资补付及罚款（45）
 
@@ -269,7 +347,7 @@ Lean 证明　[coal_bonds_start_boundary](LawConflictExamples.lean#L767) · [coa
 
 同条 §45(b)(9)(B)(i)（74）所称 49 CFR “section 661”，编校注和 IRS 所用的是 **Part 661**。其中钢铁援引 §661.5，制成品另核本土成本和认证要求。[Notice 2023-38 第 3、5 页](https://www.irs.gov/pub/irs-drop/n-23-38.pdf#page=3)
 
-Lean 证明　[prevailing_wage_correction_and_penalty](LawConflictExamples.lean#L785) · [project_labor_agreement_relief](LawConflictExamples.lean#L805)
+Lean 证明　[prevailing_wage_correction_and_penalty](LawConflictExamples.lean#L822) · [project_labor_agreement_relief](LawConflictExamples.lean#L842)
 
 ### IRC §951(c) 同额收益重复计入（12）
 
@@ -311,25 +389,133 @@ P.L. 112-141 §100121(c) 和法典都两次写作 5 USC §8366a。编校注和 I
 - (d)(2)(D)(iii)（40）所指的 (d)(8) 不存在。2025 条例对购入有形财产明定 **(e)(2)**，在 §§267(b)、707(b)(1) 将原 50% 替换为 20%，其他关联关系和归属持股规则仍适用。例如只涉及 §267(b)(2) 的个人与公司，按价值持股**超过** 20% 时关联，25% 股东卖给该公司不满足非关联购买要求。租赁另有规则。[2025 年 26 CFR §1.1400Z2(d)-2(b)、(c)](https://www.govinfo.gov/content/pkg/CFR-2025-title26-vol13/xhtml/CFR-2025-title26-vol13-sec1-1400Z2d-2.html)
 - (f)(1)（59）的 90% 投资要求，编校注拟读作 **(d)(1)**。完整基金税年通常取前六个月期末和年度期末两次合格资产占比的平均值。未达标时按月核定不足额、按 §6621(a)(2) 相应利率计罚，证明合理原因可免。年中成为基金及可暂时排除的资产须另核。[§1400Z–2(d)、(f)](https://uscode.house.gov/us/usc/t26/s1400Z-2/) · [Form 8996 第 III、IV 部分](https://www.irs.gov/instructions/i8996)
 
-## 联邦退款与听证中的法条和执行口径
+## 联邦编校注中的资格、额度与手续
 
-### 染色燃料由甲缴税、乙提货
+### IRC §408(m)、(n)、(p) 账户财产及 SIMPLE 缴款（203、208、211、281）
 
-§6435(a)、(b) 指定从终端提取合格永久染色柴油或煤油的人领取无息款项。法条对这批燃料要求先前已缴 §4081 税、未抵免退款且符合 §4082(a) 免税条件。原税由谁缴，(b)(2)(A) 没有明定。P.L. 119-21 §70525(c) 规定从颁布后第 180 天起按提货日适用，2025 年只有 **12 月 31 日**符合日期条件。[§6435](https://uscode.house.gov/us/usc/t26/s6435/) · [§70525(c) 生效条款](https://uscode.house.gov/us/usc/t26/s6206/) · [§4082](https://uscode.house.gov/us/usc/t26/s4082/)
+- (m)(3) 末句明言金属锭，编校注推测该句属于 (B)。列名的金币、银币、铂币和州发行的币按 (A) 排除出收藏品。金币所指为 31 USC §5112(a)(7)–(10)。金、银、铂、钯锭须达交割纯度并由合格受托人实际保管。以 $7,500 买入不符合条件的金属锭，购入时即按成本视同分配。[§408(m)](https://uscode.house.gov/us/usc/t26/s408/) · [31 USC §5112](https://uscode.house.gov/us/usc/t31/s5112/)
+- IRA 所有人或受益人**实际取走**列名币，IRS 另按分配处理。例中金币买入时 `collectibleDistribution` 为 $0。所有人 2025 年从传统 IRA 取走该币，取走日市价 $8,000，年末传统 IRA 合计 $12,000，无其他分配、转换或滚存。全部为税前资金时应税 **$8,000**。有 $2,000 未抵扣供款税基时，免税额 $800，应税 **$7,200**。程序须将实际取走金额输入 `remainingIRAIncome`，单凭保管字段无法判断是否已分配。附加税另核。受托人若依据 (n)(2) 主张银行身份，还须核信用合作社的保险资格，12 USC §1752(6) 定义州特许资格，(7) 定义投保资格。[2025 Publication 590-B 第 24 页](https://www.irs.gov/pub/irs-prior/p590b--2025.pdf#page=24) · [2025 Form 1099-R 说明第 12 页](https://www.irs.gov/pub/irs-prior/i1099r--2025.pdf#page=12) · [12 USC §1752](https://uscode.house.gov/us/usc/t12/s1752/)
+- (p)(2)(G) 调整 (A)(iv)(II) 的 $5,000，但 P.L. 117-328 Div. T §116 写了两个 $5,000，未分 (I)、(II)。IRS 把第二个即额外非选择性缴款的年度上限调为 **$5,100**。程序 `salaryPlanContributions` 保留本年报酬门槛 **$5,000**。已具参与资格、雇主统一按最高 10% 缴纳时，报酬 $4,999、$5,000、$50,000、$51,000 的额外缴款分别为 $0、$500、$5,000、$5,100。常规雇主缴款另算。[法典 §408(p)](https://uscode.house.gov/us/usc/t26/s408/) · [Notice 2024-80 第 5 页](https://www.irs.gov/pub/irs-drop/n-24-80.pdf#page=5) · [2025 Publication 560 第 5 页](https://www.irs.gov/pub/irs-prior/p560--2025.pdf#page=5)
 
-财政部解释，31 USC §1324 的常设拨款支持按 §6402 向原纳税人退还多缴税款，欠缺向其他提货人付款的拨款授权。临时规章 §48.6435-1T(b) 保留了燃料本身的条件，(c)–(g) 则要求申请人对原税负有责任、已向 IRS 缴税并从获准终端提货。IRS 在 2025 年 12 月 22 日请申请人等候办理指引。申请须在提货后、原税 §6511 退款期限届满前，以 Form 8849、Schedule 5 和纳税人报告提交，表内仅可合并其他 §6435 请求。该规章 2026 年 5 月 1 日生效，适用于 2025 年 12 月 31 日起的提货。到 2029 年 5 月 1 日或法律另行拨款允许向其他人支付之日，以较早者为准，规章届满。[31 USC §1324](https://uscode.house.gov/us/usc/t31/s1324/) · [Announcement 2026-1](https://www.irs.gov/pub/irs-drop/a-26-01.pdf) · [临时规章及理由](https://www.irs.gov/irb/2026-21_IRB) · [Schedule 5 说明](https://www.irs.gov/instructions/i8849s5)
+Lean 证明　[listed_coin_and_actual_distribution](LawConflictExamples.lean#L924) · [simple_additional_contribution_threshold](LawConflictExamples.lean#L931)
 
-假定 2025 年 12 月 31 日提取上述煤油，原税含储罐基金税共 **$1,220**，及时完整提交凭证且其他条件均满足。甲缴税、甲提货可退 **$1,220**。若甲缴税、乙提货，燃料仍可满足先前已纳税的条件，按该临时规章乙可领取 **$0**。现有 `payment6435` 采用后一支付口径，`samePersonPaidAndReported4081` 把身份、缴税和申报合为一个输入。该值为假时，须核查实际纳税人、同批燃料的缴税和抵退凭证，以及办理时是否另有拨款。模型中燃料资格项也同时归为未满足，不能据此断言原税从未缴纳。[§48.6435-1T(b)–(j) 及 §6430](https://www.irs.gov/irb/2026-21_IRB)
+### IRC §4975(d)(19)(D) 养老金计划交易系统（65、69、79）
 
-### 催征听证前收到欠税通知
+编校注拟删除第二个 *if*。若把平台所有权和独立批准都变成必备条件，无平台权益者也会失去豁免。原立法、平行的 ERISA §408(b)(16)(D) 和国会税务联合委员会说明均保留条件结构。程序的 `independentIfOwned` 应读为 **涉禁人士持有平台权益时，计划发起人或其他独立受托人须先授权**。监管、成交规则、价格及报酬公允、首笔交易至少提前 30 日书面或电子通知计划受托人等条件独立适用。(d)(17)(B)、(18)(C) 的标点、连字符对照未改变这些条件。[法典 §4975](https://uscode.house.gov/us/usc/t26/s4975/) · [ERISA 平行条](https://uscode.house.gov/us/usc/t29/s1108/) · [国会税务联合委员会对 H.R. 4 的解释](https://www.dol.gov/sites/dolgov/files/ebsa/pdf_files/technical-explanation-of-hr-4-prepared-by-the-joint-committee-on-taxation.pdf#page=145)
 
-§6330(c)(2)(B) 用“未收到法定欠税通知，或此前没有其他争议机会”的表述。规章 §301.6330-1(e)(3) 问答 E2 和 IRS 实务把“收到”限定为**收到时仍来得及向税务法院申请复核**。同笔税款已有这种机会，即使未行使，通常也不能在催征听证中再质疑基础税额。迟收通知又确无其他机会者，仍可就该税额提出争议。对适用欠税程序的税款，核定前单是获邀与 Appeals 会谈，无碍此项权利。前案已提出并审议、且当事人实质参与，另见 (c)(4)(A)。[§6330](https://uscode.house.gov/us/usc/t26/s6330/) · [§301.6330-1，问答 E2](https://www.ecfr.gov/current/title-26/section-301.6330-1) · [IRM 8.22.8](https://www.irs.gov/irm/part8/irm_08-022-008)
+例中 2025 年服务提供方交易时涉款 $30,000，计税期间最高 $32,000，未及时纠正，收到欠税通知，无其他豁免。其余合格且已提前通知，无平台权益或持有并获授权，`reviewPlanTrade` 两档税均为 $0。持有且未获授权，或只提前 29 天通知，2025 年第一档税 **$4,500**，第二档 **$32,000**。实际补救期及减免第二档另按 §4961 核定。[§4975(a)、(b)、(f)](https://uscode.house.gov/us/usc/t26/s4975/) · [§4961](https://uscode.house.gov/us/usc/t26/s4961/)
 
-2025 年算例的基础债务为 **$25,000**。其余限制均排除时，`priorOpportunity=false`，`noticeReceived` 从假改真，就会失去听证中争议基础债务的途径。该输入应按上述可及时起诉的含义填写，送达时点有争议须核实。程序结论本身没有确定欠税金额。
+Lean 证明　[market_ownership_authorization_and_notice](LawConflictExamples.lean#L957)
 
-### 家庭和医疗假最低覆盖天数随税年改变
+### IRC §6043(d)(2) 控制权与资本结构变化（12）
 
-对 2025 年开始的税年，§45S(c)(4) 旧文和 Notice 2018-71 要求在最低带薪假、支付比例及抵免额的计算中排除州或地方支付或强制提供的假期。P.L. 119-21 §70304 对 2025 年 12 月 31 日以后开始的税年改用 (c)(4)(A)、(B)，在衡量雇主提供的假期时计入，抵免金额仍排除。以全职雇员自愿带薪假一周、依法必须提供的另一周为例，满足其余要求时，最低两周的门槛在 2025 年未达到，2026 年可以达到。旧口径与新口径各有适用税年。[§45S 及新旧条文与生效注](https://uscode.house.gov/us/usc/t26/s45S/) · [Notice 2018-71](https://www.irs.gov/irb/2018-41_IRB)
+原号 §6652(1) 的末位是数字 1。§6652 **(l)** 明文规定 §6043(c) 的迟报责任。对经核确需申报 Form 8806 的收购或重大资本结构变化，通常取交易后 45 日和次年 1 月 5 日之较早者，另核延期、例外及顺延。解散采用计划的 30 日申报、免税机构终止和股东个别通知各有规定。`returnFailureCharge` 的 `.controlChange` 按每表每天 $500，迟 199 天罚 **$99,500**，200 天起封顶 **$100,000**，有合理原因可免。[§6043(d)](https://uscode.house.gov/us/usc/t26/s6043/) · [§6652(l)](https://uscode.house.gov/us/usc/t26/s6652/) · [Form 8806 第 3 页](https://www.irs.gov/pub/irs-pdf/f8806.pdf#page=3)
+
+Lean 证明　[corporate_control_late_return](LawConflictExamples.lean#L940)
+
+### IRC §4980H(c)(2) 雇主医疗覆盖（17、23）
+
+(D)(ii) 所指为同项 (i)(I)、(i)(II)。§414(b)、(c)、(m)、(o) 视为单一雇主的各成员按当月全职人数分配一份 30 人抵减，每个成员分别向上取整，因此合计可能超过 30。适用大型雇主资格另须核往年全职及等值人数、季节用工等。抵减用于 (a) 的缴款人数和 (b)(2) 的缴款上限。[§4980H(c)](https://uscode.house.gov/us/usc/t26/s4980H/) · [2025 年 26 CFR §54.4980H-4(e)](https://www.govinfo.gov/content/pkg/CFR-2025-title26-vol19/pdf/CFR-2025-title26-vol19-sec54-4980H-4.pdf#page=3)
+
+`groupThirty` 例中 55 人与 65 人的两个成员分得 14 和 17。前者只向 49 人和其受抚养人提供最低必要保障，有一人取得合格补助，(a) 月额为 $2,900 × (55 − 14) ÷ 12。若向 55 人提供保障，30 人因条件不足取得补助且无安全港，(b) 月额 $4,350 × 30 ÷ 12 受同一上限约束。两例均为 **$118,900 ÷ 12**。程序 `monthAmounts` 保留分子。[2025 年 §54.4980H-5](https://www.govinfo.gov/content/pkg/CFR-2025-title26-vol19/pdf/CFR-2025-title26-vol19-sec54-4980H-5.pdf) · [Rev. Proc. 2024-14 第 2 页](https://www.irs.gov/pub/irs-drop/rp-24-14.pdf#page=2)
+
+Lean 证明　[shared_employee_offset_at_either_cap](LawConflictExamples.lean#L964)
+
+### IRC §45Z(b)(1)(C)、(f)(6)(B)(ii) 燃料排放率与设施用工（31、78）
+
+编校注补正 CO₂e 的排版。2025 年产燃料适用旧 (C)，财政部可将每百万英热单位的排放率按最接近的 5 千克 CO₂e 取整，处于 −2.5 至 2.5 之间也可按零处理。排放率应取当年适用的官方表、模型或获准的临时值。P.L. 119-21 §70521 所加排放率零下限及动物粪便特别规则适用于 2025 年以后生产的燃料。旧程序 `kgThousandths` 输入千分之一千克数，排放系数 (50 − 排放率) ÷ 50 再取至最接近的 0.1。假设 2025 年生产并售出合格非航空燃料 1,000 加仑，适用每加仑 $1.06，排放率 −5 得 **$1,166**，排放率 25 得 **$530**。这两个数以对应排放率和提高档均已核准为前提。[§45Z 及生效注](https://uscode.house.gov/us/usc/t26/s45Z/) · [2025 Form 7218 说明](https://www.irs.gov/instructions/i7218)
+
+(f)(6)(B)(ii) 引号内的十年是 §45(a)(2)(A)(ii) 的期间。设施 **2025 年前已投用** 时，此项排除建造工资条件，并将改建和维修工资期间改为 2024 年以后开始且允许本抵免的税年。学徒条件另核。[§45Z(f)(6)](https://uscode.house.gov/us/usc/t26/s45Z/) · [§45(b)(7)](https://uscode.house.gov/us/usc/t26/s45/)
+
+### IRC §45D(f)(3)(B) 新市场抵免未分配额度（71）
+
+编校注把 *afer* 读作 *after*。P.L. 119-21 §70423 自 2026 历年起延续每年全国 $50 亿的分配上限。2025 年上限同为 $50 亿。旧结转最晚用至 2030 年。新法将 2026 年前剩余的未分配额视为 2025 年发生，第五个随后历年仍是 2030 年。故 2024、2025 年的余额 2030 年尚可分配，2031 年不可。2026 年余额可用至 2031 年。社区发展实体获分配后的发行期限、投资者的抵免日和抵免结转各自另算。[§45D(b)、(f) 及生效注](https://uscode.house.gov/us/usc/t26/s45D/)
+
+Lean 证明　[existing_allocation_expires_after_2030](LawConflictExamples.lean#L970)
+
+### IRC §432(k) 多雇主养老金计划特别援助（78、152、228、337）
+
+(k)(1) 的 *such Act* 由 (a)(4) 及编校注明确指向 ERISA §4262。PBGC 首次申请原则上截至 2025 年 12 月 31 日，合格的锁定申请也可保留该时点。修订申请截至 2026 年 12 月 31 日。优先申请还须依法报财政部。领取并符合 (k)(2) 者，自援助生效所在计划年度至 2051 年内结束的最后一个计划年度视为危急。暂停的待遇自生效首月恢复。已在领款者的补发可在三个月内一次结清，或于三个月内开始按月等额支付五年，不计利息。程序 `unionStatus2025` 取资格、援助生效及领取人合规事实。其余编号分别指 (b)(3) 的精算师年度证明、(e)(4)(B)(ii)(I) 的脱离危急状态与 (II) 的再次进入，以及特定计划暂停待遇时 (vii)(I)–(III) 依次适用的顺序。[§432](https://uscode.house.gov/us/usc/t26/s432/) · [29 USC §1432](https://uscode.house.gov/us/usc/t29/s1432/) · [PBGC 申请说明第 3 页](https://www.pbgc.gov/sites/default/files/sfa/sfa-filing-instructions.pdf#page=3)
+
+### IRC §469(i)(3)(D)(ii) 租赁亏损与抵免的顺序（102、122）
+
+在排除特殊抵免的文字中，OLRC 建议以 *or* 替代 *and*。逐项办理时 IRS 先用亏损，再用其他抵免、修缮抵免，最后用低收入住房抵免。一般 $25,000 特别额度自修正收入 $100,000 起按超出额的 50% 减少。修缮档从 $200,000 起减，符合 1989 年后规定的住房档无此收入递减。早期住房须另查投用或取得权益时间。全年分居、分开申报者额度和相应门槛减半。同年曾同住的分报者无该特别额度。(i)(6)(B)(ii) 的句末标点未改变认定要求。[§469(i)](https://uscode.house.gov/us/usc/t26/s469/) · [2025 Publication 925 第 7 页](https://www.irs.gov/pub/irs-prior/p925--2025.pdf#page=7)
+
+例中单身、修正收入 $200,000、普通应税所得 $180,000，无亏损或被动收入，符合积极参与等前提。其他租赁抵免 $6,000、修缮 $5,000、符合后期规定的住房 $5,000。后两档共用 $25,000 扣除等值额度，本例税差为 24% × $25,000。`creditAmount` 顺次放行 **$0、$5,000、$1,000**，余 **$10,000** 暂缓。实际可用额再受一般营业抵免等限制。[Form 8582-CR 说明](https://www.irs.gov/instructions/i8582cr)
+
+Lean 证明　[rental_credits_in_order](LawConflictExamples.lean#L976)
+
+### IRC §245A(g) 合伙持股与境外股息（25）
+
+连字符的编校注所指为本条定义的 *specified 10-percent owned foreign corporation*。须按 §§951(b)、958 等核实美国股东及表决权或价值至少 10% 的持股条件，包括经合伙企业持有的情形。境内公司主张扣除时还须核 §246(c)(5) 的 731 日窗口内合格持有超过 365 日及双方身份维持，另核被动境外投资公司、混合股息和条例限制。`overseasPortionRows` 按输入的资格事实计算股息境外来源部分。单有 10% 持股不足以确定扣除额。[§245A](https://uscode.house.gov/us/usc/t26/s245A/) · [§246(c)](https://uscode.house.gov/us/usc/t26/s246/) · [2025 年 §1.245A-5](https://www.govinfo.gov/content/pkg/CFR-2025-title26-vol4/xhtml/CFR-2025-title26-vol4-sec1-245A-5.html)
+
+### IRC §953(c)(5)(A)(i)(III) 关联人保险所得（44）
+
+所引 §951(a)(2)(B) 在外国公司 2025 年开始的税年仍有关分配。还须核 2025 年 6 月 28 日前后的股息过渡规则。外国公司 2025 年后开始的税年，同号项改为持股期间等条件，旧指向如何衔接应另核。[§953(c)](https://uscode.house.gov/us/usc/t26/s953/) · [§951 生效注](https://uscode.house.gov/us/usc/t26/s951/) · [Notice 2025-75 第 5 页](https://www.irs.gov/pub/irs-drop/n-25-75.pdf#page=5)
+
+关联人保险所得的特别规则可涵盖依 §958(a) 持有任意数量股票的美国人，并将受控外国公司门槛改为至少 25%。另核被保险人等全年表决权和价值均不足 20%、关联人保险毛收入不足保险毛收入的 20% 及有效选择等例外。适用时取仅向年末美国股东分配所得的份额与按一般 §951(a)(2) 算出的全部盈余份额两者较低额。单一股类、全年受控且持股稳定、无前手分配的 `insuranceOwnerResult` 例中，前者 $1,440，后者 $1,200，计入 **$1,200**。换手、年中改组及向前手分红须另核分配减项。[§953(c)(1)–(5)](https://uscode.house.gov/us/usc/t26/s953/)
+
+### IRC §860(d)、(f) 补发股息的扣除（27–29）
+
+(f)(2) 的同号子项按主体择一，受监管投资公司取 (d)(1)，房地产投资信托取 (d)(2)。(d)(2)(B) 仍引 §857(b)(3)(A)(ii)，该项已由 P.L. 115-97 §13001(b)(2)(K) 删除。现行 §857(b)(3)(A) 处理股东的股息定性。(d)(2)(B) 的括注仍具体写明净资本利得超过资本利得股息扣除部分的增加额。程序按该括注取经核的增加额，对旧号继续保留疑问。[§860](https://uscode.house.gov/us/usc/t26/s860/) · [§857 修法注](https://uscode.house.gov/us/usc/t26/s857/)
+
+`adjust` 将普通项增加额减去股息扣除增加额，余额下限为零，再加扣除减少额。资本项增加额扣去因该决定而新指定为资本利得股息的先前分配。例中两类可扣上限分别 **$4,700 和 $1,200**。决定当日起至第 90 日、索赔前足额分配，在第 120 日前（含当日）以 Form 976 申请，且无欺诈或故意不合规，可用上述扣除。第 91 日才分配或第 121 日才申请，按普通期限算扣除为 $0。依 (e)(4) 自行申明时另核 Form 8927。[Form 976](https://www.irs.gov/pub/irs-pdf/f976.pdf) · [2025 年 Form 1120-REIT 说明第 6 页](https://www.irs.gov/pub/irs-prior/i1120rei--2025.pdf#page=6)
+
+### IRC §142(l)(4)(A)(ii) 棕地项目债券（164）
+
+所引为 CERCLA §101(39)(D)(ii)(II)(aa)，即 42 USC §9601 同号项，指特定石油或石油产品污染。程序的 `qualifyingBrownfield` 须核受污染地块、指定项目及其余条件。§142(a)(14) 绿建项目新债发行期止于 2012 年 9 月 30 日。2025 年再融资依 (l)(9) 可有例外。`nationalInvestment` 和 `specialRefunding` 核原项目额度、2012 年 10 月前的合格原债或再融资链、平均到期日无推迟、金额不超被赎回债券的未偿本金及发行后 90 日内以募集净额赎回。单独符合地块定义无法据以发行新的项目债。[§142(l)](https://uscode.house.gov/us/usc/t26/s142/) · [42 USC §9601](https://uscode.house.gov/us/usc/t42/s9601/)
+
+## 联邦 §911　2025 年境外劳动收入及住房
+
+以下金额针对合成事实，普通所得税指抵免前 Form 1040 第 16 行。可在 `TaxLaw.CheckForeignResidence` 中将 `employee`、`services`、`laterCarry`、`delayed` 或 `twoEarners` 传入 `run` 复算。
+
+### 住房结转与 Form 2555 第 IX 部分的填报条件
+
+§911(c)(4)(C) 和 26 CFR §1.911-4(e)(2) 允许仅向次年结转因额度所限未扣的住房金额。次年的合格劳动收入减去两项排除及当年住房扣除，余额决定可用的结转额。2025 年 Form 2555 第 33 行却指示住房额为零时跳过第 IX 部分。该部分标题和说明另要求第 33 行大于 36 行、第 27 行大于 43 行。第 49 行结转工作表自身采用法条的余额算法。[§911(c)(4)](https://uscode.house.gov/us/usc/t26/s911/) · [§1.911-4(e)(2)](https://www.ecfr.gov/current/title-26/section-1.911-4) · [2025 Form 2555 第 3 页](https://www.irs.gov/pub/irs-prior/f2555--2025.pdf#page=3) · [第 49 行说明第 7 页](https://www.irs.gov/pub/irs-prior/i2555--2025.pdf#page=7)
+
+- **2024 年**全年合格、自雇收入 $130,000，劳动收入排除 $126,500。普通地区住房支出 $28,740 减基本额 $20,240，得 $8,500。可扣 $3,500，结转 **$5,000**。[2024 Form 2555 第 3 页](https://www.irs.gov/pub/irs-prior/f2555--2024.pdf#page=3)
+- **2025 年**全年合格、单身、仅受雇，工资 $160,000，劳动收入排除 $130,000，房租 $12,000，基本额 $20,800，标准扣除 $15,750。按表格标题跳过第 IX 部分，AGI 为 $30,000，普通税 **$3,420**。按法条及条例用掉 $5,000，AGI 为 $25,000，按 IRS 税率叠加工作表计算的普通税为 **$2,220**。`laterCarry` 返回两案。应核合法结转、当年余额以及如何填列第 49、50 行和附说明，避免因跳填损失 $1,200。原程序 `International.verifiedCost` 对有上年结转但当年只有工资的情形要求复核。[2025 Form 1040 税额工作表第 37 页](https://www.irs.gov/pub/irs-prior/i1040gi--2025.pdf#page=37)
+
+Lean 证明　[form_capacity](TaxLaw/CheckForeignResidence.lean#L42) · [carry_without_current_deduction](TaxLaw/CheckForeignResidence.lean#L579)
+
+### 适用税率时是否把住房扣除加回
+
+§911(f)(1) 写明按 (a) 的排除额减 (d)(6) 不准扣除或排除的金额占用低税率档。(a)(2) 涵盖住房成本，(c)(4)(A) 将非雇主提供部分列为扣除。IRS 的两份工作表均明确取夫妻各自 Form 2555 第 45 行加第 50 行，再减其他不准列举扣除或排除，最低为零。程序 `worksheet.tax` 使用该填法。若把 (f) 读为只占用实际排除额相应的税率档，`taxStackingExclusionsAlone` 给出试算。IRS 工作表没有提供选择这套试算的选项。[§911(a)、(c)、(f)](https://uscode.house.gov/us/usc/t26/s911/) · [2025 Form 1040 第 37 页](https://www.irs.gov/pub/irs-prior/i1040gi--2025.pdf#page=37) · [2025 Form 6251 第 10 页](https://www.irs.gov/pub/irs-prior/i6251--2025.pdf#page=10)
+
+`services` 设夫妻均未满 65 岁合报，一人提供全年合格境外劳务，毛收入 $150,000，经营费 $50,000，可扣一半自雇税 $7,065，住房支出 $25,800。另有应税利息 $92,065 和合格学贷利息 $2,500，无 §199A 等其他扣除。学贷 MAGI 为 $185,000，可扣 $1,250。第 45、50 行为 $80,544 和 $5,000，AGI 为 $98,206，标准扣除后应税所得 $66,706。按 IRS 叠加 $85,544，第 16 行为 $23,323 − $9,786 = **$13,537**。仅叠加 $80,544 的试算为 $22,223 − $9,186 = **$13,037**。这组事实的 Schedule 1-A 和 NIIT 的 MAGI 分别为 $183,750、$178,750。[IRS 自雇收入示例](https://www.irs.gov/individuals/international-taxpayers/figuring-the-foreign-earned-income-exclusion) · [2025 1040 税额表第 77–78 页](https://www.irs.gov/pub/irs-prior/i1040gi--2025.pdf#page=77) · [2025 Publication 970 工作表 4-1](https://www.irs.gov/pub/irs-prior/p970--2025.pdf#page=35)
+
+Lean 证明　[tax_worksheets](TaxLaw/CheckForeignResidence.lean#L297) · [earned_service_and_housing](TaxLaw/CheckForeignResidence.lean#L566)
+
+### §1411　上一年挣得的工资与 Form 8960 第 13 行
+
+Form 2555 说明要求把 2024 年挣得、2025 年收到的合格排除额附计算表并计入第 45 行。Form 8960 第 13 行工作表只列第 42 行减第 44 行对应额。§1411(d) 和 §1.1411-2(c) 的文字涵盖依 §911(a)(1) 排除的全部金额。程序 `magi1411` 计入合格补发工资，另列机械照抄行号的值 `magi8960Lines42and44`。[Form 2555 说明第 4 页](https://www.irs.gov/pub/irs-prior/i2555--2025.pdf#page=4) · [Form 8960 说明第 23 页](https://www.irs.gov/pub/irs-prior/i8960--2025.pdf#page=23) · [§1411(d)](https://uscode.house.gov/us/usc/t26/s1411/) · [§1.1411-2(c)](https://www.ecfr.gov/current/title-26/section-1.1411-2)
+
+`delayed` 假设单身纳税人 2024 年全年合格，已用 $121,500 排除额。2025 年除 $150,000 境外合格工资和 $46,000 净投资利息外，有 $8,000 上年劳务补发，不适用年末常规薪期例外。两年均有效选择，且无相关费用、住房或 CFC/PFIC 调整。第 42 行 $130,000，第 45 行再计 $5,000，AGI 为 $69,000。按法条和条例，MAGI 为 **$204,000**，净投资所得税 **$152**。只抄第 42 行则为 $199,000、$0。应核实补发所归服务年度、税年未用额度和工作表中的补记位置。[§1.911-3(e)](https://www.ecfr.gov/current/title-26/section-1.911-3) · [2024 年限额](https://www.irs.gov/pub/irs-drop/rp-23-34.pdf#page=18)
+
+Lean 证明　[late_wages_use_prior_ceiling](TaxLaw/CheckForeignResidence.lean#L586) · [investment_with_delayed_wages](TaxLaw/CheckForeignResidence.lean#L595)
+
+### 住房基本额与跨年选择的地区上限
+
+§1.911-4(c) 仍写联邦公务员 GS-14 第 1 档工资。P.L. 109-222 §515 修改了基本额，自 2006 年开始的税年按年度境外劳动收入排除上限的 16% 计算。2025 年全年为 **$20,800**，一般开支上限为 **$39,000**。部分年依税表分别用 $56.99、$106.85 乘合格日数。[§1.911-4(c)](https://www.ecfr.gov/current/title-26/section-1.911-4) · [P.L. 109-222 §515](https://www.govinfo.gov/content/pkg/PLAW-109publ222/html/PLAW-109publ222.htm) · [2025 Form 2555](https://www.irs.gov/pub/irs-prior/f2555--2025.pdf#page=3)
+
+Notice 2026-25 §4 允许为 2025 选择特定地区更高的 2026 年住房上限。全年合格、伦敦房租 $70,000、雇主给付足够时，原上限 $67,000 对应住房排除 **$46,200**。选择 $68,600 的新上限后为 **$47,800**。基本额仍取 2025 年数值。[Notice 2025-16 地区表](https://www.irs.gov/pub/irs-drop/n-25-16.pdf#page=7) · [Notice 2026-25 §4](https://www.irs.gov/pub/irs-drop/n-26-25.pdf#page=6)
+
+2026 年表内两行的日额与年额除以 365 后取至美分的结果有差异。下表按该地合格 200 天计算第 29b 行上限。`Stay.limitCents` 在部分年使用公告所列日额，全年用所列年额。差异影响选择提高档且开支达到相关上限的人。若有后续勘误，应据其适用年度核对。[Wollongong 第 3 页](https://www.irs.gov/pub/irs-drop/n-26-25.pdf#page=3) · [Bern 第 5 页](https://www.irs.gov/pub/irs-drop/n-26-25.pdf#page=5) · [第 29b 行办理说明](https://www.irs.gov/pub/irs-prior/i2555--2025.pdf#page=6)
+
+| 地点 | 公告年额 | 公告日额 | 按年额倒算日额 | 200 天按公告日额 | 200 天按倒算日额 |
+|---|---:|---:|---:|---:|---:|
+| 澳大利亚 Wollongong | $46,000 | $123.06 | $126.03 | $24,612 | $25,206 |
+| 瑞士 Bern | $82,200 | $224.66 | $225.21 | $44,932 | $45,042 |
+
+同一人有多个地点时，各地上限先保留美分。两个普通地区各 110 天，在第 29b 行合计 **$23,507**。逐地取整会成为 $23,508。基本额按 220 天一次计算。按本例的合格开支和工资，住房排除额为 $10,969。[Form 1040 金额舍入说明](https://www.irs.gov/pub/irs-prior/i1040gi--2025.pdf#page=23) · [Form 2555 住房说明](https://www.irs.gov/pub/irs-prior/i2555--2025.pdf#page=5)
+
+Lean 证明　[locality_and_adverse_placement](TaxLaw/CheckForeignResidence.lean#L546) · [published_daily_rates](TaxLaw/CheckForeignResidence.lean#L609) · [combine_before_rounding](TaxLaw/CheckForeignResidence.lean#L644)
+
+### 首次选择当年撤销及其后再选
+
+§911(e)(2) 说可对首次选择年度之后的税年撤销。§1.911-7(b)(1) 明列首次选择年度也可通过书面声明撤销，并给了修正申报的例子。条例让分别撤销的选项分别受限。例中若 2020 年的撤销有效，未获许可再选同一项应等到 2026 年。2019 年有效撤销者 2025 年已到第六年。程序使用已核定的撤销年度与许可。争议涉及首次选择年度、原表和修正表内容时，要核撤销效力及对其后各年的影响。[§911(e)](https://uscode.house.gov/us/usc/t26/s911/) · [§1.911-7(b)](https://www.ecfr.gov/current/title-26/section-1.911-7)
+
+Lean 证明　[separate_elections_and_late_filing](TaxLaw/CheckForeignResidence.lean#L537)
 
 ## 加州个人所得、信托与住房
 
@@ -339,7 +525,7 @@ P.L. 112-141 §100121(c) 和法典都两次写作 5 USC §8366a。编校注和 I
 
 2026 年 SB 1435 §23 明确适用旧联邦条文，§46 追溯至 2025 年开始的税年。2025-12-31 后签署，或旧协议在该日后明确选择适用新规则的修改，另按新制。上述按期间分配的差异仍须解释。`support_gap` 证明在本例 40% 的比例下，任意整美元付款的两种扣除额相差居民期付款的 60% 向下或向上取整。[SB 1435 §§23、46](https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260SB1435) · [算例与期间计算](TaxLaw/ReviewIncomeCalifornia.lean)
 
-Lean 证明　[forty_percent_support](LawConflictExamples.lean#L52) · [support_by_period](LawConflictExamples.lean#L57) · [support_gap](LawConflictExamples.lean#L66)
+Lean 证明　[forty_percent_support](LawConflictExamples.lean#L89) · [support_by_period](LawConflictExamples.lean#L94) · [support_gap](LawConflictExamples.lean#L103)
 
 ### RTC §17509.5、IRC §§530A、72(t)　儿童账户的附加税
 
@@ -347,7 +533,7 @@ Lean 证明　[forty_percent_support](LawConflictExamples.lean#L52) · [support_
 
 增长期结束后若发生 IRA 提前分配，先核实 §72(t) 和州 §17085。例中应税额 5,000 美元，2,000 美元另有例外，依这条独立依据计算为 75 美元。(b) 原拟替换哪项税仍待核定。[IRC §72](https://uscode.house.gov/us/usc/t26/s72/) · [加州 §17085](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17085.) · [分配类型与例外](TaxLaw/ReviewIncomeCalifornia.lean)
 
-Lean 证明　[growth_year_transition](LawConflictExamples.lean#L91)
+Lean 证明　[growth_year_transition](LawConflictExamples.lean#L128)
 
 ### RTC §§17742–17744　信托受益人权益不等时怎么分摊
 
@@ -355,7 +541,7 @@ Lean 证明　[growth_year_transition](LawConflictExamples.lean#L91)
 
 若两名受托人中有一位在州内，先按 §17743 计 50,000 美元。余款再分所得，两个候选合计是 75,000 和 62,500 美元。§17744 法规中这段文字以受托人均为非居民为条件。第二个算例还须核实权益法可否用于混合受托人，以及每份所得最终如何分配。程序保留两个数。[加州 §17743](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17743.) · [申报程序与两组结果](TaxLaw/CheckTrustAllocation.lean)
 
-Lean 证明　[trust_by_head_or_interest](LawConflictExamples.lean#L102)
+Lean 证明　[trust_by_head_or_interest](LawConflictExamples.lean#L139)
 
 ### RTC §17042、IRC §§2、152　以未婚子女取得户主身份
 
@@ -379,7 +565,7 @@ SB 195 于 2026-09-18 生效。新版 (a) 列 2024 至 2030 年起算的税年�
 
 出售整项开发项目时，(a) 取 30 年与剩余联邦援助期限中的较长者。多数单元转成公寓后销售的 (b) 只写两者之一。若还剩 20 年援助、买方承诺 25 年，这笔公寓销售按较短期限可过、按较长期限不过。`condominium_commitment` 证明转换、过半和买方条件满足后，程序恰在承诺达到短期且低于长期时留待解释。递延还须核登记义务及两年内将全部收入再投资于州内合格住房等条件。[加州 §18041.5](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=18041.5.) · [加州 §24955](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=24955.) · [住房重投与期限](TaxLaw/AffordableHousing.lean)
 
-Lean 证明　[condominium_commitment](LawConflictExamples.lean#L125)
+Lean 证明　[condominium_commitment](LawConflictExamples.lean#L162)
 
 ## 加州专项基金、地方征税与税基
 
@@ -389,7 +575,7 @@ Lean 证明　[condominium_commitment](LawConflictExamples.lean#L125)
 
 合成预测为 225,000 加 24,999，共 249,999 美元，超过专条门槛。FTB 另列 2025 年实收 247,745 美元，低于通则门槛。FTB 仍列 2026 年该项基金。计算器同时给出两项判断，对终止效力保留 `conflict`。`coast_receipts_window` 证明若两条都代入同一个金额，结论不同恰在 200,000 至 249,999 美元。`coast_estimate_and_actual` 对照预测和实收。[FTB 历年门槛与实收](https://www.ftb.ca.gov/file/personal/voluntary-contribution-funds/annual-contribution/protect-our-coasts-and-oceans.html) · [两项证明](LawConflictExamples.lean)
 
-Lean 证明　[coast_receipts_window](LawConflictExamples.lean#L79) · [coast_estimate_and_actual](LawConflictExamples.lean#L85)
+Lean 证明　[coast_receipts_window](LawConflictExamples.lean#L116) · [coast_estimate_and_actual](LawConflictExamples.lean#L122)
 
 ### RTC §18898(c)(1)　学用品捐款门槛的基年
 
@@ -435,7 +621,7 @@ RTC §§17276(c)(1)、24416(d)(1) 把“2018 年 12 月 31 日以后”和“201
 
 两条的第 (2) 项写明对“任何税年”回抵的上限，2013 年为 50%，2014 年为 75%。FTB 公司审计手册按两年**共用额度**。假设税年是完整日历年、未放弃回抵，且第二个目标年度有足够所得。2013 年亏损 $10,000，已抵 2011 年 $4,000，剩余可抵 2012 年的只有 $1,000。`lossCalendar` 自动扣除先前用额。在这个回抵问题里，`CheckFederalCaliforniaLoss.cap` 的 `unused` 须填可回抵额度余下的 $1,000。误填全部剩余亏损 $6,000，会算出上限 $5,000。如果全额误用，往后结转的亏损会少 $4,000，可能影响 2025 年余额。`carryback_after_first_claim` 和 `carryback_pool_for_2012` 核对这两条计算路径。手册另一例是 2014 年亏损 $8,000，可回抵 $6,000，2012 年吸收 $4,000 后，2013 年最多再用 $2,000。[FTB 多州审计手册第 8000 章，第 5 页](https://www.ftb.ca.gov/tax-pros/procedures/multistate-audit-technical-manual/chapter-8000.pdf#page=5)
 
-Lean 证明　[state_loss_2025_limits](LawConflictExamples.lean#L542) · [carryback_after_first_claim](LawConflictExamples.lean#L548) · [carryback_pool_for_2012](LawConflictExamples.lean#L557)
+Lean 证明　[state_loss_2025_limits](LawConflictExamples.lean#L579) · [carryback_after_first_claim](LawConflictExamples.lean#L585) · [carryback_pool_for_2012](LawConflictExamples.lean#L594)
 
 ### 公司亏损延期的起算日
 
@@ -455,7 +641,7 @@ RTC §24949.5(c)、(d) 仍把 IRC §1033(j) 称为微波设施迁移，把 (k) �
 
 替代资产的州计税基础仍有疑问。§24944 处理 1952 年以后的现金处置，(a)(2) 在判断是否“购买”时暂不计 §24947 的调整。§24947(c) 引入联邦扣减递延收益的规则时，却把适用对象改成仅涵盖 1953 年以前现金处置的 §24943(b)。公司 2025 年售地得 $300,000，原基础 $200,000，及时花 $280,000 直接购买合格替代土地并选择递延，两地均确认 $20,000、递延 $80,000。联邦基础为 $200,000。州内若按 §24912 成本计算为 $280,000，若作递延调整为 $200,000。FTB Legal Ruling 409 处理多州分摊的财产因子，未直接裁定此处的州基础。模型 `MitigationSale.terms` 列出两数，`replacement_land_basis_candidates` 核对上述金额，`basis_gap` 证明差额恰等于递延收益。[§24912](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=24912.) · [§24943](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=24943.) · [§24944](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=24944.) · [§24947](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=24947.) · [FTB Legal Ruling 409](https://www.ftb.ca.gov/tax-pros/law/legal-rulings/1977-409.html)
 
-Lean 证明　[replacement_land_basis_candidates](LawConflictExamples.lean#L523)
+Lean 证明　[replacement_land_basis_candidates](LawConflictExamples.lean#L560)
 
 ### Woolsey 山火和解款的凭证义务
 
@@ -473,13 +659,13 @@ Lean 证明　[replacement_land_basis_candidates](LawConflictExamples.lean#L523)
 
 §§6011(c)(8)、6012(c)(8) 的排除条件是运费单列且合理，或全部对价都是运输费。CDTFA 规章 1628(c) 还要求单列，并对免费材料限制自运的合理运费或第三方实际成本。假设 2025 年卖方把免费回填土从开挖处自运到买方指定地点，到货转移所有权，单列运费 $300，合理费用 $200。按法条第二种条件，`GoodsLaw.omitted` 排除全部 $300。按规章 (c)(2) 无法据此全额排除，(c)(1) 至多支持 $200。`free_fill_price_and_receipts` 证明按法条计算的销售总收入和使用税购买价均为零，按该规章上限至少有 $100 计入税基。实际可排除金额待核。[§6011](https://cdtfa.ca.gov/lawguides/vol1/sutl/6011.html) · [§6012](https://cdtfa.ca.gov/lawguides/vol1/sutl/6012.html) · [规章 1628(c)](https://cdtfa.ca.gov/lawguides/vol1/sutr/1628.html)
 
-Lean 证明　[free_fill_price_and_receipts](LawConflictExamples.lean#L511)
+Lean 证明　[free_fill_price_and_receipts](LawConflictExamples.lean#L548)
 
 ### 已收未缴税款的小额例外
 
 §6597(c) 限于 §§6481、6511、6536 所在三节的核定。规章 1703(c)(3)(D) 和 CDTFA 审计手册仍列月均 $1,000 或期间税负的 5%。依 §6597(a)(2)、(d)，**2025 年 1 月 1 日起作出的核定**改用月均 $1,500 或该期间已收款所对应税负的 25%。比较欠缴总额时，门槛取 $1,500 × 期间月数与上述税负 × 25% 中较高的一项，等于门槛也免罚。假设卖方 2024 年 12 月知情收取 $10,000、少缴 $2,000，2025 年作出核定，且无其他免罚事由。沿用旧门槛会加罚 $800，按新法为零。`retained_sales_2025_amounts` 调用 `Merchants.fine` 核对这笔款项。少缴额为 $2,500 时仍免罚，增加一美分后按全额的 40% 算，取最近美分为 $1,000。`retained_sales_new_exemptions` 证明新增小额例外恰好覆盖高于旧门槛、至多等于新门槛的金额。超过门槛时还要核查合理事由或不可控情形、通常注意义务及有无故意疏忽，符合条件应予减免。[§6597 及修法记录](https://cdtfa.ca.gov/lawguides/vol1/sutl/6597.html) · [规章 1703](https://cdtfa.ca.gov/lawguides/vol1/sutr/1703.html) · [审计手册，第 43 页](https://cdtfa.ca.gov/taxes-and-fees/manuals/am-05.pdf#page=43) · [规章修订计划](https://cdtfa.ca.gov/taxes-and-fees/rulemaking-calendar.htm)
 
-Lean 证明　[retained_sales_small_preserved](LawConflictExamples.lean#L474) · [retained_sales_new_exemptions](LawConflictExamples.lean#L481) · [retained_sales_2025_amounts](LawConflictExamples.lean#L495)
+Lean 证明　[retained_sales_small_preserved](LawConflictExamples.lean#L511) · [retained_sales_new_exemptions](LawConflictExamples.lean#L518) · [retained_sales_2025_amounts](LawConflictExamples.lean#L532)
 
 ### 销售税少报与漏报的罚金能否相加
 
@@ -547,13 +733,13 @@ Lean 证明　[retained_sales_small_preserved](LawConflictExamples.lean#L474) ·
 
 普通住宅、合作住房、预制住宅和占有权益四条都写 10 月 1 日之后。州主计长 2025–26 财年申请包明确从 2025-10-01 受理并依次处理，常规截止日为 2026-02-10。以首日为申报日时，差别会影响及时性与资金用尽前的受理顺序。模型单列 `instructionsDiffer`，保留实际邮戳、收件及受理记录。2026–27 财年官网也把 10 月 1 日列为首日。[§20622](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=20622.) · [§20630.5](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=20630.5.) · [§20639.8](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=20639.8.) · [§20640.8](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=20640.8.) · [2025–26 申请包第 5 页](https://sco.ca.gov/Files-EO/2025-26_PTP_Application_Package.pdf#page=5) · [主计长公布的受理期](https://www.sco.ca.gov/ardtax_prop_tax_postponement.html)
 
-Lean 证明　[postponement_filing_edges](LawConflictExamples.lean#L630)
+Lean 证明　[postponement_filing_edges](LawConflictExamples.lean#L667)
 
 ### 缓缴申请后才符合残障标准，RTC §§20505(b)、20621(a)、20627、20640.3(c)
 
 条文允许申请时或该财年 2 月 10 日符合标准。州主计长 2025–26 申请说明只列申请时。设申请人到 2025-12-31 仍未满 62 岁，无视障，提交时未达残障标准，2026-02-10 已符合。模型依条文认可这项身份条件。按申请清单则可能需补件或重新申请。仍须核实法定残障、证明取得日，以及补件是否影响受理顺序。[§20505](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=20505.) · [§20621](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=20621.) · [§20627](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=20627.) · [§20640.3](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=20640.3.) · [主计长申请包第 7–9 页](https://sco.ca.gov/Files-EO/2025-26_PTP_Application_Package.pdf#page=7)
 
-Lean 证明　[postponement_february_disability](LawConflictExamples.lean#L641)
+Lean 证明　[postponement_february_disability](LawConflictExamples.lean#L678)
 
 ### 住宅净值门槛的款号，RTC §§20621(f)、20583
 
@@ -573,13 +759,13 @@ Lean 证明　[postponement_february_disability](LawConflictExamples.lean#L641)
 
 (h) 把修法门槛定在 2026-01-01 起**应报**的信息表。FTB 1016 和 1017 却按**实际提交**年份列档。无免责时，一张 2025-12-22 到期、2026-01-07 才交的房地产预扣表 593，分别计 $40 和 $60。普通计算按应报年，专项比较同时保留两个金额。州法 (b)(2) 另把 IRC §6041A(b)、(e) 的引文定位于 §6722(c)，实际在 §6722(e)(2)(A)。州法 (d)(2)(B)、(d)(3)(B) 已分别排除对应凭证，不能据这处错位把所有小额纠错宽免一并取消。[§19183](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=19183.) · [SB 711 §71](https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260SB711) · [FTB 1016](https://www.ftb.ca.gov/forms/misc/1016.html) · [FTB 1017](https://www.ftb.ca.gov/forms/misc/1017.html) · [IRC §6722](https://www.govinfo.gov/content/pkg/USCODE-2024-title26/pdf/USCODE-2024-title26-subtitleF-chap68.pdf#page=86)
 
-Lean 证明　[withholding_due_year](LawConflictExamples.lean#L595)
+Lean 证明　[withholding_due_year](LawConflictExamples.lean#L632)
 
 ### 同一年补报也可能跨档，RTC §19183(a)、IRC §6721(b)
 
 无免责且逾期超过 30 日，联邦一般规则的中档截止日是到期当年的 8 月 1 日，联邦实施条例还对特定到期日以外的信息表排除中档。加州 2025 年表 593、592 和 592-PTE 说明则写逾期 6 个月以内。假设表 593 在 2025-08-20 到期，10 月 10 日交。普通计算按固定截止日得 $130，房地产专用计算按 6 个月得 $80。FTB 1016 的故意违规段落还跳过了 2025 年。该年表 593 说明和 FTB 1024 明列 $330 起罚。案卷须核具体表种、收件方、是否故意违规和加州对联邦条例的采纳范围。[§19183](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=19183.) · [IRC §6721](https://www.govinfo.gov/content/pkg/USCODE-2024-title26/pdf/USCODE-2024-title26-subtitleF-chap68-subchapB-partII-sec6721.pdf) · [26 CFR §301.6721-1(b)(6)](https://www.govinfo.gov/content/pkg/CFR-2025-title26-vol20/pdf/CFR-2025-title26-vol20-sec301-6721-1.pdf#page=3) · [表 593](https://www.ftb.ca.gov/forms/2025/2025-593-instructions.html) · [表 592](https://www.ftb.ca.gov/forms/2025/2025-592-instructions.html) · [表 592-PTE](https://www.ftb.ca.gov/forms/2025/2025-592-pte-instructions.html) · [FTB 1016](https://www.ftb.ca.gov/forms/misc/1016.html) · [FTB 1024](https://www.ftb.ca.gov/forms/misc/1024.html)
 
-Lean 证明　[withholding_august_cutoff](LawConflictExamples.lean#L586)
+Lean 证明　[withholding_august_cutoff](LawConflictExamples.lean#L623)
 
 ### 跨境公司信息罚，RTC §19141.5、IRC §§6038A、6038C
 
@@ -601,7 +787,7 @@ Lean 证明　[withholding_august_cutoff](LawConflictExamples.lean#L586)
 
 对适用 2025 年联邦衔接规则的普通不合理立场，州法把最低额改为 $250，联邦比例为本次报税收费的 50%。故意或鲁莽低报的最低额 $5,000，比例为 75%。FTB 1024 的 2026 年 1 月网页却分别列 75% 和 50%。符合 §19166(b)(2) 的特殊交易另有 $1,000 普通最低额。模型分别列法条和网页金额。普通情形收费 $500 时为 $250 对 $375。如已按时就部分付款申索退款，暂停追缴的 15% 付款门槛分别是 $37.50 和 $56.25。按整数美元收费、无已付普通罚计，两种口径的普通罚最早从收费 $334 出现差别，故意或鲁莽罚从 $6,667 出现差别。应查实际罚单和适用年度。[州法](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=19166.) · [IRC §6694](https://www.govinfo.gov/content/pkg/USCODE-2024-title26/pdf/USCODE-2024-title26-subtitleF-chap68-subchapB-partI-sec6694.pdf) · [FTB 1024](https://www.ftb.ca.gov/forms/misc/1024.html)
 
-Lean 证明　[ordinary_fee_disagreement](LawConflictExamples.lean#L604) · [reckless_fee_disagreement](LawConflictExamples.lean#L611) · [preparer_collection_stay](LawConflictExamples.lean#L619)
+Lean 证明　[ordinary_fee_disagreement](LawConflictExamples.lean#L641) · [reckless_fee_disagreement](LawConflictExamples.lean#L648) · [preparer_collection_stay](LawConflictExamples.lean#L656)
 
 ### 谁能批准和解，RTC §19442
 
@@ -621,7 +807,7 @@ Lean 证明　[ordinary_fee_disagreement](LawConflictExamples.lean#L604) · [rec
 
 2025 年法定基准为条例通过日。CDTFA 办理指南正文也写通过日，其例子却从选民投票日算。SB 863 §3 明确自 2026-01-01 改用投票日。两版都要求开征当日为季度首日，且相隔严格超过 110 天。例如通过日为 2025-08-15、投票日为 11-04 时，拟选的 2026-01-01 仅满足前一口径。改至 04-01 则两项均满足。模型按适用年度计算，2025 年或更早投票、2026 年起开征而两种读法有别时，要求核对条例的法定通过日、过渡规则和 CDTFA 实际公告。[§7265 及修订记录](https://cdtfa.ca.gov/lawguides/vol1/tutl/7265.html) · [办理指南及实例](https://cdtfa.ca.gov/industry/local-jurisdictions-and-districts/implementing-new-local-jurisdictions-district-taxes.htm) · [SB 863](https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260SB863)
 
-Lean 证明　[district_cross_year_vote](LawConflictExamples.lean#L651)
+Lean 证明　[district_cross_year_vote](LawConflictExamples.lean#L688)
 
 ### 关联企业的旧坏账，RTC §§6055、6203.5、6902
 
@@ -647,7 +833,7 @@ L-951 从无法收回且核销之日起算三年。规章 1642(a) 转引 §6902�
 
 以 2025 年紧急电话附加费为例，RTC §41169 允许计入提出退款请求后发生的有关费用。OTA 上诉规则 §30702 将起点定在请求被驳回后。例如两日之间就一个合格争点支付 $180，合理金额 $150，两种时点对应可计上限分别为 $150 和 $0。模型依听证及裁给机关计算，向 CDTFA 直接申索按前者，向 OTA 上诉还须满足后者，另核合理金额、获支持的争点及期限。各税种按自身条文和主管机关判断。[§41169](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=41169.) · [OTA §§30701–30702](https://ota.ca.gov/wp-content/uploads/sites/54/2023/08/OTAs-Rules-for-Tax-Appeals-effective-June-30-2023-rev2.pdf#page=72) · [CDTFA 征管手册 §155.019](https://cdtfa.ca.gov/taxes-and-fees/manuals/cpm-01.pdf#page=51)
 
-Lean 证明　[fees_after_claim_before_denial](LawConflictExamples.lean#L660)
+Lean 证明　[fees_after_claim_before_denial](LawConflictExamples.lean#L697)
 
 ### 危废处置的旧期逾缴或逾报，RTC §§43155、43155.01
 
@@ -703,7 +889,7 @@ CDTFA 的 2026 年版指南在 (e) 写旧 HSC §25205.2，在 (c) 写旧 §25205
 
 九条现行版本允许书面约定分期至多一年。依临时例外和解的，附带协议可约定此后五年内收入足够时恢复全部或部分债额。后续申报缴款须按时履行五年，申报义务更早终止的计至终止日。CDTFA 的介绍将临时规则写到 2028-01-01，颁布法定在该日起废止原版、启用替代版本。模型以和解日选版。跨日待审的申请和已签协议的后续效力须另核。`closed_account_and_sales_exception` 核对电力与销售税不同的申请结果，`last_day_temporary_compromise` 核对两个版本的交接日。[CDTFA 期间说明](https://cdtfa.ca.gov/legal/offer-in-compromise/) · [颁布法](https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202120220SB1496)
 
-Lean 证明　[closed_business_disagreement](LawConflictExamples.lean#L691) · [closed_account_and_sales_exception](LawConflictExamples.lean#L700) · [last_day_temporary_compromise](LawConflictExamples.lean#L714)
+Lean 证明　[closed_business_disagreement](LawConflictExamples.lean#L728) · [closed_account_and_sales_exception](LawConflictExamples.lean#L737) · [last_day_temporary_compromise](LawConflictExamples.lean#L751)
 
 ## 加州旧款号对应的条件和金额
 
@@ -713,7 +899,7 @@ RTC §97.31(b)(4) 前句用 (b)(3) 的合计决定是否按比例调减，后句
 
 另有真实的上限差额。1993-10-08 起，原 (g) 以**调减后**的县额为半额上限。1994-07-11 起，(b)(5) 改用**调减前**的县缺口。假设一县缺 $600,000，全州缺 $3,000,000，先按比例缩至全州 $2,000,000，该县得 $400,000。旧上限为 $200,000，后来为 $300,000。`county_fire_half_ceiling` 对照两个金额。县额原应最迟于 1994-01-15 通知。第 1167 章 §28 保留此前合法处分，2004 年文本要求从 1994–95 财年起把调整计入后续分配。核对 2025 年拨款基数时须看当时通知、后续更正及 §97.313 的公共安全调整。`cappedFireGrant` 给出后期公式容许的上限，实拨金额须查账。[1993 年生效及原上限](https://clerk.assembly.ca.gov/sites/clerk.assembly.ca.gov/files/archive/Statutes/1993/1993_Stats_vol3.pdf#page=876) · [1994 年生效及修订](https://clerk.assembly.ca.gov/sites/clerk.assembly.ca.gov/files/archive/Statutes/1994/1994_Vol_1.pdf#page=2063) · [第 1167 章 §28，印页 6993](https://clerk.assembly.ca.gov/sites/clerk.assembly.ca.gov/files/archive/Statutes/1994/1994_Vol_4.pdf#page=805) · [§97.31](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=97.31.) · [§97.313](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=97.313.)
 
-Lean 证明　[county_fire_half_ceiling](LawConflictExamples.lean#L835)
+Lean 证明　[county_fire_half_ceiling](LawConflictExamples.lean#L872)
 
 ### 旧车牌费分配款仍可按指定年度定位
 
@@ -729,7 +915,230 @@ RTC §20507(b) 原始印本就引用《健康与安全法典》§1312(c)。1972 
 
 1977-10-01 生效的第 1242 章 §14 仍写旧号。依据《健康与安全法典》§2 与《政府法典》§9604 的同文接续规则，2025–26 财年可将这处转引理解为 §1270(a)。当事人因医疗原因暂时入住机构，入住前该住宅是主要住所，才有 §20507 的缺席保护。医院和条文明列机关经营或发牌的机构另有独立途径。`medical_institution_reference` 证明在何种事实下漏掉宗教机构会改变缺席保护的结果。具体机构是否合格须核实。州主计长当年缓缴申请说明第 15 项还要求住宅未出租并提供证明，其他缓缴条件仍须满足。[1977 年原引文，印页 4200–4201](https://clerk.assembly.ca.gov/sites/clerk.assembly.ca.gov/files/archive/Statutes/1977/77Vol2.PDF#page=1894) · [生效及适用，印页 4213–4214](https://clerk.assembly.ca.gov/sites/clerk.assembly.ca.gov/files/archive/Statutes/1977/77Vol2.PDF#page=1907) · [§20507](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=20507.) · [《健康与安全法典》§2](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=HSC&sectionNum=2.) · [《政府法典》§9604](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=9604.) · [州主计长 2025–26 申请说明第 10 页](https://sco.ca.gov/Files-EO/2025-26_PTP_Application_Package.pdf#page=10)
 
-Lean 证明　[medical_institution_reference](LawConflictExamples.lean#L858)
+Lean 证明　[medical_institution_reference](LawConflictExamples.lean#L895)
+
+## 加州居民身份与州外报酬
+
+### 加州 §17014(b)、(d)　联邦任职与长期离州就业合同重叠
+
+保留加州住所的人，因本人或配偶担任规定的联邦公职而适用 (b) 时，法律把其离州视为暂时。(d) 则把因合格就业合同连续离州至少 546 日视为非暂时。配偶随行也可能适用。FTB 征管手册说明了任职期间的居民认定，1031 号刊物另列就业安全港。尚未找到专门裁定同时符合两款时的先后顺序。[加州 §17014](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17014.) · [FTB 征管手册 §5.2.3.3](https://www.ftb.ca.gov/tax-pros/procedures/collection-procedure-manual/cpm_deb.pdf#page=95) · [FTB 1031](https://www.ftb.ca.gov/forms/2025/2025-1031-publication.pdf)
+
+例如当事人依就业合同在州外连续 546 日，期间 2025 年返州 45 日，2024 年无形财产收入恰为 200,000 美元，2025 年为零，无主要避税目的。合同期各年收入须按各人分别核实。只满足 (d) 时，例中该段属非居民。若同时加上配偶在任联邦民选公职且 (b) 适用于当事人的事实，程序返回待核。只剩 (b) 时判为居民。身份会决定该期间的州外所得是否进入加州课税范围。[加州 §17015](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17015.) · [加州 §17016](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17016.) · [加州 §17041](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17041.)
+
+Lean 证明　[two_deeming_rules](TaxLaw/CheckCaliforniaSource.lean#L69) · [same_residence](TaxLaw/CheckCaliforniaSource.lean#L32)
+
+### 加州 §17951(b)(4)　跨州机组人员的飞行时间和工资
+
+49 USC §40116(f)(1)(C) 把排班时间超过一半的州视作取得工资的 50%。紧接着 (f)(2)(B) 写的是工资**超过** 50%。将拟制额理解为恰好一半，则不足以让非居住州征税。前身条文也使用了这两个不同的门槛。加州 FTB 的实际口径以州内排班飞行时间超过一半为征税条件，并按时间分摊。该分歧涉及同一机组成员、同一承运人和同一历年。[加州 §17951](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17951.) · [49 USC §40116(f)](https://uscode.house.gov/us/usc/t49/s40116/) · [P.L. 96-193 §402，94 Stat. 57–58](https://www.govinfo.gov/content/pkg/STATUTE-94/pdf/STATUTE-94-Pg50.pdf#page=8)
+
+2025 年全年加州非居民，定期在至少两个州受派执行机上工作，工资 100,000 美元，全年排班 1,000 小时。加州排班 500 小时且当地报酬未过半，计入零。加州排班与实际飞行均为 501 小时，按 FTB 的公式计入 **50,100 美元**。把联邦拟制理解为恰好 50% 并据此排除则计入 **零**。这是应分配的收入金额。哪一种解释在争议中成立仍需核定。
+
+FTB 技术手册明确用州内排班时间作分子。1031 号刊物写的是在州内花费的时间。若排班 501 小时、实际 495 小时，按手册仍为 50,100 美元，按实际时间为 49,500 美元。程序并列两个分子、共同分母和联邦严格字面读法的结果。[FTB 1031 第 9 页](https://www.ftb.ca.gov/forms/2025/2025-1031-publication.pdf#page=9) · [居民身份及收入来源技术手册第 25 页](https://www.ftb.ca.gov/tax-pros/procedures/residency-and-sourcing-technical-manual-disclosure.pdf#page=25)
+
+同条 (f)(3) 引到 (a) 所述的雇员，(a) 只定义 State。算例暂按 (f)(2) 的跨州人员范围，要求承运人给付且准假从事航空工会事务。此款直接比较假定全勤的排班时间，过半时保留本应归属于该州的金额。[49 USC §40116(f)](https://uscode.house.gov/us/usc/t49/s40116/) · [P.L. 103-305 §208](https://www.govinfo.gov/content/pkg/STATUTE-108/pdf/STATUTE-108-Pg1569.pdf#page=20)
+
+Lean 证明　[flight_majority](TaxLaw/CheckCaliforniaSource.lean#L318) · [scheduled_half](TaxLaw/CheckCaliforniaSource.lean#L351)
+
+### 加州 §17951(b)(5)　军人薪酬与随行配偶的收入
+
+州法沿用旧引文 50 App. §571，现行位置是 50 USC §4001。按军令离开或进入辖区，军人或为陪同而到场的配偶仍须核对住所和可作的居住地选择。(b)、(c) 各有收入来源保护条件。(f) 明文禁止以非居民军人的军饷提高本人或配偶其他收入的税负。程序分别返回来源排除和是否触发这项定税率限制。配偶本人的劳动报酬用 (c) 的要件判断。[加州 §17951](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17951.) · [50 USC §4001(a)、(b)、(c)、(f)](https://uscode.house.gov/us/usc/t50/s4001/)
+
+Lean 证明　[pay_protection](TaxLaw/CheckCaliforniaSource.lean#L274) · [same_protected_pay](TaxLaw/CheckCaliforniaSource.lean#L343)
+
+### 加州 §17952.5　退休收入与仍在加州的住所
+
+联邦 4 USC §114(a) 对州征税权的限制要求个人既非该州居民，住所也不在该州。州法 §17952.5(a) 则按 §17015 的非居民身份排除合格退休收入。(d) 要求联邦规定当年仍有效。两条的保护范围可以同时成立。例中依长期离州合同成为非居民但保留加州住所的人，2025 年依州法排除。非合格计划和退休合伙人还须核实其计划资格、付款期间和可执行的递延权利。[加州 §17952.5](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17952.5.) · [加州 §17015](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17015.) · [4 USC §114](https://uscode.house.gov/us/usc/t4/s114/) · [FTB Legal Ruling 2011-02，第 5 页](https://www.ftb.ca.gov/tax-pros/law/legal-rulings/2011-02.pdf#page=5)
+
+Lean 证明　[pension_covered](TaxLaw/CheckCaliforniaSource.lean#L236) · [retirement_exact](TaxLaw/CheckCaliforniaSource.lean#L242)
+
+## 加州电话附加费的购买、零售与线路计数
+
+2025 年一条应税线路订用整月或部分月份，911 和 988 分别征 41、8 美分。同一线路一个月只需缴一次。预付移动服务按每笔州内应税零售交易征收同样的两项金额。2025 年 7 月 16 日备案的 18 CCR §§2435–2446 于 **10 月 1 日**开始施行。[2025 年费率通知](https://cdtfa.ca.gov/formspubs/l969.pdf#page=1) · [RTC §§41020–41028](https://cdtfa.ca.gov/lawguides/vol4/etusl/etusl-ch2-all.html) · [规章及各条施行记录](https://cdtfa.ca.gov/lawguides/vol4/etusr/etusr-ch5-6-all.html)
+
+### 无偿转移与预付移动零售
+
+§41007.4 将所有权或占有的转移、交换、易货列为购买，附条件也算。§41007.5 又要求预付移动服务由卖方向买方销售，买方在正常经营中转售的情形除外。10 月起 §2436(a)(21) 在预付零售范围内明文要求对价。应核整个交易中给付的价值，包括捆绑价格和非现金交换。[§41007.4](https://cdtfa.ca.gov/lawguides/vol4/etusl/etusl-41007-4.html) · [§41007.5](https://cdtfa.ca.gov/lawguides/vol4/etusl/etusl-41007-5.html) · [18 CCR §2436(a)(21)](https://cdtfa.ca.gov/lawguides/vol4/etusr/etusr-reg2436.html)
+
+`purchase_text` 和 `purchase_compatible` 证明无偿转移占有仍满足购买定义。若仅为赠与且没有销售，预付零售不成立。若输入同时主张已销售、完全没有对价，`general_purchase_and_prepaid_retail` 在 9 月保留销售性质待核，在 10 月依规章排除零售。对应有偿销售在州内发生、各方均合格且无豁免或抵免时，一笔两税共 **49 美分**。单独标为免费的捆绑项目仍须连同整笔交易审查。[§41028](https://cdtfa.ca.gov/lawguides/vol4/etusl/etusl-41028.html) · [18 CCR §2437(b)](https://cdtfa.ca.gov/lawguides/vol4/etusr/etusr-reg2437.html)
+
+Lean 证明　[purchase_text](TaxLaw/CheckEmergencyServices.lean#L120) · [purchase_compatible](TaxLaw/CheckEmergencyServices.lean#L124) · [general_purchase_and_prepaid_retail](TaxLaw/CheckEmergencyServices.lean#L436)
+
+### 只能外拨 988 的无线号码
+
+自 2023 年 1 月起，§41007.3(a) 将主用地在州内、可外拨 988 的非预付无线电信服务纳入定义。(b) 对分配给移动终端用户的每个号码、每种税各设一次上限。§41020(a) 按订用线路征两税。10 月起 §2437(a) 按**可外拨 911** 的分配号码计算订用线路数。[§41007.3(a)–(b)](https://cdtfa.ca.gov/lawguides/vol4/etusl/etusl-41007-3.html) · [§41020](https://cdtfa.ca.gov/lawguides/vol4/etusl/etusl-41020.html) · [18 CCR §2437(a)](https://cdtfa.ca.gov/lawguides/vol4/etusr/etusr-reg2437.html)
+
+`wireless_october_count` 采用一个假设号码，账单地址和主用地都在加州，订用一条已收费线路，允许外拨 988、无法外拨 911，无其他除外。9 月按已核实的订用条数取 **41 + 8 美分**。10 月服务定义依然成立，各项上限仍为一次，规章计数为 **0**。订用入口保留待核。两号均可拨时，10 月按 **41 + 8 美分**计算。该算例验证两种口径在哪些事实下会分开。尚未查得实际销售这种服务的实例或专门裁定。
+
+Lean 证明　[wireless_october_count](TaxLaw/CheckEmergencyServices.lean#L820)
+
+### 固定电话只支持一个紧急号码
+
+§41007.2(a) 规定 911，(d) 从 2023 年起扩及 988。AB 988 的首个版本在 (a) 写 or，(d) 写作 wireless。SB 889 第 19 节自 2024 年起将 (d) 改为 wireline，并把 (a) 恢复为 911。2025 年分读两款，具备其中一种外拨功能便符合服务定义。10 月起 §2436(a)(28) 采用 and。两款法条与规章都在定义固定服务。将 and 严格读为必须两号皆通，会缩小州法范围。§2437(a) 又专按该地点同一时点可外拨 911 的通话数计费。尚未查得专门解释此处 and 的裁定。[§41007.2 及沿革](https://cdtfa.ca.gov/lawguides/vol4/etusl/etusl-41007-2.html) · [SB 889 第 19 节](https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202320240SB889) · [18 CCR §2436(a)(28)](https://cdtfa.ca.gov/lawguides/vol4/etusr/etusr-reg2436.html) · [§2437(a)](https://cdtfa.ca.gov/lawguides/vol4/etusr/etusr-reg2437.html)
+
+`wire_definitions_differ` 证明两种读法恰在本地交换服务的物理地点在州内、且仅能外拨其中一个号码时有差异。若只能拨 988，按 §2437(a) 计算的 911 并发数为零。若只能拨 911，`wire_october_count` 取三路并发、三条订用、无豁免，9 月两税共 **$1.23 + $0.24**。10 月沿用州法定义并按规章计数仍为 **$1.47**，严格合取为 **$0**。订用入口保留该笔待核。两号均可拨时，10 月取 **$1.47**。固定线路剔除无法接入 911 的来电分机等。VoIP 另用 §41016.5 的直接接入要件，按同一服务的并发数计。[§41016.5](https://cdtfa.ca.gov/lawguides/vol4/etusl/etusl-41016-5.html)
+
+Lean 证明　[wire_definitions_differ](TaxLaw/CheckEmergencyServices.lean#L842) · [wire_october_count](TaxLaw/CheckEmergencyServices.lean#L855)
+
+### 广域电话业务与争议豁免
+
+SB 824 从 2022 年起删去 §41027 对报业采集传播新闻的长途收费和公共承运人广域业务的明文免征。§2438(e) 重新明列公共承运人用于自身经营的广域电话服务。CDTFA 的制定理由援引旧 §2413。2025 年 1 至 9 月若仅据广域业务申报豁免，订用入口要求核对当时的依据。10 月起按 §2438(e) 免征。对规章重列广域业务豁免的权限，尚未查得专门裁定。另有可核定的 §41027 禁征依据或 §41046 线路豁免时，直接适用。争议豁免已依 §41049 申请裁定的，CDTFA 须自收到请求起 30 日内裁定，待决期间供线商或卖方无须向申请人代收。[18 CCR §2438](https://cdtfa.ca.gov/lawguides/vol4/etusr/etusr-reg2438.html) · [CDTFA 制定理由第 8 页](https://cdtfa.ca.gov/taxes-and-fees/etus-prepaid-mts-regs-isor.pdf#page=8) · [§41027](https://cdtfa.ca.gov/lawguides/vol4/etusl/etusl-41027.html) · [§41046](https://cdtfa.ca.gov/lawguides/vol4/etusl/etusl-41046.html) · [§41049](https://cdtfa.ca.gov/lawguides/vol4/etusl/etusl-41049.html)
+
+Lean 证明　[subscription_agrees](TaxLaw/CheckEmergencyServices.lean#L803) · [monthly_exclusions](TaxLaw/CheckEmergencyServices.lean#L827)
+
+## 加州赛马年税
+
+2025 年适用第一部第 12 编。以下采用加州均税局（BOE）指定的 BOE-571-J，版本为 07（5-24）。一匹马的课税资格、应缴额、报表和付款时点分别判断。[2025 年表格清单，第 7 页](https://www.boe.ca.gov/proptaxes/pdf/lta25001.pdf#page=7) · [BOE-571-J 及填表说明](https://www.boe.ca.gov/meetings/pdf/2024/202405-PT-Forms.pdf#page=61)
+
+### 赛马资格和归属县
+
+| 涉及的事实 | 法条、规章或表格的差别 | 2025 年采用的判断 |
+| --- | --- | --- |
+| 超龄马近两年仅参赛或仅作合格配种 | §5703 末句连用两个否定和 or。逐项解释会把缺其中一项的马排除。Rule 1046 明确只有两项都缺才排除。1971 年旧 §5742 也把两项缺失以 and 连接。 | 按 Rule 1046。例为合资格的普通四岁马，只在 2023 年参加准许互助投注的比赛，2024 年没参赛，亦无繁育身份。它仍是赛马，按非活跃档缴 20 美元。按另一解释须另核从价财产税及豁免。[§5703](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=5703.) · [旧 §5742，印页 3801](https://clerk.assembly.ca.gov/sites/clerk.assembly.ca.gov/files/archive/Statutes/1971/71Vol2.PDF#page=1211) · [Rule 1046](https://www.boe.ca.gov/proptaxes/pdf/rules/Rule1046.pdf) |
+| 四岁阿拉伯马近两年无活动 | 1985 年改订的 §§5701、5703、Rule 1046 和表格第 2 页允许阿拉伯马至四岁。第 3 页排除说明笼统写四岁以上含四岁。 | 按超过四岁才核活动。四岁、无其他税档且符合其余要件时按非活跃档缴 20 美元。普通四岁马同样无活动则须另核从价税及豁免。[§5701](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=5701.) · [Rule 1046](https://www.boe.ca.gov/proptaxes/pdf/rules/Rule1046.pdf) · [表格第 2–3 页](https://www.boe.ca.gov/meetings/pdf/2024/202405-PT-Forms.pdf#page=62) |
+| 新生驹与宠物 | §§5706、5716.5 以完整公历年认定幼驹，§5741 要求母马也是赛马。表格以 1 月 1 日 00:01 为出生下限，豁免说明省略母马条件。宠物简述也略去了 §224 对业务使用的限制。 | 依条文核出生年、母马身份、商业或投资目的及业务使用。1 月 1 日 00:01 是持有和核税时点。已经出生却缺母马豁免依据且无法定税档时留待核实。[§§5716.5、5741、5761 原文，印页 1227–1229](https://clerk.assembly.ca.gov/sites/clerk.assembly.ca.gov/files/archive/Statutes/1972/72Vol1_Chapters.pdf#page=1225) · [§224](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=224.) · [表格第 2–3 页](https://www.boe.ca.gov/meetings/pdf/2024/202405-PT-Forms.pdf#page=62) |
+| 跨县配种、寄养或报税 | §5720.6 找马在非比赛、非训练期间的圈养处。表格 A、G 栏还将配种期单列。§5782 允许向归属县收税员申报，§5783 安排跨县转款。表格要求逐县填报。 | 输入年初通常圈养处，没有该处才用马主住所。季节性配种地与通常圈养地不同，先查实际安排。收到归他县的已缴税款须附报表副本划转，异县申报是否有效另核。[§5720.6](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=5720.6.) · [§5783，印页 5095](https://clerk.assembly.ca.gov/sites/clerk.assembly.ca.gov/files/archive/Statutes/1983/83Vol3.PDF#page=1695) · [表格第 2–3 页](https://www.boe.ca.gov/meetings/pdf/2024/202405-PT-Forms.pdf#page=62) |
+
+Lean 证明　[either_activity_suffices](TaxLaw/CheckRacehorseTaxes.lean#L754) · [arabian_and_single_activity](TaxLaw/CheckRacehorseTaxes.lean#L1027) · [foal_exemption_depends_on_dam](TaxLaw/CheckRacehorseTaxes.lean#L1041) · [transfer_answer](TaxLaw/CheckRacehorseTaxes.lean#L518) · [allocated_once](TaxLaw/CheckRacehorseTaxes.lean#L571)
+
+### 同一匹马对应多个税额
+
+- **配种费和收入。** §5720.5 取上年最高实际收费。只为自有母马配种的，Rule 1047(b) 取公开市场可比公马的最高收费。缺可比收费时保留待核。§5722 活跃档写上年所得，表格 H 栏要求列毛收入和来源。模型按参赛收入定活跃档，再依 Rule 1047(a) 比较繁育和活跃两档。两种收入合并会跨档、两种活动分属不同年度，或奖金带美分而落在整数档之间时，实际口径仍须核实。[§§5720.5、5722，印页 1228–1229](https://clerk.assembly.ca.gov/sites/clerk.assembly.ca.gov/files/archive/Statutes/1972/72Vol1_Chapters.pdf#page=1226) · [Rule 1047](https://www.boe.ca.gov/proptaxes/pdf/rules/Rule1047.pdf) · [表格 H 栏及税档](https://www.boe.ca.gov/meetings/pdf/2024/202405-PT-Forms.pdf#page=63)
+- **母马同时符合非活跃档。** Rule 1047(a) 明定繁育与活跃档重叠时取高。表格第 3 页把取高扩大到任何两项适用金额。十三岁普通母马有合格配种记录，上年无活驹、无出赛且无获胜或产下冠军记录。繁育档为 **12 美元**，非活跃档为 **20 美元**。§5722 把后者列为其他赛马。两档能否同时适用仍待核。定理 `mare_with_two_possible_rates` 核实两种金额及待核结果。[§5722](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=5722.) · [Rule 1047](https://www.boe.ca.gov/proptaxes/pdf/rules/Rule1047.pdf) · [表格第 3 页](https://www.boe.ca.gov/meetings/pdf/2024/202405-PT-Forms.pdf#page=63)
+- **已出赛的幼马。** §§5715、5722 的一至三岁档按年龄和母马经历判断。表格 SY、OY 说明还要求从未出赛。2024 年参赛的马适用活跃档，最低 40 美元，高于两项幼马税额 35、20 美元。仅在更早年度参赛时，模型按条文保留年龄档，报表分类须核。[§5715](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=5715.) · [§5722](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=5722.) · [表格第 2 页](https://www.boe.ca.gov/meetings/pdf/2024/202405-PT-Forms.pdf#page=62)
+
+Lean 证明　[schedule_rates](TaxLaw/CheckRacehorseTaxes.lean#L963) · [one_tax_even_if_breeding_and_racing](TaxLaw/CheckRacehorseTaxes.lean#L1013) · [mare_with_two_possible_rates](TaxLaw/CheckRacehorseTaxes.lean#L1035)
+
+### 申报、缴款与审计
+
+- **节假日和下午五点。** §§5762、5763 于欠缴日 17 时加罚，§5782 的申报期限包括 17 时整。表格首页写 17 时后加罚，末页却要求 17 时前交表及付款。2025 年 2 月 15 日是周六，17 日为二月第三个周一的假日。按县周六休息、周二正常办公且无特别命令的日历，采用 **2 月 18 日 17:00:00**。有效申报晚一秒即逾期。届时仍未缴税加 6%，恰于该秒清偿须核实先后。BOE 有关周六中午截止的解释针对依条例开放的估税员办公室。县收税员周六办公、邮寄仅有寄件日、临时展延等情形逐案核定。[§§5762、5763、5782，印页 1229–1231](https://clerk.assembly.ca.gov/sites/clerk.assembly.ca.gov/files/archive/Statutes/1972/72Vol1_Chapters.pdf#page=1227) · [Gov §§6700–6707](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=6706.) · [BOE 325.0015](https://www.boe.ca.gov/lawguides/property/current/ptlg/annt/325-0015.html) · [表格首页及末页](https://www.boe.ca.gov/meetings/pdf/2024/202405-PT-Forms.pdf#page=61)
+- **迟报兼故意虚报。** §5767 对迟报加法定本金的 10%，对已报且故意逃税的虚假或欺诈申报加 25%。两句各自叠加 §5763 欠缴罚，未明说两项申报罚相互累加与否。税额 500 美元，3 月 1 日税罚全清，欠缴罚为 35 美元。仅迟报的总罚为 **85 美元**，按时但故意虚报的总罚为 **160 美元**。兼有两项时，采用 25% 或累计 35% 会分别得 160 或 210 美元，模型留待核实。[§§5763、5767，印页 1230–1231](https://clerk.assembly.ca.gov/sites/clerk.assembly.ca.gov/files/archive/Statutes/1972/72Vol1_Chapters.pdf#page=1228)
+- **强制审计门槛。** 较早的估税手册仍列连续四年各年超过 2,000 美元。Rule 1045(f) 自 2005 年 3 月 19 日起为各年加罚前超过 **4,000 美元**。按现行规章判断 2022–2025 年，某一年恰为 4,000 美元不触发这一门槛。另核 §469 强制审计和估税员酌情审计。[估税手册 AH 504，注 267](https://www.boe.ca.gov/proptaxes/pdf/ah504.pdf#page=161) · [Rule 1045(f) 及修订记录](https://www.boe.ca.gov/proptaxes/pdf/rules/Rule1045.pdf#page=2) · [§5765](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=5765.) · [LTA 2005/022](https://www.boe.ca.gov/proptaxes/pdf/lta05022.pdf)
+
+Lean 证明　[last_second_and_mail](TaxLaw/CheckRacehorseTaxes.lean#L182) · [unpaid_at_five_vs_accepted_at_five](TaxLaw/CheckRacehorseTaxes.lean#L342) · [charge_also_determines_filing_penalties](TaxLaw/CheckRacehorseTaxes.lean#L1020) · [audit_threshold_is_strict](TaxLaw/CheckRacehorseTaxes.lean#L409)
+
+## 加州医保断保罚金
+
+### RTC §61015(d)　对通胀增额还是调整后的总额取整
+
+§61015(d)(1)–(3) 以 $695 为基额，要求将**增额**向下取为 $50 的整倍数。FTB 根据 §61030 制定的 18 CCR §26000.61015(a)(2) 对**调整后的总额**作同样取整，规章自 2020 年 12 月 17 日生效。增额为非负数时，按州法逐字计算的基额除以 50 必余 45。按规章计算的基额相对于它只可能高 $5 或低 $45。Lean 的 `rounding_base` 证明了两种情况及各自的条件。[§61015](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=61015.) · [§61030](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=61030.) · [规章第 7 页](https://www.ftb.ca.gov/tax-pros/law/final-regulations/26000/final-text.pdf#page=7) · [生效记录](https://www.ftb.ca.gov/tax-pros/law/final-regulations/26000/form-400.pdf#page=1)
+
+指数期间也会改变金额。(d)(2) 写的是上一日历年与 2016 年比较，(d)(4) 要求每年报送截至当年 6 月的同比涨幅。`indexed_flat_amount` 以州劳工关系部全州城市消费者全项目指数复算如下。第二行用同期指数作对照，FTB 的实际指数序列及其法律依据仍待核。[加州 CPI-U，第 1–2 页](https://www.dir.ca.gov/oprl/cpi/entireccpi.pdf#page=1)
+
+|比较期间与指数|对增额取整|对总额取整|
+|---|---:|---:|
+|2016 年全年 255.303 → 2024 年全年 341.951|$895|$900|
+|2016 年 6 月 255.576 → 2025 年 6 月 353.044|$945|$950|
+
+2025 年申报入口采用 FTB 3853 的全年成人基额 **$950**，月初未满 18 岁者 **$475**。FTB 于 2026 年 3 月 5 日更正了儿童金额。对每个应罚月份，按家庭人数算出的固定额最高 $2,850，与超过申报门槛部分的 2.5% 取高者，再除以 12。全年合计受铜级保单平均保费上限约束。所得比例额较高或上限起作用时，固定基额差异可能对实罚没有影响。2025 年联邦同类罚金为零。[FTB 3853 第 14–17 页](https://www.ftb.ca.gov/forms/2025/2025-3853-instructions.pdf#page=14) · [FTB 勘误](https://www.ftb.ca.gov/tax-pros/tax-form-changes.html) · [IRS 关于联邦罚金的说明](https://www.irs.gov/affordable-care-act/individuals-and-families/questions-and-answers-on-the-individual-shared-responsibility-provision)
+
+Lean 证明　[rounding_base](LawConflictExamples.lean#L1349) · [indexed_flat_amount](LawConflictExamples.lean#L1358)
+
+### RTC §§61020(b)–(c)、18501、61015　同一份工作表给出两种收入免罚条件
+
+§61020、18 CCR §26000.61020(c) 及 FTB 3853 第 5 页 Part II 都规定，家庭收入低于调整后总收入（AGI）申报门槛，或本人总收入低于总收入申报门槛，可按低收入免罚。第 15 页 Step 4 又指示，家庭收入减去**总收入**门槛的结果小于或等于零时，勾选 Part II 并免罚。两项法定条件均未满足而 Step 4 仍免罚的范围恰为 **本人总收入 ≥ 总收入门槛，且 AGI 门槛 ≤ 家庭收入 ≤ 总收入门槛**。Lean 的 `threshold_extra_exemption` 双向证明了这个范围。[§61020](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=61020.) · [§18501](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=18501.) · [规章第 10–11 页](https://www.ftb.ca.gov/tax-pros/law/final-regulations/26000/final-text.pdf#page=10) · [Part II](https://www.ftb.ca.gov/forms/2025/2025-3853-instructions.pdf#page=5) · [Step 4](https://www.ftb.ca.gov/forms/2025/2025-3853-instructions.pdf#page=15)
+
+合成案例为 2025 年全年加州居民，单身成人，未满 65 岁，无受抚养人，只有工资。全年未参保，所获保险年自付保费 $1,000，无其他豁免。工资 **$22,941** 时，AGI 已超过 $18,353，必须报税。§61020 的两项收入免罚条件均未满足。固定采用税表的 $950 成人基额时，该口径应罚 $950。按 Step 4 则为 **$0**。工资升至 **$22,942** 时，两种免罚判断一致，税表应罚 **$950**。`uninsured_boundary` 通过 `Mandated.includeCoverage` 验证申报入口采用 Step 4。FTB 对两页指示如何协调，尚待核实。[2025 门槛表](https://www.ftb.ca.gov/forms/2025/2025-3853-instructions.pdf#page=18)
+
+Lean 证明　[threshold_extra_exemption](LawConflictExamples.lean#L1367) · [uninsured_boundary](LawConflictExamples.lean#L1382)
+
+## 加州公司扣除与最低税抵免
+
+### RTC §24402　法院判股息扣除条文违宪，FTB 在 2025 年停用扣除
+
+按法典文字，符合税源、持有期和相关给付限制等条件的股息，表决权和价值均超过 50% 扣 100%，均达到 20% 扣 80%，其余扣 70%。加州上诉法院在 *Farmer Bros.* 案判该条违宪。FTB 撤回 Legal Ruling 376，2025 年 Schedule R 明确 §24402 扣除额为零。合并范围内的股息剔除以及保险公司、境外股息等专项规则仍须分别核定。[§24402](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=24402.) · [FTB Notice 2006-4](https://www.ftb.ca.gov/tax-pros/law/ftb-notices/2006-4.pdf) · [2025 Schedule R](https://www.ftb.ca.gov/forms/2025/2025-100r-instructions.html)
+
+续存的普通 C 公司持有付款公司 20% 的表决权和价值。$100,000 股息全部符合印本条件，是唯一收入，全部分配给加州，无其他扣除、剔除或抵免。按印本扣 $80,000，普通税为 $1,768。2025 年实际扣 $0，普通税为 **$8,840**，相差 **$7,072**。`unenforceable_dividend` 比较 §24402 和公司普通税入口，范围限于普通税。[2025 Form 100 税率](https://www.ftb.ca.gov/forms/2025/2025-100-booklet.html)
+
+Lean 证明　[unenforceable_dividend](LawConflictExamples.lean#L1400)
+
+### RTC §§23453、17063　2025 年上年最低税抵免的计算说明已更正
+
+FTB 于 2026 年 2 月 12 日说明，2025 年 Schedule P (100/100W) Part III 第 1 行从 2024 年 Part I 第 19 行取替代性最低税（AMT），删除先减 Part II C 类抵免的指示。个人及受托人的 FTB 3510 第 28 行也删除减去旧太阳能抵免的指示。个人及受托人仍须按递延项目计算可抵额度。两条均援引 IRC §53 并作州法调整。[§23453](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=23453.) · [§17063](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17063.) · [FTB 更正公告及删除的原句](https://www.ftb.ca.gov/about-ftb/newsroom/tax-news/flash/2026/02.html) · [现行 Schedule P (100) Part III](https://www.ftb.ca.gov/forms/2025/2025-100-p-instructions.html)
+
+C 公司 2024 年 AMT 为 $5,000，已用合格 C 类抵免 $2,000，另有 $1,000 上年最低税抵免余额。2025 年普通应税所得及 AMT 所得均为 $100,000，无其他抵免，普通税 $8,840，暂定最低税 $3,990。本年最多用 $4,850。原说明允许用 $4,000，缴 $4,840，无余额。更正后可用额度为 $6,000，本年用 $4,850，缴 **$3,990**，另结转 **$1,150**。`prior_amt_cash_and_carry` 验证两次公司税计算。`company_prior_amt_correction` 证明，若 C 类实用额不超过上年 AMT 且本年限额固定，新增实用额与新增结转额之和恰等于该 C 类实用额。
+
+Lean 证明　[company_prior_amt_correction](LawConflictExamples.lean#L1407) · [prior_amt_cash_and_carry](LawConflictExamples.lean#L1417)
+
+### RTC §§17039、23036、17053.91、23691　历史建筑修复抵免可低于暂定最低税
+
+§§17039(c)(1)、23036(d)(1) 的一般禁令和两条修复抵免的 (l) 均声称优先适用。一般条款的例外表漏列这两项。2025 年两份 Schedule P 对抵免代码 243 明确采用专项条款，个人列 B2、公司列 B，允许普通税降至暂定最低税以下。公司仍受最低特许经营税限制，抵免还须有合法分配并满足本年业务抵免限额。通用抵免排序入口按 `separateBelowAuthority` 识别这项额外依据。§§17053.92、23692 的下一轮适用于 2027 至 2031 年开始的税年。[SB 254 §§63、65](https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260SB254) · [SB 711 §§4、84](https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260SB711) · [个人抵免表](https://www.ftb.ca.gov/forms/2025/2025-540-p-instructions.html) · [公司抵免表](https://www.ftb.ca.gov/forms/2025/2025-100-p-instructions.html) · [AB 1265](https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260AB1265)
+
+## 加州相反表述与同号条款的筛查范围
+
+本轮在公开快照中扫描加州 7,384 版、33,971 段。重点范围为条号 16000 起的 3,805 个条号、3,820 版、20,347 段。检索条号互引、`notwithstanding` 互相排除的可能情形、谓语相同但一方带 `not` 的句子，以及数字不同而上下文相同的句子。
+
+按 `Section(s)` 后首个条号初查，全库存在 266 对互引候选。扩大到 `notwithstanding` 后并列条号及本条分款后，重点范围内未发现互相点名排除的组合。上面的历史建筑修复条款使用笼统优先语，需要另行辨认。对于同一编排范围或存在条号互引且至少一端在重点范围内的条文，词序相似筛得 100 对肯定与否定表述，数字归一筛得 395 对数字不同的句子。筛查跳过了大量重复的套语。以上为候选数，包含外法同号、税种及适用对象不同的情况。隐式援引、同义改写仍可能漏检。
+
+例如，§24872.6(a)、(b) 的相反判断分别针对联邦认定和未认定为房地产投资信托的主体。§19141.2(d) 从 1997 年起适用，(c)(4) 所指罚则从 1998 年起适用。§§32151(c)、32220(c) 对酒精含量超过 14% 的同一加仑非起泡葡萄酒征收 $0.02 基本税和 $0.18 附加税，合计 $0.20。[§24872.6](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=24872.6.) · [§19141.2](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=19141.2.) · [§32151](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=32151.) · [§32220](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=32220.) · [CDTFA 税率表](https://cdtfa.ca.gov/taxes-and-fees/special-taxes-and-fees-tax-rates/)
+
+重点范围内有 15 个条号各列两版，2025 年的适用情况如下。
+
+|条号|2025 年如何选用|
+|---|---|
+|RTC §§17552.3、17563.5|2002 年第 34、35 章增订的正文相同。各自的交易和税年限制照文执行。[§17552.3](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17552.3.) · [§17563.5](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17563.5.)|
+|RTC §24308.5|1994 年版排除特定林地成本分担款，并限制其计入税基及扣除。2022 年版排除 2021 至 2025 年开始的税年内收到的特定公用事业欠费援助抵账额。两款可各按收款来源适用。[两版条文所在章](https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?lawCode=RTC&division=2.&title=&part=11.&chapter=6.&article=2.) · [SB 113 §20](https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202120220SB113)|
+|RTC §19853|2025 年的雇主通知依 AB 1355 §1。§2 自 2029 年 1 月 1 日接替。[AB 1355](https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202320240AB1355)|
+|RTC §§17058、23610.5|2025 年的低收入住房抵免按 2023 年第 739 章 §§4.5、5.5。AB 2270 的两版于 2026 年 9 月 30 日、2027 年 1 月 1 日先后施行。2025 年获预留而尚未最终分配的项目，2026 年起另可按 AB 480 补作出售选择。[2023 年 AB 346](https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202320240AB346) · [AB 480](https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260AB480) · [AB 2270](https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260AB2270)|
+|RTC §§34011、34012|2021 年版只在 AB 195 §41 所列条件下恢复。种植税自 2022 年 7 月 1 日停止对新进入商业市场的产品征收。2025 年实际应税零售交易适用 §34011.2，按零售总收入计税，7–9 月为 19%，其余月份为 15%。[AB 195](https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202120220AB195) · [CDTFA §34011.2](https://cdtfa.ca.gov/lawguides/vol3/ctl/ctl-34011-2.html) · [CDTFA §34012](https://cdtfa.ca.gov/lawguides/vol3/ctl/ctl-34012.html)|
+|RTC §§30459.15、32471.5、41171.5、46628、50156.18、55332.5、60637|2025 年适用 SB 1496 各对条文的前一版。后一版自 2028 年 1 月 1 日起施行。前一版对仍参与同类企业者的和解资格有独立争议，见“加州税债和解”。[SB 1496](https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202120220SB1496)|
+
+## 加州房产估值、补税通知、承运费和历史拨款
+
+### 跨条筛查的范围
+
+本轮检索加州 RTC 快照 7,384 版、33,971 段，其中条号整数部分低于 16,000 的有 3,564 版、13,624 段。保留了 34 个有多个版本的条号。先找明示优先、替代或排除规则与条号同句出现的 394 处，核对 7 组双向指引。另在同税种或直接互引的条文中，按共同词组找相反的允许、禁止、义务，以及不同的金额、比例或日期。以条号对去重，分别得到 199、2,989 组，按措辞相似度和互引关系优先看 17、152 组。这些数字计的是筛查线索。缩写、间接转引和措辞差异大的条文仍可能漏检。
+
+7 组双向指引都能合并适用。§§100、756 分别规定税区归属及入册，§756(b) 包含按收入区入册的特例。§5097 明列 §§5105、5108 的免申请退款途径。两轮 Main Street 抵免的 §§6902.7、6902.8 和 §§6902.9、6902.10、17053.71、23628 分别规定税种选择、抵免及机关传递数据。另一组相似条文中，§75.24 明定 §501(c)(3) 组织取得补征免税资格的期限为 180 天，优先于 §75.22 的 90 天。取得资格和依 §75.21 申索是两道要求。[§756](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=756.) · [§5097](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=5097.) · [§6902.7](https://cdtfa.ca.gov/lawguides/vol1/sutl/6902-7.html) · [§6902.9](https://cdtfa.ca.gov/lawguides/vol1/sutl/6902-9.html) · [§6902.10](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=6902.10.) · [§75.24](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=75.24.) · [§75.21](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=75.21.)
+
+### 承运人许可费迟缴恰满一年，RTC §7236(d)
+
+自 2016-01-01 实施的条文将超过 30 天、未满一年的迟缴列为 60%，满一年至两年列为 80%。DMV 的 MCP 费用表和手册 §1.060 则将满一年列入 60%，超过一年才收 80%。手册提示，原申请可从违规通知日起算，续期从到期日起算，费用须全部付清。实际案件须核准起算日、适用费表和缴清日。[§7236(c)、(d)、(h)、(i)](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=7236.) · [AB 529 第 4 节](https://www.leginfo.ca.gov/pub/13-14/bill/asm/ab_0501-0550/ab_529_bill_20131003_chaptered.html) · [DMV 费用和迟缴表](https://www.dmv.ca.gov/portal/file/basic-inspection-of-terminals-and-carrier-inspection-fee-pdf/) · [DMV 手册 §1.060](https://www.dmv.ca.gov/portal/file/mcp-handbook-pdf/#page=10)
+
+以一辆受雇在州内运货、全年许可的车辆为例，安全及营业许可费合计 120 美元，检查费 130 美元。设 2024-07-31 为起算日，2025-07-31 缴清。`TransportPermit` 依法条算出罚金 200 美元、共 450 美元。按 DMV 表是罚金 150 美元、共 400 美元。两表采用同一日历和起算日时，只有满一年的当天有差。
+
+Lean 证明　[permit_anniversary_only](LawConflictExamples.lean#L1444) · [permit_anniversary_amount](LawConflictExamples.lean#L1451)
+
+### 换房转移计税价值的 105% 和 110%，RTC §69.6
+
+§69.6(d)(8)、(13) 分别定义原房足额现金价值及新房“等值或更低”的门槛。(e)(3) 和加州宪法第 XIII A 条 §2.1(b)(2)(B) 规定新房超过门槛时加上两房足额现金价值的差额。BOE 规章 462.540(b)(2) 明确减去经该规章 (c)(2) 调整的原房价值。售后第一年为 105%，第二年为 110%，在适用的通胀调整之外计算。只把该比例用于判断是否超额，会少扣原房价值的 5% 或 10%。实际估值采用规章。此处记录法条措辞可能引出的另一种计算及机关如何解释。[加州宪法](https://www.boe.ca.gov/proptaxes/pdf/lta20061.pdf#page=7) · [§69.6](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=69.6.) · [规章 462.540(b)(2) 及例 8](https://www.boe.ca.gov/proptaxes/pdf/rules/rule462-540.pdf#page=2) · [BOE 2024/044](https://www.boe.ca.gov/proptaxes/pdf/lta24044.pdf)
+
+沿用例 8 的金额，设合格的 55 岁房主在 2025 年 4 月出售、8 月买入并及时申报。原房调整后计税价值 300,000 美元，足额现金价值 550,000 美元，新房 600,000 美元。两条执行路径均按规章减去 577,500 美元，新计税价值为 **322,500 美元**。若仅把 105% 用作门槛，算得 350,000 美元。差 27,500 美元，按 1% 一般税率全年相差 275 美元，未计地方附加税、减免与年度内分摊。
+
+若两份契据在同一日登记，`RealLaw.transferred` 请求复核，旧计算 `Realty.replace` 一律按 100% 算，上例为 350,000 美元。BOE 2009 年就 §§69、69.3、69.4、69.5 改用登记先后推定，允许用托管交割或合同履行证据反驳。该意见早于 §69.6。若类推且旧房先售、新房后购，上例可落在 105% 档。须核实交易先后及该意见在 §69.6 下的适用。[BOE 法律意见，第 7–8 页](https://www.boe.ca.gov/proptaxes/pdf/200_0525.pdf#page=7) · [规章 462.260](https://boe.ca.gov/proptaxes/pdf/rules/Rule462_260.pdf)
+
+Lean 证明　[larger_home_transfer_gap](LawConflictExamples.lean#L1489) · [first_year_and_same_day_home](LawConflictExamples.lean#L1498)
+
+### 电子补税账单从哪天起算 60 天，RTC §§75.31、75.32、75.51、1605
+
+在通过 §1605(c) 决议的县，§75.51(g)(2)(B) 要求补税账单告知当事人，寄出或电子发送后有 60 天申诉。§75.31(c)(2)、§1605(b)–(c)、规章 305(d)(2) 及 BOE-67-B 均以账单上印的邮寄日与邮戳较晚者起算。洛杉矶县也按账单起算，§75.51 的这项告知义务则写明以县通过决议为条件。[§75.31](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=75.31.) · [§75.51](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=75.51.) · [§1605](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=1605.) · [规章 305](https://www.boe.ca.gov/proptaxes/pdf/rules/Rule305.pdf#page=3) · [BOE 通知样本](https://boe.ca.gov/proptaxes/pdf/sample_boe67b.pdf#page=2)
+
+假设决议有效，账单列邮寄日 2025-04-10，4 月 11 日仅以电子方式发出，无邮戳。`Supp.appeals` 按印载日算至 **6 月 9 日**。以发送日起算则至 **6 月 10 日**。若纸本另有 4 月 11 日邮戳，两者一致。Lean 的 `supplemental_bill_sent_next_day` 比较名义日期。真实电子账单用哪个日期，须核对送达、账单内容、县决议和特别延期。
+
+普通县另以估值通知起算，晚收通知者在距申诉截止不足 15 天时可依 §1605(b)(1) 附宣誓书改按账单起算。§75.31(f) 允许估价官依书面请求以电邮替代邮寄，§1605(a) 的生效文字仍列亲自通知或美国邮政送达。决议县和洛杉矶县收到税单亦可。§75.32 保全未收到通知时的课税效力。仅电邮而无其他送达证据时，仍须分别查明依法通知、收到日期和起算日。[§75.32](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=75.32.) · [BOE 2010/059](https://www.boe.ca.gov/proptaxes/pdf/lta10059.pdf)
+
+Lean 证明　[supplemental_bill_sent_next_day](LawConflictExamples.lean#L1471)
+
+### 房产补税第一期顺延跨月，RTC §75.52
+
+2025 年 4 月寄账单。依 (a)(2) 第一期名义日 5 月 31 日遇周六。假设 6 月 2 日县正常办公，依 (d) 顺延至该日 17 时或关门时的较晚者。第二期依第一期逾期日后第 4 个月月末计算。如果从顺延后的 6 月算会得到 10 月 31 日。州主计长手册把顺延写作免罚，San Luis Obispo 县表直接将 4 月账单两期列为 5 月 31 日及 **9 月 30 日**。`billTimes` 同样先列两期名义日，再各自顺延。如第二期 1,000 美元在 10 月中付清，两种日历的 10% 罚金相差 100 美元。县表支持 9 月截止，10 月日期仅为对 (a)(2)、(d) 连读的检验，尚无所查机关口径支持。仍须核对县账单、休业日和 (e) 的撤罚事由。[§75.52](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=75.52.) · [州主计长手册](https://www.sco.ca.gov/Files-ARD-Tax-Info/Tax-Collector-Ref-Man/ctcrm_chapter3.pdf#page=11) · [县补税日历](https://www.slocounty.ca.gov/departments/auditor-controller-treasurer-tax-collector-public/tax-collector/services/property-taxes-supplemental)
+
+### 1995 年洪灾拨款的三版结算期限，RTC §§196.91–196.93
+
+1995 年第一次特别会期第 3、4、5 章在 6 月 15 日颁布。各法 §7 要求另外两法一并通过并在 1996-01-01 前或当日生效，§8 为紧急条款，三法已同时生效。第 3、4 章 §3 要求最迟 **1995-12-31 或其后尽快**清算，第 5 章 §3 列 **1996-06-30**，没有尽快补办的文字。BOE 年度摘要把三项立法说成相同，也把学区及社区学院区减收列为排除项目。章法保留基本州援助学区，未另列社区学院区。具体受款单位身份须核。[第 3 章，印页 7634](https://clerk.assembly.ca.gov/sites/clerk.assembly.ca.gov/files/archive/Statutes/1995/vol_5.pdf#page=50) · [第 4 章，印页 7640](https://clerk.assembly.ca.gov/sites/clerk.assembly.ca.gov/files/archive/Statutes/1995/vol_5.pdf#page=56) · [第 5 章，印页 7646–7647](https://clerk.assembly.ca.gov/sites/clerk.assembly.ca.gov/files/archive/Statutes/1995/vol_5.pdf#page=62) · [BOE 95/70](https://www.boe.ca.gov/proptaxes/pdf/95-70.pdf#page=11)
+
+同一县按 §§170、194 重估的 1994–95 财年合格减收为 69 美元，其中 4 美元归基本州援助学区，已拨 65 美元。三版均算出州补 4 美元，只结算一次。如依摘要排除该学区，补拨额变为零。程序分别保留三版原定期限及是否允许延后。期限直接约束县核算并退还超拨款。核算差额为负时，末句责成州主计长补拨，未另定补拨的付款期限。较早履行可以同时符合三版，无法调和的部分，政府法典 §9605 的同会期推定支持第 5 章。旧案仍须核支付记录、履行日和追索时效。2025 财年无此笔新拨款。Lean 证明为 `storms_same_county_three_chapters`。[政府法典 §9605](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=9605.) · [州参议院对同会期多法的说明](https://sgf.senate.ca.gov/sites/sgf.senate.ca.gov/files/DOUBLEJOINTING.pdf#page=2)
+
+Lean 证明　[storms_same_county_three_chapters](LawConflictExamples.lean#L1459)
+
+### 欺诈和漏报并存时的八年期限，RTC §§6487、6487.3
+
+§6487(a)–(b) 各款的首句将欺诈、蓄意逃避和漏报列为通常三年期的例外，后句规定未申报的核税通知须在八年内送达。CDTFA 审计手册 §§0509.45、0510.15 明示，能证明相应期间有逃税时，可追及八年外的税款和罚金。时效内其他期间的逃税证据单独不足。§6597 罚款本身通常也不足以延长时效。2025 年第一季度未申报的法定周年日为 2033-04-30。`deficiencyServiceRun` 对已证逃税保留该日并标明可超期，期限顺延、反向税种通知和其他特例另核。[§6487](https://cdtfa.ca.gov/lawguides/vol1/sutl/6487.html) · [CDTFA 手册 §0509.45](https://cdtfa.ca.gov/taxes-and-fees/manuals/am-05.pdf#page=38) · [§0510.15](https://cdtfa.ca.gov/taxes-and-fees/manuals/am-05.pdf#page=47)
+
+依 §6452.1 在及时原所得税表申报的合格使用税另有 §6487.3。夫妻分报合计报 200 美元时，少报恰好 50 美元仍是三年，少报 50.01 美元进入六年。若同时有欺诈或蓄意规避，(a)(1) 列例外，(a)(2) 的六年句没有重列。程序保留候选期限和欺诈标志。上述手册讨论 §6487，对 §6487.3 这一重叠情形仍须核实。[§6487.3(a)](https://cdtfa.ca.gov/lawguides/vol1/sutl/6487-3.html)
+
+### 旅馆餐费和地方住宿税，RTC §§7203.5、7282.3
+
+§7282.3 将应纳州销售税或使用税的餐饮销售金额排除于 §7280 住宿税外，明列自治宪章城市。1996 年第 940 章 §4 将 §7203.5 新版的实施系于法院认定 §7282.3 对这些城市不适用。触发后，全部或部分餐饮仅供住客及受邀人、该部分统一餐费计入房费、两税重叠、经营者合理分配并记载且向地方提供明细时，还涉及地方代征合同终止。旧版无该项特定规则。CDTFA 并列两版。2025 年若援用新版，仍须提供触发判决及日期。`conditionalCityAmendment` 检查该日期。食品杂货税案 C095486 的判决对象是 §7284.12(f)，该案仅在立法史中描述旅馆餐费的后备安排。[第 940 章 §§1、2、4，印页 5315–5317](https://clerk.assembly.ca.gov/sites/clerk.assembly.ca.gov/files/archive/Statutes/1996/vol%204.pdf#page=89) · [CDTFA 并列版本](https://cdtfa.ca.gov/lawguides/vol1/ulsutl/7203-5.html) · [§7282.3](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=7282.3.) · [CDTFA 判决记录](https://www.cdtfa.ca.gov/legal/litigation-roster/2023-11-SUT-Roster.pdf#page=34)
 
 ## 条号印本、历史改号与核查位置
 
@@ -845,7 +1254,7 @@ Lean 证明　[medical_institution_reference](LawConflictExamples.lean#L858)
 
 `recorded_exclusions` 核实下列排除句本身都没有另加条件或例外。`listed_exclusion` 证明，程序作出排除判断，当且仅当目标地址与税种都相符、对本案排除条款有效，并且已确认没有更高优先级的规定。版本的采纳日、同条其他款的限制和错引仍需按案核对。§17087(c) 的铁路津贴是其中一例。每个州法地址最后的数字是正文位置，联邦地址最后几段是款项号。[全部配对](Incorporated.lean) · [优先级和例外证明](LawConflictExamples.lean)
 
-Lean 证明　[general_cannot_exclude](LawConflictExamples.lean#L152) · [exclusion_of_adopted_provision](LawConflictExamples.lean#L159) · [recorded_exclusions](LawConflictExamples.lean#L178) · [listed_exclusion](LawConflictExamples.lean#L187)
+Lean 证明　[general_cannot_exclude](LawConflictExamples.lean#L189) · [exclusion_of_adopted_provision](LawConflictExamples.lean#L196) · [recorded_exclusions](LawConflictExamples.lean#L215) · [listed_exclusion](LawConflictExamples.lean#L224)
 
 ### 个人所得税　RTC §17062.1 第 0 段
 
@@ -1114,3 +1523,719 @@ Lean 证明　[general_cannot_exclude](LawConflictExamples.lean#L152) · [exclus
 - `CA:24402@RTC24402.2000862154/16` 排除 `US:1223/4`。[加州 §24402](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=24402.) · [IRC §1223](https://uscode.house.gov/us/usc/t26/s1223/)
 - `CA:24990.5@RTC24990.5.2025231118/1` 排除 `US:1212/a/1/A`。[加州 §24990.5](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=24990.5.) · [IRC §1212](https://uscode.house.gov/us/usc/t26/s1212/)
 - `CA:24990.5@RTC24990.5.2025231118/2` 排除 `US:1212/a/4`。[加州 §24990.5](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=24990.5.) · [IRC §1212](https://uscode.house.gov/us/usc/t26/s1212/)
+
+## 联邦附录　单项事实变更复核
+
+联邦 37 个版本、39 组试算原本预测指定判断会保持不变，实际运行都改变了该项。以下逐组列出原结果、改动后的结果、重算依据和仍须核实的事实。输入为合成事实。各条所列 `#` 后是正文位置和观察项序号。组号从 0 起算，用 `taxlaw experiment 条号 组号` 取修改后的输入。
+
+### IRC §25B(e)　退休储蓄抵免
+
+`US:25B#37.0`　组 4　观察结果 $46,000 → $46,001
+
+§911 排除额加回 $1。两次均属 2025 年夫妻合报 $47,500 以内的 50% 档。 [Form 8880](https://www.irs.gov/pub/irs-prior/f8880--2025.pdf) [法条](https://uscode.house.gov/us/usc/t26/s25B/)
+
+### IRC §45S(c)(4)(B)　带薪休假抵免
+
+`US:45S#27.0`　组 3　观察结果 州或地方工资排除 $900 → $0
+
+2025 适用旧 (c)(4)。在总工资 $3,000、其他抵免占用 $100、正常工资限额 $2,500 下，基础 $2,000 → $2,500，按 18.75% 得 $375 → $468.75。须确认工资划分与休假记录一致。新 (A)、(B) 从下一税年起适用。 [Notice 2018-71](https://www.irs.gov/irb/2018-41_IRB) [法条](https://uscode.house.gov/us/usc/t26/s45S/)
+
+Lean 证明　[revised_leave_credit](LawConflictExamples.lean#L1032)
+
+### IRC §139K(a)　奖学金收款年度
+
+`US:139K#0.0`　组 0　观察结果 $0 → 未触发
+
+收款改为 2027 年，税年仍于 2025 年末结束，时间互相抵触。排除仅适用于 2026 年末以后收到且税年也在该日以后结束的款项，并须符合奖学金条件。 [法条](https://uscode.house.gov/us/usc/t26/s139K/)
+
+### IRC §163(j)(8)(A)(iv)　公司利息限额和新增税基
+
+`US:163#234.0`　组 24　观察结果 加回 $0 → $1,000
+
+此例交易税年是 2026，普通 C 公司且未列合作社。§199A(a) 排除公司，须另证 (g) 的身份和扣除。模型接受该组合，给出调整后应税所得 $85,000 → $86,000、利息限额 $25,500 → $25,800、计入税基 $32,500 → $32,800、当年费用扣除均为 $0。依据缺失时新增税基待核。 [§199A](https://uscode.house.gov/us/usc/t26/s199A/) [法条](https://uscode.house.gov/us/usc/t26/s163/)
+
+Lean 证明　[precondition_matters](LawConflictExamples.lean#L1015)
+
+### IRC §169(f)(2)(B)　治污设备的后续改良
+
+`US:169#23.0`　组 4　观察结果 排除 $25,000 → $26,000
+
+摊销开始后的添置和改良单独记账。例中合格初始成本 $84,000、首定使用寿命 30 年，按 15/30 计算的可摊税基仍为 $42,000。 [法条](https://uscode.house.gov/us/usc/t26/s169/)
+
+### IRC §265(b)(5)(A)　金融机构认定
+
+`US:265#65.0`　组 6　观察结果 接受公众存款 → 未触发
+
+(A) 另须受金融监管。因 (B) 的 §585(a)(2) 公司条件仍满足，金融机构身份不变。 [法条](https://uscode.house.gov/us/usc/t26/s265/)
+
+### IRC §280H(f)(1)(B)　股息与适用付款额
+
+`US:280H#23.0`　组 2　观察结果 排除 $0 → $1
+
+股息单列，适用付款额不因这笔股息增加。 [法条](https://uscode.house.gov/us/usc/t26/s280H/)
+
+### IRC §467(e)(6)　承租人选择续期
+
+`US:467#48.0`　组 5　观察结果 排除 0 → 12 个月
+
+此值须先按规章核实仅由承租人决定、无例外。计入的协议期保持原值。 [法条](https://uscode.house.gov/us/usc/t26/s467/)
+
+### IRC §536　累积盈余税的短期申报
+
+`US:536#0.0`　组 0　观察结果 不年化 → 未触发
+
+改例撤去会计期间变更。§531 累积盈余税排除 §443(b) 年化。 [法条](https://uscode.house.gov/us/usc/t26/s536/)
+
+### IRC §546　个人控股公司税的短期申报
+
+`US:546#0.0`　组 0　观察结果 不年化 → 未触发
+
+改例撤去会计期间变更。§541 个人控股公司税同样排除 §443(b)。 [法条](https://uscode.house.gov/us/usc/t26/s546/)
+
+### IRC §642(g)　遗产费用重复扣除
+
+`US:642#38.0`　组 4　观察结果 $450 → $28,450
+
+实际改为已提交未重复扣除声明及放弃书，另可扣两种税基都适格的 $28,000。$450 是死者所得相关扣除，原已适用本款例外。 [法条](https://uscode.house.gov/us/usc/t26/s642/)
+
+### IRC §731(c)(5)　证券分配和新增利得
+
+`US:731#53.1`　组 5　观察结果 计入 §734 的收益 $0 → 未触发
+
+报价 $130 与同一证券的市价 $120 抵触。同步改成 $130，证券收益由 $15 升至 $25，计入 §734 的金额仍为 $0。另查 §§733、737 的税基处理。 [法条](https://uscode.house.gov/us/usc/t26/s731/)
+
+Lean 证明　[additional_gain_is_excluded_from_734](LawConflictExamples.lean#L1053)
+
+### IRC §853A(c)　股东抵免的通知上限
+
+`US:853A#13.0`　组 1　观察结果 书面上限 $480 → $600
+
+股东实际份额为 $500。例中分配与抵免随上限提高，由 $480 增到 $500，仍受旧债适格性和原抵免限制。 [法条](https://uscode.house.gov/us/usc/t26/s853A/)
+
+### IRC §951(b)　美国股东的价值门槛
+
+`US:951#11.0`　组 1　观察结果 达到美国股东门槛 → 未触发
+
+单一同权股例中实际持股仍 60%，含推定持有的票权改为 9%，触发资料核验。单独看法定门槛，美国人按价值持有 60% 已足够。应重新确认股份类别和 §958 归属后再算应纳入所得。 [法条](https://uscode.house.gov/us/usc/t26/s951/)
+
+Lean 证明　[value_threshold_can_suffice](LawConflictExamples.lean#L1057)
+
+### IRC §1091(f)　洗售与现金结算
+
+`US:1091#8.0`　组 1　观察结果 未触发 → 现金结算亦适用
+
+改为现金结算触发说明。两次均在 30 天内买回 75 股，每股损失 $14，暂不准扣除 $1,050。仅有以现金或其他财产结算的可能也受本款约束。 [法条](https://uscode.house.gov/us/usc/t26/s1091/)
+
+### IRC §1288(a)　债券溢价和计税基础
+
+`US:1288#0.0`　组 0　观察结果 $21,000 → 未触发
+
+原价 $107,000 减调整发行价 $100,000，只支持 $7,000 溢价。单改成 $8,000 触发核验。连同购买价及购入税基改成 $108,000，发行折价仍为 $21,000，§163 用途本年应计仍为 $10,000，持有人税基增额由 $6,667 降至 $6,190。 [法条](https://uscode.house.gov/us/usc/t26/s1288/)
+
+Lean 证明　[premium_changes_basis_only](LawConflictExamples.lean#L1000)
+
+### IRC §1375(b)(4)　S 公司被动收入上限
+
+`US:1375#15.0`　组 1　观察结果 排除 $5,000 → $0
+
+确认期内被动收入从 $100,000 升到 $105,000。两次计税基础均受 $15,000 限额约束，21% 减去例中获准的 $500 抵免，净税均为 $2,650。 [法条](https://uscode.house.gov/us/usc/t26/s1375/)
+
+Lean 证明　[excess_still_capped](LawConflictExamples.lean#L1008)
+
+### IRC §2032A(c)(8)　保育捐赠和遗产补税
+
+`US:2032A#75.0`　组 8　观察结果 未触发 → 适用保育捐赠例外
+
+2025 年继承、2026 年事件。假定处置确属 §170(h) 合格捐赠且未另停用，例中追加税 $46,000 → $0。原例另填公平交易处置和 §1033 购买替代财产，须核对这些事实与捐赠是否指同一权益。 [法条](https://uscode.house.gov/us/usc/t26/s2032A/)
+
+Lean 证明　[conditional_conservation_changes_recovery](LawConflictExamples.lean#L1019)
+
+### IRC §2038(a)(1)　死前三年放弃撤销权
+
+`US:2038#1.0`　组 0　观察结果 $2,600,000 → 未触发
+
+同一权力同时填“持有至死”和“死前三年内放弃”，被一致性检查排除。改为只填后者，仍计入 $3,000,000 减 $400,000。多种权力须分别核实。 [法条](https://uscode.house.gov/us/usc/t26/s2038/)
+
+Lean 证明　[recent_revocation_power_is_included](LawConflictExamples.lean#L1028)
+
+### IRC §3212　铁路薪酬上限
+
+`US:3212#0.0`　组 0　观察结果 报酬 $250,000 → $250,001
+
+两次已超过 2025 年第一层社会保障部分 $176,100 与第二层 $130,800 上限。医疗保险部分无工资上限，单身者此例还超过附加税门槛。 [2025 Form CT-2](https://www.irs.gov/pub/irs-prior/fct2--2025.pdf#page=3) [法条](https://uscode.house.gov/us/usc/t26/s3212/)
+
+### IRC §3305(a)　跨州贸易与失业基金
+
+`US:3305#0.0`　组 0　观察结果 未触发 → 跨州或对外贸易不能单独免责
+
+改例新增贸易事实。州法要求向失业基金缴款是前提。 [法条](https://uscode.house.gov/us/usc/t26/s3305/)
+
+### IRC §3305(d)　联邦土地上的失业保险
+
+`US:3305#3.0`　组 2　观察结果 未触发 → 州仍可执法
+
+改例新增联邦土地服务事实，仅该地点不能免除州失业补偿法义务。 [法条](https://uscode.house.gov/us/usc/t26/s3305/)
+
+### IRC §4422　缴税与其他处罚
+
+`US:4422#0.0`　组 0　观察结果 缴税无免责 → 未触发
+
+改例撤去已缴本章税的前提。其他联邦、州处罚及州税是否成立须各查依据。 [法条](https://uscode.house.gov/us/usc/t26/s4422/)
+
+### IRC §4906　特别税与地方营业限制
+
+`US:4906#0.0`　组 0　观察结果 州税及处罚仍适用 → 未触发
+
+改例撤去联邦特别税已缴的前提。地方营业是否合法另查。 [法条](https://uscode.house.gov/us/usc/t26/s4906/)
+
+### IRC §4968(g)(1)(B)　受控组织资产
+
+`US:4968#24.0`　组 2　观察结果 $1 → 未触发
+
+将受控组织资产改为可供学校使用。2025 年旧 (d)(1)(B) 下两次都计入这 $1，税额仍为 $350,000。改写后 (g) 和新税率适用于 2025 年末后开始的税年。 [旧 §4968](https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleD-chap42.htm) [法条](https://uscode.house.gov/us/usc/t26/s4968/)
+
+### IRC §5734　营业税和州法限制
+
+`US:5734#0.0`　组 0　观察结果 州及地方限制仍适用 → 未触发
+
+改例撤去已缴营业税前提。缴税本身不授予违反州或地方法律的经营许可。 [法条](https://uscode.house.gov/us/usc/t26/s5734/)
+
+### IRC §6045(g)(3)(A)(ii)　经纪账户转入
+
+`US:6045#54.0`　组 6　观察结果 未触发 → 转入条件成立
+
+须有转出账户的原有涵盖身份及经纪人收到 §6045A 说明两项事实。仅收到说明不足。模板还填本账户直接取得，交易类别为住宅，单项变化不足以认定证券申报义务。 [法条](https://uscode.house.gov/us/usc/t26/s6045/)
+
+### IRC §6225(c)(5)(B)(ii)　合伙审查年度亏损
+
+`US:6225#43.0`　组 4　观察结果 两个分量 $0、$0 → $10,000、$0
+
+审查年度亏损为零，取较小值仍为零。模板也未满足公开交易合伙与指定合伙人条件。 [法条](https://uscode.house.gov/us/usc/t26/s6225/)
+
+### IRC §6315　预缴税的抵缴年度
+
+`US:6315#0.0`　组 0　观察结果 125 → 未触发
+
+三元组依次是缴款所属年、抵缴税年、金额。实际改动第一项，使 126 与 125 两年不同。两年同为 2025 且最后一项改为 126，入账 126。 [法条](https://uscode.house.gov/us/usc/t26/s6315/)
+
+Lean 证明　[same_year_credit](LawConflictExamples.lean#L1037)
+
+### IRC §6330(c)(2)(B)　迟收通知与质疑税额
+
+`US:6330#24.0`　组 2　观察结果 准许质疑基础税额 → 未触发
+
+此处收到通知须指仍来得及向税务法院申请复核。没有其他机会又迟收的人仍可能提出争议。 [问答 E2](https://www.ecfr.gov/current/title-26/section-301.6330-1) [法条](https://uscode.house.gov/us/usc/t26/s6330/)
+
+### IRC §6330(c)(4)(A)(i)　前次审议与实质参与
+
+`US:6330#30.0`　组 3　观察结果 未触发 → 前案已审议
+
+前案已提出并审议是第一要件。实质参与仍为假，(A) 不足以禁止重提。 [法条](https://uscode.house.gov/us/usc/t26/s6330/)
+
+### IRC §6435(b)(2)(A)　燃料税的付款人
+
+`US:6435#3.0`　组 0　观察结果 $1,220 → 未触发
+
+提货人本人缴报税改为假，可支付额成为 $0。燃料仍可能已由他人缴税，须保留该事实与支付权限的区别。 [§48.6435-1T](https://www.irs.gov/irb/2026-21_IRB) [法条](https://uscode.house.gov/us/usc/t26/s6435/)
+
+### IRC §6501(b)(1)　提前申报的起算日
+
+`US:6501#1.0`　组 0　观察结果 2026-06-18 → 2026-06-01
+
+两日均晚于 4 月 15 日。若实际改为 4 月 1 日，普通所得税表视为 4 月 15 日提交。 [法条](https://uscode.house.gov/us/usc/t26/s6501/)
+
+Lean 证明　[early_returns_use_due_date](LawConflictExamples.lean#L1043)
+
+### IRC §6801(a)　印花供给义务
+
+`US:6801#0.0`　组 0　观察结果 可制定或变更印花 → 未触发
+
+两段共用单个布尔值，改例关闭该条件。须核印花、标记或标签是否由内税法律规定。(a) 授予裁量，(b) 要求供应必要物料和指引。 [法条](https://uscode.house.gov/us/usc/t26/s6801/)
+
+### IRC §7436(b)(3)　雇员改列的时间
+
+`US:7436#6.0`　组 0　观察结果 未触发 → 忽略诉讼期间的改列
+
+改例新增诉讼待决期间将有关人员或相似职位人员按雇员处理的事实，法院裁判时不计这项变化。 [法条](https://uscode.house.gov/us/usc/t26/s7436/)
+
+### IRC §7484　部长更替后的上诉程序
+
+`US:7484#0.0`　组 0　观察结果 无须替换继任者姓名 → 未触发
+
+改例撤去部长更替时上诉法院审查税务法院裁判的程序仍待决这一前提。 [法条](https://uscode.house.gov/us/usc/t26/s7484/)
+
+### IRC §7526(c)(5)　低收入税务诊所的间接成本
+
+`US:7526#24.0`　组 2　观察结果 排除 $30,000 → $0
+
+间接成本单列，诊所的配套金额与拨款均不变。 [法条](https://uscode.house.gov/us/usc/t26/s7526/)
+
+### IRC §7811(e)　纳税人援助命令
+
+`US:7811#22.0`　组 2　观察结果 未触发 → 可自行行动
+
+撤去申请后，专员仍可行动。(d) 以申请为起算点的暂停期间失去依据，另查命令指定期间。 [法条](https://uscode.house.gov/us/usc/t26/s7811/)
+
+### IRC §9508(b)　柴油船燃料税分拨
+
+`US:9508#6.0`　组 0　观察结果 排除 $0.20 → $0.21
+
+柴油船燃料税以美分输入。总收入固定时储罐基金入账 $6.40 → $6.39。 [法条](https://uscode.house.gov/us/usc/t26/s9508/)
+
+## 加州附录　单项事实变更复核
+
+加州 70 个版本、71 组试算原本预测指定判断会保持不变，实际运行都改变了该项。以下逐组列出原结果、改动后的结果、重算依据和仍须核实的事实。输入为合成事实。各条所列 `#` 后是正文位置和观察项序号。组号从 0 起算，用 `taxlaw experiment 条号 组号` 取修改后的输入。§41007.4 已修正购买定义，保留旧结果供对照。另有 §5782 的原例使用了错误的截止时点，第二套规则按 2025 年的实际日历计算。
+
+### 加州 §30　他州税款债务
+
+`CA:30@RTC30.19511381#0.0`　组 0　观察结果 未触发 → 应承认并执行
+
+他州提供同等礼让由否改为是，且税款债务须依法成立。 [§30](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=30.)
+
+### 加州 §71　新建工程完工日
+
+`CA:71@RTC71.2017802#0.0`　组 0　观察结果 完工登记标记 125 → 126
+
+样例为完工，下一留置日改变，新建部分基年价值仍为 125。在建不得取得基年价值需另用在建事实。 [§71](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=71.)
+
+### 加州 §98.02　地方转移款保护
+
+`CA:98.02@RTC98.02.20113191#39.0`　组 6　观察结果 受保护转移额 $16,000 → $0
+
+2012–13 财年起保护 Simi Valley 所收 §99(c) 指定转移款。禁止因此削减本条分配的指示相同。 [§98.02](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=98.02.)
+
+### 加州 §194.2　下一认证日
+
+`CA:194.2@RTC194.2.19993871#0.0`　组 0　观察结果 下一认证日 2026-01-15 → 2025-05-15
+
+程序从最近一期日期严格往后找 1 月 15 日或 5 月 15 日。输入恰为两个认证日，需查实际延期的是哪一期，以及是否当日已经到期。 [§194.2](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=194.2.)
+
+### 加州 §196.9　学区损失与历史汇款
+
+`CA:196.9@RTC196.9.1992243#0.0`　组 0　观察结果 历史汇缴款 289 → 288
+
+只改基本州资助学区损失 0 → 1。该类可扣，其余普通学区等排除。适用于 1992–93 年损失和 1993 年结算。 [§196.9](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=196.9.)
+
+### 加州 §254.6　实质私人利益
+
+`CA:254.6@RTC254.6.20183757#3.0`　组 0　观察结果 私人利益条件未触发 → 成立
+
+须属直接或间接**实质**增进私人利益。按此事实输入，发证提示消失，转为不合格通知。 [§254.6](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=254.6.) · [BOE 指引](https://boe.ca.gov/proptaxes/pdf/lta03070.pdf#page=15)
+
+### 加州 §402.9　购房融资补贴
+
+`CA:402.9@RTC402.9.199994110#0.0`　组 0　观察结果 应排除的补贴 125 → 0
+
+初始融资补贴与另列税收利益各 125，合计高于含两者的总额 125。只能核此项排除额，合并估值须核平。 [§402.9](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=402.9.) · [BOE 住房补贴解释](https://www.boe.ca.gov/proptaxes/pdf/98-51.pdf#page=3)
+
+### 加州 §1162　牵头县接受指定
+
+`CA:1162@RTC1162.20071804#7.0`　组 0　观察结果 地方评估指示 → 未触发
+
+§1160(c) 要求牵头县接受指定，才按本套机队规则估税。接受后各所在地县单独评估、登记，见 §§1161(c)、1162(c)。 [§1162](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=1162.) · [§1160](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=1160.)
+
+### 加州 §1609.6　资料查阅义务
+
+`CA:1609.6@RTC1609.6.1974180#0.0`　组 0　观察结果 合规 → 未触发
+
+§408 合规改为不合规。§1610.8 始终没有授权违反 §§408、451。 [§1609.6](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=1609.6.)
+
+### 加州 §2051　全册税单条件
+
+`CA:2051@RTC2051.1965219#0.0`　组 0　观察结果 全册测试成立 → 未触发
+
+候选清单 [125] 改 [124]，与 §109 全册不符。 [§2051](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=2051.)
+
+### 加州 §2514　重复缴款退还
+
+`CA:2514@RTC2514.20188969#3.1`　组 0　观察结果 重复缴款退款 $1,900 → $1,900.01
+
+只增加 1 美分，未改退款日期。第 61 天逾越 60 天的问题须比较实际退款日。 [§2514](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=2514.)
+
+### 加州 §3798.1　小额物业公告
+
+`CA:3798.1@RTC3798.1.1955379#0.0`　组 0　观察结果 未触发 → 可改用替代公告
+
+县监事会估价 $100 → $99.99，严格低于 $100 刊登费才可改用该方式。 [§3798.1](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=3798.1.)
+
+### 加州 §5363　估值惯例
+
+`CA:5363@RTC5363.19611703#0.0`　组 0　观察结果 符合估值要求 → 排除
+
+估值受到惯例影响，已不符合忽略惯例的要求。采用法定指南的义务仍在。 [§5363](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=5363.)
+
+### 加州 §5782　申报截止日和钟点
+
+`CA:5782@RTC5782.1972665#0.0`　组 0　观察结果 按输入截止时刻及时 → 逾期
+
+两例误把 5 月 15 日 02:05 当截止时点。按通常 2025 年日历，两例均已逾期。 [§5782](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=5782.)
+
+§5782 要求在税款逾期日 17:00 或之前申报。§5762 的 2025 年 2 月 15 日为周六，17 日为法定假日。按通常办公日、现场提交且无其他延期，期限落在 2 月 18 日 17:00。晚一分钟，普通迟报依 §5767 产生 10% 罚金。年税 $150 的例子加罚 $15，旧模板的两次五月申报均迟报。§5763 欠税罚金另依实际缴款时间判断。两个截止时刻得出不同结论，当且仅当提交晚于较早者且不晚于较晚者。[县征税手册，第 65–67 页](https://www.sco.ca.gov/Files-ARD-Tax-Info/Tax-Collector-Ref-Man/ctcrm_chapter2.pdf#page=65) · [BOE 年历注 1](https://boe.ca.gov/proptaxes/calendar.htm) · [2025 年假期](https://hrmanual.calhr.ca.gov/ManualItem/HistoricalView/1/22?date=11%2F25%2F2024+15%3A45%3A55)
+
+Lean 证明　[submitted_by_five](LawConflictExamples.lean#L1111) · [supplied_deadline_difference](LawConflictExamples.lean#L1120) · [scheduled_report](LawConflictExamples.lean#L1128) · [february_report_boundary](LawConflictExamples.lean#L1140) · [may_report_trial](LawConflictExamples.lean#L1146)
+
+### 加州 §6207　使用税轻罪
+
+`CA:6207@RTC6207.194136#0.0`　组 0　观察结果 未触发 → 轻罪
+
+被违反条号从 125 改 6203。列明的 §§6203、6205、6206 任一违反即触发。 [§6207](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=6207.)
+
+### 加州 §6277　租约到期后的使用
+
+`CA:6277@RTC6277.19761284#2.0`　组 0　观察结果 未触发 → 无此项使用豁免
+
+新增租约结束后的使用，与转售推定分别判断。 [§6277](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=6277.)
+
+### 加州 §6457　出租人申报租金
+
+`CA:6457@RTC6457.19652#0.0`　组 0　观察结果 出租人应报已收租金 125 → 0
+
+模板选出租人。承租人的未付税应付租金申报义务须用承租人事实另核。 [§6457](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=6457.)
+
+### 加州 §6591.5　销售税欠税和退款利率
+
+`CA:6591.5@RTC6591.5.19912365.2#10.1`　组 2　观察结果 欠税利息 $21 → 退税利息 $9
+
+两例均按单利，切换的是付款方和利率。 [§6591.5](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=6591.5.)
+
+假设本金 $1,200，另据适用条款确认 6 月、7 月各计一个月或其部分。欠税按 11%、10% 年率，利息为 $1,200 × (11% + 10%) ÷ 12 = $21。退税按 5%、4% 年率，同法得到 $9。两次均用原本金。§6591.5 单独不能确定哪天开始或停止计息。[§6591.5](https://cdtfa.ca.gov/lawguides/vol1/sutl/6591-5.html) · [IRS 2024-11](https://www.irs.gov/pub/irs-drop/rr-24-11.pdf#page=2) · [IRS 2024-25](https://www.irs.gov/pub/irs-drop/rr-24-25.pdf#page=2) · [美国财政部 2024 年 7 月 1 日](https://treasurydirect.gov/instit/annceresult/press/preanre/2024/R_20240701_2.pdf) · [2025 年 1 月 6 日](https://www.treasurydirect.gov/instit/annceresult/press/preanre/2025/R_20250106_1.pdf)
+
+### 加州 §7470　无证燃料运输
+
+`CA:7470@RTC7470.20083066#0.0`　组 0　观察结果 无证违法未触发 → 成立
+
+同时标记了管道或船舶经营和列车运输。§7403.1 只替代列车许可，另一身份仍需本条许可。 [§7470](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=7470.) · [§7403.1](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=7403.1.)
+
+### 加州 §8131　退款利息与疏忽
+
+`CA:8131@RTC8131.19984202#0.0`　组 0　观察结果 未触发 → 不付退税利息
+
+初始故意、疏忽均为否，仅把疏忽改为是。法定故意或疏忽任一足够。 [§8131](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=8131.)
+
+### 加州 §8351　基金贷款
+
+`CA:8351@RTC8351.201216#2.1`　组 0　观察结果 未触发 → 贷款利息 $0
+
+改为不妨碍基金目的，贷款金额、天数和利率仍为零。实际借款另核《政府法典》及资金池利率。 [§8351](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=8351.)
+
+### 加州 §8612　货运燃料罐
+
+`CA:8612@RTC8612.19571830#0.0`　组 0　观察结果 符合 → 例外
+
+改为货运罐，即使直接供动力使用也排除。 [§8612](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=8612.)
+
+### 加州 §8613　天然烃类混合物
+
+`CA:8613@RTC8613.19701509#0.0`　组 0　观察结果 符合 → 未触发
+
+改的是天然烃类混合物身份。单纯气态转液态仍在定义之内。 [§8613](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=8613.)
+
+### 加州 §9259　自愿审计计划
+
+`CA:9259@RTC9259.20141056#1.1`　组 0　观察结果 未触发 → 不纳入审计计划
+
+改为不同意，程序停止纳入。两例参加均属自愿。 [§9259](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=9259.)
+
+### 加州 §10753　牌照计费成本差一美分
+
+`CA:10753@RTC10753.20035949#0.0`　组 0　观察结果 计费成本 $60,000 → $59,999.99
+
+总价不变时，内含可排除税多 1 美分，净成本减 1 美分，跨过分档界点。 [§10753](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=10753.)
+
+普通新车首年，按 §10753.2 所在档中点计价。总价 $60,000，原档中点 $60,100，两费分别 $391、$227。内含可排除税增 1 美分，中点降至 $59,900，两费变为 $389、$194，合计减少 $35。单独改为 $2,000 必要的残障适配费用时，中点 $58,100，两费 $378、$194。原所得税申报仍留着旧计费成本及缴费数额，联邦与州所得税联算会等待核对。[DMV 计价说明](https://www.dmv.ca.gov/portal/handbook/vehicle-industry-registration-procedures-manual-2/collection-and-payment-of-fees-and-penalties/vehicle-license-fee/) · [§10753.2](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=10753.2.) · [§10753.6](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=10753.6.) · [DMV 2025、2026 费率表，第 2 页](https://www.dmv.ca.gov/portal/file/25vin10-pdf/#page=2)
+
+Lean 证明　[one_cent_vehicle_class](LawConflictExamples.lean#L1155)
+
+### 加州 §10753　残障车辆适配费用
+
+`CA:10753@RTC10753.20035949#6.0`　组 1　观察结果 剔除额 $0 → $2,000
+
+必要的残障适配费用另受 §10753.6 排除。观察项列金额。是否确有必要，须有事实依据。 [§10753](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=10753.)
+
+同条组 0 并列两种试算的数字。
+
+### 加州 §11002　拨款用途
+
+`CA:11002@RTC11002.194140#0.0`　组 0　观察结果 章内用途真 → 假
+
+输入表示这笔拨用是否符合本章。基金依法拨款，具体用途仍须符合本章。 [§11002](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=11002.)
+
+### 加州 §11428　更正日期
+
+`CA:11428@RTC11428.1953994#0.0`　组 0　观察结果 记录的 4 月 16 日 → 17 日
+
+更正日期改变。记录日期和性质、寄送通知的要求相同。 [§11428](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=11428.)
+
+### 加州 §11493　解除禁令
+
+`CA:11493@RTC11493.1947860#0.4`　组 0　观察结果 解除禁令 → 未触发
+
+改动的是税、息、罚金**已全部清偿**。题设仍有欠款与这个输入冲突。出售抵缴是另一解除条件。 [§11493](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=11493.)
+
+### 加州 §11911.1　地块编号
+
+`CA:11911.1@RTC11911.1.1971102#0.0`　组 0　观察结果 须注地块编号真 → 假
+
+编号有误或遗漏的文件效力及免责文字相同。变的是地方条例是否要求标注。 [§11911.1](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=11911.1.)
+
+### 加州 §12078　海运保险费用
+
+`CA:12078@RTC12078.1941113#0.0`　组 0　观察结果 分摊 $88,000 → $88,000.44
+
+一般费用多 $1，海运净保费占比 44%。§12073 费用上限已用满。 [§12078](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=12078.)
+
+§12078 的分摊比例为 $1,100,000 ÷ $2,500,000。费用增加 $0.44，两次总费用均超过总保费 40% 的扣除上限 $480,000。2025 年业务按 §12105 单年计算、州占比 15%、税率 5% 时，两次税额均为 $2,175。申报时已有连续三年业务的，另核三年平均及追补。[§12073](https://cdtfa.ca.gov/lawguides/vol4/tinsl/tinsl-12073.html) · [§12078](https://cdtfa.ca.gov/lawguides/vol4/tinsl/tinsl-12078.html) · [§12105](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=12105.)
+
+Lean 证明　[marine_overhead_at_cap](LawConflictExamples.lean#L1166)
+
+### 加州 §17053.98　雇主养老金
+
+`CA:17053.98@RTC17053.98.20263444#30.0`　组 3　观察结果 雇主福利 $200,000 → $200,001
+
+改动的是雇主可扣的养老金，雇员缴款仍排除。合格支出也加 $1，原有申报与证书核对转为待核，不能直接加抵免。 [§17053.98](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17053.98.) · [2025 年 AB 1138 §1](https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260AB1138)
+
+### 加州 §17133.5　免税债券的转让损失
+
+`CA:17133.5@RTC17133.5.19863171#0.0`　组 0　观察结果 债券损失 −$4,000 → 未触发
+
+缺少本条特定免税措辞时，这项解释退出。该损失最终能否抵扣另核。 [§17133.5](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17133.5.)
+
+### 加州 §17151　教育计划资格
+
+`CA:17151@RTC17151.20001076#19.0`　组 2　观察结果 允许成绩或结业要求 → 未触发
+
+取消该要求后，无需援引此项保护。其他计划资格仍须另核。 [§17151](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17151.)
+
+### 加州 §17306　非居民收入
+
+`CA:17306@RTC17306.200192012#0.0`　组 0　观察结果 州调整后收入 125 → 126
+
+按 §§17301.3、17306 计算的收入是已核输入。两个组成栏仍各为 125，须先与源账核平才能计算扣除限额。 [§17306](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17306.)
+
+### 加州 §17561　房地产专业人士
+
+`CA:17561@RTC17561.201915925#0.0`　组 0　观察结果 排除联邦例外的提示 → 未触发
+
+专业人士身份取消。州法始终排除 IRC §469(c)(7)，只有原例涉及该例外。 [§17561](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17561.)
+
+### 加州 §17564　长期合同
+
+`CA:17564@RTC17564.202523155#15.0`　组 3　观察结果 未触发 → 排除 2015 年联邦修订
+
+现在有联邦长期合同。排除的范围限于所列 IRC §460(c)(6)(B)(ii) 修订。 [§17564](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17564.)
+
+### 加州 §18155　合约损失回抵
+
+`CA:18155@RTC18155.201535918#0.0`　组 0　观察结果 回抵扣除 $0 → 未触发
+
+合约净额 −$10,000 → +$1，相关损失消失。本条禁止的是向以往年度回抵。 [§18155](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=18155.)
+
+### 加州 §18542　捐款附表授权
+
+`CA:18542@RTC18542.19933126#0.0`　组 0　观察结果 准用捐款附表 → 未触发
+
+该基金的其他法律授权由有改无，失去使用本条附表的前提。 [§18542](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=18542.)
+
+### 加州 §19289　CalSavers 汇款
+
+`CA:19289@RTC19289.20202115#0.0`　组 0　观察结果 汇缴金额 125 → 126
+
+CalSavers 信托或 Fi$Cal 的汇缴途径相同。 [§19289](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=19289.)
+
+### 加州 §19387　传票副本
+
+`CA:19387@RTC19387.19933126#0.3`　组 0　观察结果 补交副本提示 → 未触发
+
+第二份起诉状已交，第二份传票由未交改为已交。副本要求的非管辖性质相同。 [§19387](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=19387.)
+
+### 加州 §19586　其他申报方式
+
+`CA:19586@RTC19586.2023131210#3.0`　组 1　观察结果 不得作不利推断提示 → 未触发
+
+只取消了选择其他申报方式的事实。单纯放弃使用 CalFile 也受保护，须另核。 [§19586](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=19586.)
+
+### 加州 §19704　六年法定期间
+
+`CA:19704@RTC19704.19933126#0.0`　组 0　观察结果 六年届满日 2031-04-16 → 17 日
+
+行为日后移一天。六年规则相同。 [§19704](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=19704.)
+
+### 加州 §20586　申请人资格
+
+`CA:20586@RTC20586.201889614#0.0`　组 0　观察结果 申请人 9 → 待核
+
+8 不在 [5,9] 名单内，已有选择也不可撤回。9 为申请人标识。每户每年仍限一人。 [§20586](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=20586.)
+
+### 加州 §20803　家庭收入加回
+
+`CA:20803@RTC20803.20113693#19.0`　组 1　观察结果 加回 $0 → $1,000
+
+成员 AGI 和家庭收入均增 $1,000。相应损失及非现金费用不得抵减收入。延期资格另核。 [§20803](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=20803.)
+
+### 加州 §21010　特别审查期限
+
+`CA:21010@RTC21010.198815732#0.3`　组 0　观察结果 特别审查 → 未触发
+
+标准按 90 天输入，实际由 91 改 90，恰好等于标准。法条要求超过标准。 [§21010](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=21010.)
+
+### 加州 §23002　旧法的适用
+
+`CA:23002@RTC23002.199387731#0.0`　组 0　观察结果 适用第 11 部分 → 未触发
+
+两例都选前身法。改的是有无明文另行规定。 [§23002](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=23002.)
+
+### 加州 §23045.3　交换基础财产
+
+`CA:23045.3@RTC23045.3.1987113910#0.0`　组 0　观察结果 交换基础财产真 → 假
+
+IRC §7701(a)(44) 要参照取得人持有的其他财产。仅承接转让人基础归 (43)，两类判断不同。 [§23045.3](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=23045.3.) · [IRC §7701](https://uscode.house.gov/us/usc/t26/s7701/)
+
+### 加州 §23456.5　公司替代性最低税
+
+`CA:23456.5@RTC23456.5.202523182#0.1`　组 0　观察结果 优先条款未触发 → 让位
+
+只改了“另一规则优先”，未给出能覆盖州法的条文。2025 年本条明文排除 IRC §56A，不能凭布尔值恢复征收。 [§23456.5](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=23456.5.)
+
+### 加州 §23701r　章程登记前提
+
+`CA:23701r@RTC23701r.2020593#23.1`　组 3　观察结果 履行前置手续提示 → 未触发
+
+公司已缴最低税或取得豁免证书。提交章程前须满足其一的时序要求仍在。 [§23701r](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=23701r.)
+
+### 加州 §23732　外国组织
+
+`CA:23732@RTC23732.2015303490#1.0`　组 0　观察结果 未触发 → 排除 IRC §512(a)(2)
+
+改为外国组织，触及州排除条款。应税范围及来源另核。 [§23732](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=23732.)
+
+### 加州 §23802　S 公司捐赠和租赁亏损
+
+`CA:23802@RTC23802.201892199#14.0`　组 2　观察结果 被动活动 AGI $145,000 → $140,000
+
+旧账簿净额未随捐赠同步调整。两种账簿情形对税额影响方向相反。 [§23802](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=23802.)
+
+§23802(f)(3) 的被动活动 AGI 要还原 §24357 捐赠扣除。原例为普通 S 公司、积极参与租赁、通过风险限额的损失 $24,000、可用旧 S 亏损 $2,500。保持扣后净额 $140,000，单改加回额 $5,000 → $0 时，租赁可扣额 $2,500 → $5,000，按 1.5% 计的实体税从 $2,025 变为 $1,988。若真正撤销捐赠且保持捐前所得，扣后净额应同步增加 $5,000。此时被动活动 AGI 和租赁可扣额与原例相同，实体税升至 $2,100。[§23802](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=23802.) · [2025 Form 100S](https://www.ftb.ca.gov/forms/2025/2025-100s-booklet.html) · [2025 Form 3801](https://www.ftb.ca.gov/forms/2025/2025-3801.pdf#page=1)
+
+Lean 证明　[passive_income_without_contribution](LawConflictExamples.lean#L1180) · [two_contribution_changes](LawConflictExamples.lean#L1185)
+
+### 加州 §24314　公司的债券转让损失
+
+`CA:24314@RTC24314.19863172#0.0`　组 0　观察结果 债券损失 −$4,000 → 未触发
+
+与 §17133.5 相同，特定免税措辞消失。一般损益和可扣性另核。 [§24314](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=24314.)
+
+### 加州 §24315　容器回收款
+
+`CA:24315@RTC24315.198612905#0.0`　组 0　观察结果 排除额 160 → 159
+
+改了收款数额，消费者回收价值资格仍为真。题设的“不属回收价值”未被测试。 [§24315](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=24315.)
+
+### 加州 §24355.5　无形财产摊销
+
+`CA:24355.5@RTC24355.5.202623635#0.0`　组 0　观察结果 累计摊销 3 → 4
+
+合格无形资产按 180 个月，已过 5 个月。成本 125 → 126，整元模型跨越四舍五入界点。两例均保留同批其他资产。 [§24355.5](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=24355.5.) · [IRC §197](https://uscode.house.gov/us/usc/t26/s197/)
+
+### 加州 §24358　原住民公司
+
+`CA:24358@RTC24358.202523196#7.0`　组 0　观察结果 未触发 → 排除联邦扩张
+
+改为 Native Corporation 后须核 (c) 的 IRC §170(b)(2)(C) 排除及另有规定的例外。 [§24358](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=24358.)
+
+### 加州 §24410　集团内保险投资损失
+
+`CA:24410@RTC24410.20048682#39.0`　组 6　观察结果 投资收入 $65,000 → $66,000
+
+报表总额固定，只增加集团内非再保险损失加回。同期真实新增损失应同步记账。 [§24410](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=24410.)
+
+§24410(e)(3)(A) 排除关联交易中已实现的非再保险损失。发生一笔新损失时，先从年度报表总额扣除，再在此项计算中加回，投资收入口径对任意同额变动均相同。原试算只改加回额，最终股息扣除所在的第 0 段未变。[§24410](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=24410.) · [2025 Schedule H](https://www.ftb.ca.gov/forms/2025/2025-100-h.pdf#page=1)
+
+Lean 证明　[excluded_group_loss](LawConflictExamples.lean#L1194)
+
+### 加州 §24421　禁扣额与余额
+
+`CA:24421@RTC24421.1955938#0.0`　组 0　观察结果 扣除余额 0 → 1
+
+总额 125 → 126，禁扣部分仍为 125。若新增 1 也属禁扣项目，须同步修改第二输入。 [§24421](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=24421.)
+
+### 加州 §24457　REIT 盈余与利润
+
+`CA:24457@RTC24457.2025231104#0.0`　组 0　观察结果 联邦 E&P 扣减 $20,000 → 未触发
+
+REIT 身份取消。州已核金额两例均为 0，州排除 IRC §312(k)(3)(B)(ii) 的规定相同。 [§24457](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=24457.)
+
+### 加州 §24692　房地产专业人士
+
+`CA:24692@RTC24692.201915927#1.0`　组 0　观察结果 排除 IRC §469(c)(7) 提示 → 未触发
+
+专业人士身份由真改假。与 §17561 同理。 [§24692](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=24692.)
+
+### 加州 §30017　折让前的成本
+
+`CA:30017@RTC30017.19896347#0.0`　组 0　观察结果 折前成本 253 → 250
+
+实付 125、交易折让 125 不变，折扣 3 → 0。按折前成本计价的规则相同。 [§30017](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=30017.)
+
+### 加州 §31203　租金推定上限
+
+`CA:31203@RTC31203.20175052#0.0`　组 0　观察结果 租价 $1,000 → $1,050，推定上限 $7.50 → $7.87
+
+单列非租金由 $50 改零。《民法典》§1656.5 的 0.75% 推定可反驳，两例 $7.50 实收额都处于限内。 [§31203](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=31203.) · [CIV §1656.5](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1656.5.)
+
+### 加州 §32222　酒类税适用税率
+
+`CA:32222@RTC32222.1991861#0.0`　组 0　观察结果 酒类税合计 $412.50 → $162.50
+
+125 加仑按本例每加仑 $2 基本税及 $1.30 附加税。只关闭前者，后者相同。新情形能否依法仅缴附加税，须核卖方与交易。 [§32222](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=32222.) · [§32201](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=32201.) · [§32220](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=32220.)
+
+### 加州 §36011　应税销售额
+
+`CA:36011@RTC36011.20232317#0.0`　组 0　观察结果 销售税 $362.50 → $400
+
+销售税基 $5,000。§36011 的税基 $4,000，11% 消费税始终为 $440。返回值同时包含两种税。 [§36011](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=36011.)
+
+### 加州 §38102　林木定义的适用范围
+
+`CA:38102@RTC38102.1976176#0.0`　组 0　观察结果 未触发 → 本章定义适用
+
+不再有须另作解释的上下文。 [§38102](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=38102.)
+
+### 加州 §38103　苗圃苗木
+
+`CA:38103@RTC38103.1976176#0.0`　组 0　观察结果 未触发 → 属应采林木
+
+不再属于苗圃苗木，仍以日后采作林产品为目的。 [§38103](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=38103.)
+
+### 加州 §38901　含罚息的汇缴额
+
+`CA:38901@RTC38901.1976176#0.0`　组 0　观察结果 汇缴总额 15,250 → 15,251
+
+税款增 1，利息和罚金各为 125，汇缴与存库要求相同。 [§38901](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=38901.)
+
+### 加州 §40016　每千瓦时费率
+
+`CA:40016@RTC40016.2002112455#1.0`　组 0　观察结果 每千瓦时 300 微美元 → 未触发
+
+未另定新费率，改的是 11 月既行费率。301 超过合法上限，程序拒绝使用。没有算出 301 或自动压至 300。 [§40016](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=40016.)
+
+### 加州 §41007.4　购买与对价
+
+`CA:41007.4@RTC41007.4.2019548#0.0`　组 0　修正前的观察结果 旧入口成立 → 未触发
+
+转移事实为真，仅取消对价。法定购买定义仍成立，另核零售交易和征收费条件。 [§41007.4](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=41007.4.)
+
+§41007.4 将所有权转移、占有转移、交换及易货列为购买，附条件也包括在内。修正后的兼容入口保留对价输入，两种对价状态得到相同结论。旧算法仅在转移等事实成立而无对价时出现偏差。10 月起预付零售另依规章核查对价。见上文「无偿转移与预付移动零售」。适用附加费仍须核实预付服务、合格买卖双方、零售交易、地点及豁免。[CDTFA §41007.4](https://cdtfa.ca.gov/lawguides/vol4/etusl/etusl-41007-4.html) · [§41007.5](https://cdtfa.ca.gov/lawguides/vol4/etusl/etusl-41007-5.html) · [§41020](https://cdtfa.ca.gov/lawguides/vol4/etusl/etusl-41020.html)
+
+Lean 证明　[purchase_without_price](LawConflictExamples.lean#L1085) · [old_purchase_difference](LawConflictExamples.lean#L1093)
+
+### 加州 §43002　专编的替代定义
+
+`CA:43002@RTC43002.2022258123#0.0`　组 0　观察结果 外部定义适用 → 例外
+
+本部分有明确替代定义时，依替代条款。须指出实际替代项。 [§43002](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=43002.)
+
+### 加州 §43159.1　追溯适用期间
+
+`CA:43159.1@RTC43159.1.200734250#11.0`　组 3　观察结果 未触发 → 追溯提示
+
+责任发生日由 2019 年改为 2000 年，早于 2008 年生效日。追溯与申请时限、免责实质要件分别判断。 [§43159.1](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=43159.1.) · [生效日期](https://cdtfa.ca.gov/lawguides/vol4/hstl/hstl-43159-1.html)

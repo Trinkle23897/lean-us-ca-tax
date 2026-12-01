@@ -799,6 +799,101 @@ theorem us9834 : Confirms StatutoryCases.«US:9834»
     (references us9834Routes) :=
   ⟨rfl, by decide +kernel, read_references us9834Routes⟩
 
+theorem ca41004 : Confirms StatutoryCases.«CA:41004@RTC41004.2019542»
+    ⟨"CA:41004@RTC41004.2019542", "2c74875bede64d30b158dada90fe2711c00cc93a3f6b083ce003641cca5a463f"⟩
+    ⟨["“Department” means the California Department of Tax and Fee Administration."], fun x => some (TaxLaw.CheckEmergencyServices.departmentTable x)⟩ :=
+  ⟨rfl, by decide +kernel, TaxLaw.CheckEmergencyServices.department_text⟩
+
+theorem ca41005 : Confirms StatutoryCases.«CA:41005@RTC41005.1974443»
+    ⟨"CA:41005@RTC41005.1974443", "1f2654e3a547e77d4076d615b2e1f15b2189d1fec0f0bd1810e57275a289dfd3"⟩
+    ⟨["“In this state” means within the exterior limits of the State of California and includes all territory within those limits owned by or ceded to the United States of America."], fun x => some (TaxLaw.CheckEmergencyServices.territoryTable x)⟩ :=
+  ⟨rfl, by decide +kernel, TaxLaw.CheckEmergencyServices.territory_text⟩
+
+theorem ca41006 : Confirms StatutoryCases.«CA:41006@RTC41006.1976443»
+    ⟨"CA:41006@RTC41006.1976443", "93b1cb6a25138ad0cd9a83faa8f04dc7e28ec33279c42c1d15104a28dc2c11fb"⟩
+    ⟨["“Public agency” means this state, and any city, county, city and county, municipal corporation, public district, or public authority located in whole or in part within this state which provides or has authority to provide firefighting, police, ambulance, medical, or other emergency services."], fun x => some (TaxLaw.CheckEmergencyServices.agencyTable x)⟩ :=
+  ⟨rfl, by decide +kernel, TaxLaw.CheckEmergencyServices.agency_text⟩
+
+theorem ca41007_2 : Confirms StatutoryCases.«CA:41007.2@RTC41007.2.202351119»
+    ⟨"CA:41007.2@RTC41007.2.202351119", "61eab62c1cbcaed6c24a499b48a311fc235fa76a23c645bf1d7d2eb6eeb8bd59"⟩
+    ⟨["(a) “Wireline communications service” shall mean a local exchange service provided at a physical location in this state that allows the user to make an outbound communication to the 911 emergency communications system.", "(b) For the purposes of the surcharge imposed by Chapter 2 (commencing with Section 41020):", "(1) A wireline communications service access line does not include a direct inward dialing number, extension, or other similar feature that routes an inbound call and cannot provide access to the 911 emergency communications system.", "(2) The number of surcharges imposed shall not exceed the total number of concurrent outbound calls that can be placed to the emergency communications system at a single point of time.", "(c) This definition shall apply only to this part.", "(d) Commencing January 1, 2023, a “wireline communications service” shall include a local exchange service provided at a physical location in this state that allows the user to make an outbound communication to the 988 Suicide and Crisis Lifeline, as defined in the Miles Hall Lifeline and Suicide Prevention Act (Article 6.3 (commencing with Section 53123.1) of Chapter 1 of Part 1 of Division 2 of Title 5 of the Government Code)."], fun x => some (TaxLaw.CheckEmergencyServices.wireTable x)⟩ :=
+  ⟨rfl, by decide +kernel, TaxLaw.CheckEmergencyServices.wire_text⟩
+
+theorem ca41007_4 : Confirms StatutoryCases.«CA:41007.4@RTC41007.4.2019548»
+    ⟨"CA:41007.4@RTC41007.4.2019548", "363c7e0090aed59dfbb9daf4e1895b599c1a30ff80c7173cd6f638ef500e2b88"⟩
+    ⟨["“Purchase” means any transfer of title or possession, exchange, or barter, conditional or otherwise."], fun x => some (TaxLaw.CheckEmergencyServices.purchaseTable x)⟩ :=
+  ⟨rfl, by decide +kernel, TaxLaw.CheckEmergencyServices.purchase_text⟩
+
+theorem ca41008 : Confirms StatutoryCases.«CA:41008@RTC41008.1976443»
+    ⟨"CA:41008@RTC41008.1976443", "9c0b38d5354258145d67d1c5a410031e272276a105ad613844082ee719510a24"⟩
+    ⟨["As used in this part, “month” shall mean a calendar month."], fun x => some (TaxLaw.CheckEmergencyServices.monthTable x)⟩ :=
+  ⟨rfl, by decide +kernel, TaxLaw.CheckEmergencyServices.month_text⟩
+
+theorem ca41010 : Confirms StatutoryCases.«CA:41010@RTC41010.202143243»
+    ⟨"CA:41010@RTC41010.202143243", "9e7653e1fa782539fb53fee11ede9f4435513c324d816b19862146cd4ca3129f"⟩
+    ⟨["“Access line in this state” means a telephone line, as defined in Section 233 of the Public Utilities Code, associated with a billing address located in California."], fun x => some (TaxLaw.CheckEmergencyServices.siteTable x)⟩ :=
+  ⟨rfl, by decide +kernel, TaxLaw.CheckEmergencyServices.site_text⟩
+
+theorem ca41012 : Confirms StatutoryCases.«CA:41012@RTC41012.1976443»
+    ⟨"CA:41012@RTC41012.1976443", "c70267909d56f57bcca64dd7953334c4f972d8c999ddbb6b5ba008cd9caa0f44"⟩
+    ⟨["“Public telephone” means any coin-operated telephone provided by the serving telephone company accessible to the public."], fun x => some (TaxLaw.CheckEmergencyServices.telephoneTable x)⟩ :=
+  ⟨rfl, by decide +kernel, TaxLaw.CheckEmergencyServices.telephone_text⟩
+
+theorem ca41013 : Confirms StatutoryCases.«CA:41013@RTC41013.20227477»
+    ⟨"CA:41013@RTC41013.20227477", "2ec8f7f1a1b9f4e776d98e83024d33e270fe784ee7c80fc706749adb50cc0bdb"⟩
+    ⟨["“Surcharge” means a tax or taxes levied by this state. Commencing January 1, 2023, “surcharge,” or “surcharges” as used in this part, refers to two separate charges, one related to 911 service and one related to 988 service."], fun x => some (TaxLaw.CheckEmergencyServices.surchargeTable x)⟩ :=
+  ⟨rfl, by decide +kernel, TaxLaw.CheckEmergencyServices.surcharges_text⟩
+
+theorem ca5704 : Confirms StatutoryCases.«CA:5704@RTC5704.19711759»
+    ⟨"CA:5704@RTC5704.19711759", "96910139b1c89fc9eea485f8eaf54ce1a793a7cf47f4ebd186b4cf25d0ab8cea"⟩
+    ⟨["“Owner” means the owner of a racehorse or his agent. Any other person claiming, possessing or controlling a racehorse shall provide the name and address of the owner thereof or his agent upon the request of the assessor."], fun x => some (TaxLaw.CheckRacehorseTaxes.predictOwner x)⟩ :=
+  ⟨rfl, by decide +kernel, TaxLaw.CheckRacehorseTaxes.owner_answer⟩
+
+theorem ca5706 : Confirms StatutoryCases.«CA:5706@RTC5706.1972665»
+    ⟨"CA:5706@RTC5706.1972665", "856b39bdd9eef946d20e10c5b62bca47c172c1bcab90c9f3a26a66f24d9ddd07"⟩
+    ⟨["“Current calendar year” means the yearly period from the first day of January to the last day of December, inclusive for which the tax is imposed."], fun x => some (TaxLaw.CheckRacehorseTaxes.predictYear false x)⟩ :=
+  ⟨rfl, by decide +kernel, TaxLaw.CheckRacehorseTaxes.year_answer false⟩
+
+theorem ca5707 : Confirms StatutoryCases.«CA:5707@RTC5707.1972665»
+    ⟨"CA:5707@RTC5707.1972665", "e6b4b9355608e0b758c8dd3c05b479b032af2530695ec679ffccf1bf50c35b16"⟩
+    ⟨["“Previous calendar year” means the calendar year immediately preceding the calendar year for which the annual tax is imposed."], fun x => some (TaxLaw.CheckRacehorseTaxes.predictYear true x)⟩ :=
+  ⟨rfl, by decide +kernel, TaxLaw.CheckRacehorseTaxes.year_answer true⟩
+
+theorem ca5719 : Confirms StatutoryCases.«CA:5719@RTC5719.19711759»
+    ⟨"CA:5719@RTC5719.19711759", "dbd94a7964bac64d6c246e3f2536fee16a8beebd891362b1937f3d8f32439cef"⟩
+    ⟨["“Live foal” means a foal which has lived for a period of three days or more."], fun x => some (TaxLaw.CheckRacehorseTaxes.predictLive x)⟩ :=
+  ⟨rfl, by decide +kernel, TaxLaw.CheckRacehorseTaxes.live_answer⟩
+
+theorem ca5720_6 : Confirms StatutoryCases.«CA:5720.6@RTC5720.6.1972665»
+    ⟨"CA:5720.6@RTC5720.6.1972665", "8557729953f892488b7e1a73bec47cb08b87bda64dde92b5d8da6aa8787531af"⟩
+    ⟨["“Domicile” means:", "(a) The home ranch on January 1 of the current calendar year of the owner of a racehorse or other place where the horse is quartered when not racing or in training to race.", "(b) The residence on January 1 of the current calendar year of the owner of any racehorse that is not quartered at a home ranch or other location when not racing or in training to race."], fun x => some (TaxLaw.CheckRacehorseTaxes.predictHome x)⟩ :=
+  ⟨rfl, by decide +kernel, TaxLaw.CheckRacehorseTaxes.home_answer⟩
+
+theorem ca5720 : Confirms StatutoryCases.«CA:5720@RTC5720.19711759»
+    ⟨"CA:5720@RTC5720.19711759", "eea1edb69417e21a319c61cee046ac426ec0ba341ee34cfb7c368cdf643c42b9"⟩
+    ⟨["“Stud fee” is the sum of money charged by a stallion owner for the mating of his stallion to a broodmare."], fun x => some (TaxLaw.CheckRacehorseTaxes.predictFee x)⟩ :=
+  ⟨rfl, by decide +kernel, TaxLaw.CheckRacehorseTaxes.fee_answer⟩
+
+theorem ca5761 : Confirms StatutoryCases.«CA:5761@RTC5761.1972665»
+    ⟨"CA:5761@RTC5761.1972665", "e5e76be18766a0fdc71bc7b5008c341a66d9f71a79522ade46992fb7ad127793"⟩
+    ⟨["The tax imposed pursuant to this part shall be determined as of 12:01 a. m. January 1 of the calendar year for which it is imposed and shall be immediately due and payable to the tax collector of the county in which the racehorse is domiciled."], fun x => some (TaxLaw.CheckRacehorseTaxes.predictDue x)⟩ :=
+  ⟨rfl, by decide +kernel, TaxLaw.CheckRacehorseTaxes.due_answer⟩
+
+theorem ca5768 : Confirms StatutoryCases.«CA:5768@RTC5768.1972665»
+    ⟨"CA:5768@RTC5768.1972665", "93a0cc34cdc7c44cc3c34bfd299ca07d335051ecfb7779902a82d898a534abbd"⟩
+    ⟨["Upon request of the assessor, an owner of racehorses of a type subject to the tax imposed by this part shall make available at his principal place of business, principal location or principal address in California or at any place mutually agreeable to the assessor and the owner, a true copy of business records relevant to the number and type of racehorses located in any county of the state during any taxable period and the number of days spent in each county during that period. Records referred to in this section shall be retained by the owner for a period of five years from the date any tax to which they relate becomes due."], fun x => some (TaxLaw.CheckRacehorseTaxes.predictRecords x)⟩ :=
+  ⟨rfl, by decide +kernel, TaxLaw.CheckRacehorseTaxes.records_answer⟩
+
+theorem ca5781 : Confirms StatutoryCases.«CA:5781@RTC5781.19711759»
+    ⟨"CA:5781@RTC5781.19711759", "a0d1806cb7766825d2e3909f398144dcc2dbc4558efef250ab81fb43d1e012c3"⟩
+    ⟨["The State Board of Equalization shall make such reasonable rules and regulations and prepare such forms as are necessary to carry out the intent and purposes of this part."], fun x => some (TaxLaw.CheckRacehorseTaxes.predictBoard x)⟩ :=
+  ⟨rfl, by decide +kernel, TaxLaw.CheckRacehorseTaxes.board_answer⟩
+
+theorem ca5783 : Confirms StatutoryCases.«CA:5783@RTC5783.1983128135»
+    ⟨"CA:5783@RTC5783.1983128135", "56a7a8cf005e1558b9b29ec33f546f9fc00327f5adb96211aba2797ea0017037"⟩
+    ⟨["The auditor of the county in which a report is filed shall transfer any taxes paid pursuant to this part belonging to another county as shown on the report, together with a copy of the report, in order that the auditor of any county receiving transferred funds can allocate them in the manner provided for in Section 5790."], fun x => some (TaxLaw.CheckRacehorseTaxes.predictTransfer x)⟩ :=
+  ⟨rfl, by decide +kernel, TaxLaw.CheckRacehorseTaxes.transfer_answer⟩
+
 private def reports0 : List Report := [
   report ca105 ``ca105
     "2020 年第 58 章 SB 364 §4 所列替代版的 (b) 以第 4.5 章启动为必要条件。该法 §2 所增 §88(a) 对应 2020-11-03 提案 15 §6 增订州宪法 XIII A §2.5。州务卿宣布赞成 8,213,054、反对 8,885,569，未获过半。州宪法 II §10(a) 的第五日规则未触发。第 4.5 章依 §88(b) 于 2021-01-01 废止，原拟 §83.5 也未施行。本版在 2025 年对所有财产均为 outside，§3 版本的条件废止同样没有触发。"
@@ -1203,7 +1298,85 @@ private def reports1 : List Report := [
     "团体医疗计划责任、义务人及减免依 §4980D。P.L.119-75 于 2026 年新增 (g) 指向 §9826，不据此改变 2025 年的责任。"
     ["https://uscode.house.gov/us/usc/119-138/t26/s9834/", "https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleK-chap100-subchapC-sec9834.htm", "https://uscode.house.gov/us/usc/119-149/t26/s9834/", "https://uscode.house.gov/us/usc/119-138/t26/s7806/", "https://uscode.house.gov/classification/tbl119cd_1st.html", "https://uscode.house.gov/classification/tbl119cd_2nd.html", "https://uscode.house.gov/us/usc/119-138/t26/s4980D/", "https://www.govinfo.gov/content/pkg/PLAW-119publ75/html/PLAW-119publ75.htm"]]
 
-def reports : List Report := [reports0, reports1].flatten
+private def reports2 : List Report := [
+  report ca41004 ``ca41004
+    "SB 96 第 2 节于 2019-07-01 重订。本编 2025 年使用 CDTFA 名称。"
+    "对任一候选机构，只有 California Department of Tax and Fee Administration 符合本编 Department 的定义。"
+    ["https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=41004.", "https://cdtfa.ca.gov/lawguides/vol4/etusl/etusl-41004.html", "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=201920200SB96"],
+  report ca41005 ``ca41005
+    "第 443 章增订的州界定义在 2025 年有效，18 CCR §2436(a)(10) 同文。"
+    "核对全部疆界、联邦所有、向联邦割让的事实组合。州界内的联邦土地计入。"
+    ["https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=41005.", "https://cdtfa.ca.gov/lawguides/vol4/etusl/etusl-41005.html", "https://cdtfa.ca.gov/lawguides/vol4/etusr/etusr-reg2436.html"],
+  report ca41006 ``ca41006
+    "第 443 章增订，2025-10-01 起 18 CCR §§2436(a)(18)、2438(f) 同列本州和符合要件的地方机构。"
+    "输入机构种类、州内位置和已提供或有权提供的任一紧急服务，判定本编公共机构身份。没有任何此类服务时相应项填 none。"
+    ["https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=41006.", "https://cdtfa.ca.gov/lawguides/vol4/etusl/etusl-41006.html", "https://cdtfa.ca.gov/lawguides/vol4/etusr/etusr-reg2436.html", "https://cdtfa.ca.gov/lawguides/vol4/etusr/etusr-reg2438.html"],
+  report ca41007_2 ``ca41007_2
+    "SB 889 第 19 节于 2024-01-01 生效，(d) 已更正为固定线路，2023 年起的 988 纳入条款适用于 2025 全年。"
+    "限定本编，逐项判定固定服务、征税章节的线路和外拨紧急系统的并发上限。并发数按该地点可拨 911 的通话计算。该项按本条 911 或 988 的原文判定。是否征款另核 10 月起 §2436(a)(28) 合并用 and 的分歧及第 2 章豁免。"
+    ["https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=41007.2.", "https://cdtfa.ca.gov/lawguides/vol4/etusl/etusl-41007-2.html", "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202320240SB889", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=53123.1.", "https://cdtfa.ca.gov/lawguides/vol4/etusl/etusl-41020.html", "https://cdtfa.ca.gov/lawguides/vol4/etusr/etusr-reg2437.html", "https://cdtfa.ca.gov/lawguides/vol4/etusr/etusr-reg2436.html"],
+  report ca41007_4 ``ca41007_4
+    "SB 96 第 8 节于 2019-07-01 生效。2025 年本条购买定义适用全年。10 月起 18 CCR §2436(a)(21) 另规定预付移动零售交易的对价条件。"
+    "按四种转移或交换事实逐案给出购买真值。两个附加事实分别记录有无条件及对价。预付移动零售交易另依 §41007.5 判断。"
+    ["https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=41007.4.", "https://cdtfa.ca.gov/lawguides/vol4/etusl/etusl-41007-4.html", "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=201920200SB96", "https://cdtfa.ca.gov/lawguides/vol4/etusl/etusl-41007-5.html", "https://cdtfa.ca.gov/lawguides/vol4/etusr/etusr-reg2436.html"],
+  report ca41008 ``ca41008
+    "第 443 章增订，2025 为平年。§41020(a) 的计费另涵盖不足整月的订用。"
+    "校验 2025 年 12 个日历月的真实首末日。跨月、部分月和无效日期均不构成一个整月。"
+    ["https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=41008.", "https://cdtfa.ca.gov/lawguides/vol4/etusl/etusl-41008.html", "https://cdtfa.ca.gov/lawguides/vol4/etusl/etusl-41020.html"],
+  report ca41010 ``ca41010
+    "SB 824 第 43 节重订，2022-01-01 生效。2025 年依 PUC §233 和账单地址判定。"
+    "按 PUC §233 所列设施及其余不动产、定着物和动产的通信关系、是否存在账单地址及其疆界位置，判断本编州内接入线路。"
+    ["https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=41010.", "https://cdtfa.ca.gov/lawguides/vol4/etusl/etusl-41010.html", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=PUC&sectionNum=233.", "https://cdtfa.ca.gov/lawguides/vol4/etusl/etusl-41005.html", "https://cdtfa.ca.gov/lawguides/vol4/etusr/etusr-reg2436.html"],
+  report ca41012 ``ca41012
+    "第 443 章增订。2025 年本定义亦用于 §41046(a)(2) 连接公共电话的线路豁免。"
+    "对投币、供给者和公众可及性的全部组合判定公共电话。"
+    ["https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=41012.", "https://cdtfa.ca.gov/lawguides/vol4/etusl/etusl-41012.html", "https://cdtfa.ca.gov/lawguides/vol4/etusl/etusl-41046.html"],
+  report ca41013 ``ca41013
+    "AB 988 第 7 节于 2022-09-29 生效。2023-01-01 起本编单复数均指两项分别征收的州税，延续至 2025。"
+    "核对任意候选清单是否恰好列全 911 和 988 两项独立州税。"
+    ["https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=41013.", "https://cdtfa.ca.gov/lawguides/vol4/etusl/etusl-41013.html", "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202120220AB988", "https://cdtfa.ca.gov/lawguides/vol4/etusl/etusl-41022.html"],
+  report ca5704 ``ca5704
+    "1971 年第 1759 章印页 3799。本条保留至 2025 赛马税年度。"
+    "给定某人与赛马的关系及估税员是否请求，判断是否按马主对待，以及有无提供马主或代理人姓名和地址的义务。"
+    ["https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=5704.", "https://clerk.assembly.ca.gov/sites/clerk.assembly.ca.gov/files/archive/Statutes/1971/71Vol2.PDF#page=1209", "https://www.boe.ca.gov/proptaxes/pdf/rules/Rule1045.pdf"],
+  report ca5706 ``ca5706
+    "1972 年第 665 章印页 1226。§5721 自 1973 年逐公历年课税，2025 年适用本条。"
+    "固定 2025 年年税，返回本年含两端的日期范围。"
+    ["https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=5706.", "https://clerk.assembly.ca.gov/sites/clerk.assembly.ca.gov/files/archive/Statutes/1972/72Vol1_Chapters.pdf#page=1224"],
+  report ca5707 ``ca5707
+    "1972 年第 665 章印页 1227。§5721 自 1973 年逐公历年课税，2025 年适用本条。"
+    "固定 2025 年年税，返回 2024 年 1 月 1 日至 12 月 31 日。"
+    ["https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=5707.", "https://clerk.assembly.ca.gov/sites/clerk.assembly.ca.gov/files/archive/Statutes/1972/72Vol1_Chapters.pdf#page=1225"],
+  report ca5719 ``ca5719
+    "1971 年第 1759 章印页 3800。本条保留至 2025 赛马税年度。"
+    "给定幼驹已存活的完整日数，三天本身计入。"
+    ["https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=5719.", "https://clerk.assembly.ca.gov/sites/clerk.assembly.ca.gov/files/archive/Statutes/1971/71Vol2.PDF#page=1210"],
+  report ca5720_6 ``ca5720_6
+    "1972 年第 665 章印页 1228。§5721 自 1973 年逐公历年课税，2025 年适用本条。"
+    "给定年初通常圈养处与马主住所，判定税务归属加州哪个县或州外。圈养处为空表示确实没有这种地点。"
+    ["https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=5720.6.", "https://clerk.assembly.ca.gov/sites/clerk.assembly.ca.gov/files/archive/Statutes/1972/72Vol1_Chapters.pdf#page=1226"],
+  report ca5720 ``ca5720
+    "1971 年第 1759 章印页 3800。本条保留至 2025 赛马税年度。"
+    "逐笔核收费人、交配目的与金额，以美分返回符合定义的收费。"
+    ["https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=5720.", "https://clerk.assembly.ca.gov/sites/clerk.assembly.ca.gov/files/archive/Statutes/1971/71Vol2.PDF#page=1210"],
+  report ca5761 ``ca5761
+    "1972 年第 665 章印页 1229。§5721 自 1973 年逐公历年课税，2025 年适用本条。"
+    "仅对本编年税，根据圈养处与住所计算核定兼到期时点及收税县。州外地点无加州收税县。单匹是否负税及金额另见 §§5721–5722。"
+    ["https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=5761.", "https://clerk.assembly.ca.gov/sites/clerk.assembly.ca.gov/files/archive/Statutes/1972/72Vol1_Chapters.pdf#page=1227", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=5720.6."],
+  report ca5768 ``ca5768
+    "1972 年第 665 章印页 1231。§5721 自 1973 年逐公历年课税，2025 年适用本条。"
+    "对该类赛马马主逐笔 2025 年税计算五周年，并按请求、提供地点、副本真伪与完整性判断出示义务和履行状态。同一记录涉及其他年度的期限分别计算。"
+    ["https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=5768.", "https://clerk.assembly.ca.gov/sites/clerk.assembly.ca.gov/files/archive/Statutes/1972/72Vol1_Chapters.pdf#page=1229", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=5761."],
+  report ca5781 ``ca5781
+    "1971 年第 1759 章印页 3803。本条保留至 2025 赛马税年度。"
+    "列出本条赋予州平税委员会的三项法定义务及必要性、合理性限制。"
+    ["https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=5781.", "https://clerk.assembly.ca.gov/sites/clerk.assembly.ca.gov/files/archive/Statutes/1971/71Vol2.PDF#page=1213", "https://www.boe.ca.gov/proptaxes/pdf/rules/Rule1045.pdf"],
+  report ca5783 ``ca5783
+    "1983 年第 1281 章 §35 将分配条号改为 §5790，印页 5095。2025 年依新号分配。"
+    "以统一县名逐项比较收表县、报表注明的归属县和已付美分数，判断是否连同报表副本划款及其目的地、金额。"
+    ["https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=5783.", "https://clerk.assembly.ca.gov/sites/clerk.assembly.ca.gov/files/archive/Statutes/1983/83Vol3.PDF#page=1695", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=5790."]]
+
+def reports : List Report := [reports0, reports1, reports2].flatten
 
 def theorems : List String := [
   "TaxLaw.ReviewedTexts.us7806Authority",

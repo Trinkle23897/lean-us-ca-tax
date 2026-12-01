@@ -86,9 +86,9 @@ def entries_41007_2 : Article "CA:41007.2" :=
 def entries_41007_3 : Article "CA:41007.3" :=
   ⟨onFacts entries⟩
 def purchase_41007_4 : Article "CA:41007.4" :=
-  ⟨onFacts (fun q : Bool × Bool =>
-    let (titlePossessionExchangeBarter,consideration) := q
-    titlePossessionExchangeBarter && consideration)⟩
+  -- Title, possession, exchange or barter suffices. The second field
+  -- (consideration) remains in the input for previously saved requests.
+  ⟨onFacts (fun q : Bool × Bool => q.1)⟩
 def retail_41007_5 : Article "CA:41007.5" :=
   ⟨onFacts (fun q : Bool × Bool =>
     let (advancedMobileServicesPredetermined,saleForRegularResale) := q

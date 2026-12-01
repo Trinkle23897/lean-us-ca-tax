@@ -439,6 +439,10 @@ import TaxLaw.CheckWorksheetEducation
 import TaxLaw.CheckWorksheetFirm
 import TaxLaw.CheckWorksheetItemizers
 import TaxLaw.CheckWorksheetSchedule1A
+import TaxLaw.CheckCaliforniaSource
+import TaxLaw.CheckEmergencyServices
+import TaxLaw.CheckForeignResidence
+import TaxLaw.CheckRacehorseTaxes
 
 namespace TaxLaw.StatutoryCases
 open StatutoryCheck
@@ -51527,6 +51531,878 @@ def «US:9834» : Site where
 example : «US:9834».paragraphs.map Paragraph.text =
     List.map TaxLaw.CheckConstruction.Pointer.text [⟨"the imposition of tax on any failure of a group health plan to meet the requirements of this chapter,", "section 4980D"⟩] := by decide +kernel
 
+def «CA:17014@RTC17014.199412434» : Site where
+  anchor := ⟨"CA:17014@RTC17014.199412434", "c8a7157db162192878fcd75732a3d06831b66b93eafa237260705ffe6f9ee66c"⟩
+  yearBasis := "1994 年加州法律第 1243 章第 4 节于 9 月 30 日生效，(d) 自 1994 税年起适用。按 2025 年的一个区间作判断。"
+  paragraphs := [
+    ⟨"CA:17014@RTC17014.199412434/0", "(a) “Resident” includes:", "逐个期间判断居民身份。"⟩,
+    ⟨"CA:17014@RTC17014.199412434/1", "(1) Every individual who is in this state for other than a temporary or transitory purpose.", "在加州且停留并非暂时，属居民。"⟩,
+    ⟨"CA:17014@RTC17014.199412434/2", "(2) Every individual domiciled in this state who is outside the state for a temporary or transitory purpose.", "住所仍在加州，暂时离州，属居民。"⟩,
+    ⟨"CA:17014@RTC17014.199412434/3", "(b) Any individual (and spouse) who is domiciled in this state shall be considered outside this state for a temporary or transitory purpose while that individual:", "对符合条件的在任者及其配偶，法定视为暂时离州。"⟩,
+    ⟨"CA:17014@RTC17014.199412434/4", "(1) Holds an elective office of the government of the United States, or", "联邦民选公职。"⟩,
+    ⟨"CA:17014@RTC17014.199412434/5", "(2) Is employed on the staff of an elective officer in the legislative branch of the government of the United States as described in paragraph (1), or", "为联邦立法部门民选官员做幕僚。"⟩,
+    ⟨"CA:17014@RTC17014.199412434/6", "(3) Holds an appointive office in the executive branch of the government of the United States (other than the armed forces of the United States or career appointees in the United States Foreign Service) if the appointment to that office was by the President of the United States and subject to confirmation by the Senate of the United States and whose tenure of office is at the pleasure of the President of the United States.", "联邦行政职由总统任命、须经参议院确认、任期听命于总统，剔除武装部队和外交系统职业任命。"⟩,
+    ⟨"CA:17014@RTC17014.199412434/7", "(c) Any individual who is a resident of this state continues to be a resident even though temporarily absent from the state.", "原为居民，暂时离州期间继续为居民。"⟩,
+    ⟨"CA:17014@RTC17014.199412434/8", "(d) For any taxable year beginning on or after January 1, 1994, any individual domiciled in this state who is absent from the state for an uninterrupted period of at least 546 consecutive days under an employment-related contract shall be considered outside this state for other than a temporary or transitory purpose.", "加州住所者依就业合同连续离开至少 546 日，法定视为非暂时离州。"⟩,
+    ⟨"CA:17014@RTC17014.199412434/9", "(1)For purposes of this subdivision, returns to this state, totaling in the aggregate not more than 45 days during a taxable year, shall be disregarded.", "一税年中返州合计不超过 45 日可忽略。"⟩,
+    ⟨"CA:17014@RTC17014.199412434/10", "(2)This subdivision shall not apply to any individual, including any spouse described in paragraph (3), who has income from stocks, bonds, notes, or other intangible personal property in excess of two hundred thousand dollars ($200,000) in any taxable year in which the employment-related contract is in effect. In the case of an individual who is married, this paragraph shall be applied to the income of each spouse separately.", "合同存续的任一税年，本人无形财产收入超过 200,000 美元，不能用安全港。夫妻分别判断。"⟩,
+    ⟨"CA:17014@RTC17014.199412434/11", "(3)Any spouse who is absent from the state for an uninterrupted period of at least 546 consecutive days to accompany a spouse who, under this subdivision, is considered outside this state for other than a temporary or transitory purpose shall, for purposes of this subdivision, also be considered outside this state for other than a temporary or transitory purpose.", "陪同符合条件的配偶离州亦须达到 546 日。"⟩,
+    ⟨"CA:17014@RTC17014.199412434/12", "(4) This subdivision shall not apply to any individual if the principal purpose of the individual’s absence from this state is to avoid any tax imposed by this part.", "主要为避税而离州失去安全港。"⟩]
+  sources := ["https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17014.", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17015.", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17016.", "https://www.ftb.ca.gov/forms/2025/2025-1031-publication.pdf", "https://uscode.house.gov/us/usc/t50/s4001/"]
+  assumptions := ["申请人须举证住所、停留目的、任职资格、每一年的完整离州及返州记录、各人的无形财产收入和是否以避税为主要目的。州内超过九个月及其反证按 §17016 核实。", "安全港限于所报同一合同和连续期间。收入记录须涵盖整个合同起止年度，含离州期间以外的合同年度。配偶与任职者所报起止年度不一致时须另核。超过 45 日时须另查其他连续期间。任职拟制与合同安全港同时命中、或事实不足时，程序返回待核。军人及其配偶另按 50 USC §4001 确定住所和选择。"]
+  omissions := []
+  lemma := "TaxLaw.CheckCaliforniaSource.residence_exact"
+  rule := TaxLaw.CheckCaliforniaSource.residence
+  worksheet := some ⟨"在同一段已核日期内，符合合同安全港的人兼有适用的联邦民选任职事实时，(b) 和 (d) 对其离州性质作出相反拟制。此时区间判定与收入分摊入口均返回待核。", ["TaxLaw.CheckCaliforniaSource.supported", "TaxLaw.CheckCaliforniaSource.same_residence", "TaxLaw.CheckCaliforniaSource.two_deeming_rules"]⟩
+
+def «CA:17015@RTC17015.1955939» : Site where
+  anchor := ⟨"CA:17015@RTC17015.1955939", "5ab25ecb72324fffd5b55574a8679a05a3fafa9aadba5373cfb6bb6b6b678132"⟩
+  yearBasis := "1955 年加州法律第 939 章重订，本条及 2025 年 FTB 1031 用于同一人的同一期间。"
+  paragraphs := [
+    ⟨"CA:17015@RTC17015.1955939/0", "“Nonresident” means every individual other than a resident.", "仅在确知个人不属居民时才确定为非居民。居民身份存在疑点，保留待核。"⟩]
+  sources := ["https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17015.", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17014.", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17016.", "https://www.ftb.ca.gov/forms/2025/2025-1031-publication.pdf"]
+  assumptions := ["申请人须举证住所、停留目的、任职资格、每一年的完整离州及返州记录、各人的无形财产收入和是否以避税为主要目的。州内超过九个月及其反证按 §17016 核实。", "安全港限于所报同一合同和连续期间。收入记录须涵盖整个合同起止年度，含离州期间以外的合同年度。配偶与任职者所报起止年度不一致时须另核。超过 45 日时须另查其他连续期间。任职拟制与合同安全港同时命中、或事实不足时，程序返回待核。军人及其配偶另按 50 USC §4001 确定住所和选择。"]
+  omissions := []
+  lemma := "TaxLaw.CheckCaliforniaSource.residence_exact"
+  rule := TaxLaw.CheckCaliforniaSource.residence
+  worksheet := some ⟨"只有得到非居民结论才进入所列来源规则。居民期间改按 §17041，待核期间逐项保留疑问。", ["TaxLaw.CheckCaliforniaSource.same_residence", "TaxLaw.CheckCaliforniaSource.nonresident_exact"]⟩
+
+def «CA:17073.5@RTC17073.5.199832216» : Site where
+  anchor := ⟨"CA:17073.5@RTC17073.5.199832216", "cd5904589d24ee7f913bc2c218390fb4500268da927552fceadd22b4ce4be5fd"⟩
+  yearBasis := "1998 年加州法律第 322 章第 16 节于 8 月 20 日生效。FTB 2025 年公布 CCPI 涨幅 3.0%，与 Form 540 第 18 行核对。"
+  paragraphs := [
+    ⟨"CA:17073.5@RTC17073.5.199832216/0", "(a) A taxpayer may elect to take a standard deduction as follows:", "个人选择加州标准扣除时适用。"⟩,
+    ⟨"CA:17073.5@RTC17073.5.199832216/1", "(1) In the case of a taxpayer, other than a head of a household or a surviving spouse (as defined in Section 17046) or a married couple filing a joint return, the standard deduction shall be one thousand eight hundred eighty dollars ($1,880).", "单身及夫妻分报等的原额为 1,880 美元。"⟩,
+    ⟨"CA:17073.5@RTC17073.5.199832216/2", "(2) In the case of a head of household or a surviving spouse (as defined in Section 17046) or a married couple filing a joint return, the standard deduction shall be three thousand seven hundred sixty dollars ($3,760).", "户主、合格丧偶者或夫妻合报的原额为 3,760 美元。"⟩,
+    ⟨"CA:17073.5@RTC17073.5.199832216/3", "(b) The standard deduction provided for in subdivision (a) shall be in lieu of all deductions other than those which are to be subtracted from gross income in computing adjusted gross income under Section 17072.", "以标准扣除代替逐项扣除，AGI 扣减在此前处理。"⟩,
+    ⟨"CA:17073.5@RTC17073.5.199832216/4", "(c) (1) The provisions of this section shall be applied in lieu of the provisions of Sections 63(c) and 63(f) of the Internal Revenue Code, relating to standard deductions.", "使用州标准，年龄与失明加额不进入本项。"⟩,
+    ⟨"CA:17073.5@RTC17073.5.199832216/5", "(2) Notwithstanding paragraph (1), Section 63(c)(5) of the Internal Revenue Code, relating to limitations on the standard deduction of certain dependents, and Section 63(c)(6)of the Internal Revenue Code, relating to certain individuals not eligible for the standard deduction, shall apply, except as otherwise provided. For purposes of this paragraph, the amount specified in Section 63(c)(5) of the Internal Revenue Code shall be adjusted for inflation in accordance with the provisions of Section 63(c)(4) of the Internal Revenue Code.", "保留 IRC §63(c)(5)、(6)。受抚养人按联邦通调限额。分报配偶逐项扣除、不合格的非居民外国人、会计期改变而作短期申报者及法定实体金额为零。"⟩,
+    ⟨"CA:17073.5@RTC17073.5.199832216/6", "(d) For each taxable year beginning on or after January 1, 1988, the Franchise Tax Board shall recompute the standard deduction amounts prescribed in subdivision (a). That computation shall be made as follows:", "1988 年起按年重算。"⟩,
+    ⟨"CA:17073.5@RTC17073.5.199832216/7", "(1) The California Department of Industrial Relations shall transmit annually to the Franchise Tax Board the percentage change in the California Consumer Price Index for all items from June of the prior calendar year to June of the current calendar year, no later than August 1 of the current calendar year.", "劳资关系部门于 8 月 1 日前向 FTB 提供相邻两年 6 月之间的全项目 CCPI 变化。"⟩,
+    ⟨"CA:17073.5@RTC17073.5.199832216/8", "(2) The Franchise Tax Board shall compute an inflation adjustment factor by adding 100 percent to that portion of the percentage change figure which is furnished pursuant to paragraph (1) and dividing the result by 100.", "通调因子取一加涨幅。"⟩,
+    ⟨"CA:17073.5@RTC17073.5.199832216/9", "(3) The Franchise Tax Board shall multiply the standard deduction amounts in the preceding taxable year by the inflation adjustment factor determined in paragraph (2), and round off the resulting products to the nearest one dollar ($1).", "上一年单身额乘因子后取最近整美元。"⟩,
+    ⟨"CA:17073.5@RTC17073.5.199832216/10", "(4) In computing the standard deduction amounts pursuant to this subdivision, the amount provided in paragraph (2) of subdivision (a) shall be twice the amount provided in paragraph (1) of subdivision (a).", "另一档取单身额两倍。"⟩]
+  sources := ["https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17073.5.", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17046.", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17072.", "https://uscode.house.gov/us/usc/t26/s63/", "https://www.ftb.ca.gov/forms/2025/2025-540-booklet.html", "https://www.ftb.ca.gov/forms/2024/2024-540-booklet.html", "https://www.ftb.ca.gov/about-ftb/newsroom/tax-news/2025/10.html", "https://www.irs.gov/pub/irs-prior/i1040gi--2025.pdf#page=35"]
+  assumptions := ["已按加州规则确定申报身份、配偶或登记伴侣的州扣除选择、受抚养人身份及劳动所得。非居民外国人资格在适用的特殊规则和选择核实后输入。", "金额为 2025 年未分摊的整美元标准扣除。非居民分摊与逐项扣除另算。"]
+  omissions := []
+  lemma := "TaxLaw.CheckCaliforniaSource.deduction_exact"
+  rule := TaxLaw.CheckCaliforniaSource.standard
+  worksheet := some ⟨"2024 年 5,540 美元乘以 1.03 后舍入为 5,706。另一档为 11,412。受抚养人取 1,350 与劳动所得加 450 中较大者，受本档上限约束。对所有合格输入，结果与联算入口一致。", ["TaxLaw.CheckCaliforniaSource.cpi_2025", "TaxLaw.CheckCaliforniaSource.same_standard"]⟩
+
+def «CA:17951@RTC17951.2004621» : Site where
+  anchor := ⟨"CA:17951@RTC17951.2004621", "f6244d87d96bab684e92a83416f08d167111f55e9cf699e0dcb6f0ba60ee4c03"⟩
+  yearBasis := "2004 年加州法律第 62 章第 1 节自 2005 年起生效。2025 年州来源先看 §17041(i)(1)，联邦优先限制按对应年度的法条核实。"
+  paragraphs := [
+    ⟨"CA:17951@RTC17951.2004621/0", "(a) For purposes of computing “taxable income of a nonresident or part-year resident” under paragraph (1) of subdivision (i) of Section 17041, in the case of nonresident taxpayers the gross income includes only the gross income from sources within this state.", "非居民或部分年度居民的非居民期间，仅纳入州来源毛收入。"⟩,
+    ⟨"CA:17951@RTC17951.2004621/1", "(b) Notwithstanding subdivision (a), the gross income of a nonresident taxpayer does not include income not subject to the Personal Income Tax Law (Part 10 (commencing with Section 17001) of Division 2) by operation of the following federal laws:", "再剔除联邦法律保护的报酬。"⟩,
+    ⟨"CA:17951@RTC17951.2004621/2", "(1) Section 11108 of Title 46, United States Code, relating to compensation for the performance of duties of certain merchant seamen.", "领航员须具联邦执照或州许可并受派在多州执勤。船长、船官或船员须定期在行经至少两州可航水域的船舶任职。"⟩,
+    ⟨"CA:17951@RTC17951.2004621/3", "(2) Section 11502 of Title 49, United States Code, relating to compensation of an employee of a rail carrier.", "联邦管辖的铁路承运人雇员在多州定期铁路执勤。"⟩,
+    ⟨"CA:17951@RTC17951.2004621/4", "(3) Section 14503 of Title 49, United States Code, relating to compensation of an employee of a motor carrier.", "法定汽车承运人或私人承运人的合格雇员定期在多州从事车辆相关工作。"⟩,
+    ⟨"CA:17951@RTC17951.2004621/5", "(4) Section 40116 of Title 49, United States Code, relating to the pay of an employee of an air carrier.", "跨州航空人员适用全年排定飞行时间和报酬测试。为工会工作而准假者另用假定全勤时间。"⟩,
+    ⟨"CA:17951@RTC17951.2004621/6", "(5) Section 571 of Title 50, Appendix, United States Code, relating to military compensation of service members.", "旧引文 50 App. §571 已改编为 50 USC §4001。分开核对军人军饷和配偶劳务收入。"⟩]
+  sources := ["https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17951.", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17014.", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17015.", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17016.", "https://www.ftb.ca.gov/forms/2025/2025-1031-publication.pdf", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17041.", "https://uscode.house.gov/us/usc/119-124/t46/s11108/", "https://uscode.house.gov/us/usc/t49/s11502/", "https://uscode.house.gov/us/usc/t49/s14503/", "https://uscode.house.gov/us/usc/t49/s31132/", "https://uscode.house.gov/us/usc/t49/s40116/", "https://uscode.house.gov/us/usc/t50/s4001/", "https://www.ftb.ca.gov/tax-pros/procedures/residency-and-sourcing-technical-manual-disclosure.pdf#page=25"]
+  assumptions := ["先确定 2025 年该项归属期间，核实 §17014 的住所、任职和离州记录以及 §17016 的推定与反证。", "每次处理一种雇佣身份与付款人。州来源原额和承运人、职务、州数、执照、军令、配偶随行及法定住所选择已核实。按全年跨至少两州定期受派的航班排班计时，时间占比不超过一半时假设亦无另行超过一半的本州报酬。工会例单列承运人在雇主准假期间支付的工会劳务报酬。"]
+  omissions := ["跨州飞行的时间拟制与报酬门槛可能冲突，输出联邦拟制及两种州计算口径。另有报酬分配、特殊州来源、军人居住地选择及跨辖区结算须另核。"]
+  lemma := "TaxLaw.CheckCaliforniaSource.pay_exact"
+  rule := TaxLaw.CheckCaliforniaSource.wages
+  worksheet := some ⟨"全年排班 1,000 小时中恰好 500 小时在加州时触发保护。州内排班和实际时间均为 501 小时时，年薪 100,000 美元按 FTB 方法分配 50,100 美元。仅实际时间改为 495 小时，按 FTB 技术手册的排班公式仍为 50,100 美元。按 1031 号刊物中的州内停留时间作分子则为 49,500 美元。将联邦拟制的一半收入严格代入门槛则得零。", ["TaxLaw.CheckCaliforniaSource.nonresident_exact", "TaxLaw.CheckCaliforniaSource.pay_protection", "TaxLaw.CheckCaliforniaSource.same_protected_pay", "TaxLaw.CheckCaliforniaSource.flight_majority", "TaxLaw.CheckCaliforniaSource.scheduled_half"]⟩
+
+def «CA:17952.5@RTC17952.5.20101435» : Site where
+  anchor := ⟨"CA:17952.5@RTC17952.5.20101435", "e36f1a73180f37173ec21e0a68a7642bae81042ed3e218a72ecb4d27570a1cfa"⟩
+  yearBasis := "2010 年加州法律第 14 章第 35 节自 2011 年起生效。2025 年 4 USC §114 仍有效，满足本条 (d) 的期间要求。"
+  paragraphs := [
+    ⟨"CA:17952.5@RTC17952.5.20101435/0", "(a) For purposes of computing “taxable income of a nonresident or part-year resident” under paragraph (1) of subdivision (i) of Section 17041, gross income of a nonresident, as defined in Section 17015, from sources within this state shall not include “qualified retirement income” received on or after January 1, 1996, for any part of the taxable year during which the taxpayer was not a resident of this state.", "于 1996 年起、非居民期间收到的合格退休所得排除。"⟩,
+    ⟨"CA:17952.5@RTC17952.5.20101435/1", "(b) For purposes of this section, “qualified retirement income” means income from any of the following:", "按下列计划或给付核定。"⟩,
+    ⟨"CA:17952.5@RTC17952.5.20101435/2", "(1) A qualified trust under Section 401(a) of the Internal Revenue Code that is exempt under Section 501(a) of the Internal Revenue Code from taxation.", "§401(a) 合格且依 §501(a) 免税的信托。"⟩,
+    ⟨"CA:17952.5@RTC17952.5.20101435/3", "(2) A simplified employee pension as defined in Section 408(k) of the Internal Revenue Code.", "§408(k) 简易雇员养老金。"⟩,
+    ⟨"CA:17952.5@RTC17952.5.20101435/4", "(3) An annuity plan described in Section 403(a) of the Internal Revenue Code.", "§403(a) 年金计划。"⟩,
+    ⟨"CA:17952.5@RTC17952.5.20101435/5", "(4) An annuity contract described in Section 403(b) of the Internal Revenue Code.", "§403(b) 年金合同。"⟩,
+    ⟨"CA:17952.5@RTC17952.5.20101435/6", "(5) An individual retirement plan described in Section 7701(a)(37) of the Internal Revenue Code.", "§7701(a)(37) 个人退休计划。"⟩,
+    ⟨"CA:17952.5@RTC17952.5.20101435/7", "(6) An eligible deferred compensation plan as defined in Section 457 of the Internal Revenue Code.", "§457 合格递延报酬计划。"⟩,
+    ⟨"CA:17952.5@RTC17952.5.20101435/8", "(7) A governmental plan as defined in Section 414(d) of the Internal Revenue Code.", "§414(d) 政府计划。"⟩,
+    ⟨"CA:17952.5@RTC17952.5.20101435/9", "(8) A trust described in Section 501(c)(18) of the Internal Revenue Code.", "§501(c)(18) 信托。"⟩,
+    ⟨"CA:17952.5@RTC17952.5.20101435/10", "(9) Any plan, program, or arrangement described in Section 3121(v)(2)(C) of the Internal Revenue Code, or any plan, program, or arrangement that is in writing, that provides for retirement payments in recognition of prior service to be made to a retired partner, and that is in effect immediately before retirement begins, if that income is either of the following:", "§3121(v)(2)(C) 计划或在退休紧前有效、以先前服务为由向退休合伙人付款的书面安排，另须满足以下一种给付路径。"⟩,
+    ⟨"CA:17952.5@RTC17952.5.20101435/11", "(A) Part of a series of substantially equal periodic payments (not less frequently than annually), which may include income described in paragraphs (1) to (8), inclusive, made for either of the following:", "实质相等的定期付款至少每年一次，可含前八类收入。"⟩,
+    ⟨"CA:17952.5@RTC17952.5.20101435/12", "(i) The life or the life expectancy of the recipient (or the joint lives or joint life expectancies of the recipient and the designated beneficiary of the recipient).", "终身、预期寿命或与指定受益人共同的相应期间。"⟩,
+    ⟨"CA:17952.5@RTC17952.5.20101435/13", "(ii) A period of not less than 10 years.", "或至少十年。"⟩,
+    ⟨"CA:17952.5@RTC17952.5.20101435/14", "(B) A payment received after termination of employment, under a plan, program, or arrangement to which that employment relates, maintained solely for the purpose of providing retirement benefits for employees in excess of the limitation imposed by Section 401(a)(17), 401(k), 401(m), 402(g), 403(b), 408(k), or 415 of the Internal Revenue Code, or any combination of those sections, or any other limitation on contributions or benefits in the Internal Revenue Code on plans to which any of those sections apply.", "另一条路径是在相应雇佣关系终止后支付，计划仅补足法定缴费或福利限额以外的退休福利。"⟩,
+    ⟨"CA:17952.5@RTC17952.5.20101435/15", "(C) The fact that payments may be adjusted, from time to time, pursuant to this plan, program, or arrangement to limit total disbursements under a predetermined formula, or to provide cost-of-living or similar adjustments, will not cause the periodic payments provided under that plan, program, or arrangement to fail the “substantially-equal-periodic-payments” test.", "既定支付总额公式、生活成本或类似调整不破坏实质相等性。"⟩,
+    ⟨"CA:17952.5@RTC17952.5.20101435/16", "(10) Any retired or retainer pay of a member or former member of a uniform service computed under Section 1401 and following of Title 10 of the United States Code.", "制服部门现役或前成员按 10 USC §1401 以下条款计算的退休或保留薪酬。"⟩,
+    ⟨"CA:17952.5@RTC17952.5.20101435/17", "(c) For purposes of this section, the term “retired partner” is an individual who is described as a partner in Section 7701(a)(2) of the Internal Revenue Code and who is retired under that individual’s partnership agreement.", "须是 §7701(a)(2) 合伙人并依协议退休。"⟩,
+    ⟨"CA:17952.5@RTC17952.5.20101435/18", "(d) This section shall apply only to any taxable year, or portion thereof, that the provisions of Section 114 of Title 4 of the United States Code, relating to limitation on state income taxation of certain pension income, are effective.", "仅限 4 USC §114 生效的期间。"⟩,
+    ⟨"CA:17952.5@RTC17952.5.20101435/19", "(e) Except as otherwise provided, references to the Internal Revenue Code are subject to paragraph (1) of subdivision (a) of Section 17024.5.", "联邦引用另受 §17024.5(a)(1) 指定日期规则约束。"⟩]
+  sources := ["https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17952.5.", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17014.", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17015.", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17016.", "https://www.ftb.ca.gov/forms/2025/2025-1031-publication.pdf", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17041.", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17024.5.", "https://uscode.house.gov/us/usc/t4/s114/", "https://uscode.house.gov/us/usc/t10/s1401/", "https://uscode.house.gov/us/usc/t26/s401/", "https://uscode.house.gov/us/usc/t26/s402/", "https://uscode.house.gov/us/usc/t26/s403/", "https://uscode.house.gov/us/usc/t26/s408/", "https://uscode.house.gov/us/usc/t26/s414/", "https://uscode.house.gov/us/usc/t26/s415/", "https://uscode.house.gov/us/usc/t26/s457/", "https://uscode.house.gov/us/usc/t26/s501/", "https://uscode.house.gov/us/usc/t26/s3121/", "https://uscode.house.gov/us/usc/t26/s7701/", "https://www.ftb.ca.gov/tax-pros/law/legal-rulings/2011-02.pdf#page=5"]
+  assumptions := ["先确定 2025 年该项归属期间，核实 §17014 的住所、任职和离州记录以及 §17016 的推定与反证。", "按适用版本核实计划资格、合伙退休安排和付款模式，包括允许的等额调整及超限目的。收款日期在本段内。非合格递延计划按 FTB Legal Ruling 2011-02 核实 FICA 雇员身份和可依法执行的递延权利。"]
+  omissions := []
+  lemma := "TaxLaw.CheckCaliforniaSource.retirement_exact"
+  rule := TaxLaw.CheckCaliforniaSource.retirement
+  worksheet := some ⟨"返回本条是否排除该项退休所得。书面合伙退休安排要同时满足身份、先前服务、协议生效和定期支付或超额补足条件。示例仍有加州住所，依 §17014(d) 在州法下属非居民。排除依据是州 §17952.5。联邦 §114(a) 自身的禁税还要求当事人无该州住所。", ["TaxLaw.CheckCaliforniaSource.nonresident_exact", "TaxLaw.CheckCaliforniaSource.pension_covered"]⟩
+
+def «CA:17952@RTC17952.200192020» : Site where
+  anchor := ⟨"CA:17952@RTC17952.200192020", "c0aeeff1ff6cb40f8a57539dd68a5ed010c8f6cc0908176eec242667e11113bc"⟩
+  yearBasis := "2001 年加州法律第 920 章第 20 节自 2002 年起生效。用于 2025 年的非居民期间。"
+  paragraphs := [
+    ⟨"CA:17952@RTC17952.200192020/0", "For purposes of computing “taxable income of a nonresident or part-year resident” under paragraph (1) of subdivision (i) of Section 17041, income of nonresidents from stocks, bonds, notes, or other intangible personal property is not income from sources within this state unless the property has acquired a business situs in this state, except that if a nonresident buys or sells such property in this state or places orders with brokers in this state to buy or sell such property so regularly, systematically, and continuously as to constitute doing business in this state, the profit or gain derived from such activity is income from sources within this state irrespective of the situs of the property.", "非居民的无形财产收入通常无州来源，取得州内营业所在地除外。州内经常、系统、持续自行或经纪交易构成营业的相应利润或利得，即使无该所在地也计入。再查 §17955。"⟩]
+  sources := ["https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17952.", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17014.", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17015.", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17016.", "https://www.ftb.ca.gov/forms/2025/2025-1031-publication.pdf", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17041.", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17951.", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17953.", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17955.", "https://uscode.house.gov/us/usc/t26/s851/"]
+  assumptions := ["先确定 2025 年该项归属期间，核实 §17014 的住所、任职和离州记录以及 §17016 的推定与反证。", "已核实收入及来源、州内营业所在地或经常连续交易、证券种类、主体身份、业务联系和营运资本。资产成本与收入只计一次。两个占比须有正分母。"]
+  omissions := []
+  lemma := "TaxLaw.CheckCaliforniaSource.sourced_exact"
+  rule := TaxLaw.CheckCaliforniaSource.securities
+  worksheet := some ⟨"用带符号的美分表示所得。先检验 §17955 的投资排除，再检查持续交易利得及无形财产的营业所在地。每种结果均与联算分摊一致。", ["TaxLaw.CheckCaliforniaSource.nonresident_exact", "TaxLaw.CheckCaliforniaSource.protected_investment", "TaxLaw.CheckCaliforniaSource.same_source"]⟩
+
+def «CA:17953@RTC17953.200192022» : Site where
+  anchor := ⟨"CA:17953@RTC17953.200192022", "88739bbb76f0113728a8ed5c04bf0a59e827e8e98b3221fbd15ad5e2049263a7"⟩
+  yearBasis := "2001 年加州法律第 920 章第 22 节自 2002 年起生效。用于 2025 年的非居民期间。"
+  paragraphs := [
+    ⟨"CA:17953@RTC17953.200192022/0", "For purposes of computing “taxable income of a nonresident or part-year resident” under paragraph (1) of subdivision (i) of Section 17041, income of estates and trusts distributed or distributable to nonresident beneficiaries is income from sources within this state only if distributed or distributable out of income of the estate or trust derived from sources within this state. For the purposes of this section, the nonresident beneficiary shall be deemed to be the owner of intangible personal property from which the income of the estate or trust is derived.", "只看已分配或可分配给非居民受益人的遗产或信托收入。其他收入追溯到州来源额。对于无形财产，将受益人视作所有人。"⟩]
+  sources := ["https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17953.", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17014.", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17015.", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17016.", "https://www.ftb.ca.gov/forms/2025/2025-1031-publication.pdf", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17041.", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17951.", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17952.", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17955.", "https://uscode.house.gov/us/usc/t26/s851/"]
+  assumptions := ["先确定 2025 年该项归属期间，核实 §17014 的住所、任职和离州记录以及 §17016 的推定与反证。", "已核实收入及来源、州内营业所在地或经常连续交易、证券种类、主体身份、业务联系和营运资本。资产成本与收入只计一次。两个占比须有正分母。", "信托或遗产已核实应分配额和非证券的州来源部分。"]
+  omissions := []
+  lemma := "TaxLaw.CheckCaliforniaSource.beneficiary_situs"
+  rule := TaxLaw.CheckCaliforniaSource.trust
+  worksheet := some ⟨"受益人作为所有人再查投资排除。同一笔 15,000 美元收入，合格资产成本从 90% 降到 89% 后，在给定营业所在地条件下全额列入。", ["TaxLaw.CheckCaliforniaSource.nonresident_exact", "TaxLaw.CheckCaliforniaSource.trust_at_ninety"]⟩
+
+def «CA:17955@RTC17955.200192024» : Site where
+  anchor := ⟨"CA:17955@RTC17955.200192024", "15d1b8262fee747a4528274c21d7e7229b9e1fed02ab76236572855f74b67e77"⟩
+  yearBasis := "2001 年加州法律第 920 章第 24 节自 2002 年起生效。用于 2025 年的非居民期间。"
+  paragraphs := [
+    ⟨"CA:17955@RTC17955.200192024/0", "(a) For purposes of computing “taxable income of a nonresident or part-year resident” under paragraph (1) of subdivision (i) of Section 17041, notwithstanding Sections 17951, 17952, and 17953, gross income of a nonresident (as defined in Section 17015) from sources within this state shall not include dividends, interest, or gains and losses from qualifying investment securities if any of the following apply:", "优先于 §§17951–17953。在规定主体和事实范围内，合格证券的股息、利息以及损益均排除。"⟩,
+    ⟨"CA:17955@RTC17955.200192024/1", "(1) In the case of an individual, with respect to the qualifying investment securities, the taxpayer’s only contact with this state is through a broker, dealer, or investment adviser located in this state.", "个人仅通过本州经纪人、交易商或投资顾问与州发生有关联系。"⟩,
+    ⟨"CA:17955@RTC17955.200192024/2", "(2) In the case of a partner’s distributive share of income from qualifying investment securities, the partnership qualifies as an investment partnership, whether or not the partnership has a usual place of business located in this state.", "投资合伙分得的份额与其通常营业所在地无关。"⟩,
+    ⟨"CA:17955@RTC17955.200192024/3", "(3) In the case of a beneficiary of a qualifying estate or trust, the taxpayer’s only contact with this state is through an investment account managed by a corporate fiduciary located in this state.", "合格遗产或信托受益人仅通过本州法人受托人管理的投资账户与州联系。"⟩,
+    ⟨"CA:17955@RTC17955.200192024/4", "(4) In the case of a unit holder in a regulated investment company (as defined in Section 851 of the Internal Revenue Code), to the extent of the dividends distributed by the regulated investment company, whether or not the regulated investment company has a principal place of business in this state.", "IRC §851 合格投资公司单位持有人仅就分派股息受保护，与公司主要营业地无关。"⟩,
+    ⟨"CA:17955@RTC17955.200192024/5", "(b) This section shall not apply to income derived from investment activity that is interrelated with any trade or business activity of the nonresident or an entity in which the nonresident owns an interest in this state, whose primary activities are separate and distinct from the acts of acquiring, managing, or disposing of qualified investment securities, or if those securities were acquired with working capital of a trade or business activity conducted in this state in which the nonresident owns an interest.", "与本人或其有权益者在州内另一项独立业务关联，或以其营运资本购入证券，均取消排除。"⟩,
+    ⟨"CA:17955@RTC17955.200192024/6", "(c) For purposes of this section:", "分别检验主体与证券定义。"⟩,
+    ⟨"CA:17955@RTC17955.200192024/7", "(1) “Investment partnership” means a partnership that meets both of the following requirements:", "投资合伙须同时通过成本及收入测试。"⟩,
+    ⟨"CA:17955@RTC17955.200192024/8", "(A) No less than 90 percent of the partnership’s cost of its total assets consist of qualifying investment securities, deposits at banks or other financial institutions, and office space and equipment reasonably necessary to carry on its activities as an investment partnership.", "证券、金融存款和合理必要办公场地及设备占总资产成本至少 90%。"⟩,
+    ⟨"CA:17955@RTC17955.200192024/9", "(B) No less than 90 percent of its gross income consists of interest, dividends, and gains from the sale or exchange of qualifying investment securities.", "利息、股息及合格证券出售交换利得占毛收入至少 90%。"⟩,
+    ⟨"CA:17955@RTC17955.200192024/10", "(2) “Qualifying estate or trust” means an estate or trust that meets both of the following requirements:", "遗产或信托亦须通过两项测试。"⟩,
+    ⟨"CA:17955@RTC17955.200192024/11", "(A) No less than 90 percent of the estate’s or trust’s cost of its total assets consist of qualifying investment securities, deposits at banks or other financial institutions, and office space and equipment reasonably necessary to carry on its investment activities.", "遗产或信托的相应资产成本至少占 90%。"⟩,
+    ⟨"CA:17955@RTC17955.200192024/12", "(B) No less than 90 percent of its gross income consists of interest, dividends, and gains from the sale or exchange of qualifying investment securities.", "遗产或信托的相应收入至少占 90%。"⟩,
+    ⟨"CA:17955@RTC17955.200192024/13", "(3) (A) “Qualifying investment securities” include all of the following:", "以下列举合格证券。"⟩,
+    ⟨"CA:17955@RTC17955.200192024/14", "(i) Common stock, including preferred or debt securities convertible into common stock, and preferred stock.", "普通股、可转换为普通股的优先股或债务证券及优先股。"⟩,
+    ⟨"CA:17955@RTC17955.200192024/15", "(ii) Bonds, debentures, and other debt securities.", "债券、公司债及其他债务证券。"⟩,
+    ⟨"CA:17955@RTC17955.200192024/16", "(iii) Foreign and domestic currency deposits or equivalents and securities convertible into foreign securities.", "国内外货币存款或等价物、可转换为外国证券的证券。"⟩,
+    ⟨"CA:17955@RTC17955.200192024/17", "(iv) Mortgage- or asset-backed securities secured by federal, state, or local governmental agencies.", "政府机构担保的抵押贷款或资产支持证券。"⟩,
+    ⟨"CA:17955@RTC17955.200192024/18", "(v) Repurchase agreements and loan participations.", "回购协议及贷款参与权。"⟩,
+    ⟨"CA:17955@RTC17955.200192024/19", "(vi) Foreign currency exchange contracts and forward and futures contracts on foreign currencies.", "外汇合同及外币远期、期货合同。"⟩,
+    ⟨"CA:17955@RTC17955.200192024/20", "(vii) Stock and bond index securities and futures contracts, and other similar financial securities and futures contracts on those securities.", "股债指数证券及期货、类似金融证券及其期货。"⟩,
+    ⟨"CA:17955@RTC17955.200192024/21", "(viii) Options for the purchase or sale of any of the securities, currencies, contracts, or financial instruments described in clauses (i) to (vii), inclusive.", "标的为前七类的买卖期权。"⟩,
+    ⟨"CA:17955@RTC17955.200192024/22", "(ix) Regulated futures contracts.", "受规管期货合同。"⟩,
+    ⟨"CA:17955@RTC17955.200192024/23", "(B) “Qualifying investment securities” does not include an interest in a partnership unless that partnership is itself an investment partnership.", "合伙权益另查底层合伙自身是否满足投资合伙的两项条件。"⟩]
+  sources := ["https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17955.", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17014.", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17015.", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17016.", "https://www.ftb.ca.gov/forms/2025/2025-1031-publication.pdf", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17041.", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17951.", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17952.", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17953.", "https://uscode.house.gov/us/usc/t26/s851/"]
+  assumptions := ["先确定 2025 年该项归属期间，核实 §17014 的住所、任职和离州记录以及 §17016 的推定与反证。", "已核实收入及来源、州内营业所在地或经常连续交易、证券种类、主体身份、业务联系和营运资本。资产成本与收入只计一次。两个占比须有正分母。", "兜底证券资格及 IRC §851 资格、间接持有情况须另查。"]
+  omissions := []
+  lemma := "TaxLaw.CheckCaliforniaSource.sourced_exact"
+  rule := TaxLaw.CheckCaliforniaSource.securities
+  worksheet := some ⟨"两项 90% 测试同时适用于收益分配主体及合伙权益标的。成本 90% 与 89% 的信托例给出不同结果。", ["TaxLaw.CheckCaliforniaSource.nonresident_exact", "TaxLaw.CheckCaliforniaSource.protected_investment", "TaxLaw.CheckCaliforniaSource.same_source", "TaxLaw.CheckCaliforniaSource.trust_at_ninety"]⟩
+
+def «CA:41002@RTC41002.1976443» : Site where
+  anchor := ⟨"CA:41002@RTC41002.1976443", "ca5034c50c29e40bbe956fcd5d820cf117ab99524735f5677e7910e7f85f9d74"⟩
+  yearBasis := "第 443 章增订。2025 年本章属于 RTC 第 2 部第 20 编第 1 章。"
+  paragraphs := [
+    ⟨"CA:41002@RTC41002.1976443/0", "Except where the context otherwise requires, the definitions given in this chapter govern the construction of this part.", "Context 同时核对定义的部、编、章，使用处的部、编及语境例外。"⟩]
+  sources := ["https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=41002.", "https://cdtfa.ca.gov/lawguides/vol4/etusl/etusl-41002.html", "https://cdtfa.ca.gov/lawguides/vol4/etusl/etusl-ch1-all.html"]
+  assumptions := ["具体用例的上下文是否要求其他含义须按该处条文确定。"]
+  omissions := []
+  lemma := "TaxLaw.CheckEmergencyServices.construction_agrees"
+  rule := TaxLaw.CheckEmergencyServices.construction
+
+def «CA:41003@RTC41003.1994120073» : Site where
+  anchor := ⟨"CA:41003@RTC41003.1994120073", "da5ca92eee9b87cf2184d98a4d4f173ab74231516e80fa2a9aad4e1edf307855"⟩
+  yearBasis := "1994 年第 1200 章第 73 节加入有限责任公司，1994-09-30 生效。2025-10-01 起 18 CCR §2436(a)(15) 同样列举。"
+  paragraphs := [
+    ⟨"CA:41003@RTC41003.1994120073/0", "“Person” includes an individual, firm, partnership, joint venture, limited liability company, association, cooperative organization, fraternal organization, nonprofit organization, corporation, estate, trust, business or common law trust, receiver, assignee for the benefit of creditors, trustee or trustee in bankruptcy.", "PersonForm 逐一列出自然人、商号、合伙、合营、LLC、社团、合作、兄弟会、非营利、公司、遗产、各类信托及其余法定管理人。未列形式返回待核。"⟩,
+    ⟨"CA:41003@RTC41003.1994120073/1", "“Person” does not include a nonprofit hospital, nonprofit educational organization, or a public agency.", "非营利医院、非营利教育组织和 §41006 公共机构优先排除。"⟩]
+  sources := ["https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=41003.", "https://cdtfa.ca.gov/lawguides/vol4/etusl/etusl-41003.html", "https://cdtfa.ca.gov/lawguides/vol4/etusl/etusl-41006.html", "https://cdtfa.ca.gov/lawguides/vol4/etusr/etusr-reg2436.html"]
+  assumptions := []
+  omissions := ["includes 为列举。不能归入列明形式且无法由明文例外排除时，保留组织身份待核。"]
+  lemma := "TaxLaw.CheckEmergencyServices.person_agrees"
+  rule := TaxLaw.CheckEmergencyServices.person
+
+def «CA:41004@RTC41004.2019542» : Site where
+  anchor := ⟨"CA:41004@RTC41004.2019542", "2c74875bede64d30b158dada90fe2711c00cc93a3f6b083ce003641cca5a463f"⟩
+  yearBasis := "SB 96 第 2 节于 2019-07-01 重订。本编 2025 年使用 CDTFA 名称。"
+  paragraphs := [
+    ⟨"CA:41004@RTC41004.2019542/0", "“Department” means the California Department of Tax and Fee Administration.", "Department 区分加州税费管理局、均税局、特许税务局和其他机构。"⟩]
+  sources := ["https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=41004.", "https://cdtfa.ca.gov/lawguides/vol4/etusl/etusl-41004.html", "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=201920200SB96"]
+  assumptions := []
+  omissions := []
+  lemma := "TaxLaw.CheckEmergencyServices.department_agrees"
+  rule := TaxLaw.CheckEmergencyServices.department
+
+def «CA:41005@RTC41005.1974443» : Site where
+  anchor := ⟨"CA:41005@RTC41005.1974443", "1f2654e3a547e77d4076d615b2e1f15b2189d1fec0f0bd1810e57275a289dfd3"⟩
+  yearBasis := "第 443 章增订的州界定义在 2025 年有效，18 CCR §2436(a)(10) 同文。"
+  paragraphs := [
+    ⟨"CA:41005@RTC41005.1974443/0", "“In this state” means within the exterior limits of the State of California and includes all territory within those limits owned by or ceded to the United States of America.", "Territory 取加州外部疆界，界内联邦拥有或受让土地仍计入。"⟩]
+  sources := ["https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=41005.", "https://cdtfa.ca.gov/lawguides/vol4/etusl/etusl-41005.html", "https://cdtfa.ca.gov/lawguides/vol4/etusr/etusr-reg2436.html"]
+  assumptions := []
+  omissions := []
+  lemma := "TaxLaw.CheckEmergencyServices.territory_agrees"
+  rule := TaxLaw.CheckEmergencyServices.territory
+
+def «CA:41006@RTC41006.1976443» : Site where
+  anchor := ⟨"CA:41006@RTC41006.1976443", "93b1cb6a25138ad0cd9a83faa8f04dc7e28ec33279c42c1d15104a28dc2c11fb"⟩
+  yearBasis := "第 443 章增订，2025-10-01 起 18 CCR §§2436(a)(18)、2438(f) 同列本州和符合要件的地方机构。"
+  paragraphs := [
+    ⟨"CA:41006@RTC41006.1976443/0", "“Public agency” means this state, and any city, county, city and county, municipal corporation, public district, or public authority located in whole or in part within this state which provides or has authority to provide firefighting, police, ambulance, medical, or other emergency services.", "加州本身列入。市、县、市县合一、自治法人、公共特区或公共当局须至少一部分在州内，并已提供或有权提供消防、警务、救护、医疗或其他紧急服务。"⟩]
+  sources := ["https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=41006.", "https://cdtfa.ca.gov/lawguides/vol4/etusl/etusl-41006.html", "https://cdtfa.ca.gov/lawguides/vol4/etusr/etusr-reg2436.html", "https://cdtfa.ca.gov/lawguides/vol4/etusr/etusr-reg2438.html"]
+  assumptions := []
+  omissions := []
+  lemma := "TaxLaw.CheckEmergencyServices.agency_agrees"
+  rule := TaxLaw.CheckEmergencyServices.agency
+
+def «CA:41007.1@RTC41007.1.2019545» : Site where
+  anchor := ⟨"CA:41007.1@RTC41007.1.2019545", "348b5d3ed356011dd5ba55860df104c34aa69522c061bb47ce648a50b6a8a16f"⟩
+  yearBasis := "SB 96 第 5 节于 2019-07-01 生效，(c) 指向同一法案所订 §41016.5。三类线路按 2025 有效定义判定。"
+  paragraphs := [
+    ⟨"CA:41007.1@RTC41007.1.2019545/0", "“Access line” shall mean any of the following:", "Line 依实际服务类型识别本编接入线路。"⟩,
+    ⟨"CA:41007.1@RTC41007.1.2019545/1", "(a) A wireline communications service line.", "固定本地交换、加州物理地点、911 或 988 外拨。"⟩,
+    ⟨"CA:41007.1@RTC41007.1.2019545/2", "(b) A wireless communications service line.", "向主用地在加州的终端用户提供电信、911 或 988 外拨，剔除预付移动服务。"⟩,
+    ⟨"CA:41007.1@RTC41007.1.2019545/3", "(c) A VoIP service line, as defined by Section 41016.5 as added by the act adding this section.", "复用 Telephone.voip。实时双向 IP 或后继协议、用户处宽带、一般可接通公共交换网来去话三项均须满足，并具备兼容设备要求、必要时供应商转换协议或 FCC 明令提供 911 三者之一。"⟩]
+  sources := ["https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=41007.1.", "https://cdtfa.ca.gov/lawguides/vol4/etusl/etusl-41007-1.html", "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=201920200SB96", "https://cdtfa.ca.gov/lawguides/vol4/etusl/etusl-41007-2.html", "https://cdtfa.ca.gov/lawguides/vol4/etusl/etusl-41007-3.html", "https://cdtfa.ca.gov/lawguides/vol4/etusl/etusl-41007-5.html", "https://cdtfa.ca.gov/lawguides/vol4/etusl/etusl-41016-5.html"]
+  assumptions := ["按单一实际承载服务类型作答。主用地、47 USC §153 服务类别及 FCC 对该服务的要求由相应事实和法源确定。"]
+  omissions := []
+  lemma := "TaxLaw.CheckEmergencyServices.access_agrees"
+  rule := TaxLaw.CheckEmergencyServices.access
+
+def «CA:41007.2@RTC41007.2.202351119» : Site where
+  anchor := ⟨"CA:41007.2@RTC41007.2.202351119", "61eab62c1cbcaed6c24a499b48a311fc235fa76a23c645bf1d7d2eb6eeb8bd59"⟩
+  yearBasis := "SB 889 第 19 节于 2024-01-01 生效，(d) 已更正为固定线路，2023 年起的 988 纳入条款适用于 2025 全年。"
+  paragraphs := [
+    ⟨"CA:41007.2@RTC41007.2.202351119/0", "(a) “Wireline communications service” shall mean a local exchange service provided at a physical location in this state that allows the user to make an outbound communication to the 911 emergency communications system.", "本地交换服务在加州物理地点可外拨 911。"⟩,
+    ⟨"CA:41007.2@RTC41007.2.202351119/1", "(b) For the purposes of the surcharge imposed by Chapter 2 (commencing with Section 41020):", "chapterTwoLine 单列第 2 章征税时使用的线路身份。"⟩,
+    ⟨"CA:41007.2@RTC41007.2.202351119/2", "(1) A wireline communications service access line does not include a direct inward dialing number, extension, or other similar feature that routes an inbound call and cannot provide access to the 911 emergency communications system.", "转入呼叫而无法接入 911 的直拨内线、分机或类似功能予以剔除。"⟩,
+    ⟨"CA:41007.2@RTC41007.2.202351119/3", "(2) The number of surcharges imposed shall not exceed the total number of concurrent outbound calls that can be placed to the emergency communications system at a single point of time.", "concurrentLimit 为该地点同一时点可外拨紧急系统的最大并发数。"⟩,
+    ⟨"CA:41007.2@RTC41007.2.202351119/4", "(c) This definition shall apply only to this part.", "定义仅供 RTC 第 2 部第 20 编使用。"⟩,
+    ⟨"CA:41007.2@RTC41007.2.202351119/5", "(d) Commencing January 1, 2023, a “wireline communications service” shall include a local exchange service provided at a physical location in this state that allows the user to make an outbound communication to the 988 Suicide and Crisis Lifeline, as defined in the Miles Hall Lifeline and Suicide Prevention Act (Article 6.3 (commencing with Section 53123.1) of Chapter 1 of Part 1 of Division 2 of Title 5 of the Government Code).", "2023 年起，同地点本地交换可外拨法定 988 热线也属于该服务。"⟩]
+  sources := ["https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=41007.2.", "https://cdtfa.ca.gov/lawguides/vol4/etusl/etusl-41007-2.html", "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202320240SB889", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=53123.1.", "https://cdtfa.ca.gov/lawguides/vol4/etusl/etusl-41020.html", "https://cdtfa.ca.gov/lawguides/vol4/etusr/etusr-reg2437.html", "https://cdtfa.ca.gov/lawguides/vol4/etusr/etusr-reg2436.html"]
+  assumptions := []
+  omissions := []
+  lemma := "TaxLaw.CheckEmergencyServices.wire_agrees"
+  rule := TaxLaw.CheckEmergencyServices.wire
+
+def «CA:41007.3@RTC41007.3.20227476» : Site where
+  anchor := ⟨"CA:41007.3@RTC41007.3.20227476", "ba933ff957e5a106630829576821b5411e7cd46bb3b896a03a3209485cace471"⟩
+  yearBasis := "AB 988 第 6 节于 2022-09-29 生效，2023-01-01 起纳入 988。18 CCR §2437(a) 的无线号码计数规定于 2025-10-01 施行。"
+  paragraphs := [
+    ⟨"CA:41007.3@RTC41007.3.20227476/0", "(a) (1) (A) “Wireless communications service line” shall mean a telecommunications service provided to an end user with a place of primary use in this state that allows the end user to make an outbound communication to the 911 emergency communications system.", "向主用地在加州的终端用户提供可外拨 911 的电信服务。"⟩,
+    ⟨"CA:41007.3@RTC41007.3.20227476/1", "(B) Commencing January 1, 2023, a “wireless communications service line” shall include a telecommunications service provided to an end user with a place of primary use in this state that allows the user to make an outbound communication to the 988 Suicide and Crisis Lifeline, as defined in the Miles Hall Lifeline and Suicide Prevention Act (Article 6.3 (commencing with Section 53123.1) of Chapter 1 of Part 1 of Division 2 of Title 5 of the Government Code).", "2023 年起可外拨法定 988 热线同样满足外拨要件。"⟩,
+    ⟨"CA:41007.3@RTC41007.3.20227476/2", "(2) A wireless communications service line shall not include prepaid mobile telephony service.", "prepaidProduct 依 §41007.5 判定并剔除预付移动服务。"⟩,
+    ⟨"CA:41007.3@RTC41007.3.20227476/3", "(b) For the purposes of the surcharge imposed by Chapter 2 (commencing with Section 41020), not more than one 911 surcharge and one 988 surcharge may be imposed per wireless communications service line number assigned to an end user of mobile telecommunications service.", "分配给移动电信终端用户的每个号码，每种附加费至多征一次。结果另列 10 月起依 §2437(a) 能拨 911 的号码数。"⟩,
+    ⟨"CA:41007.3@RTC41007.3.20227476/4", "(c) The definition of “wireless communication services line” shall apply only to this part.", "仅限本编。"⟩]
+  sources := ["https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=41007.3.", "https://cdtfa.ca.gov/lawguides/vol4/etusl/etusl-41007-3.html", "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202120220AB988", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=53123.1.", "https://cdtfa.ca.gov/lawguides/vol4/etusl/etusl-41007-5.html", "https://cdtfa.ca.gov/lawguides/vol4/etusl/etusl-41020.html", "https://cdtfa.ca.gov/lawguides/vol4/etusr/etusr-reg2437.html"]
+  assumptions := ["同组号码功能相同、分配给同一用户并已去重。主用地按 §41020(c) 的用户住宅或主要经营地址及服务区规则确定。"]
+  omissions := ["只有 988 的无线号码可符合服务定义，但 10 月起的规章按能拨 911 的号码计数。订用入口保留实际征税待核。"]
+  lemma := "TaxLaw.CheckEmergencyServices.wireless_agrees"
+  rule := TaxLaw.CheckEmergencyServices.wireless
+
+def «CA:41007.4@RTC41007.4.2019548» : Site where
+  anchor := ⟨"CA:41007.4@RTC41007.4.2019548", "363c7e0090aed59dfbb9daf4e1895b599c1a30ff80c7173cd6f638ef500e2b88"⟩
+  yearBasis := "SB 96 第 8 节于 2019-07-01 生效。2025 年本条购买定义适用全年。10 月起 18 CCR §2436(a)(21) 另规定预付移动零售交易的对价条件。"
+  paragraphs := [
+    ⟨"CA:41007.4@RTC41007.4.2019548/0", "“Purchase” means any transfer of title or possession, exchange, or barter, conditional or otherwise.", "所有权转移、占有转移、交换、易货任一成立即属购买，附条件和是否有对价均不改变本条结论。"⟩]
+  sources := ["https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=41007.4.", "https://cdtfa.ca.gov/lawguides/vol4/etusl/etusl-41007-4.html", "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=201920200SB96", "https://cdtfa.ca.gov/lawguides/vol4/etusl/etusl-41007-5.html", "https://cdtfa.ca.gov/lawguides/vol4/etusr/etusr-reg2436.html"]
+  assumptions := []
+  omissions := []
+  lemma := "TaxLaw.CheckEmergencyServices.purchase_agrees"
+  rule := TaxLaw.CheckEmergencyServices.purchase
+
+def «CA:41007.5@RTC41007.5.2019549» : Site where
+  anchor := ⟨"CA:41007.5@RTC41007.5.2019549", "a2f2eecc1db03e77f234e31a084baff66ab57209a746aa810397b83a42751a03"⟩
+  yearBasis := "SB 96 第 9 节于 2019-07-01 生效。预付零售的对价条件见 2025-10-01 开始施行的 18 CCR §2436(a)(21)。"
+  paragraphs := [
+    ⟨"CA:41007.5@RTC41007.5.2019549/0", "For purposes of this part, all of the following definitions shall apply:", "在本编对一笔交易分别列示服务、零售、预付消费者和卖方身份。"⟩,
+    ⟨"CA:41007.5@RTC41007.5.2019549/1", "(a) “Prepaid consumer” means a person who purchases prepaid mobile telephony services in a retail transaction.", "买方须属 person，在零售交易中购买。"⟩,
+    ⟨"CA:41007.5@RTC41007.5.2019549/2", "(b) “Prepaid mobile telephony services” means the right to utilize a mobile device for mobile telecommunications services or information services, including the download of digital products delivered electronically, content, and ancillary services, or both telecommunications services and information services, that must be purchased in advance of usage in predetermined units or dollars. For these purposes, “telecommunications service” and “information service” have the same meanings as defined in Section 153 of Title 47 of the United States Code.", "须有使用移动设备取得电信或信息服务的权利，涵盖电子下载、内容及附属服务，并要求使用前按预定单位或金额购买。两类服务沿用 47 USC §153。"⟩,
+    ⟨"CA:41007.5@RTC41007.5.2019549/3", "(c) “Retail transaction” means the purchase of prepaid mobile telephony services, either alone or in combination with mobile data or other services, from a seller for any purpose other than resale in the regular course of business.", "与移动数据或其他服务捆绑无妨。剔除正常经营转售。10 月起无对价的已申报销售按规章列特殊的不成立结果。"⟩,
+    ⟨"CA:41007.5@RTC41007.5.2019549/4", "(d) “Seller” means a person that sells prepaid mobile telephony service to a person in a retail transaction.", "卖方须属 person，向另一 person 实际销售上述服务。"⟩]
+  sources := ["https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=41007.5.", "https://cdtfa.ca.gov/lawguides/vol4/etusl/etusl-41007-5.html", "https://cdtfa.ca.gov/lawguides/vol4/etusl/etusl-41003.html", "https://cdtfa.ca.gov/lawguides/vol4/etusl/etusl-41007-4.html", "https://cdtfa.ca.gov/lawguides/vol4/etusl/etusl-41028.html", "https://cdtfa.ca.gov/lawguides/vol4/etusr/etusr-reg2436.html", "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title47-section153&num=0&edition=prelim"]
+  assumptions := ["按 47 USC §153 核定产品类别。转移是否属于实际销售、是否给予任何货币或非货币对价，按完整交易核实。"]
+  omissions := ["1–9 月主张已销售但没有任何对价时，保留销售事实待核。对无法核明的组织身份同样保留待核。地域、Lifeline、他州税收抵免及征收义务另见 §41028。"]
+  lemma := "TaxLaw.CheckEmergencyServices.retail_agrees"
+  rule := TaxLaw.CheckEmergencyServices.retail
+
+def «CA:41007@RTC41007.2019544» : Site where
+  anchor := ⟨"CA:41007@RTC41007.2019544", "94c7c1fba8a247b6c3635301fa8e6b1b2cc3c1a4b7112ba2bf538b428730d19b"⟩
+  yearBasis := "SB 96 第 4 节于 2019-07-01 生效，2020-01-01 开始施行。2025-10-01 起按 18 CCR §2437(a) 计订用线路。"
+  paragraphs := [
+    ⟨"CA:41007@RTC41007.2019544/0", "(a) “Service supplier” shall mean a person supplying an access line to a service user in this state.", "依据双方 person、实际供线订用、加州地址、线路资格和适用的免征项推导 serviceSupplier，并列用户身份、条数及两项初始税款。"⟩,
+    ⟨"CA:41007@RTC41007.2019544/1", "(b) This section shall become operative on January 1, 2020.", "2025 全年适用 2020 年起的供线定义。"⟩]
+  sources := ["https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=41007.", "https://cdtfa.ca.gov/lawguides/vol4/etusl/etusl-41007.html", "https://cdtfa.ca.gov/lawguides/vol4/etusl/etusl-41009.html", "https://cdtfa.ca.gov/lawguides/vol4/etusl/etusl-41003.html", "https://cdtfa.ca.gov/lawguides/vol4/etusl/etusl-41007-1.html", "https://cdtfa.ca.gov/lawguides/vol4/etusl/etusl-41010.html", "https://cdtfa.ca.gov/lawguides/vol4/etusl/etusl-41016-5.html", "https://cdtfa.ca.gov/lawguides/vol4/etusl/etusl-41020.html", "https://cdtfa.ca.gov/lawguides/vol4/etusl/etusl-41021.html", "https://cdtfa.ca.gov/lawguides/vol4/etusl/etusl-41024.html", "https://cdtfa.ca.gov/lawguides/vol4/etusl/etusl-41027.html", "https://cdtfa.ca.gov/lawguides/vol4/etusl/etusl-41046.html", "https://cdtfa.ca.gov/lawguides/vol4/etusl/etusl-41049.html", "https://cdtfa.ca.gov/lawguides/vol4/etusr/etusr-reg2437.html", "https://cdtfa.ca.gov/lawguides/vol4/etusr/etusr-reg2438.html", "https://cdtfa.ca.gov/taxes-and-fees/etus-prepaid-mts-regs-isor.pdf#page=8", "https://cdtfa.ca.gov/formspubs/l969.pdf#page=1", "https://cdtfa.ca.gov/lawguides/vol4/etusr/etusr-reg2436.html"]
+  assumptions := ["考察 2025 年一名用户与直接供线商就同类线路订用整月或部分月份时的初始税负。固话按单一地点、VoIP 按同一服务汇总并发数，无线按分配的不同号码计数。1–9 月提供已核实的订用线路数。", "主用地、受保护主体和法律禁止征税的身份按 §§41020(b)–(c)、41027、41046 及 18 CCR §2438 核定。10 月前的保护身份须有当时有效的法律依据。"]
+  omissions := ["单一直接供线关系。多商供线时的账单代收、已付税款及退款另依 §§41021–41024 处理。", "未列组织、未能确认分配给移动终端用户的号码、10 月前仅凭广域业务主张豁免或 §41049 裁定待发，按情形返回待核。10 月起仅能外拨 911 的固定线路、仅能外拨 988 的无线号码分别保留规章定义、计数疑点。"]
+  lemma := "TaxLaw.CheckEmergencyServices.subscription_agrees"
+  rule := TaxLaw.CheckEmergencyServices.subscription
+
+def «CA:41008@RTC41008.1976443» : Site where
+  anchor := ⟨"CA:41008@RTC41008.1976443", "9c0b38d5354258145d67d1c5a410031e272276a105ad613844082ee719510a24"⟩
+  yearBasis := "第 443 章增订，2025 为平年。§41020(a) 的计费另涵盖不足整月的订用。"
+  paragraphs := [
+    ⟨"CA:41008@RTC41008.1976443/0", "As used in this part, “month” shall mean a calendar month.", "输入 2025 年含首尾两日的区间，仅同一日历月 1 日至该月末日为整月。"⟩]
+  sources := ["https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=41008.", "https://cdtfa.ca.gov/lawguides/vol4/etusl/etusl-41008.html", "https://cdtfa.ca.gov/lawguides/vol4/etusl/etusl-41020.html"]
+  assumptions := []
+  omissions := []
+  lemma := "TaxLaw.CheckEmergencyServices.month_agrees"
+  rule := TaxLaw.CheckEmergencyServices.month
+
+def «CA:41009@RTC41009.20195411» : Site where
+  anchor := ⟨"CA:41009@RTC41009.20195411", "203ea2a2257524628417e3fd56a3e8d386c4967be2fa8e91f2644f115fed640e"⟩
+  yearBasis := "SB 96 第 11 节于 2019-07-01 生效，2020-01-01 开始施行。2025-10-01 起按 18 CCR §2437(a) 计订用线路。"
+  paragraphs := [
+    ⟨"CA:41009@RTC41009.20195411/0", "(a) “Service user” means any person that subscribes for the right to utilize an access line in this state who is required to pay a surcharge under the provisions of this part.", "订用在州内使用线路的权利且负有附加费义务的 person 为 serviceUser。按线路、主用地、账单地址、免征和数额推导。"⟩,
+    ⟨"CA:41009@RTC41009.20195411/1", "(b) This section shall become operative on January 1, 2020.", "2025 全年适用 2020 年起的订用定义。"⟩]
+  sources := ["https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=41009.", "https://cdtfa.ca.gov/lawguides/vol4/etusl/etusl-41009.html", "https://cdtfa.ca.gov/lawguides/vol4/etusl/etusl-41007.html", "https://cdtfa.ca.gov/lawguides/vol4/etusl/etusl-41003.html", "https://cdtfa.ca.gov/lawguides/vol4/etusl/etusl-41007-1.html", "https://cdtfa.ca.gov/lawguides/vol4/etusl/etusl-41010.html", "https://cdtfa.ca.gov/lawguides/vol4/etusl/etusl-41016-5.html", "https://cdtfa.ca.gov/lawguides/vol4/etusl/etusl-41020.html", "https://cdtfa.ca.gov/lawguides/vol4/etusl/etusl-41021.html", "https://cdtfa.ca.gov/lawguides/vol4/etusl/etusl-41024.html", "https://cdtfa.ca.gov/lawguides/vol4/etusl/etusl-41027.html", "https://cdtfa.ca.gov/lawguides/vol4/etusl/etusl-41046.html", "https://cdtfa.ca.gov/lawguides/vol4/etusl/etusl-41049.html", "https://cdtfa.ca.gov/lawguides/vol4/etusr/etusr-reg2437.html", "https://cdtfa.ca.gov/lawguides/vol4/etusr/etusr-reg2438.html", "https://cdtfa.ca.gov/taxes-and-fees/etus-prepaid-mts-regs-isor.pdf#page=8", "https://cdtfa.ca.gov/formspubs/l969.pdf#page=1", "https://cdtfa.ca.gov/lawguides/vol4/etusr/etusr-reg2436.html"]
+  assumptions := ["考察 2025 年一名用户与直接供线商就同类线路订用整月或部分月份时的初始税负。固话按单一地点、VoIP 按同一服务汇总并发数，无线按分配的不同号码计数。1–9 月提供已核实的订用线路数。", "主用地、受保护主体和法律禁止征税的身份按 §§41020(b)–(c)、41027、41046 及 18 CCR §2438 核定。10 月前的保护身份须有当时有效的法律依据。"]
+  omissions := ["单一直接供线关系。多商供线时的账单代收、已付税款及退款另依 §§41021–41024 处理。", "未列组织、未能确认分配给移动终端用户的号码、10 月前仅凭广域业务主张豁免或 §41049 裁定待发，按情形返回待核。10 月起仅能外拨 911 的固定线路、仅能外拨 988 的无线号码分别保留规章定义、计数疑点。"]
+  lemma := "TaxLaw.CheckEmergencyServices.subscription_agrees"
+  rule := TaxLaw.CheckEmergencyServices.subscription
+
+def «CA:41010@RTC41010.202143243» : Site where
+  anchor := ⟨"CA:41010@RTC41010.202143243", "9e7653e1fa782539fb53fee11ede9f4435513c324d816b19862146cd4ca3129f"⟩
+  yearBasis := "SB 824 第 43 节重订，2022-01-01 生效。2025 年依 PUC §233 和账单地址判定。"
+  paragraphs := [
+    ⟨"CA:41010@RTC41010.202143243/0", "“Access line in this state” means a telephone line, as defined in Section 233 of the Public Utilities Code, associated with a billing address located in California.", "列明管线、设备、其余不动产、定着物和动产。须有人为电话通信或便利通信拥有、控制、运行或管理，且关联加州账单地址。传输可有线或无线。"⟩]
+  sources := ["https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=41010.", "https://cdtfa.ca.gov/lawguides/vol4/etusl/etusl-41010.html", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=PUC&sectionNum=233.", "https://cdtfa.ca.gov/lawguides/vol4/etusl/etusl-41005.html", "https://cdtfa.ca.gov/lawguides/vol4/etusr/etusr-reg2436.html"]
+  assumptions := []
+  omissions := []
+  lemma := "TaxLaw.CheckEmergencyServices.site_agrees"
+  rule := TaxLaw.CheckEmergencyServices.site
+
+def «CA:41012@RTC41012.1976443» : Site where
+  anchor := ⟨"CA:41012@RTC41012.1976443", "c70267909d56f57bcca64dd7953334c4f972d8c999ddbb6b5ba008cd9caa0f44"⟩
+  yearBasis := "第 443 章增订。2025 年本定义亦用于 §41046(a)(2) 连接公共电话的线路豁免。"
+  paragraphs := [
+    ⟨"CA:41012@RTC41012.1976443/0", "“Public telephone” means any coin-operated telephone provided by the serving telephone company accessible to the public.", "投币操作、由提供服务的电话公司供给、公众可使用，三项同时具备。"⟩]
+  sources := ["https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=41012.", "https://cdtfa.ca.gov/lawguides/vol4/etusl/etusl-41012.html", "https://cdtfa.ca.gov/lawguides/vol4/etusl/etusl-41046.html"]
+  assumptions := []
+  omissions := []
+  lemma := "TaxLaw.CheckEmergencyServices.telephone_agrees"
+  rule := TaxLaw.CheckEmergencyServices.telephone
+
+def «CA:41013@RTC41013.20227477» : Site where
+  anchor := ⟨"CA:41013@RTC41013.20227477", "2ec8f7f1a1b9f4e776d98e83024d33e270fe784ee7c80fc706749adb50cc0bdb"⟩
+  yearBasis := "AB 988 第 7 节于 2022-09-29 生效。2023-01-01 起本编单复数均指两项分别征收的州税，延续至 2025。"
+  paragraphs := [
+    ⟨"CA:41013@RTC41013.20227477/0", "“Surcharge” means a tax or taxes levied by this state. Commencing January 1, 2023, “surcharge,” or “surcharges” as used in this part, refers to two separate charges, one related to 911 service and one related to 988 service.", "完整列示 911 和 988 两项独立州税，顺序不限。依 §41022 合并展示账单仍属两项。"⟩]
+  sources := ["https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=41013.", "https://cdtfa.ca.gov/lawguides/vol4/etusl/etusl-41013.html", "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202120220AB988", "https://cdtfa.ca.gov/lawguides/vol4/etusl/etusl-41022.html"]
+  assumptions := []
+  omissions := []
+  lemma := "TaxLaw.CheckEmergencyServices.surcharges_agrees"
+  rule := TaxLaw.CheckEmergencyServices.surcharges
+
+def «CA:5701@RTC5701.198512503» : Site where
+  anchor := ⟨"CA:5701@RTC5701.198512503", "f40ea37a807cdfd22246453737bfb917406a8c7d5ef0544d23aad714c7155e16"⟩
+  yearBasis := "1985 年第 1250 章 §3 于 9 月 30 日生效，阿拉伯马活动门槛延后一年。2025 年仍适用。"
+  paragraphs := [
+    ⟨"CA:5701@RTC5701.198512503/0", "The Legislature finds that subjecting racehorses to the general property tax has resulted in a serious lack of uniformity as between one county and another respecting the method used in arriving at an assessed value; that this has resulted in serious inequities between the owners of racehorses depending in part on the county wherein they are assessed; that a continuation of current assessment practices will result in a substantial decrease in the breeding, boarding, and training of racehorses for racing competition in California and that current assessment practices have caused racehorse owners to remove their horses from California to other major breeding states with the result that over a period of time if these assessment practices are continued, both the breeding and racing of racehorses in California will suffer in that the quality and quantity of racehorses will be reduced and impaired; that a severe loss of employment and taxes to breeding and racing will result, attendance at race meetings will decrease, and betting will be reduced with consequent substantial loss of revenue to California. It is the intent of the Legislature, in enacting this part, to establish a more equitable method of taxing racehorses and thereby provide incentives to owners of these horses to maintain their horses within the state by providing for a uniform system of in-lieu taxation for the racehorses subject to the provisions of this part. The Legislature further finds that, because Arabian horses begin racing and breeding at least one year later than other breeds, Arabian horses should be treated equitably by allowing that breed four years before they are required to begin racing or be engaged in breeding activities.", "统一赛马替代税，鼓励马主将马留在加州。阿拉伯马可至四岁，其他马至三岁，再看参赛或配种。"⟩]
+  sources := ["https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=5701.", "https://www.boe.ca.gov/proptaxes/pdf/rules/Rule1046.pdf", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=5703."]
+  assumptions := []
+  omissions := ["估价不一、产业及税收影响属立法事实，结果只表达立法目的与年龄界线。"]
+  lemma := "TaxLaw.CheckRacehorseTaxes.policy_answer"
+  rule := TaxLaw.CheckRacehorseTaxes.policyRule
+
+def «CA:5702@RTC5702.19711759» : Site where
+  anchor := ⟨"CA:5702@RTC5702.19711759", "05e02099987f94bbb6f7b95f2f09195097c8124551544b0531a4b936f940ef0b"⟩
+  yearBasis := "1971 年第 1759 章印页 3799。本条保留至 2025 赛马税年度。"
+  paragraphs := [
+    ⟨"CA:5702@RTC5702.19711759/0", "Except where the context otherwise requires, the definitions given in this chapter govern the construction of this part.", "本章定义管辖第一部第 12 编的解释，文意另有所指时除外。"⟩]
+  sources := ["https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=5702.", "https://clerk.assembly.ca.gov/sites/clerk.assembly.ca.gov/files/archive/Statutes/1971/71Vol2.PDF#page=1209"]
+  assumptions := ["具体用语的上下文是否要求其他解释须单独判断。"]
+  omissions := []
+  lemma := "TaxLaw.CheckRacehorseTaxes.terms_answer"
+  rule := TaxLaw.CheckRacehorseTaxes.termsRule
+
+def «CA:5703@RTC5703.198512504» : Site where
+  anchor := ⟨"CA:5703@RTC5703.198512504", "b56749377bb0d64663cf2b613b4c19d506e249709c24071842ddf34bd79e4e45"⟩
+  yearBasis := "1985 年第 1250 章 §4 于 9 月 30 日生效，阿拉伯马活动门槛延后一年。2025 年仍适用。"
+  paragraphs := [
+    ⟨"CA:5703@RTC5703.198512504/0", "“Racehorse” means each live horse, including a stallion, mare, gelding, ridgeling, colt, filly, or foal, that is or will be eligible to participate in or produce foals which will be eligible to participate in a horseracing contest in California wherein parimutuel racing is permitted under rules and regulations prescribed by the California Horse Racing Board. “Racehorse” does not mean or include any horse over three years old, or four years old in the case of an Arabian horse, that has not participated in a horserace contest on which parimutuel wagering is permitted or has not been used for breeding purposes in order to produce racehorses during the two previous calendar years.", "须为现有或将来本身或后代有资格在加州参加准许互助投注比赛的活马。超龄时检查 2023、2024 两年参赛和配种记录。"⟩]
+  sources := ["https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=5703.", "https://www.boe.ca.gov/proptaxes/pdf/rules/Rule1046.pdf", "https://www.boe.ca.gov/proptaxes/pdf/lta25001.pdf#page=7", "https://www.boe.ca.gov/meetings/pdf/2024/202405-PT-Forms.pdf#page=61"]
+  assumptions := ["按赛马委员会规则核对本马或后代参赛资格及登记机构。按 1 月 1 日增龄。Rule 1046 对超龄马采用近两年参赛或合格配种有其一即可的解释。核实参赛、繁育时双方的登记及目的。"]
+  omissions := []
+  lemma := "TaxLaw.CheckRacehorseTaxes.class_answer"
+  rule := TaxLaw.CheckRacehorseTaxes.classRule .racehorse
+
+def «CA:5704@RTC5704.19711759» : Site where
+  anchor := ⟨"CA:5704@RTC5704.19711759", "96910139b1c89fc9eea485f8eaf54ce1a793a7cf47f4ebd186b4cf25d0ab8cea"⟩
+  yearBasis := "1971 年第 1759 章印页 3799。本条保留至 2025 赛马税年度。"
+  paragraphs := [
+    ⟨"CA:5704@RTC5704.19711759/0", "“Owner” means the owner of a racehorse or his agent. Any other person claiming, possessing or controlling a racehorse shall provide the name and address of the owner thereof or his agent upon the request of the assessor.", "马主含其代理人。其余主张权利、占有或控制赛马的人应估税员要求提供马主或代理人的姓名和地址。"⟩]
+  sources := ["https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=5704.", "https://clerk.assembly.ca.gov/sites/clerk.assembly.ca.gov/files/archive/Statutes/1971/71Vol2.PDF#page=1209", "https://www.boe.ca.gov/proptaxes/pdf/rules/Rule1045.pdf"]
+  assumptions := []
+  omissions := []
+  lemma := "TaxLaw.CheckRacehorseTaxes.owner_answer"
+  rule := TaxLaw.CheckRacehorseTaxes.ownerRule
+
+def «CA:5705@RTC5705.1972665» : Site where
+  anchor := ⟨"CA:5705@RTC5705.1972665", "567cadd2c60e34e9f7d786b7b89f8cb5f2c2d38bef4bb6d2c563d8b788475e14"⟩
+  yearBasis := "1972 年第 665 章印页 1226。§5721 自 1973 年逐公历年课税，2025 年适用本条。"
+  paragraphs := [
+    ⟨"CA:5705@RTC5705.1972665/0", "“Annual tax” means a tax that is imposed on the owner for any racehorse domiciled in the State of California.", "该年税针对法定所在地在加州的赛马向马主课征。"⟩]
+  sources := ["https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=5705.", "https://clerk.assembly.ca.gov/sites/clerk.assembly.ca.gov/files/archive/Statutes/1972/72Vol1_Chapters.pdf#page=1224", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=224.", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=5703.", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=5720.6.", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=5741.", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=5761.", "https://www.boe.ca.gov/proptaxes/pdf/rules/Rule1046.pdf"]
+  assumptions := ["按赛马委员会规则核对本马或后代参赛资格及登记机构。按 1 月 1 日增龄。Rule 1046 对超龄马采用近两年参赛或合格配种有其一即可的解释。核实参赛、繁育时双方的登记及目的。", "核实 1 月 1 日 00:01 的持有、平常圈养处、住所、商业用途、投资或业务使用，涉及新生驹时核实母马身份。"]
+  omissions := ["不属本编的马另核从价税、其他豁免及所在地。"]
+  lemma := "TaxLaw.CheckRacehorseTaxes.owner_system"
+  rule := TaxLaw.CheckRacehorseTaxes.systemRule
+
+def «CA:5706@RTC5706.1972665» : Site where
+  anchor := ⟨"CA:5706@RTC5706.1972665", "856b39bdd9eef946d20e10c5b62bca47c172c1bcab90c9f3a26a66f24d9ddd07"⟩
+  yearBasis := "1972 年第 665 章印页 1226。§5721 自 1973 年逐公历年课税，2025 年适用本条。"
+  paragraphs := [
+    ⟨"CA:5706@RTC5706.1972665/0", "“Current calendar year” means the yearly period from the first day of January to the last day of December, inclusive for which the tax is imposed.", "本年为征税公历年的 1 月 1 日至 12 月 31 日，含首尾两天。"⟩]
+  sources := ["https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=5706.", "https://clerk.assembly.ca.gov/sites/clerk.assembly.ca.gov/files/archive/Statutes/1972/72Vol1_Chapters.pdf#page=1224"]
+  assumptions := []
+  omissions := []
+  lemma := "TaxLaw.CheckRacehorseTaxes.year_answer"
+  rule := TaxLaw.CheckRacehorseTaxes.yearRule false
+
+def «CA:5707@RTC5707.1972665» : Site where
+  anchor := ⟨"CA:5707@RTC5707.1972665", "e6b4b9355608e0b758c8dd3c05b479b032af2530695ec679ffccf1bf50c35b16"⟩
+  yearBasis := "1972 年第 665 章印页 1227。§5721 自 1973 年逐公历年课税，2025 年适用本条。"
+  paragraphs := [
+    ⟨"CA:5707@RTC5707.1972665/0", "“Previous calendar year” means the calendar year immediately preceding the calendar year for which the annual tax is imposed.", "上年为紧接本征税年度之前的整个公历年。"⟩]
+  sources := ["https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=5707.", "https://clerk.assembly.ca.gov/sites/clerk.assembly.ca.gov/files/archive/Statutes/1972/72Vol1_Chapters.pdf#page=1225"]
+  assumptions := []
+  omissions := []
+  lemma := "TaxLaw.CheckRacehorseTaxes.year_answer"
+  rule := TaxLaw.CheckRacehorseTaxes.yearRule true
+
+def «CA:5710@RTC5710.1972665» : Site where
+  anchor := ⟨"CA:5710@RTC5710.1972665", "c46343a23bebc5a65d5c6b21c01786d2314d855fb92239ac3c5e2876207f0565"⟩
+  yearBasis := "1972 年第 665 章印页 1227。§5721 自 1973 年逐公历年课税，2025 年适用本条。"
+  paragraphs := [
+    ⟨"CA:5710@RTC5710.1972665/0", "“Stallion” means any racehorse which, during the two previous calendar years, has serviced three or more different broodmares for the purpose of producing a racehorse.", "2023 和 2024 两年间为繁育赛马服务合计至少三匹不同繁育母马。"⟩]
+  sources := ["https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=5710.", "https://clerk.assembly.ca.gov/sites/clerk.assembly.ca.gov/files/archive/Statutes/1972/72Vol1_Chapters.pdf#page=1225", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=5703.", "https://www.boe.ca.gov/proptaxes/pdf/rules/Rule1046.pdf", "https://www.boe.ca.gov/proptaxes/pdf/lta25001.pdf#page=7", "https://www.boe.ca.gov/meetings/pdf/2024/202405-PT-Forms.pdf#page=61"]
+  assumptions := ["按赛马委员会规则核对本马或后代参赛资格及登记机构。按 1 月 1 日增龄。Rule 1046 对超龄马采用近两年参赛或合格配种有其一即可的解释。核实参赛、繁育时双方的登记及目的。"]
+  omissions := []
+  lemma := "TaxLaw.CheckRacehorseTaxes.class_answer"
+  rule := TaxLaw.CheckRacehorseTaxes.classRule .stallion
+
+def «CA:5711@RTC5711.1972665» : Site where
+  anchor := ⟨"CA:5711@RTC5711.1972665", "3b5dec891aa4a95b0b57cf1ab2c39ffdc68668c55cbb2042883ea79700c20433"⟩
+  yearBasis := "1972 年第 665 章印页 1227。§5721 自 1973 年逐公历年课税，2025 年适用本条。"
+  paragraphs := [
+    ⟨"CA:5711@RTC5711.1972665/0", "“Producing broodmare” means a racehorse mare which, during the previous calendar year, has produced a live foal.", "2024 年产下至少一匹存活满三日的幼驹。"⟩]
+  sources := ["https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=5711.", "https://clerk.assembly.ca.gov/sites/clerk.assembly.ca.gov/files/archive/Statutes/1972/72Vol1_Chapters.pdf#page=1225", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=5703.", "https://www.boe.ca.gov/proptaxes/pdf/rules/Rule1046.pdf", "https://www.boe.ca.gov/proptaxes/pdf/lta25001.pdf#page=7", "https://www.boe.ca.gov/meetings/pdf/2024/202405-PT-Forms.pdf#page=61"]
+  assumptions := ["按赛马委员会规则核对本马或后代参赛资格及登记机构。按 1 月 1 日增龄。Rule 1046 对超龄马采用近两年参赛或合格配种有其一即可的解释。核实参赛、繁育时双方的登记及目的。"]
+  omissions := []
+  lemma := "TaxLaw.CheckRacehorseTaxes.class_answer"
+  rule := TaxLaw.CheckRacehorseTaxes.classRule .producing
+
+def «CA:5712@RTC5712.1972665» : Site where
+  anchor := ⟨"CA:5712@RTC5712.1972665", "37680789f77ceca725bee656d45356b73a83fbf5d9f4fe689e5a1aa9c47e410e"⟩
+  yearBasis := "1972 年第 665 章印页 1227。§5721 自 1973 年逐公历年课税，2025 年适用本条。"
+  paragraphs := [
+    ⟨"CA:5712@RTC5712.1972665/0", "“Nonproducing broodmare” means a racehorse mare which has not produced a live foal during the previous calendar year.", "赛马母马在 2024 年无一匹幼驹存活满三日。"⟩]
+  sources := ["https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=5712.", "https://clerk.assembly.ca.gov/sites/clerk.assembly.ca.gov/files/archive/Statutes/1972/72Vol1_Chapters.pdf#page=1225", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=5703.", "https://www.boe.ca.gov/proptaxes/pdf/rules/Rule1046.pdf", "https://www.boe.ca.gov/proptaxes/pdf/lta25001.pdf#page=7", "https://www.boe.ca.gov/meetings/pdf/2024/202405-PT-Forms.pdf#page=61"]
+  assumptions := ["按赛马委员会规则核对本马或后代参赛资格及登记机构。按 1 月 1 日增龄。Rule 1046 对超龄马采用近两年参赛或合格配种有其一即可的解释。核实参赛、繁育时双方的登记及目的。"]
+  omissions := []
+  lemma := "TaxLaw.CheckRacehorseTaxes.class_answer"
+  rule := TaxLaw.CheckRacehorseTaxes.classRule .nonproducing
+
+def «CA:5713@RTC5713.1972665» : Site where
+  anchor := ⟨"CA:5713@RTC5713.1972665", "7f8beff3ac8ae1e609666a6320fbe1eca6c6baf8b3a9bf03862546c64a49b2b7"⟩
+  yearBasis := "1972 年第 665 章印页 1227。§5721 自 1973 年逐公历年课税，2025 年适用本条。"
+  paragraphs := [
+    ⟨"CA:5713@RTC5713.1972665/0", "“Stakes-winning broodmare” means a broodmare which has won at any time during her life a race with a purse to which owners of participating horses have contributed nomination, entry, or starting fees or a recognized stakes race in which all entrants raced by invitation.", "母马一生中曾获合格赛事冠军。奖金包括参赛马主缴交的提名、报名或出赛费，或属于全员受邀的认可锦标赛。"⟩]
+  sources := ["https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=5713.", "https://clerk.assembly.ca.gov/sites/clerk.assembly.ca.gov/files/archive/Statutes/1972/72Vol1_Chapters.pdf#page=1225", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=5703.", "https://www.boe.ca.gov/proptaxes/pdf/rules/Rule1046.pdf", "https://www.boe.ca.gov/proptaxes/pdf/lta25001.pdf#page=7", "https://www.boe.ca.gov/meetings/pdf/2024/202405-PT-Forms.pdf#page=61"]
+  assumptions := ["按赛马委员会规则核对本马或后代参赛资格及登记机构。按 1 月 1 日增龄。Rule 1046 对超龄马采用近两年参赛或合格配种有其一即可的解释。核实参赛、繁育时双方的登记及目的。", "外查母马及子代的赛马身份、比赛记录和冠军资格。"]
+  omissions := []
+  lemma := "TaxLaw.CheckRacehorseTaxes.class_answer"
+  rule := TaxLaw.CheckRacehorseTaxes.classRule .stakesWinning
+
+def «CA:5714@RTC5714.1972665» : Site where
+  anchor := ⟨"CA:5714@RTC5714.1972665", "e72d06436430d7319e1f2fdbc83d8f82bc2fd11fb2571f98c8afbcbff8d8d6dc"⟩
+  yearBasis := "1972 年第 665 章印页 1227。§5721 自 1973 年逐公历年课税，2025 年适用本条。"
+  paragraphs := [
+    ⟨"CA:5714@RTC5714.1972665/0", "“Stakes-producing broodmare” means a broodmare which has produced at any time during her life a racehorse which has won a race with a purse to which owners of participating horses have contributed nomination, entry, or starting fees or a recognized stakes race in which all entrants raced by invitation.", "母马曾产下赢得合格赛事的赛马。奖金包括参赛马主缴交的提名、报名或出赛费，或属于全员受邀的认可锦标赛。"⟩]
+  sources := ["https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=5714.", "https://clerk.assembly.ca.gov/sites/clerk.assembly.ca.gov/files/archive/Statutes/1972/72Vol1_Chapters.pdf#page=1225", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=5703.", "https://www.boe.ca.gov/proptaxes/pdf/rules/Rule1046.pdf", "https://www.boe.ca.gov/proptaxes/pdf/lta25001.pdf#page=7", "https://www.boe.ca.gov/meetings/pdf/2024/202405-PT-Forms.pdf#page=61"]
+  assumptions := ["按赛马委员会规则核对本马或后代参赛资格及登记机构。按 1 月 1 日增龄。Rule 1046 对超龄马采用近两年参赛或合格配种有其一即可的解释。核实参赛、繁育时双方的登记及目的。", "外查母马及子代的赛马身份、比赛记录和冠军资格。"]
+  omissions := []
+  lemma := "TaxLaw.CheckRacehorseTaxes.class_answer"
+  rule := TaxLaw.CheckRacehorseTaxes.classRule .stakesProducing
+
+def «CA:5715@RTC5715.1972665» : Site where
+  anchor := ⟨"CA:5715@RTC5715.1972665", "bf369ffc14e7c22d2a371424d4d79bf01e9779a015e365e76eba089c7cbb116b"⟩
+  yearBasis := "1972 年第 665 章印页 1227。§5721 自 1973 年逐公历年课税，2025 年适用本条。"
+  paragraphs := [
+    ⟨"CA:5715@RTC5715.1972665/0", "“Stakes yearling”, “stakes two-year-old”, or “stakes three-year-old” means a racehorse of the designated age which was foaled by a stakes-winning or stakes-producing broodmare.", "一至三岁赛马由获胜或产下冠军的繁育母马所生。"⟩]
+  sources := ["https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=5715.", "https://clerk.assembly.ca.gov/sites/clerk.assembly.ca.gov/files/archive/Statutes/1972/72Vol1_Chapters.pdf#page=1225", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=5703.", "https://www.boe.ca.gov/proptaxes/pdf/rules/Rule1046.pdf", "https://www.boe.ca.gov/proptaxes/pdf/lta25001.pdf#page=7", "https://www.boe.ca.gov/meetings/pdf/2024/202405-PT-Forms.pdf#page=61"]
+  assumptions := ["按赛马委员会规则核对本马或后代参赛资格及登记机构。按 1 月 1 日增龄。Rule 1046 对超龄马采用近两年参赛或合格配种有其一即可的解释。核实参赛、繁育时双方的登记及目的。", "外查母马及子代的赛马身份、比赛记录和冠军资格。"]
+  omissions := []
+  lemma := "TaxLaw.CheckRacehorseTaxes.class_answer"
+  rule := TaxLaw.CheckRacehorseTaxes.classRule .stakesYoung
+
+def «CA:5716.5@RTC5716.5.1972665» : Site where
+  anchor := ⟨"CA:5716.5@RTC5716.5.1972665", "4849fbe64c2d7a8f29bf839dfc17bf7ccf4152d232a150517e5481c5eedc12fb"⟩
+  yearBasis := "1972 年第 665 章印页 1227。§5721 自 1973 年逐公历年课税，2025 年适用本条。"
+  paragraphs := [
+    ⟨"CA:5716.5@RTC5716.5.1972665/0", "“Foal” means a racehorse which is foaled during the current calendar year.", "赛马生于 2025 年。"⟩]
+  sources := ["https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=5716.5.", "https://clerk.assembly.ca.gov/sites/clerk.assembly.ca.gov/files/archive/Statutes/1972/72Vol1_Chapters.pdf#page=1225", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=5703.", "https://www.boe.ca.gov/proptaxes/pdf/rules/Rule1046.pdf", "https://www.boe.ca.gov/proptaxes/pdf/lta25001.pdf#page=7", "https://www.boe.ca.gov/meetings/pdf/2024/202405-PT-Forms.pdf#page=61"]
+  assumptions := ["按赛马委员会规则核对本马或后代参赛资格及登记机构。按 1 月 1 日增龄。Rule 1046 对超龄马采用近两年参赛或合格配种有其一即可的解释。核实参赛、繁育时双方的登记及目的。"]
+  omissions := []
+  lemma := "TaxLaw.CheckRacehorseTaxes.class_answer"
+  rule := TaxLaw.CheckRacehorseTaxes.classRule .foal
+
+def «CA:5716@RTC5716.1972665» : Site where
+  anchor := ⟨"CA:5716@RTC5716.1972665", "9e65a601f5b5164c76d7eaa2a03ab03bf621c96c84adf5bed9c59d801745227c"⟩
+  yearBasis := "1972 年第 665 章印页 1227。§5721 自 1973 年逐公历年课税，2025 年适用本条。"
+  paragraphs := [
+    ⟨"CA:5716@RTC5716.1972665/0", "“Yearling” means a racehorse which was foaled during the previous calendar year.", "赛马生于 2024 年。"⟩]
+  sources := ["https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=5716.", "https://clerk.assembly.ca.gov/sites/clerk.assembly.ca.gov/files/archive/Statutes/1972/72Vol1_Chapters.pdf#page=1225", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=5703.", "https://www.boe.ca.gov/proptaxes/pdf/rules/Rule1046.pdf", "https://www.boe.ca.gov/proptaxes/pdf/lta25001.pdf#page=7", "https://www.boe.ca.gov/meetings/pdf/2024/202405-PT-Forms.pdf#page=61"]
+  assumptions := ["按赛马委员会规则核对本马或后代参赛资格及登记机构。按 1 月 1 日增龄。Rule 1046 对超龄马采用近两年参赛或合格配种有其一即可的解释。核实参赛、繁育时双方的登记及目的。"]
+  omissions := []
+  lemma := "TaxLaw.CheckRacehorseTaxes.class_answer"
+  rule := TaxLaw.CheckRacehorseTaxes.classRule .yearling
+
+def «CA:5717@RTC5717.1972665» : Site where
+  anchor := ⟨"CA:5717@RTC5717.1972665", "5a2a522a7d7fba00a8583cfc8392584e7083c19ddadbf62c20927c9b44dc7627"⟩
+  yearBasis := "1972 年第 665 章印页 1228。§5721 自 1973 年逐公历年课税，2025 年适用本条。"
+  paragraphs := [
+    ⟨"CA:5717@RTC5717.1972665/0", "“Active racehorse” means a racehorse which has participated in a horseracing contest on which parimutuel wagering was permitted during the previous calendar year.", "赛马在 2024 年参加过准许互助投注的比赛。"⟩]
+  sources := ["https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=5717.", "https://clerk.assembly.ca.gov/sites/clerk.assembly.ca.gov/files/archive/Statutes/1972/72Vol1_Chapters.pdf#page=1226", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=5703.", "https://www.boe.ca.gov/proptaxes/pdf/rules/Rule1046.pdf", "https://www.boe.ca.gov/proptaxes/pdf/lta25001.pdf#page=7", "https://www.boe.ca.gov/meetings/pdf/2024/202405-PT-Forms.pdf#page=61"]
+  assumptions := ["按赛马委员会规则核对本马或后代参赛资格及登记机构。按 1 月 1 日增龄。Rule 1046 对超龄马采用近两年参赛或合格配种有其一即可的解释。核实参赛、繁育时双方的登记及目的。"]
+  omissions := []
+  lemma := "TaxLaw.CheckRacehorseTaxes.class_answer"
+  rule := TaxLaw.CheckRacehorseTaxes.classRule .active
+
+def «CA:5718@RTC5718.1972665» : Site where
+  anchor := ⟨"CA:5718@RTC5718.1972665", "4cd6c4c1137df7627e8bdd2ba9a770d3d81643427a06e739188c50c2a93cd6fd"⟩
+  yearBasis := "1972 年第 665 章印页 1228。§5721 自 1973 年逐公历年课税，2025 年适用本条。"
+  paragraphs := [
+    ⟨"CA:5718@RTC5718.1972665/0", "“Nonactive racehorse” means any racehorse which has not participated in any horseracing contest on which parimutuel wagering was permitted during the previous calendar year, except a racehorse three years of age or younger.", "超过三岁的赛马在 2024 年没有这类参赛记录。四岁阿拉伯马也逐项判断。"⟩]
+  sources := ["https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=5718.", "https://clerk.assembly.ca.gov/sites/clerk.assembly.ca.gov/files/archive/Statutes/1972/72Vol1_Chapters.pdf#page=1226", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=5703.", "https://www.boe.ca.gov/proptaxes/pdf/rules/Rule1046.pdf", "https://www.boe.ca.gov/proptaxes/pdf/lta25001.pdf#page=7", "https://www.boe.ca.gov/meetings/pdf/2024/202405-PT-Forms.pdf#page=61"]
+  assumptions := ["按赛马委员会规则核对本马或后代参赛资格及登记机构。按 1 月 1 日增龄。Rule 1046 对超龄马采用近两年参赛或合格配种有其一即可的解释。核实参赛、繁育时双方的登记及目的。"]
+  omissions := []
+  lemma := "TaxLaw.CheckRacehorseTaxes.class_answer"
+  rule := TaxLaw.CheckRacehorseTaxes.classRule .nonactive
+
+def «CA:5719@RTC5719.19711759» : Site where
+  anchor := ⟨"CA:5719@RTC5719.19711759", "dbd94a7964bac64d6c246e3f2536fee16a8beebd891362b1937f3d8f32439cef"⟩
+  yearBasis := "1971 年第 1759 章印页 3800。本条保留至 2025 赛马税年度。"
+  paragraphs := [
+    ⟨"CA:5719@RTC5719.19711759/0", "“Live foal” means a foal which has lived for a period of three days or more.", "幼驹出生后存活满三天即属 live foal。"⟩]
+  sources := ["https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=5719.", "https://clerk.assembly.ca.gov/sites/clerk.assembly.ca.gov/files/archive/Statutes/1971/71Vol2.PDF#page=1210"]
+  assumptions := []
+  omissions := []
+  lemma := "TaxLaw.CheckRacehorseTaxes.live_answer"
+  rule := TaxLaw.CheckRacehorseTaxes.liveRule
+
+def «CA:5720.5@RTC5720.5.1972665» : Site where
+  anchor := ⟨"CA:5720.5@RTC5720.5.1972665", "76edf0b8b012381b44aef6516da65fd6ae9d31cbf32b061adf9c6322e6bb5aa1"⟩
+  yearBasis := "1972 年第 665 章印页 1228。§5721 自 1973 年逐公历年课税，2025 年适用本条。"
+  paragraphs := [
+    ⟨"CA:5720.5@RTC5720.5.1972665/0", "“Stud fee classification” will be determined by the highest stud fee charged for the mating of a mare to a stallion during the previous calendar year.", "取 2024 年最高配种费。专给自有母马配种时依 Rule 1047(b) 改取公开市场可比公马最高配种费。"⟩]
+  sources := ["https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=5720.5.", "https://clerk.assembly.ca.gov/sites/clerk.assembly.ca.gov/files/archive/Statutes/1972/72Vol1_Chapters.pdf#page=1226", "https://www.boe.ca.gov/proptaxes/pdf/rules/Rule1047.pdf"]
+  assumptions := ["按美分输入完整的当年收费或专用时的可比收费。缺收费或可比依据时待核。"]
+  omissions := []
+  lemma := "TaxLaw.CheckRacehorseTaxes.highest_agrees"
+  rule := TaxLaw.CheckRacehorseTaxes.highestRule
+
+def «CA:5720.6@RTC5720.6.1972665» : Site where
+  anchor := ⟨"CA:5720.6@RTC5720.6.1972665", "8557729953f892488b7e1a73bec47cb08b87bda64dde92b5d8da6aa8787531af"⟩
+  yearBasis := "1972 年第 665 章印页 1228。§5721 自 1973 年逐公历年课税，2025 年适用本条。"
+  paragraphs := [
+    ⟨"CA:5720.6@RTC5720.6.1972665/0", "“Domicile” means:", "Domicile 为本编课税地点。"⟩,
+    ⟨"CA:5720.6@RTC5720.6.1972665/1", "(a) The home ranch on January 1 of the current calendar year of the owner of a racehorse or other place where the horse is quartered when not racing or in training to race.", "取 1 月 1 日马主的主牧场或马在非比赛、非训练期间的其他圈养处。"⟩,
+    ⟨"CA:5720.6@RTC5720.6.1972665/2", "(b) The residence on January 1 of the current calendar year of the owner of any racehorse that is not quartered at a home ranch or other location when not racing or in training to race.", "无该处时取当日马主住所。"⟩]
+  sources := ["https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=5720.6.", "https://clerk.assembly.ca.gov/sites/clerk.assembly.ca.gov/files/archive/Statutes/1972/72Vol1_Chapters.pdf#page=1226"]
+  assumptions := []
+  omissions := []
+  lemma := "TaxLaw.CheckRacehorseTaxes.home_answer"
+  rule := TaxLaw.CheckRacehorseTaxes.homeRule
+
+def «CA:5720@RTC5720.19711759» : Site where
+  anchor := ⟨"CA:5720@RTC5720.19711759", "eea1edb69417e21a319c61cee046ac426ec0ba341ee34cfb7c368cdf643c42b9"⟩
+  yearBasis := "1971 年第 1759 章印页 3800。本条保留至 2025 赛马税年度。"
+  paragraphs := [
+    ⟨"CA:5720@RTC5720.19711759/0", "“Stud fee” is the sum of money charged by a stallion owner for the mating of his stallion to a broodmare.", "种公马主人就其公马与繁育母马交配收取的金额。"⟩]
+  sources := ["https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=5720.", "https://clerk.assembly.ca.gov/sites/clerk.assembly.ca.gov/files/archive/Statutes/1971/71Vol2.PDF#page=1210"]
+  assumptions := []
+  omissions := []
+  lemma := "TaxLaw.CheckRacehorseTaxes.fee_answer"
+  rule := TaxLaw.CheckRacehorseTaxes.feeRule
+
+def «CA:5721@RTC5721.1972665» : Site where
+  anchor := ⟨"CA:5721@RTC5721.1972665", "dc963b67b2f6c2af47aa9540536a2fd982f5443baed4e53147d3672fd52d53e0"⟩
+  yearBasis := "1972 年第 665 章印页 1228。§5721 自 1973 年逐公历年课税，2025 年适用本条。"
+  paragraphs := [
+    ⟨"CA:5721@RTC5721.1972665/0", "For the 1973 calendar year and each calendar year thereafter, on the privilege of breeding, training, caring for or racing a racehorse in this state, there is hereby imposed an annual tax on owners of racehorses for such racehorses domiciled in this state, which shall be in lieu of any property tax on racehorses subject to taxation pursuant to this part.", "在州内繁育、训练、照护或比赛的特权税自 1973 年逐年征收。对加州法定所在的应税赛马取代财产税。"⟩]
+  sources := ["https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=5721.", "https://clerk.assembly.ca.gov/sites/clerk.assembly.ca.gov/files/archive/Statutes/1972/72Vol1_Chapters.pdf#page=1226", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=224.", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=5703.", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=5720.6.", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=5741.", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=5761.", "https://www.boe.ca.gov/proptaxes/pdf/rules/Rule1046.pdf"]
+  assumptions := ["按赛马委员会规则核对本马或后代参赛资格及登记机构。按 1 月 1 日增龄。Rule 1046 对超龄马采用近两年参赛或合格配种有其一即可的解释。核实参赛、繁育时双方的登记及目的。", "核实 1 月 1 日 00:01 的持有、平常圈养处、住所、商业用途、投资或业务使用，涉及新生驹时核实母马身份。"]
+  omissions := ["不属本编的马另核从价税、其他豁免及所在地。"]
+  lemma := "TaxLaw.CheckRacehorseTaxes.owner_system"
+  rule := TaxLaw.CheckRacehorseTaxes.systemRule
+
+def «CA:5722@RTC5722.1972665» : Site where
+  anchor := ⟨"CA:5722@RTC5722.1972665", "79bb0a1b6724b24ba2ef7d802c2911383254479e517eec003604f61aab9e4121"⟩
+  yearBasis := "1972 年第 665 章印页 1228–1229。§5721 自 1973 年逐公历年课税，2025 年适用本条。"
+  paragraphs := [
+    ⟨"CA:5722@RTC5722.1972665/0", "The annual tax is imposed on and shall be paid by the owner on the following basis:", "马主按匹缴纳年税，先判断所在地、马匹资格和豁免。"⟩,
+    ⟨"CA:5722@RTC5722.1972665/1", "| Age 12 | Age 13 STALLIONS | and younger | and older Stud fee classification | | $10,000 and up | $1,000 | $650 7,500 and up | 750 | 500 5,000 and up | 500 | 330 3,000 and up | 300 | 200 1,500 and up | 150 | 100 1,000 and up | 100 | 65 Less than 1,000 | 75 | 50 BROODMARES | | Stakes-winning producing broodmares | 75 | 50 Stakes-producing broodmares | 75 | 50 Other producing broodmares | 40 | 28 Stakes-winning nonproducing broodmares | 35 | 25 Other nonproducing broodmares | 20 | 12 ACTIVE RACEHORSES | | Racehorses which in the previous calendar year earned: | | $100,000 or more | 150 | Between 50,000 and 99,999 | 100 | Between 25,000 and 49,999 | 60 | Less than 25,000 | 40 | OTHER RACEHORSES | | Stakes yearlings, stakes two-year-olds, stakes three-year-olds | 35 | Other yearlings, two-year- olds, three-year-olds, and nonactive racehorses | 20 |", "按年龄、最高配种费、母马获胜与繁育记录、上年所得或其他类取整美元税额。繁育与参赛重叠取高额。"⟩]
+  sources := ["https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=5722.", "https://clerk.assembly.ca.gov/sites/clerk.assembly.ca.gov/files/archive/Statutes/1972/72Vol1_Chapters.pdf#page=1226", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=224.", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=5703.", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=5720.6.", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=5741.", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=5761.", "https://www.boe.ca.gov/proptaxes/pdf/rules/Rule1046.pdf", "https://www.boe.ca.gov/proptaxes/pdf/rules/Rule1047.pdf", "https://www.boe.ca.gov/proptaxes/pdf/lta25001.pdf#page=7", "https://www.boe.ca.gov/meetings/pdf/2024/202405-PT-Forms.pdf#page=61"]
+  assumptions := ["按赛马委员会规则核对本马或后代参赛资格及登记机构。按 1 月 1 日增龄。Rule 1046 对超龄马采用近两年参赛或合格配种有其一即可的解释。核实参赛、繁育时双方的登记及目的。", "核实 1 月 1 日 00:01 的持有、平常圈养处、住所、商业用途、投资或业务使用，涉及新生驹时核实母马身份。", "2024 年赛马收入以完整美元输入，配种费以美分计。近两年配种须按不同母马去重。"]
+  omissions := ["缺少可比费、出生或母马豁免有疑问、繁育与 OTHER 档重叠影响税额时待核。另核小数奖金分档及近两年繁育与上年参赛年度不同的重叠。"]
+  lemma := "TaxLaw.CheckRacehorseTaxes.schedule_agrees"
+  rule := TaxLaw.CheckRacehorseTaxes.amountRule
+
+def «CA:5741@RTC5741.1972665» : Site where
+  anchor := ⟨"CA:5741@RTC5741.1972665", "1ee60b440cff7d7d5f3746ffb7054c76a16fa791aea32aaad234bcb8f09cc8d0"⟩
+  yearBasis := "1972 年第 665 章印页 1229。§5721 自 1973 年逐公历年课税，2025 年适用本条。"
+  paragraphs := [
+    ⟨"CA:5741@RTC5741.1972665/0", "Foals born to a racehorse mare during the current calendar year shall be exempt from the tax imposed by this part or by any other part of this code.", "2025 年由赛马母马产下的法定幼驹免本编及 RTC 其他编的税。"⟩]
+  sources := ["https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=5741.", "https://clerk.assembly.ca.gov/sites/clerk.assembly.ca.gov/files/archive/Statutes/1972/72Vol1_Chapters.pdf#page=1227", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=5703.", "https://www.boe.ca.gov/proptaxes/pdf/rules/Rule1046.pdf", "https://www.boe.ca.gov/proptaxes/pdf/lta25001.pdf#page=7", "https://www.boe.ca.gov/meetings/pdf/2024/202405-PT-Forms.pdf#page=61"]
+  assumptions := ["按赛马委员会规则核对本马或后代参赛资格及登记机构。按 1 月 1 日增龄。Rule 1046 对超龄马采用近两年参赛或合格配种有其一即可的解释。核实参赛、繁育时双方的登记及目的。", "外查母马及子代的赛马身份、比赛记录和冠军资格。"]
+  omissions := []
+  lemma := "TaxLaw.CheckRacehorseTaxes.class_answer"
+  rule := TaxLaw.CheckRacehorseTaxes.classRule .exemptFoal
+
+def «CA:5761@RTC5761.1972665» : Site where
+  anchor := ⟨"CA:5761@RTC5761.1972665", "e5e76be18766a0fdc71bc7b5008c341a66d9f71a79522ade46992fb7ad127793"⟩
+  yearBasis := "1972 年第 665 章印页 1229。§5721 自 1973 年逐公历年课税，2025 年适用本条。"
+  paragraphs := [
+    ⟨"CA:5761@RTC5761.1972665/0", "The tax imposed pursuant to this part shall be determined as of 12:01 a. m. January 1 of the calendar year for which it is imposed and shall be immediately due and payable to the tax collector of the county in which the racehorse is domiciled.", "年税按 1 月 1 日 00:01 核定并立即向法定所在县收税员缴付。"⟩]
+  sources := ["https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=5761.", "https://clerk.assembly.ca.gov/sites/clerk.assembly.ca.gov/files/archive/Statutes/1972/72Vol1_Chapters.pdf#page=1227", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=5720.6."]
+  assumptions := []
+  omissions := []
+  lemma := "TaxLaw.CheckRacehorseTaxes.due_answer"
+  rule := TaxLaw.CheckRacehorseTaxes.dueRule
+
+def «CA:5762@RTC5762.1972665» : Site where
+  anchor := ⟨"CA:5762@RTC5762.1972665", "db3cda05d7656f21b652cd68646464f3e700b8ec3a714bb7133755a7d673b603"⟩
+  yearBasis := "1972 年第 665 章印页 1229。§5721 自 1973 年逐公历年课税，2025 年适用本条。"
+  paragraphs := [
+    ⟨"CA:5762@RTC5762.1972665/0", "The tax imposed by this part shall become delinquent at 5 p.m. on the 15th day of February of the calendar year for which it is imposed.", "以 2 月 15 日 17 时为法定欠缴时点，按 2025 年营业日历推算。"⟩]
+  sources := ["https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=5762.", "https://clerk.assembly.ca.gov/sites/clerk.assembly.ca.gov/files/archive/Statutes/1972/72Vol1_Chapters.pdf#page=1227", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=6700.", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=6702.", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=6706.", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=24260.", "https://www.boe.ca.gov/proptaxes/pdf/325_0015.pdf", "https://www.boe.ca.gov/proptaxes/pdf/lta25001.pdf#page=7", "https://www.boe.ca.gov/meetings/pdf/2024/202405-PT-Forms.pdf#page=61"]
+  assumptions := ["以本地时间计。县周六休息、2 月 18 日正常营业且无特别展延时，2 月 15 日逢周六，经周日和第三个周一的假日，取 18 日 17 时。其他营业安排、临时停办公或救济须核。"]
+  omissions := []
+  lemma := "TaxLaw.CheckRacehorseTaxes.deadline_agrees"
+  rule := TaxLaw.CheckRacehorseTaxes.deadlineRule
+
+def «CA:5763@RTC5763.1972665» : Site where
+  anchor := ⟨"CA:5763@RTC5763.1972665", "48199b0d7f41fa24ac066c77ebbd4c92bb62620660badfab8160ea8dfae9abe0"⟩
+  yearBasis := "1972 年第 665 章印页 1230。§5721 自 1973 年逐公历年课税，2025 年适用本条。"
+  paragraphs := [
+    ⟨"CA:5763@RTC5763.1972665/0", "A delinquent penalty of 6 percent shall attach at 5 p.m. on the day any tax imposed by this part becomes delinquent. An additional penalty of 1 percent shall attach to the tax on the first day of the first calendar month commencing after the tax becomes delinquent and on the first day of each calendar month thereafter, until the delinquent tax and penalties have been paid in full.", "欠缴时加本金的 6%，从 3 月 1 日起每月首日另加本金的 1%，直至税罚全付。输出美分。"⟩]
+  sources := ["https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=5763.", "https://clerk.assembly.ca.gov/sites/clerk.assembly.ca.gov/files/archive/Statutes/1972/72Vol1_Chapters.pdf#page=1228", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=5762.", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=6700.", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=6702.", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=6706.", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=24260.", "https://www.boe.ca.gov/proptaxes/pdf/325_0015.pdf", "https://www.boe.ca.gov/proptaxes/pdf/lta25001.pdf#page=7", "https://www.boe.ca.gov/meetings/pdf/2024/202405-PT-Forms.pdf#page=61"]
+  assumptions := ["以本地时间计。县周六休息、2 月 18 日正常营业且无特别展延时，2 月 15 日逢周六，经周日和第三个周一的假日，取 18 日 17 时。其他营业安排、临时停办公或救济须核。", "按整美元法定税本金，输入税罚全清或全未付的法定时刻。部分清偿、只清本金、税基变更及付款日有争议须另核。"]
+  omissions := ["恰于 17 时清偿的先后顺序待核。"]
+  lemma := "TaxLaw.CheckRacehorseTaxes.penalty_agrees"
+  rule := TaxLaw.CheckRacehorseTaxes.penaltyRule
+
+def «CA:5764@RTC5764.1972665» : Site where
+  anchor := ⟨"CA:5764@RTC5764.1972665", "c5d49a742d357252db377dd3137babb67cdc55baee73f6fd3513438f1a19f330"⟩
+  yearBasis := "1972 年第 665 章印页 1230。§5721 自 1973 年逐公历年课税，2025 年适用本条。"
+  paragraphs := [
+    ⟨"CA:5764@RTC5764.1972665/0", "If, in the opinion of the tax collector, the amount of tax required to be paid to the county pursuant to this part, or any portion thereof, will be jeopardized by delay, the tax collector shall thereupon make a determination of the tax or the amount of tax to be collected. The amount so determined shall be immediately due and payable. Such jeopardy determinations and the amount of tax found to be due thereunder may be collected by the tax collector by any legal means, including, but not limited to, the procedures established pursuant to Chapter 3.3 (commencing with Section 2851), Chapter 4 (commencing with Section 2901), Chapter 5 (commencing with Section 3002), and Chapter 6 (commencing with Section 3101) of Part 5 of this division.", "收税员认定延误将危及全部或部分税款时立即核定。核定款即到期，可循任何合法渠道征收，列举四章起始条号。"⟩]
+  sources := ["https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=5764.", "https://clerk.assembly.ca.gov/sites/clerk.assembly.ca.gov/files/archive/Statutes/1972/72Vol1_Chapters.pdf#page=1228", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=2851.", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=2901.", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=3002.", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=3101."]
+  assumptions := ["输入收税员的意见与已核定美分数。"]
+  omissions := ["每一征收程序的个别通知、时限和执行要件另核。"]
+  lemma := "TaxLaw.CheckRacehorseTaxes.jeopardy_answer"
+  rule := TaxLaw.CheckRacehorseTaxes.jeopardyRule
+
+def «CA:5765@RTC5765.1972665» : Site where
+  anchor := ⟨"CA:5765@RTC5765.1972665", "d00cba7fd81c7e392561bce7f0251a97c85335ab4cf8b631f61626536b04bd03"⟩
+  yearBasis := "1972 年第 665 章印页 1230。§5721 自 1973 年逐公历年课税，2025 年适用本条。"
+  paragraphs := [
+    ⟨"CA:5765@RTC5765.1972665/0", "(a) The assessor may perform audits of the books and records of any owner of racehorses subject to the tax imposed by this part in the county to determine if the correct information has been reported and the proper amount of tax has been paid.", "估税员可审册核实申报及实缴。"⟩,
+    ⟨"CA:5765@RTC5765.1972665/1", "(b) In those cases wherein the board determines that an audit would have been required under Section 469 if the racehorses were subject to property taxation, rather than to the provisions of this part, the assessor shall perform such audits of the books and records of the owners of racehorses subject to the tax imposed by this part as the board by rules and regulations may prescribe.", "按 Rule 1045(f) 连续四年各年本金超过 4,000 美元应于首次年税到期五年内审计。另查平税委员会依据 §469 的强制要求。"⟩]
+  sources := ["https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=5765.", "https://clerk.assembly.ca.gov/sites/clerk.assembly.ca.gov/files/archive/Statutes/1972/72Vol1_Chapters.pdf#page=1228", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=469.", "https://www.boe.ca.gov/proptaxes/pdf/rules/Rule1045.pdf"]
+  assumptions := ["按估税员记录输入同一马主 2022–2025 每年加罚前毛税额及另有无 §469 强制审计。"]
+  omissions := ["更早期间义务、审计执行细节、跨县告知及逃漏补征另核。"]
+  lemma := "TaxLaw.CheckRacehorseTaxes.audit_answer"
+  rule := TaxLaw.CheckRacehorseTaxes.auditRule
+
+def «CA:5766@RTC5766.1972665» : Site where
+  anchor := ⟨"CA:5766@RTC5766.1972665", "c489d911032a588f29a1474de26b429d7c16ad01eb80c7f609570976d9d9c4f6"⟩
+  yearBasis := "1972 年第 665 章印页 1230。§5721 自 1973 年逐公历年课税，2025 年适用本条。"
+  paragraphs := [
+    ⟨"CA:5766@RTC5766.1972665/0", "The tax described in this part may be imposed at any time within five years after the tax would have otherwise become due and the penalties shall date from the time described in Section 5763.", "由原到期日计算五周年，补课时仍按 §5763 原时点计罚。"⟩]
+  sources := ["https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=5766.", "https://clerk.assembly.ca.gov/sites/clerk.assembly.ca.gov/files/archive/Statutes/1972/72Vol1_Chapters.pdf#page=1228", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=5761.", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=5763.", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=6706."]
+  assumptions := ["按日期计算通常期限。首日按 00:01 起计。"]
+  omissions := ["2030 年元旦后首个营业日能否延长课税权待核。中止、特殊展延和个案送达另核。"]
+  lemma := "TaxLaw.CheckRacehorseTaxes.imposition_agrees"
+  rule := TaxLaw.CheckRacehorseTaxes.impositionRule
+
+def «CA:5767@RTC5767.1972665» : Site where
+  anchor := ⟨"CA:5767@RTC5767.1972665", "314dcd04e14b0d45a4bcffc7eaa4ad4377a5f033f0c9c3e5528f64461bfbf6ec"⟩
+  yearBasis := "1972 年第 665 章印页 1230–1231。§5721 自 1973 年逐公历年课税，2025 年适用本条。"
+  paragraphs := [
+    ⟨"CA:5767@RTC5767.1972665/0", "If any person required by Section 5782 to file a report fails to file it by the time specified, the tax collector shall impose on the lawful amount of taxes due under this part, a penalty equal to 10 percent of the tax, and the penalties provided by Section 5763. If any person required to file the report required by Section 5782 files any false or fraudulent report with an intent to defeat or evade any tax due under this part, the tax collector shall impose on the lawful amount of tax due under this part, a penalty equal to 25 percent of the tax, and the penalties provided by Section 5763.", "逾期未报加法定税的 10%。已交虚假或欺诈申报且意图逃税加 25%。另计 §5763 欠缴罚，分项及合计以美分输出。"⟩]
+  sources := ["https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=5767.", "https://clerk.assembly.ca.gov/sites/clerk.assembly.ca.gov/files/archive/Statutes/1972/72Vol1_Chapters.pdf#page=1228", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=5763.", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=5782.", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=6700.", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=6702.", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=6706.", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=24260.", "https://www.boe.ca.gov/proptaxes/pdf/325_0015.pdf", "https://www.boe.ca.gov/proptaxes/pdf/lta25001.pdf#page=7", "https://www.boe.ca.gov/meetings/pdf/2024/202405-PT-Forms.pdf#page=61"]
+  assumptions := ["以本地时间计。县周六休息、2 月 18 日正常营业且无特别展延时，2 月 15 日逢周六，经周日和第三个周一的假日，取 18 日 17 时。其他营业安排、临时停办公或救济须核。", "申报时间指主人或代理人亲交或邮寄签妥的估税员表格，向马的法定所在县收税员有效申报的时刻。仅有寄件日或交至他县须核。", "按整美元法定税本金，输入税罚全清或全未付的法定时刻。部分清偿、只清本金、税基变更及付款日有争议须另核。", "另核虚假或欺诈及逃税故意。"]
+  omissions := ["迟报兼故意虚假时两项能否累加尚待解释。"]
+  lemma := "TaxLaw.CheckRacehorseTaxes.total_agrees"
+  rule := TaxLaw.CheckRacehorseTaxes.totalRule
+
+def «CA:5768@RTC5768.1972665» : Site where
+  anchor := ⟨"CA:5768@RTC5768.1972665", "93a0cc34cdc7c44cc3c34bfd299ca07d335051ecfb7779902a82d898a534abbd"⟩
+  yearBasis := "1972 年第 665 章印页 1231。§5721 自 1973 年逐公历年课税，2025 年适用本条。"
+  paragraphs := [
+    ⟨"CA:5768@RTC5768.1972665/0", "Upon request of the assessor, an owner of racehorses of a type subject to the tax imposed by this part shall make available at his principal place of business, principal location or principal address in California or at any place mutually agreeable to the assessor and the owner, a true copy of business records relevant to the number and type of racehorses located in any county of the state during any taxable period and the number of days spent in each county during that period. Records referred to in this section shall be retained by the owner for a period of five years from the date any tax to which they relate becomes due.", "马主留存有关营业记录五年。估税员要求时，在加州主要营业处、所在处、地址或双方同意处提供各县匹数、类别和停留日数的真实副本。"⟩]
+  sources := ["https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=5768.", "https://clerk.assembly.ca.gov/sites/clerk.assembly.ca.gov/files/archive/Statutes/1972/72Vol1_Chapters.pdf#page=1229", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=5761."]
+  assumptions := []
+  omissions := []
+  lemma := "TaxLaw.CheckRacehorseTaxes.records_answer"
+  rule := TaxLaw.CheckRacehorseTaxes.recordsRule
+
+def «CA:5781@RTC5781.19711759» : Site where
+  anchor := ⟨"CA:5781@RTC5781.19711759", "a0d1806cb7766825d2e3909f398144dcc2dbc4558efef250ab81fb43d1e012c3"⟩
+  yearBasis := "1971 年第 1759 章印页 3803。本条保留至 2025 赛马税年度。"
+  paragraphs := [
+    ⟨"CA:5781@RTC5781.19711759/0", "The State Board of Equalization shall make such reasonable rules and regulations and prepare such forms as are necessary to carry out the intent and purposes of this part.", "州平税委员会制定实现本编所需的合理规则和规章，并制备必要表格。"⟩]
+  sources := ["https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=5781.", "https://clerk.assembly.ca.gov/sites/clerk.assembly.ca.gov/files/archive/Statutes/1971/71Vol2.PDF#page=1213", "https://www.boe.ca.gov/proptaxes/pdf/rules/Rule1045.pdf"]
+  assumptions := []
+  omissions := []
+  lemma := "TaxLaw.CheckRacehorseTaxes.board_answer"
+  rule := TaxLaw.CheckRacehorseTaxes.boardRule
+
+def «CA:5782@RTC5782.1972665» : Site where
+  anchor := ⟨"CA:5782@RTC5782.1972665", "291c4d05edca25fbc993174ffaa13c87096edaf61a369def0690b6a86826044d"⟩
+  yearBasis := "1972 年第 665 章印页 1231。§5721 自 1973 年逐公历年课税，2025 年适用本条。"
+  paragraphs := [
+    ⟨"CA:5782@RTC5782.1972665/0", "On forms provided through the office of the assessor, the owner of a racehorse either in person, through his representative or by mail, shall report the tax due. The reports required by this section may be filed with the tax collector of the county in which the racehorse had its domicile. The reports shall be filed on or before 5:00 p.m. on the day the tax due becomes delinquent.", "本人、代理人或邮寄用估税员表格报告应缴税款。向法定所在县收税员有效申报可至欠缴日 17 时整。"⟩]
+  sources := ["https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=5782.", "https://clerk.assembly.ca.gov/sites/clerk.assembly.ca.gov/files/archive/Statutes/1972/72Vol1_Chapters.pdf#page=1229", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=5762.", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=5783.", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=6700.", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=6702.", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=6706.", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=24260.", "https://www.boe.ca.gov/proptaxes/pdf/325_0015.pdf", "https://www.boe.ca.gov/proptaxes/pdf/lta25001.pdf#page=7", "https://www.boe.ca.gov/meetings/pdf/2024/202405-PT-Forms.pdf#page=61"]
+  assumptions := ["以本地时间计。县周六休息、2 月 18 日正常营业且无特别展延时，2 月 15 日逢周六，经周日和第三个周一的假日，取 18 日 17 时。其他营业安排、临时停办公或救济须核。", "申报时间指主人或代理人亲交或邮寄签妥的估税员表格，向马的法定所在县收税员有效申报的时刻。仅有寄件日或交至他县须核。"]
+  omissions := ["他县收表的效力、邮戳与法定申报时间有争议须核。"]
+  lemma := "TaxLaw.CheckRacehorseTaxes.filing_agrees"
+  rule := TaxLaw.CheckRacehorseTaxes.filingRule
+
+def «CA:5783@RTC5783.1983128135» : Site where
+  anchor := ⟨"CA:5783@RTC5783.1983128135", "56a7a8cf005e1558b9b29ec33f546f9fc00327f5adb96211aba2797ea0017037"⟩
+  yearBasis := "1983 年第 1281 章 §35 将分配条号改为 §5790，印页 5095。2025 年依新号分配。"
+  paragraphs := [
+    ⟨"CA:5783@RTC5783.1983128135/0", "The auditor of the county in which a report is filed shall transfer any taxes paid pursuant to this part belonging to another county as shown on the report, together with a copy of the report, in order that the auditor of any county receiving transferred funds can allocate them in the manner provided for in Section 5790.", "收表县审计官把表明归其他县的已缴税款连同报表副本划转，收款县依 §5790 分配。"⟩]
+  sources := ["https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=5783.", "https://clerk.assembly.ca.gov/sites/clerk.assembly.ca.gov/files/archive/Statutes/1983/83Vol3.PDF#page=1695", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=5790."]
+  assumptions := []
+  omissions := []
+  lemma := "TaxLaw.CheckRacehorseTaxes.transfer_answer"
+  rule := TaxLaw.CheckRacehorseTaxes.transferRule
+
+def «CA:5790@RTC5790.19802856» : Site where
+  anchor := ⟨"CA:5790@RTC5790.19802856", "e54dbb007c4431b33fc91d58a4e55300a1df6f0320f43d07dd55ac1cf051746a"⟩
+  yearBasis := "1980 年第 285 章 §6 将原 §5801 改为 §5790，印页 577–578。适用于 2025 年本编税、利息与罚款。"
+  paragraphs := [
+    ⟨"CA:5790@RTC5790.19802856/0", "All proceeds derived from the tax, interest, and penalties imposed by this part shall be allocated by the auditor as promptly as is feasible in the following manner:", "审计官尽早分配税、利息和罚款。输出单位为十二分之一美分。"⟩,
+    ⟨"CA:5790@RTC5790.19802856/1", "(a) If the domicile of the racehorse was located within a city and any school district, the proceeds from such racehorse shall be distributed one-third to the city, one-third to the school district, and one-third to the county.", "所在市、学校与县各三分之一。"⟩,
+    ⟨"CA:5790@RTC5790.19802856/2", "(b) If the domicile of the racehorse was located outside of any city but was located within one or more school districts, the proceeds from such racehorse shall be distributed one-half to the school district or districts and one-half to the county.", "市外学校与县各半。"⟩,
+    ⟨"CA:5790@RTC5790.19802856/3", "(c) If the domicile of the racehorse was located in both an elementary school district and a high school district, the proceeds allocable to school districts shall be divided equally between the elementary and high school districts to the exclusion of all other school districts.", "同时有小学及高中学区时，两者平分学校份额，其他学区不参与。"⟩,
+    ⟨"CA:5790@RTC5790.19802856/4", "The details of the method of allocation shall be supplied by the county auditor, and shall fairly carry out the purposes of this section.", "具体公平分配办法由县审计官制定。"⟩]
+  sources := ["https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=5790.", "https://clerk.assembly.ca.gov/sites/clerk.assembly.ca.gov/files/archive/Statutes/1980/80Vol1_Chapters.pdf#page=577", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=5783."]
+  assumptions := ["逐匹核实市界、学区重叠及入账税、息、罚。"]
+  omissions := ["无学区的分配依据、多个其他学区内部分配、入账舍入及实际进度须核。"]
+  lemma := "TaxLaw.CheckRacehorseTaxes.allocation_agrees"
+  rule := TaxLaw.CheckRacehorseTaxes.allocationRule
+
+def «US:911» : Site where
+  anchor := ⟨"US:911", "2b80b43beb8b463042c48ec21962b49c9f6ceaf4dbbfc7dfcbdaf892f95f2e8a"⟩
+  yearBasis := "2025 历年。第 119 届国会第 138 号公法收录时的 §911 与 GPO 2024 版 96 处对应。法典载本条最后修订于 2018 年。Rev. Proc. 2024-40 §2.39 给出 $130,000。地区住房依 Notice 2025-16 及 Notice 2026-25 §4 准许的较高档，离境豁免用 Rev. Proc. 2026-16 §3 的 2025 年名单。计算按 2025 年 Form 2555、1040、6251，补发工资可受 2024 年 $126,500 上限约束。"
+  paragraphs := [
+    ⟨"US:911/a", "At the election of a qualified individual (made separately with respect to paragraphs (1) and (2)), there shall be excluded from the gross income of such individual, and exempt from taxation under this subtitle, for any taxable year—", "两项分别选择。person 核资格、选择历史和各自金额。"⟩,
+    ⟨"US:911/a/1", "the foreign earned income of such individual, and", "earnedElection 允许劳动收入排除，计算第 42 行及上年度补发。"⟩,
+    ⟨"US:911/a/2", "the housing cost amount of such individual.", "housingElection 单列住房第 36 行，非雇主部分转第 IX 部分。"⟩,
+    ⟨"US:911/b/1", "For purposes of this section—", "劳动收入口径用于本条计算。"⟩,
+    ⟨"US:911/b/1/A", "The term “foreign earned income” with respect to any individual means the amount received by such individual from sources within a foreign country or countries which constitute earned income attributable to services performed by such individual during the period described in subparagraph (A) or (B) of subsection (d)(1), whichever is applicable.", "payments 按提供劳务地及合格期判断，earnings 分服务年度汇总。"⟩,
+    ⟨"US:911/b/1/B", "The foreign earned income for an individual shall not include amounts—", "qualifiedLabor 对以下收入不计入合格金额。"⟩,
+    ⟨"US:911/b/1/B/i", "received as a pension or annuity,", "退休金及年金用 pension。"⟩,
+    ⟨"US:911/b/1/B/ii", "paid by the United States or an agency thereof to an employee of the United States or an agency thereof,", "美国政府或机构付给其雇员的报酬用 government。"⟩,
+    ⟨"US:911/b/1/B/iii", "included in gross income by reason of section 402(b) (relating to taxability of beneficiary of nonexempt trust) or section 403(c) (relating to taxability of beneficiary under a nonqualified annuity), or", "§402(b) 或 §403(c) 计入收入的金额用 plans402b403c。"⟩,
+    ⟨"US:911/b/1/B/iv", "received after the close of the taxable year following the taxable year in which the services to which the amounts are attributable are performed.", "2025 到款归属 2023 及更早服务的金额超期。"⟩,
+    ⟨"US:911/b/2/A", "The foreign earned income of an individual which may be excluded under subsection (a)(1) for any taxable year shall not exceed the amount of foreign earned income computed on a daily basis at an annual rate equal to the exclusion amount for the calendar year in which such taxable year begins.", "Foreign.limit 按 $130,000 乘日数除以 365 取整，另限实际合格劳动收入余额。"⟩,
+    ⟨"US:911/b/2/B", "For purposes of applying subparagraph (A), amounts received shall be considered received in the taxable year in which the services to which the amounts are attributable are performed.", "deferred 对 2024 年挣得的补发工资按 2024 未用额度算，并加至 2025 年第 45 行。"⟩,
+    ⟨"US:911/b/2/C", "In applying subparagraph (A) with respect to amounts received from services performed by a husband or wife which are community income under community property laws applicable to such income, the aggregate amount which may be excludable from the gross income of such husband and wife under subsection (a)(1) for any taxable year shall equal the amount which would be so excludable if such amounts did not constitute community income.", "共同财产制亦先按实际提供服务者逐人适用年度限额，合报再相加。"⟩,
+    ⟨"US:911/b/2/D/i", "The exclusion amount for any calendar year is $80,000.", "调整前法定基数 $80,000。"⟩,
+    ⟨"US:911/b/2/D/ii", "In the case of any taxable year beginning in a calendar year after 2005, the $80,000 amount in clause (i) shall be increased by an amount equal to the product of—", "2005 年后依法指数化，2025 最终数取 Rev. Proc. 2024-40 §2.39。"⟩,
+    ⟨"US:911/b/2/D/ii/I", "such dollar amount, and", "基数按 $80,000 计。"⟩,
+    ⟨"US:911/b/2/D/ii/II", "the cost-of-living adjustment determined under section 1(f)(3) for the calendar year in which the taxable year begins, determined by substituting “2004” for “2016” in subparagraph (A)(ii) thereof.", "§1(f)(3) 的基年换成 2004 年。采用 IRS 公布的调整结果。"⟩,
+    ⟨"US:911/b/2/D", "If any increase determined under the preceding sentence is not a multiple of $100, such increase shall be rounded to the next lowest multiple of $100.", "增量向下取 $100 的整数倍，2025 增量 $50,000。"⟩,
+    ⟨"US:911/c", "For purposes of this section—", "住房计算单独成表。"⟩,
+    ⟨"US:911/c/1", "The term “housing cost amount” means an amount equal to the excess of—", "第 33 行为费用限额内超过基本额部分，另减同期间免税住房津贴。"⟩,
+    ⟨"US:911/c/1/A", "the housing expenses of an individual for the taxable year to the extent such expenses do not exceed the amount determined under paragraph (2), over", "按实际合格开支或第 29b 行限额的较小额。"⟩,
+    ⟨"US:911/c/1/B", "an amount equal to the product of—", "第 32 行算基本额。"⟩,
+    ⟨"US:911/c/1/B/i", "16 percent of the amount (computed on a daily basis) in effect under subsection (b)(2)(D) for the calendar year in which such taxable year begins, multiplied by", "全年 $20,800 等于 $130,000 的 16%，部分年按表用每日 $56.99。"⟩,
+    ⟨"US:911/c/1/B/ii", "the number of days of such taxable year within the applicable period described in subparagraph (A) or (B) of subsection (d)(1).", "以 2025 合格期间天数计基本额。"⟩,
+    ⟨"US:911/c/2/A", "The amount determined under this paragraph is an amount equal to the product of—", "第 29b 行一般限额。"⟩,
+    ⟨"US:911/c/2/A/i", "30 percent (adjusted as may be provided under subparagraph (B)) of the amount (computed on a daily basis) in effect under subsection (b)(2)(D) for the calendar year in which the taxable year of the individual begins, multiplied by", "全年 $39,000 等于 $130,000 的 30%，部分年按每日 $106.85。"⟩,
+    ⟨"US:911/c/2/A/ii", "the number of days of such taxable year within the applicable period described in subparagraph (A) or (B) of subsection (d)(1).", "迁居按地点分列实际居住的合格日数。各地限额保留美分，在第 29b 行汇总后取整。"⟩,
+    ⟨"US:911/c/2/B", "The Secretary may issue regulations or other guidance providing for the adjustment of the percentage under subparagraph (A)(i) on the basis of geographic differences in housing costs relative to housing costs in the United States.", "stays 输入公告地区及日限额，可依 Notice 2026-25 §4 选择提高档。"⟩,
+    ⟨"US:911/c/3/A", "The term “housing expenses” means the reasonable expenses paid or incurred during the taxable year by or on behalf of an individual for housing for the individual (and, if they reside with him, for his spouse and dependents) in a foreign country. The term—", "permittedExpense 取合格期境外合理住房开支，包括同住配偶或受抚养人。"⟩,
+    ⟨"US:911/c/3/A/i", "includes expenses attributable to the housing (such as utilities and insurance), but", "租金、电话以外的公用事业费、保险及其他准许项目按类别纳入。"⟩,
+    ⟨"US:911/c/3/A/ii", "does not include interest and taxes of the kind deductible under section 163 or 164 or any amount allowable as a deduction under section 216(a).", "§§163、164、216(a) 所列利息、税及合作住房扣除项目排除。"⟩,
+    ⟨"US:911/c/3/A", "Housing expenses shall not be treated as reasonable to the extent such expenses are lavish or extravagant under the circumstances.", "扣去 lavishOrExtravagantPortion。"⟩,
+    ⟨"US:911/c/3/B/i", "Except as provided in clause (ii), only housing expenses incurred with respect to that abode which bears the closest relationship to the tax home of the individual shall be taken into account under paragraph (1).", "原则上只取与税务住所关系最密切的一处。"⟩,
+    ⟨"US:911/c/3/B/ii", "If an individual maintains a separate abode outside the United States for his spouse and dependents and they do not reside with him because of living conditions which are dangerous, unhealthful, or otherwise adverse, then—", "因危险、不健康等不利生活条件另置境外家属住所可纳入。"⟩,
+    ⟨"US:911/c/3/B/ii/I", "the words “if they reside with him” in subparagraph (A) shall be disregarded, and", "符合该例外时放宽家属同住条件。"⟩,
+    ⟨"US:911/c/3/B/ii/II", "the housing expenses incurred with respect to such abode shall be taken into account under paragraph (1).", "另居住所的合格实际开支合并在同一上限内。"⟩,
+    ⟨"US:911/c/4/A", "To the extent the housing cost amount of any individual for any taxable year is not attributable to employer provided amounts, such amount shall be treated as a deduction allowable in computing adjusted gross income to the extent of the limitation of subparagraph (B).", "非雇主负担的住房金额以第 48 行扣。"⟩,
+    ⟨"US:911/c/4/B", "For purposes of subparagraph (A), the limitation of this subparagraph is the excess of—", "先算劳动收入剩余额度。"⟩,
+    ⟨"US:911/c/4/B/i", "the foreign earned income of the individual for the taxable year, over", "第 27 行为合格外国劳动收入。"⟩,
+    ⟨"US:911/c/4/B/ii", "the amount of such income excluded from gross income under subsection (a) for the taxable year.", "减第 43 行本年住房及劳动收入排除合计。"⟩,
+    ⟨"US:911/c/4/C/i", "The amount not allowable as a deduction for any taxable year under subparagraph (A) by reason of the limitation of subparagraph (B) shall be treated as a deduction allowable in computing adjusted gross income for the succeeding taxable year (and only for the succeeding taxable year) to the extent of the limitation of clause (ii) for such succeeding taxable year.", "先用当年扣除，上年结转限当年余额。本年未准扣额仅结转至 2026。"⟩,
+    ⟨"US:911/c/4/C/ii", "For purposes of clause (i), the limitation of this clause for any taxable year is the excess of—", "第 49 行受剩余额度限制。表格跳过该部分时另列法条可能准扣金额。"⟩,
+    ⟨"US:911/c/4/C/ii/I", "the limitation of subparagraph (B) for such taxable year, over", "第 47 行为第 27 行减第 43 行。"⟩,
+    ⟨"US:911/c/4/C/ii/II", "amounts treated as a deduction under subparagraph (A) for such taxable year.", "再减当年已扣的第 48 行金额。"⟩,
+    ⟨"US:911/c/4/D", "For purposes of this paragraph, the term “employer provided amounts” means any amount paid or incurred on behalf of the individual by the individual’s employer which is foreign earned income included in the individual’s gross income for the taxable year (without regard to this section).", "employee 包含计入毛收入的雇主给付及代付。按其占合格收入比例计算住房排除。"⟩,
+    ⟨"US:911/c/4/E", "For purposes of this paragraph, an individual’s foreign earned income for any taxable year shall be determined without regard to the limitation of subparagraph (A) of subsection (b)(2).", "分配住房金额时不先扣劳动收入排除限额。"⟩,
+    ⟨"US:911/d", "For purposes of this section—", "合格个人、所得及许可的特别规则。"⟩,
+    ⟨"US:911/d/1", "The term “qualified individual” means an individual whose tax home is in a foreign country and who is—", "先核境外税务住所，再核居住、实际停留或提前离境例外。"⟩,
+    ⟨"US:911/d/1/A", "a citizen of the United States and establishes to the satisfaction of the Secretary that he has been a bona fide resident of a foreign country or countries for an uninterrupted period which includes an entire taxable year, or", "公民或有条约资格的居民连续真实居住期须覆盖完整税年。"⟩,
+    ⟨"US:911/d/1/B", "a citizen or resident of the United States and who, during any period of 12 consecutive months, is present in a foreign country or countries during at least 330 full days in such period.", "连续 12 个月至少 330 个境外整日，须有相应境外税务住所。可以跨越税年。"⟩,
+    ⟨"US:911/d/2/A", "The term “earned income” means wages, salaries, or professional fees, and other amounts received as compensation for personal services actually rendered, but does not include that part of the compensation derived by the taxpayer for personal services rendered by him to a corporation which represents a distribution of earnings or profits rather than a reasonable allowance as compensation for the personal services actually rendered.", "服务报酬包括劳务、工资及专业费。companyProfit 剔除公司利润分配。"⟩,
+    ⟨"US:911/d/2/B", "In the case of a taxpayer engaged in a trade or business in which both personal services and capital are material income-producing factors, under regulations prescribed by the Secretary, a reasonable allowance as compensation for the personal services rendered by the taxpayer, not in excess of 30 percent of his share of the net profits of such trade or business, shall be considered as earned income.", "资本和劳动均重要的经营取合理报酬与净利份额 30% 两者较低值。"⟩,
+    ⟨"US:911/d/3", "The term “tax home” means, with respect to any individual, such individual’s home for purposes of section 162(a)(2) (relating to traveling expenses while away from home). An individual shall not be treated as having a tax home in a foreign country for any period for which his abode is within the United States, unless such individual is serving in an area designated by the President of the United States by Executive order as a combat zone for purposes of section 112 in support of the Armed Forces of the United States.", "hasForeignTaxHome 使用 §162(a)(2) 税务住所，另核美国生活居所及 §112 战区支援军队例外。"⟩,
+    ⟨"US:911/d/4", "Notwithstanding paragraph (1), an individual who—", "依 Rev. Proc. 2026-16 判断 2025 提前离境例外。"⟩,
+    ⟨"US:911/d/4/A", "is a bona fide resident of, or is present in, a foreign country for any period,", "需先已实际身处或真正居住于指定外国。"⟩,
+    ⟨"US:911/d/4/B", "leaves such foreign country after August 31, 1978 —", "核 2025 实际离境日期。"⟩,
+    ⟨"US:911/d/4/B/i", "during any period during which the Secretary determines, after consultation with the Secretary of State or his delegate, that individuals were required to leave such foreign country because of war, civil unrest, or similar adverse conditions in such foreign country which precluded the normal conduct of business by such individuals, and", "waiverBegins 按公告逐国取触发日，当日前或当日已到且当日或之后离开。"⟩,
+    ⟨"US:911/d/4/B/ii", "before meeting the requirements of such paragraph (1), and", "通常期间条件尚未满足时才走特别支路。"⟩,
+    ⟨"US:911/d/4/C", "establishes to the satisfaction of the Secretary that such individual could reasonably have been expected to have met such requirements but for the conditions referred to in clause (i) of subparagraph (B),", "不利状况导致离境且无此状况可合理预期达到条件。"⟩,
+    ⟨"US:911/d/4", "shall be treated as a qualified individual with respect to the period described in subparagraph (A) during which he was a bona fide resident of, or was present in, the foreign country, and in applying subsections (b)(2)(A), (c)(1)(B)(ii), and (c)(2)(A)(ii) with respect to such individual, only the days within such period shall be taken into account.", "waiverDays 限于当年实际居住或停留日，供排除、住房基本额和费用上限共用。"⟩,
+    ⟨"US:911/d/5", "If—", "居住身份受非居民声明限制。"⟩,
+    ⟨"US:911/d/5/A", "an individual who has earned income from sources within a foreign country submits a statement to the authorities of that country that he is not a resident of that country, and", "核本人是否向当地当局声明非居民。"⟩,
+    ⟨"US:911/d/5/B", "such individual is held not subject as a resident of that country to the income tax of that country by its authorities with respect to such earnings,", "核当地是否因此免按居民税制征税。声明准确性尚未确认也依条例处理。"⟩,
+    ⟨"US:911/d/5", "then such individual shall not be considered a bona fide resident of that country for purposes of paragraph (1)(A).", "此时不能依当地居住资格，实际停留分支仍单独判断。"⟩,
+    ⟨"US:911/d/6", "No deduction or exclusion from gross income under this subtitle or credit against the tax imposed by this chapter (including any credit or deduction for the amount of taxes paid or accrued to a foreign country or possession of the United States) shall be allowed to the extent such deduction, exclusion, or credit is properly allocable to or chargeable against amounts excluded from gross income under subsection (a).", "第 44 行计不得重复扣除额。单一劳务业务以收入比例分摊。普通工资联算另核 §1116 抵免减项。"⟩,
+    ⟨"US:911/d/7", "The sum of the amount excluded under subsection (a) and the amount deducted under subsection (c)(4)(A) for the taxable year shall not exceed the individual’s foreign earned income for such year.", "先住房排除，再劳动收入排除，最后在余量内扣住房。"⟩,
+    ⟨"US:911/d/8/A", "If travel (or any transaction in connection with such travel) with respect to any foreign country is subject to the regulations described in subparagraph (B) during any period—", "境外旅行受限制期间适用特别规则。"⟩,
+    ⟨"US:911/d/8/A/i", "the term “foreign earned income” shall not include any income from sources within such country attributable to services performed during such period,", "剔除在受限期间于该国提供劳务的相应所得。"⟩,
+    ⟨"US:911/d/8/A/ii", "the term “housing expenses” shall not include any expenses allocable to such period for housing in such country or for housing of the spouse or dependents of the taxpayer in another country while the taxpayer is present in such country, and", "剔除该期当地住房和受影响的其他境外家属住房开支。"⟩,
+    ⟨"US:911/d/8/A/iii", "an individual shall not be treated as a bona fide resident of, or as present in, a foreign country for any day during which such individual was present in such country during such period.", "限制期间的整日和本税年合格日分别扣除，真实居住连续性另核。"⟩,
+    ⟨"US:911/d/8/B", "For purposes of this paragraph, regulations are described in this subparagraph if such regulations—", "核适用法规及其范围。"⟩,
+    ⟨"US:911/d/8/B/i", "have been adopted pursuant to the Trading With the Enemy Act ( 50 U.S.C. 4301 et seq.) or the International Emergency Economic Powers Act ( 50 U.S.C. 1701 et seq.), and", "旅行限制须基于 TWEA 或 IEEPA。"⟩,
+    ⟨"US:911/d/8/B/ii", "include provisions generally prohibiting citizens and residents of the United States from engaging in transactions related to travel to, from, or within a foreign country.", "须达一般禁止相关旅行交易的程度。"⟩,
+    ⟨"US:911/d/8/C", "Subparagraph (A) shall not apply to any individual during any period in which such individual’s activities are not in violation of the regulations described in subparagraph (B).", "获准活动、本人行为未违反法规时不剔除。"⟩,
+    ⟨"US:911/d/9", "The Secretary shall prescribe such regulations as may be necessary or appropriate to carry out the purposes of this section, including regulations providing rules—", "采用 §1.911-5 所定夫妻计算方式。"⟩,
+    ⟨"US:911/d/9/A", "for cases where a husband and wife each have earned income from sources outside the United States, and", "逐人分别计算。合报同住可合算住房并指定一人，分别算时各减自身基本额。"⟩,
+    ⟨"US:911/d/9/B", "for married individuals filing separate returns.", "分报分别计算。分居且双方均申报住房要核三组通勤距离与重复申领。"⟩,
+    ⟨"US:911/e/1", "An election under subsection (a) shall apply to the taxable year for which made and to all subsequent taxable years unless revoked under paragraph (2).", "有效选择延续至撤销。FilingElection 列明及时、修订、首次迟报等路线。"⟩,
+    ⟨"US:911/e/2", "A taxpayer may revoke an election made under paragraph (1) for any taxable year after the taxable year for which such election was made. Except with the consent of the Secretary, any taxpayer who makes such a revocation for any taxable year may not make another election under this section for any subsequent taxable year before the 6th taxable year after the taxable year for which such revocation was made.", "分别核撤销年度。未经同意再选须等到撤销后的第六税年。首年撤销的文字差异待核。"⟩,
+    ⟨"US:911/f/1", "If, for any taxable year, any amount is excluded from gross income of a taxpayer under subsection (a), then, notwithstanding sections 1 and 55—", "按 1040、6251 境外收入工作表叠加计算，另列仅叠排除额的敏感性值。"⟩,
+    ⟨"US:911/f/1/A", "if such taxpayer has taxable income for such taxable year, the tax imposed by section 1 for such taxable year shall be equal to the excess (if any) of—", "普通应税所得为零时该项税为零。"⟩,
+    ⟨"US:911/f/1/A/i", "the tax which would be imposed by section 1 for such taxable year if the taxpayer’s taxable income were increased by the amount excluded under subsection (a) for such taxable year, over", "应税所得加第 2c 行后依 §1 及适用优惠税率算税。"⟩,
+    ⟨"US:911/f/1/A/ii", "the tax which would be imposed by section 1 for such taxable year if the taxpayer’s taxable income were equal to the amount excluded under subsection (a) for such taxable year, and", "减叠加额单独按普通税率计算的税，最低为零。"⟩,
+    ⟨"US:911/f/1/B", "if such taxpayer has a taxable excess (as defined in section 55(b)(1)(B)) for such taxable year, the amount determined under the first sentence of section 55(b)(1)(A) for such taxable year shall be equal to the excess (if any) of—", "C.taxableExcessQ 为 2025 年 §55 的应税超额。"⟩,
+    ⟨"US:911/f/1/B/i", "the amount which would be determined under such sentence for such taxable year (subject to the limitation of section 55(b)(3)) if the taxpayer’s taxable excess (as so defined) were increased by the amount excluded under subsection (a) for such taxable year, over", "应税超额加叠加额，适用 26% 或 28% 及资本利得上限。"⟩,
+    ⟨"US:911/f/1/B/ii", "the amount which would be determined under such sentence for such taxable year if the taxpayer’s taxable excess (as so defined) were equal to the amount excluded under subsection (a) for such taxable year.", "减叠加额单独按 26% 或 28% 算的税，得到抵免前暂定最低税。"⟩,
+    ⟨"US:911/f/1", "For purposes of this paragraph, the amount excluded under subsection (a) shall be reduced by the aggregate amount of any deductions or exclusions disallowed under subsection (d)(6) with respect to such excluded amount.", "净排除额已扣第 44 行。第 2c 行再减其他不准列举扣除或排除额。"⟩,
+    ⟨"US:911/f/2/A", "In applying section 1(h) for purposes of determining the tax under paragraph (1)(A)(i) for any taxable year in which, without regard to this subsection, the taxpayer’s net capital gain exceeds taxable income (hereafter in this subparagraph referred to as the capital gain excess)—", "资本利得含合格股息超过未叠加应税所得时先调整。"⟩,
+    ⟨"US:911/f/2/A/i", "the taxpayer’s net capital gain (determined without regard to section 1(h)(11)) shall be reduced (but not below zero) by such capital gain excess,", "优先减少不含合格股息的净资本利得。"⟩,
+    ⟨"US:911/f/2/A/ii", "the taxpayer’s qualified dividend income shall be reduced by so much of such capital gain excess as exceeds the taxpayer’s net capital gain (determined without regard to section 1(h)(11) and the reduction under clause (i)), and", "仍有超额再减少合格股息。preferential_split 证明等价的保留额算法。"⟩,
+    ⟨"US:911/f/2/A/iii", "adjusted net capital gain, unrecaptured section 1250 gain, and 28-percent rate gain shall each be determined after increasing the amount described in section 1(h)(4)(B) by such capital gain excess.", "已处理无 25% 与 28% 特殊利得时的调整。特殊利得、§1(h)(4)(B) 损失调整另核。"⟩,
+    ⟨"US:911/f/2/B", "In applying section 55(b)(3) for purposes of determining the tax under paragraph (1)(B)(i) for any taxable year in which, without regard to this subsection, the taxpayer’s net capital gain exceeds the taxable excess (as defined in section 55(b)(1)(B))—", "替代最低税以应税超额代替普通应税所得判断超额。"⟩,
+    ⟨"US:911/f/2/B/i", "the rules of subparagraph (A) shall apply, except that such subparagraph shall be applied by substituting “the taxable excess (as defined in section 55(b)(1)(B))” for “taxable income”, and", "AMT 优惠部分限于未叠加的应税超额。"⟩,
+    ⟨"US:911/f/2/B/ii", "the reference in section 55(b)(3)(B) to the excess described in section 1(h)(1)(B), and the reference in section 55(b)(3)(C)(ii) to the excess described in section 1(h)(1)(C)(ii), shall each be treated as a reference to each such excess as determined under the rules of subparagraph (A) for purposes of determining the tax under paragraph (1)(A)(i).", "AMT 优惠税率档的剩余空间取调整后的普通税工作表。"⟩,
+    ⟨"US:911/f/2/C", "Terms used in this paragraph which are also used in section 1(h) shall have the respective meanings given such terms by section 1(h), except that in applying subparagraph (B) the adjustments under part VI of subchapter A shall be taken into account.", "普通、AMT 调整后的净利得和合格股息分别输入。"⟩,
+    ⟨"US:911/g", "For administrative and penal provisions relating to the exclusions provided for in this section, see sections 6001, 6011, 6012(c), and the other provisions of subtitle F.", "账户、申报、处罚依 §§6001、6011、6012(c) 及 F 编另核。"⟩]
+  sources := ["https://uscode.house.gov/us/usc/t26/s911/", "https://www.irs.gov/pub/irs-prior/f2555--2025.pdf", "https://www.irs.gov/pub/irs-prior/i2555--2025.pdf", "https://www.irs.gov/pub/irs-prior/i1040gi--2025.pdf", "https://www.irs.gov/individuals/international-taxpayers/figuring-the-foreign-earned-income-exclusion", "https://www.ecfr.gov/current/title-26/section-1.911-2", "https://www.ecfr.gov/current/title-26/section-1.911-3", "https://www.ecfr.gov/current/title-26/section-1.911-4", "https://www.ecfr.gov/current/title-26/section-1.911-5", "https://www.ecfr.gov/current/title-26/section-1.911-6", "https://www.ecfr.gov/current/title-26/section-1.911-7", "https://www.irs.gov/pub/irs-drop/rp-24-40.pdf", "https://www.irs.gov/pub/irs-drop/rp-23-34.pdf", "https://www.irs.gov/pub/irs-drop/n-25-16.pdf", "https://www.irs.gov/pub/irs-drop/n-26-25.pdf", "https://www.irs.gov/pub/irs-drop/rp-26-16.pdf", "https://www.irs.gov/pub/irs-prior/i6251--2025.pdf", "https://www.irs.gov/pub/irs-prior/i8960--2025.pdf", "https://www.ecfr.gov/current/title-26/section-1.1411-2", "https://www.irs.gov/pub/irs-prior/f1040s1a--2025.pdf", "https://www.irs.gov/pub/irs-prior/p970--2025.pdf", "https://www.irs.gov/pub/irs-prior/f2555--2024.pdf", "https://www.ftb.ca.gov/forms/2025/2025-540-ca-instructions.html"]
+  assumptions := ["自然人历年现金制，使用整美元和足够精度的日数及收入比例，仅在金额端取整。国籍、税约中的同等待遇、美国生活居所、§162 税务住所、§112 战区及主观真实居住由事实和证据确定。period 给出已对照旅行记录、税务住所、连续性及重叠窗口的整日、合格期间当年日数。制裁及许可依期间标记，限制不得破坏所主张的完整居住期。", "payments 已按劳务实际提供地、服务年度、合格期间、禁止期间和工资或自雇分开。工资含应税实物及雇主代付，已剔 §119 和其他已免税额。仅劳务业务用服务毛收入，资本和劳务均重要的单项经营，用净利份额减去可扣自雇税的雇主份额作为基数。laborValue 把 30% 的上限向下取至整美元。跨年工资按 §1.911-3(e) 归年，2024 所得须有当年合格日、已用额度及有效选择，且补发无需重算其他 2024 项目。", "按每人每次选择填有效历史、撤销与许可。filingElection 描述本次申报路线，已核附件、首次选择和 §1.911-7 要求的陈述。遇较晚的申报还须知道选后应纳税及 IRS 是否已发现遗漏。", "stays 为空表示普通地区。其余按公告匹配地点的全年美元及逐日美分。迁居时每地一张限额工作表，各表第 4 行计至美分，在第 29b 行合计后取整。第 32 行按第 31 行的合格日数计算一次。同住费用已依各自合格期间分配，每笔最多使用一次。已剔 §119、§217、超范围家属及重复的第二住所。同期间本人或配偶免税住房津贴另扣。前期结转限 2024 依 §911(c)(4)(B) 受限之额。", "eligibleStudentInterest 为依 §221 核过借款、身份及重复扣除的利息。agiBefore911and221 已结算其他税基事项，尚未扣第 45、50 行和学贷。belowAGIDeductions 为本结果适用的扣除总额，amtAdjustmentsToUnflooredTaxable 从普通应税所得取零下限前的余额调至相应 AMTI。比较解释时固定这些其他量，遇联动须按每种口径重算。", "expenses.soleServices 用同一纯服务业务的合格成本及可扣自雇税，allocated 须分清劳动及住房排除的第 44 行关联额。第 2b 行仅填其余被拒列举扣除或排除。§1411 另外只取 (a)(1) 对应项目，所示 MAGI 均在 CFC/PFIC 特别调整之前。"]
+  omissions := ["未从原始行程、税约、外汇汇率、雇佣合同及逐地住房名录自动识别事实。高成本地区或免离境例外须核官方适用资料。预收款、跨年奖金、2024 费用或报税表重算、非历年、跨类所得的复杂分摊及亏损另核。", "住房结转遇第 IX 部分跳过时并列法典、条例与表面填法。第 50 行是否属于 (f) 的叠加税基、以前年度补发在 Form 8960 的申报位置、选择首年撤销效力，以及公告两处逐日数值，均保留具体解释问题。", "仅计算无 25% 或 28% 特殊利得、Form 4952 投资收入选择、儿童税和特殊税额算法等情形的 §1 和 §55 抵免前金额。年中身份、非居民配偶及境外属地、跨境抵免分篮、§1411 的 CFC/PFIC 调整、其他扣除与抵免反馈、自雇税及最终税款需独立处理。§6001 等申报与罚则另核。"]
+  lemma := "TaxLaw.CheckForeignResidence.agrees"
+  rule := TaxLaw.CheckForeignResidence.residence
+  worksheet := some ⟨"境外纯劳务收入 $150,000 的合报例，第 43、44、45、50 行为 $130,000、$49,456、$80,544、$5,000。另有应税利息 $92,065。学贷可扣 $1,250，Schedule 1-A 的 MAGI 为 $183,750，NIIT 的 MAGI 为 $178,750。按 1040 工作表第 16 行税 $13,537。另有工资单报者的联邦 AGI 为 $91,800，加州为 $240,000。住房结转与上年补发出现表格简写时列出各自后果。", ["TaxLaw.CheckForeignResidence.ordinary_duration", "TaxLaw.CheckForeignResidence.form_capacity", "TaxLaw.CheckForeignResidence.preferential_split", "TaxLaw.CheckForeignResidence.allowance_after_limit", "TaxLaw.CheckForeignResidence.amt_bands", "TaxLaw.CheckForeignResidence.tax_worksheets", "TaxLaw.CheckForeignResidence.magi_on_same_return", "TaxLaw.CheckForeignResidence.worksheet_to_schedule1A", "TaxLaw.CheckForeignResidence.duration_and_departure", "TaxLaw.CheckForeignResidence.separate_elections_and_late_filing", "TaxLaw.CheckForeignResidence.locality_and_adverse_placement", "TaxLaw.CheckForeignResidence.two_ceilings_one_home", "TaxLaw.CheckForeignResidence.salaried_full_year_california", "TaxLaw.CheckForeignResidence.earned_service_and_housing", "TaxLaw.CheckForeignResidence.carry_without_current_deduction", "TaxLaw.CheckForeignResidence.late_wages_use_prior_ceiling", "TaxLaw.CheckForeignResidence.investment_with_delayed_wages", "TaxLaw.CheckForeignResidence.published_daily_rates", "TaxLaw.CheckForeignResidence.alternate_tests_and_unknown_payment", "TaxLaw.CheckForeignResidence.prohibited_days_pay_and_cost", "TaxLaw.CheckForeignResidence.combine_before_rounding"]⟩
+
 private def sites0 : List Site := [
   «CA:104@RTC104.1939154»,
   «CA:105@RTC105.2020583»,
@@ -53923,7 +54799,70 @@ private def sites36 : List Site := [
   «US:9831»,
   «US:9834»]
 
-def sites : List Site := [sites0, sites1, sites2, sites3, sites4, sites5, sites6, sites7, sites8, sites9, sites10, sites11, sites12, sites13, sites14, sites15, sites16, sites17, sites18, sites19, sites20, sites21, sites22, sites23, sites24, sites25, sites26, sites27, sites28, sites29, sites30, sites31, sites32, sites33, sites34, sites35, sites36].flatten
+private def sites37 : List Site := [
+  «CA:17014@RTC17014.199412434»,
+  «CA:17015@RTC17015.1955939»,
+  «CA:17073.5@RTC17073.5.199832216»,
+  «CA:17951@RTC17951.2004621»,
+  «CA:17952.5@RTC17952.5.20101435»,
+  «CA:17952@RTC17952.200192020»,
+  «CA:17953@RTC17953.200192022»,
+  «CA:17955@RTC17955.200192024»,
+  «CA:41002@RTC41002.1976443»,
+  «CA:41003@RTC41003.1994120073»,
+  «CA:41004@RTC41004.2019542»,
+  «CA:41005@RTC41005.1974443»,
+  «CA:41006@RTC41006.1976443»,
+  «CA:41007.1@RTC41007.1.2019545»,
+  «CA:41007.2@RTC41007.2.202351119»,
+  «CA:41007.3@RTC41007.3.20227476»,
+  «CA:41007.4@RTC41007.4.2019548»,
+  «CA:41007.5@RTC41007.5.2019549»,
+  «CA:41007@RTC41007.2019544»,
+  «CA:41008@RTC41008.1976443»,
+  «CA:41009@RTC41009.20195411»,
+  «CA:41010@RTC41010.202143243»,
+  «CA:41012@RTC41012.1976443»,
+  «CA:41013@RTC41013.20227477»,
+  «CA:5701@RTC5701.198512503»,
+  «CA:5702@RTC5702.19711759»,
+  «CA:5703@RTC5703.198512504»,
+  «CA:5704@RTC5704.19711759»,
+  «CA:5705@RTC5705.1972665»,
+  «CA:5706@RTC5706.1972665»,
+  «CA:5707@RTC5707.1972665»,
+  «CA:5710@RTC5710.1972665»,
+  «CA:5711@RTC5711.1972665»,
+  «CA:5712@RTC5712.1972665»,
+  «CA:5713@RTC5713.1972665»,
+  «CA:5714@RTC5714.1972665»,
+  «CA:5715@RTC5715.1972665»,
+  «CA:5716.5@RTC5716.5.1972665»,
+  «CA:5716@RTC5716.1972665»,
+  «CA:5717@RTC5717.1972665»,
+  «CA:5718@RTC5718.1972665»,
+  «CA:5719@RTC5719.19711759»,
+  «CA:5720.5@RTC5720.5.1972665»,
+  «CA:5720.6@RTC5720.6.1972665»,
+  «CA:5720@RTC5720.19711759»,
+  «CA:5721@RTC5721.1972665»,
+  «CA:5722@RTC5722.1972665»,
+  «CA:5741@RTC5741.1972665»,
+  «CA:5761@RTC5761.1972665»,
+  «CA:5762@RTC5762.1972665»,
+  «CA:5763@RTC5763.1972665»,
+  «CA:5764@RTC5764.1972665»,
+  «CA:5765@RTC5765.1972665»,
+  «CA:5766@RTC5766.1972665»,
+  «CA:5767@RTC5767.1972665»,
+  «CA:5768@RTC5768.1972665»,
+  «CA:5781@RTC5781.19711759»,
+  «CA:5782@RTC5782.1972665»,
+  «CA:5783@RTC5783.1983128135»,
+  «CA:5790@RTC5790.19802856»,
+  «US:911»]
+
+def sites : List Site := [sites0, sites1, sites2, sites3, sites4, sites5, sites6, sites7, sites8, sites9, sites10, sites11, sites12, sites13, sites14, sites15, sites16, sites17, sites18, sites19, sites20, sites21, sites22, sites23, sites24, sites25, sites26, sites27, sites28, sites29, sites30, sites31, sites32, sites33, sites34, sites35, sites36, sites37].flatten
 
 private def theorems0 : List String := [
   "TaxLaw.AmountRecheck.competing_rental_readings",
@@ -56554,6 +57493,145 @@ private def theorems39 : List String := [
   "TaxLaw.StatutoryQuestion.count_groups",
   "TaxLaw.StatutoryQuestion.quoted"]
 
-def theorems : List String := [theorems0, theorems1, theorems2, theorems3, theorems4, theorems5, theorems6, theorems7, theorems8, theorems9, theorems10, theorems11, theorems12, theorems13, theorems14, theorems15, theorems16, theorems17, theorems18, theorems19, theorems20, theorems21, theorems22, theorems23, theorems24, theorems25, theorems26, theorems27, theorems28, theorems29, theorems30, theorems31, theorems32, theorems33, theorems34, theorems35, theorems36, theorems37, theorems38, theorems39].flatten
+private def theorems40 : List String := [
+  "TaxLaw.CheckCaliforniaSource.beneficiary_situs",
+  "TaxLaw.CheckCaliforniaSource.cpi_2025",
+  "TaxLaw.CheckCaliforniaSource.deduction_exact",
+  "TaxLaw.CheckCaliforniaSource.flight_majority",
+  "TaxLaw.CheckCaliforniaSource.nonresident_exact",
+  "TaxLaw.CheckCaliforniaSource.pay_exact",
+  "TaxLaw.CheckCaliforniaSource.pay_protection",
+  "TaxLaw.CheckCaliforniaSource.pension_covered",
+  "TaxLaw.CheckCaliforniaSource.protected_investment",
+  "TaxLaw.CheckCaliforniaSource.residence_exact",
+  "TaxLaw.CheckCaliforniaSource.retirement_exact",
+  "TaxLaw.CheckCaliforniaSource.same_protected_pay",
+  "TaxLaw.CheckCaliforniaSource.same_residence",
+  "TaxLaw.CheckCaliforniaSource.same_source",
+  "TaxLaw.CheckCaliforniaSource.same_standard",
+  "TaxLaw.CheckCaliforniaSource.scheduled_half",
+  "TaxLaw.CheckCaliforniaSource.sourced_exact",
+  "TaxLaw.CheckCaliforniaSource.supported",
+  "TaxLaw.CheckCaliforniaSource.trust_at_ninety",
+  "TaxLaw.CheckCaliforniaSource.two_deeming_rules",
+  "TaxLaw.CheckEmergencyServices.access_agrees",
+  "TaxLaw.CheckEmergencyServices.access_iff",
+  "TaxLaw.CheckEmergencyServices.agency_agrees",
+  "TaxLaw.CheckEmergencyServices.agency_text",
+  "TaxLaw.CheckEmergencyServices.billable_iff",
+  "TaxLaw.CheckEmergencyServices.candidate_iff",
+  "TaxLaw.CheckEmergencyServices.construction_agrees",
+  "TaxLaw.CheckEmergencyServices.count_by_month",
+  "TaxLaw.CheckEmergencyServices.department_agrees",
+  "TaxLaw.CheckEmergencyServices.department_text",
+  "TaxLaw.CheckEmergencyServices.ends_on_month_boundary",
+  "TaxLaw.CheckEmergencyServices.excluded_iff",
+  "TaxLaw.CheckEmergencyServices.general_purchase_and_prepaid_retail",
+  "TaxLaw.CheckEmergencyServices.identifies_iff",
+  "TaxLaw.CheckEmergencyServices.initial_charges",
+  "TaxLaw.CheckEmergencyServices.internet_iff",
+  "TaxLaw.CheckEmergencyServices.month_agrees",
+  "TaxLaw.CheckEmergencyServices.month_text",
+  "TaxLaw.CheckEmergencyServices.monthly_exclusions",
+  "TaxLaw.CheckEmergencyServices.person_agrees",
+  "TaxLaw.CheckEmergencyServices.prepaid_iff",
+  "TaxLaw.CheckEmergencyServices.public_body_iff",
+  "TaxLaw.CheckEmergencyServices.purchase_agrees",
+  "TaxLaw.CheckEmergencyServices.purchase_compatible",
+  "TaxLaw.CheckEmergencyServices.purchase_text",
+  "TaxLaw.CheckEmergencyServices.resale_and_bundle",
+  "TaxLaw.CheckEmergencyServices.retail_agrees",
+  "TaxLaw.CheckEmergencyServices.site_agrees",
+  "TaxLaw.CheckEmergencyServices.site_text",
+  "TaxLaw.CheckEmergencyServices.state_line_iff",
+  "TaxLaw.CheckEmergencyServices.subscription_agrees",
+  "TaxLaw.CheckEmergencyServices.surcharges_agrees",
+  "TaxLaw.CheckEmergencyServices.surcharges_text",
+  "TaxLaw.CheckEmergencyServices.telephone_agrees",
+  "TaxLaw.CheckEmergencyServices.telephone_text",
+  "TaxLaw.CheckEmergencyServices.territory_agrees",
+  "TaxLaw.CheckEmergencyServices.territory_text",
+  "TaxLaw.CheckEmergencyServices.usable_iff",
+  "TaxLaw.CheckEmergencyServices.wire_agrees",
+  "TaxLaw.CheckEmergencyServices.wire_definitions_differ",
+  "TaxLaw.CheckEmergencyServices.wire_iff",
+  "TaxLaw.CheckEmergencyServices.wire_october_count",
+  "TaxLaw.CheckEmergencyServices.wire_text",
+  "TaxLaw.CheckEmergencyServices.wireless_agrees"]
+
+private def theorems41 : List String := [
+  "TaxLaw.CheckEmergencyServices.wireless_iff",
+  "TaxLaw.CheckEmergencyServices.wireless_october_count",
+  "TaxLaw.CheckForeignResidence.agrees",
+  "TaxLaw.CheckForeignResidence.allowance_after_limit",
+  "TaxLaw.CheckForeignResidence.alternate_tests_and_unknown_payment",
+  "TaxLaw.CheckForeignResidence.amt_bands",
+  "TaxLaw.CheckForeignResidence.carry_without_current_deduction",
+  "TaxLaw.CheckForeignResidence.combine_before_rounding",
+  "TaxLaw.CheckForeignResidence.duration_and_departure",
+  "TaxLaw.CheckForeignResidence.earned_service_and_housing",
+  "TaxLaw.CheckForeignResidence.form_capacity",
+  "TaxLaw.CheckForeignResidence.investment_with_delayed_wages",
+  "TaxLaw.CheckForeignResidence.late_wages_use_prior_ceiling",
+  "TaxLaw.CheckForeignResidence.locality_and_adverse_placement",
+  "TaxLaw.CheckForeignResidence.magi_on_same_return",
+  "TaxLaw.CheckForeignResidence.ordinary_duration",
+  "TaxLaw.CheckForeignResidence.preferential_split",
+  "TaxLaw.CheckForeignResidence.prohibited_days_pay_and_cost",
+  "TaxLaw.CheckForeignResidence.published_daily_rates",
+  "TaxLaw.CheckForeignResidence.salaried_full_year_california",
+  "TaxLaw.CheckForeignResidence.separate_elections_and_late_filing",
+  "TaxLaw.CheckForeignResidence.tax_worksheets",
+  "TaxLaw.CheckForeignResidence.two_ceilings_one_home",
+  "TaxLaw.CheckForeignResidence.worksheet_to_schedule1A",
+  "TaxLaw.CheckRacehorseTaxes.all_active_rates",
+  "TaxLaw.CheckRacehorseTaxes.all_broodmare_rates",
+  "TaxLaw.CheckRacehorseTaxes.all_stallion_rates",
+  "TaxLaw.CheckRacehorseTaxes.allocated_once",
+  "TaxLaw.CheckRacehorseTaxes.allocation_agrees",
+  "TaxLaw.CheckRacehorseTaxes.arabian_and_single_activity",
+  "TaxLaw.CheckRacehorseTaxes.audit_answer",
+  "TaxLaw.CheckRacehorseTaxes.audit_threshold_is_strict",
+  "TaxLaw.CheckRacehorseTaxes.board_answer",
+  "TaxLaw.CheckRacehorseTaxes.calendar_moves_to_tuesday",
+  "TaxLaw.CheckRacehorseTaxes.charge_also_determines_filing_penalties",
+  "TaxLaw.CheckRacehorseTaxes.charges_agree",
+  "TaxLaw.CheckRacehorseTaxes.class_answer",
+  "TaxLaw.CheckRacehorseTaxes.deadline_agrees",
+  "TaxLaw.CheckRacehorseTaxes.due_answer",
+  "TaxLaw.CheckRacehorseTaxes.either_activity_suffices",
+  "TaxLaw.CheckRacehorseTaxes.fee_answer",
+  "TaxLaw.CheckRacehorseTaxes.fifth_anniversary",
+  "TaxLaw.CheckRacehorseTaxes.filing_agrees",
+  "TaxLaw.CheckRacehorseTaxes.filing_and_payment_are_separate",
+  "TaxLaw.CheckRacehorseTaxes.filing_includes_cutoff",
+  "TaxLaw.CheckRacehorseTaxes.foal_exemption_depends_on_dam",
+  "TaxLaw.CheckRacehorseTaxes.highest_agrees",
+  "TaxLaw.CheckRacehorseTaxes.highest_fold",
+  "TaxLaw.CheckRacehorseTaxes.home_answer",
+  "TaxLaw.CheckRacehorseTaxes.imposition_agrees",
+  "TaxLaw.CheckRacehorseTaxes.jeopardy_answer",
+  "TaxLaw.CheckRacehorseTaxes.last_second_and_mail",
+  "TaxLaw.CheckRacehorseTaxes.live_answer",
+  "TaxLaw.CheckRacehorseTaxes.mare_with_two_possible_rates",
+  "TaxLaw.CheckRacehorseTaxes.one_tax_even_if_breeding_and_racing",
+  "TaxLaw.CheckRacehorseTaxes.owner_answer",
+  "TaxLaw.CheckRacehorseTaxes.owner_system",
+  "TaxLaw.CheckRacehorseTaxes.penalty_agrees",
+  "TaxLaw.CheckRacehorseTaxes.policy_answer",
+  "TaxLaw.CheckRacehorseTaxes.records_answer",
+  "TaxLaw.CheckRacehorseTaxes.schedule_agrees",
+  "TaxLaw.CheckRacehorseTaxes.schedule_rates",
+  "TaxLaw.CheckRacehorseTaxes.six_then_monthly",
+  "TaxLaw.CheckRacehorseTaxes.system_result"]
+
+private def theorems42 : List String := [
+  "TaxLaw.CheckRacehorseTaxes.terms_answer",
+  "TaxLaw.CheckRacehorseTaxes.total_agrees",
+  "TaxLaw.CheckRacehorseTaxes.transfer_answer",
+  "TaxLaw.CheckRacehorseTaxes.unpaid_at_five_vs_accepted_at_five",
+  "TaxLaw.CheckRacehorseTaxes.year_answer"]
+
+def theorems : List String := [theorems0, theorems1, theorems2, theorems3, theorems4, theorems5, theorems6, theorems7, theorems8, theorems9, theorems10, theorems11, theorems12, theorems13, theorems14, theorems15, theorems16, theorems17, theorems18, theorems19, theorems20, theorems21, theorems22, theorems23, theorems24, theorems25, theorems26, theorems27, theorems28, theorems29, theorems30, theorems31, theorems32, theorems33, theorems34, theorems35, theorems36, theorems37, theorems38, theorems39, theorems40, theorems41, theorems42].flatten
 
 end TaxLaw.StatutoryCases
