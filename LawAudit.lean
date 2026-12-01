@@ -130,7 +130,8 @@ def classify (env : Environment) (key : String) (side : TaxLaw.SectionRule.Branc
 
 /-- Check the public command's output and the exact set of follow-up addresses,
     independently of the source generator and of the stated totals. -/
-def checkFollowUps (sources : Std.HashMap String TaxLaw.StatutoryBasis.Entry) :
+def checkFollowUps (sources : Std.HashMap String TaxLaw.StatutoryBasis.Entry)
+    (modelled : Std.HashSet String) :
     Except String (Array (String × List TaxLaw.StatutoryQuestion.Observation)) := do
   let roster := Required.usBody ++ Required.caBody
   let mut observations := #[]
@@ -154,6 +155,11 @@ def checkFollowUps (sources : Std.HashMap String TaxLaw.StatutoryBasis.Entry) :
     let rows ← TaxLaw.StatutoryExperiment.rows (← TaxLaw.API.evaluate req)
     let some source := sources[version]? | throw s!"No source evidence for {version}"
     let evidence ← source.review
+    let comparison ← evidence.getObjVal? "comparison"
+    let enacted := (← comparison.getObjValAs? String "method") == "chapteredRTC" ||
+      (comparison.getObjVal? "changes").isOk
+    if enacted && !modelled.contains version then
+      throw s!"Missing reading for recent legislation at {version}"
     let old ← evidence.getObjVal? "originalModel"
     let questions ← evidence.getObjValAs? (List TaxLaw.StatutoryQuestion.Issue) "questions"
     let measured ← TaxLaw.StatutoryExperiment.results req rows questions
@@ -185,9 +191,6 @@ run_cmd do
   let sources := TaxLaw.StatutorySources.records.foldl
     (fun (s : Std.HashMap String TaxLaw.StatutoryBasis.Entry) row => s.insert row.anchor.key row) {}
   unless sources.size == Registered.positionIndex.length do throwError "Missing statutory source evidence"
-  let observations ← match RulesInspect.checkFollowUps sources with
-    | .ok xs => pure xs
-    | .error msg => throwError "{msg}"
   let env ← getEnv
   let mut wanted : Std.HashSet String := {}
   let fragments := Registered.fragments ++ ReviewChecks.fragments
@@ -209,6 +212,9 @@ run_cmd do
     let some d := env.find? n | throwError "No section correspondence at {n}"
     unless d.isTheorem && d.type.isAppOf ``TaxLaw.StatutoryCheck.Checked do
       throwError "Invalid section correspondence at {n}"
+  let observations ← match RulesInspect.checkFollowUps sources seen with
+    | .ok xs => pure xs
+    | .error msg => throwError "{msg}"
   let mut axioms : Std.HashSet Name := {}
   let mut checked := 0
   let mut entries := #[]
