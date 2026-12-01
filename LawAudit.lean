@@ -6,6 +6,8 @@ import Incorporated
 import ClauseChecks
 import Amendments
 import ReplayAll
+import BookChecks
+import ReviewChecks
 import Lean
 
 /-! Check definitions as well as theorems. In particular, Registered embeds
@@ -122,11 +124,52 @@ def classify (env : Environment) (key : String) (side : TaxLaw.SectionRule.Branc
   | _ => false
   unless proof.isTheorem && valid do throwError "Unexpected branch theorem type {name}"
   return tag
+
+/-- Check the public command's output and the exact set of follow-up addresses,
+    independently of the source generator and of the stated totals. -/
+def checkFollowUps : Except String Unit := do
+  let roster := Required.usBody ++ Required.caBody
+  let mut outstanding := roster.foldl (fun (acc : Std.HashSet String) a => acc.insert a.key) {}
+  let mut versions : Std.HashMap String String := {}
+  for (version, sample) in TaxLaw.API.versionExamples do
+    if versions.contains sample then throw s!"Duplicate version sample {sample}"
+    unless outstanding.contains version do throw s!"Unexpected version {version}"
+    outstanding := outstanding.erase version
+    versions := versions.insert sample version
+  unless outstanding.isEmpty do throw "Missing version samples"
+  let mut remaining : Std.HashMap (String × Nat × Nat) (String × Nat × String) := {}
+  for s in TaxLaw.ReviewCatalogue.sites do
+    let addr := (s.address.version, s.address.position, s.address.claim)
+    if remaining.contains addr then throw s!"Duplicate follow-up {s.name}"
+    if s.sources.isEmpty || s.basis.isEmpty then throw s!"Missing authority at {s.name}"
+    remaining := remaining.insert addr (s.sample, s.replay, s.message)
+  for ((sample, req), index) in TaxLaw.API.samples.zipIdx do
+    let some version := versions[sample]? | continue
+    versions := versions.erase sample
+    let result := toJson (← TaxLaw.API.evaluate req)
+    let fields ← (← result.getObjVal? "effect").getObjVal? "result"
+    let [(_, values)] := (← fields.getObj?).toList | throw s!"Invalid reading {version}"
+    let rows ← (← values.getObjVal? "v").getArr?
+    for (row, i) in rows.toList.zipIdx do
+      for (cell, j) in (← row.getArr?).toList.zipIdx do
+        let .ok active := cell.getObjVal? "enacted" | continue
+        let .ok prompt := (← active.getObjVal? "effect").getObjVal? "review" | continue
+        let [(_, message)] := (← prompt.getObj?).toList | throw s!"Invalid review in {version}"
+        let addr := (version,i,j)
+        let some original := remaining[addr]? | throw s!"Missing follow-up {version}#{i}.{j}"
+        unless original == (sample,index,← message.getStr?) do
+          throw s!"Changed original judgment at {version}#{i}.{j}"
+        remaining := remaining.erase addr
+  unless versions.isEmpty && remaining.isEmpty do
+    throw s!"Unmatched versions ({versions.size}) or follow-ups ({remaining.size})"
+
 end RulesInspect
 run_cmd do
+  if let .error msg := RulesInspect.checkFollowUps then throwError "{msg}"
   let env ← getEnv
   let mut wanted : Std.HashSet String := {}
-  for item in Registered.fragments do
+  let fragments := Registered.fragments ++ ReviewChecks.fragments
+  for item in fragments do
     for w in item.facts do wanted := wanted.insert w.label
   let mut axioms : Std.HashSet Name := {}
   let mut checked := 0
@@ -136,7 +179,7 @@ run_cmd do
   for (n,d) in env.constants.toList do
     let some idx := env.getModuleIdxFor? n | continue
     let m := env.header.moduleNames[idx.toNat]!
-    unless [`TaxLaw, `California, `TaxCode, `LegalProofs, `Registered, `Required, `ClauseChecks, `Matched, `Listed, `Negatives, `Amendments, `Incorporated, `ReplayAll, `AgeExamples, `FirstProof, `TeacherSplit].any
+    unless [`TaxLaw, `California, `TaxCode, `LegalProofs, `Registered, `Required, `ClauseChecks, `Matched, `Listed, `Negatives, `Amendments, `Incorporated, `ReplayAll, `BookChecks, `ReviewChecks, `AgeExamples, `FirstProof, `TeacherSplit].any
         (fun root => root.isPrefixOf m) do continue
     let deps ← collectAxioms n
     for ax in deps do
@@ -161,7 +204,14 @@ run_cmd do
     entries := entries.push <| Json.arr #[toJson n.toString, toJson m.toString,
       toJson (tp.pretty 95), toJson (deps.map toString)]
   unless entries.size == wanted.size do throwError "Missing named theorem"
-  let items := Registered.fragments.map fun f =>
+  for s in TaxLaw.ReviewCatalogue.sites do
+    let key := s!"{s.address.version}#{s.address.position}.{s.address.claim}"
+    let n := Name.str `ReviewChecks key
+    let some proof := env.find? n | throwError "Missing follow-up theorem {n}"
+    unless proof.isTheorem && proof.type.isAppOf ``ReviewChecks.Corresponds do
+      throwError "The follow-up and original decision are not linked at {n}"
+    unless wanted.contains s.lemma do throwError "Unregistered follow-up rule at {n}"
+  let items := fragments.map fun f =>
     Json.arr #[toJson f.topic, toJson f.year, toJson f.anchors, toJson (f.facts.map (·.label))]
   let excluded := Negatives.rows.map fun q =>
     Json.arr #[toJson q.source, toJson q.target, toJson q.words, toJson q.rule.condition, toJson q.rule.unlessText]
@@ -249,6 +299,7 @@ run_cmd do
     ("localReadings", toJson Registered.localReadings),
     ("additionalQueries",toJson Registered.additionalQueries),
     ("versionExamples",toJson TaxLaw.API.versionExamples),
+    ("reviewLiterals",toJson ReviewChecks.literals),
     ("orderedReadings",toJson ([
       ("Registered.everyOrderedParagraph", Registered.detailedVersions),
       ("Registered.everyHouseholdParagraph", Registered.householdVersions)] ++ Registered.paragraphGroups)),

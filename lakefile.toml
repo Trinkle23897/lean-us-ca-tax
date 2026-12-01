@@ -56,6 +56,9 @@ weakLeanArgs = ["-DElab.async=false"]
 name = "BookChecks"
 
 [[lean_lib]]
+name = "ReviewChecks"
+
+[[lean_lib]]
 name = "FirstProof"
 
 [[lean_lib]]

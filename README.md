@@ -45,13 +45,13 @@ lake exe taxlaw example salt-january
 
 ## 核验范围
 
-本版整库已通过 `leanchecker --fresh LawAudit`。共登记 15,117 个具名定理，公理依赖限于 `propext`、`Classical.choice` 和 `Quot.sound`。每个合成算例均列有完整输入和输出，共 22,230 份。
+共登记 15,442 个具名定理，公理依赖限于 `propext`、`Classical.choice` 和 `Quot.sound`。22,230 个基础算例和 696 个补充算例均有完整输入、输出和可由 Lean 内核复验的等式证明。
 
-| 法典 | 有正文的版本 | 可输入事实并逐段验证的版本 | 正文位置 | 默认算例含 `review` 的版本 |
-|---|---:|---:|---:|---:|
-| 联邦 | 1,900 | 1,900 | 53,676 | 255 |
-| 加州 | 7,384 | 7,384 | 33,971 | 132 |
-| 合计 | 9,284 | 9,284 | 87,647 | 387 |
+| 法典 | 有正文的版本 | 已有逐段证明 | 正文位置 | 默认算例含 `review` 的版本 | 补充算例 |
+|---|---:|---:|---:|---:|---:|
+| 联邦 | 1,900 | 1,900 | 53,676 | 255 | 539 |
+| 加州 | 7,384 | 7,384 | 33,971 | 132 | 157 |
+| 合计 | 9,284 | 9,284 | 87,647 | 387 | 696 |
 
 统计口径采用联邦 Title 26 的 119-138 发布版和加州 RTC 的 2025–26 会期快照。同号的不同版本分别计数。另有 262 个联邦条号在所用版本中无正文。针对以往年度的 78 个专项版本，在登记表里以 `earlier` 标记，单独核对。[版本及日期](Required.lean) · [按条号查分支](ClauseChecks.lean)
 
@@ -69,7 +69,9 @@ LEAN
 
 Lean 核对登记的规范正文和顺序，证明每段至少有一个判断。对指定规则和任意合乎其输入类型的事实，在同一正文位置、同一判断编号上，程序返回所写的效果，当且仅当其条件成立且例外未触发。定义、标题和表格单元也可能占一个位置。各项法律要件是否齐全、年度效力、交叉引用和事实认定仍需逐条核对。法规、判例和地方条例只在所用专题中涉及。**整条法律审定数为 0。** [逐段证明](TaxLaw/ReadingEveryParagraph.lean) · [整条审定条件](TaxLaw/Whole.lean)
 
-每个版本各跑一份默认输入，一共作出 110,138 项判断。49,907 项条件未满足，2,051 项触发例外，58,180 项给出后续结果，其中 25,181 项返回文字指引（`instruction`），696 项明确返回待核事项（`review`）。同一待核提示可能出现在多个正文位置。文字指引也可能要求补充事实或另查法源。以上数字取决于算例输入。
+每个版本各跑一份默认输入，一共作出 110,138 项判断。49,907 项条件未满足，2,051 项触发例外，58,180 项给出后续结果，其中 25,181 项返回文字指引（`instruction`），696 项明确返回待核事项（`review`）。文字指引也可能要求补充事实或另查法源。以上数字取决于算例输入。
+
+`LawAudit` 从两部法典的正文清单出发，逐一运行各版本的默认输入，核对待核事项与补充规则是否一一对应。每份 `ReviewChecks.Corresponds` 证明把版本摘要、正文原句、原算例的待核判断与补充输入、完整输出关联起来。补充算例各自列明采用的事实。202 处专门核对联邦法中仅供查阅的转引。10 处补充算例仍显示法源或计算口径的分歧（`conflict`）。其他输入也可能返回缺项（`missing`）。[原文与补充规则](TaxLaw/ReviewCatalogue.lean) · [逐项证明](ReviewChecks.lean) · [转引的法律效力](https://uscode.house.gov/us/usc/119-138/t26/s7806/)
 
 1,856 个单段版本复用了已有条文函数。新增的具名输入、条件分解和结果对应关系由通用定理核对。[单段函数与新问法的对应关系](TaxLaw/SingleRuleBinding.lean)
 
@@ -186,16 +188,44 @@ lake exe taxlaw example US:1446 |
       .enacted?.effect.review? // empty | {position: $i, review: .}'
 ```
 
-### 加州援引了改号前的联邦条款
+### 按正文位置修改事实并复算
 
-加州 §24949.5(c)、(d) 把微波通信设施迁移和灾害减缓分别指向联邦 §1033(j)、(k)。联邦在 2014 年删除旧 (j)，将旧 (k)、(l) 改为 (j)、(k)。州法具体援引哪个版本仍需核实。下面的证明检验该项专门问法对所有事件都返回 `review`。可用 `lake exe taxlaw example CA:24949.5` 查看四款各自的判定。[加州 §24949.5](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=24949.5.) · [联邦 §1033 修法沿革](https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapO-partIII-sec1033.htm)
+`reviews` 列出全部补充算例。加上条号可查看原文、待核提示、补充事实、官方法源和定理。正文位置和判断编号均从 0 开始。同号有多个版本时，按错误提示选择完整版本号。
 
-```lean
-import TaxLaw.ReplacementRules
-open TaxLaw.ReplacementLaw
-example (x : TaxLaw.ReplacementLaw.Program) :
-    consequence ⟨.paragraphs, some true, .deem x⟩ = .review := by
-  cases x <;> rfl
+```sh
+lake exe taxlaw reviews US:1446 | jq '.[] | {address, message, basis, checked}'
+lake exe taxlaw example US:668 1 1
+lake exe taxlaw reviews | jq '.[] | select(any(.result[]; .enacted?.effect.conflict?)) | .address'
+```
+
+加州公园基金 2026 年的捐款门槛，FTB 汇总表列 343,190 美元，明细表列 343,194 美元。Lean 证明，只有预测总额为 343,190 至 343,193 美元时，两种门槛对是否达标的判断才有差别。下面把预测改为 343,191 美元，用 `calc` 查看结果，用 `witness` 生成并核验整份答案的证明。[证明](TaxLaw/ReviewIncomeContributions.lean) · [FTB 汇总表](https://www.ftb.ca.gov/file/personal/voluntary-contribution-funds/annual-contribution/index.html) · [公园基金明细](https://www.ftb.ca.gov/file/personal/voluntary-contribution-funds/annual-contribution/state-parks-protection-fund-parks-pass-purchase.html)
+
+```sh
+lake exe taxlaw template CA:18900.4 4 1 |
+  jq -c '.facts.year = 2026 | .facts.ftbReceivedAndForecastDollars = [300000, 43191]' > parks.json
+lake exe taxlaw calc < parks.json
+lake exe taxlaw witness < parks.json |
+  jq -r '.source, "#print axioms FollowUp.checked"' | lake env lean --stdin
+```
+
+### 政府减灾收购与公司税
+
+加州 §24949.5(c)、(d) 援引了联邦 §1033(j)、(k)。2014 年修法将减灾收购从 (k) 移至 (j)。补充规则对照两个编号和州法接轨日期，核查政府受让方、减灾计划、替代财产的用途与购置期限。符合联邦灾害特别规定时，模型还会检验用途要求能否放宽。[加州 §24949.5](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=24949.5.) · [联邦 §1033 及修法沿革](https://uscode.house.gov/us/usc/119-138/t26/s1033/)
+
+算例中，一家加州 C 公司在 2025 年把营业土地售给州政府，收到 300,000 美元。原计税基础为 200,000 美元，替代土地成本为 280,000 美元。假设没有另行征收或征收威胁，两地的递延选择有效。按期购入时，两地各确认 20,000 美元收益，递延 80,000 美元。表中是公司 2025 年的税额，单位为美元。
+
+| 购置日 | 获准延期 | 联邦 | 加州 | 合计 |
+|---|---|---:|---:|---:|
+| 2027-12-31 | 无 | 22,972 | 10,608 | 33,580 |
+| 2028-01-10 | 无 | 38,287 | 17,680 | 55,967 |
+| 2028-01-10 | 加州至 2028-01-31 | 39,772 | 10,608 | 50,380 |
+
+州税下降时，本例在联邦申报中扣除的州税也随之下降。加州 §24944(a)(2) 回指 §24947，而 §24947(c) 指向 1953 年以前的情形。发生递延时，程序列出 200,000 和 280,000 美元两种州计税基础候选值。本期两张税表均假定没有依赖该税基的项目。[联算与税基差额证明](TaxLaw/ReviewMitigationSale.lean) · [加州 §24944](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=24944.) · [加州 §24947](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=24947.)
+
+```sh
+lake exe taxlaw reviews CA:24949.5
+lake exe taxlaw template CA:24949.5 3 1 |
+  jq -c '.facts.land.bought = {year:2028, month:1, day:10}' | lake exe taxlaw calc
 ```
 
 ## 输入事实后核验判定依据

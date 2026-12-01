@@ -1,7 +1,24 @@
 import TaxLaw.API
 import TaxLaw.VersionExamples
+import TaxLaw.ReviewCatalogue
 
 open Lean TaxLaw.API
+
+private def followUps (key : String) : Except String (List TaxLaw.ReviewEvidence.Site) :=
+  match exampleName key with
+  | .error msg => .error msg
+  | .ok name =>
+    if versionExamples.any (·.2 == name) then
+      .ok (TaxLaw.ReviewCatalogue.sites.filter (·.sample == name))
+    else .error ("No version example for " ++ key)
+
+private def namedFollowUp (action key : String) (position claim : Option String) :
+    Except String Json :=
+  match followUps key with
+  | .error msg => .error msg
+  | .ok sites => match position with
+    | none => .ok (toJson (sites.map (·.describe)))
+    | some i => TaxLaw.ReviewEvidence.named sites action i claim
 
 /-- The executable reads a single complete JSON line on standard input.
     No real return, error log or account information is written to disk. -/
@@ -10,6 +27,17 @@ def main (args : List String) : IO Unit := do
     | ["examples"] => IO.ofExcept examples
     | ["template"] => pure <| toJson (samples.map Prod.fst)
     | ["versions"] => pure (toJson versionExamples)
+    | ["reviews"] => pure (toJson (TaxLaw.ReviewCatalogue.sites.map (·.describe)))
+    | ["reviews", key] => IO.ofExcept (namedFollowUp "reviews" key none none)
+    | ["review-witnesses"] => do
+      let rows ← TaxLaw.ReviewCatalogue.sites.mapM fun s => do
+        let value ← IO.ofExcept (TaxLaw.ReviewEvidence.evaluate [s] (s.input s.rule.sample) true)
+        pure (s.address, value)
+      pure (toJson rows)
+    | [action, key, position] | [action, key, position, _] =>
+      unless ["template", "example", "witness"].contains action do
+        throw (IO.userError "Use template, example or witness KEY POSITION [CLAIM].")
+      IO.ofExcept (namedFollowUp action key (some position) args[3]?)
     | ["template", key] | ["example", key] | ["witness", key] =>
       let name ← IO.ofExcept (exampleName key)
       let some req := samples.lookup name | throw (IO.userError ("Unknown example " ++ name))
@@ -25,9 +53,13 @@ def main (args : List String) : IO Unit := do
       pure (toJson witnesses)
     | ["calc"] | ["witness"] =>
       let line ← (← IO.getStdin).getLine
-      let req ← IO.ofExcept (Json.parse line >>= parse)
-      let result ← IO.ofExcept (evaluate req)
-      if args == ["calc"] then pure (toJson result)
-      else pure (Json.mkObj [("source", toJson (witness 0 req result)),("result", toJson result)])
-    | _ => throw (IO.userError "Use versions, examples, template [NAME|KEY], example NAME|KEY, witness [NAME|KEY] or calc.")
+      let json ← IO.ofExcept (Json.parse line)
+      if (json.getObjVal? "review").isOk then
+        IO.ofExcept (TaxLaw.ReviewEvidence.evaluate TaxLaw.ReviewCatalogue.sites json (args == ["witness"]))
+      else
+        let req ← IO.ofExcept (parse json)
+        let result ← IO.ofExcept (evaluate req)
+        if args == ["calc"] then pure (toJson result)
+        else pure (Json.mkObj [("source", toJson (witness 0 req result)),("result", toJson result)])
+    | _ => throw (IO.userError "Use versions, examples, reviews [KEY], template, example, witness or calc.")
   IO.println reply.compress
