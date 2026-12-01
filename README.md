@@ -55,6 +55,18 @@ lake exe taxlaw example salt-january
 
 统计口径采用联邦 Title 26 的 119-138 发布版和加州 RTC 的 2025–26 会期快照。同号的不同版本分别计数。另有 262 个联邦条号在所用版本中无正文。针对以往年度的 78 个专项版本，在登记表里以 `earlier` 标记，单独核对。[版本及日期](Required.lean) · [按条号查分支](ClauseChecks.lean)
 
+`BookChecks.usAt` 和 `BookChecks.caAt` 逐项核对清单里的版本、摘要和所用程序。`BookChecks.both` 证明清单内每条都有对应程序，且该程序对任意输入都满足整条和逐段的判断规则。适用依据不明时返回 `review`，确定不适用时返回 `outside`。依据成立时可按位置检查条件未满足、例外生效、产生指定效果的充要条件。[定理和程序清单](BookChecks.lean) · [保证的精确含义](TaxLaw/BookVerification.lean)
+
+```sh
+lake build +BookChecks
+lake env lean --stdin <<'LEAN'
+import BookChecks
+#check BookChecks.both
+#print TaxLaw.BookVerification.Guarantees
+#print axioms BookChecks.both
+LEAN
+```
+
 Lean 核对登记的规范正文和顺序，证明每段至少有一个判断。对指定规则和任意合乎其输入类型的事实，在同一正文位置、同一判断编号上，程序返回所写的效果，当且仅当其条件成立且例外未触发。定义、标题和表格单元也可能占一个位置。各项法律要件是否齐全、年度效力、交叉引用和事实认定仍需逐条核对。法规、判例和地方条例只在所用专题中涉及。**整条法律审定数为 0。** [逐段证明](TaxLaw/ReadingEveryParagraph.lean) · [整条审定条件](TaxLaw/Whole.lean)
 
 每个版本各跑一份默认输入，一共作出 110,138 项判断。49,907 项条件未满足，2,051 项触发例外，58,180 项给出后续结果，其中 25,181 项返回文字指引（`instruction`），696 项明确返回待核事项（`review`）。同一待核提示可能出现在多个正文位置。文字指引也可能要求补充事实或另查法源。以上数字取决于算例输入。

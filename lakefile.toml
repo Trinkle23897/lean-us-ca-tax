@@ -53,6 +53,9 @@ name = "ReplayAll"
 weakLeanArgs = ["-DElab.async=false"]
 
 [[lean_lib]]
+name = "BookChecks"
+
+[[lean_lib]]
 name = "FirstProof"
 
 [[lean_lib]]
