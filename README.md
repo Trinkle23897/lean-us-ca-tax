@@ -101,7 +101,7 @@ taxlaw=.lake/build/bin/taxlaw
 "$taxlaw" witness < facts.json | jq -r .source | lake env lean --stdin
 ```
 
-`StatutoryChecks.every_version` 证明复核记录与两地有正文版本的清单一致。`LawAudit` 逐条核验原规则是否需外部确认、原算例中文字指引与待核判断的位置。对 33,336 处带条号的引用和 28,279 处按款项等编号的引用，程序复核所在原句及偏移。位置和判断编号从 0 起算。[法源对照记录](TaxLaw/StatutorySources.lean) · [定位与校验](TaxLaw/StatutoryBasis.lean)
+`StatutoryChecks.every_version` 证明复核记录与两地有正文版本的清单一致。`LawAudit` 逐条核验原规则是否需外部确认、原算例中文字指引与待核判断的位置。对 33,336 处带条号的引用和 28,277 处按款项等编号的引用，程序复核所在原句及偏移。位置和判断编号从 0 起算。[法源对照记录](TaxLaw/StatutorySources.lean) · [定位与校验](TaxLaw/StatutoryBasis.lean)
 
 136 处带条号的范围引用按法典、法规或颁布法列出中间目标，共 1,142 项。`otherCode` 记录 1,935 个不同目标的查证方法和结果，包括已废止、仅核到法规标题等情况。
 
@@ -124,9 +124,17 @@ open TaxLaw.CheckFederalDisputes.Information
 LEAN
 ```
 
-在相对引用中，26,299 处的各编号都有一个候选范围，777 处缺编号，33 处有歧义，908 处需查被引版本，260 处需查上下文。156 处款项范围按本版顺序展开，另有 5 处找到别部法典或历史版本中的编号。加州 §17053.98.1(l)(2)(G) 引用的数字 (1) 至 (6) 与同段前面六项绩效指标的字母编号有出入，分别保留原句及候选条款。定位结果仍须结合适用版本、州法修改和转引效力判断。[加州原文](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17053.98.1.)
+28,277 处相对引用中，27,123 处在本库为每个所引编号找到一个候选段落范围。其中 158 处按原文顺序展开了范围内的各项。其余 1,154 处逐项注明去向或待核原因，涉及 626 个条文版本。979 处需要另查被引版本、别部法律或并引的多条，175 处需要结合原句、旧编号或其他上下文。法典里出现同号条款，程序会保留原文，并说明选用哪一处的依据。
 
-在 1,942 个核验了所列范围的版本中，422 个有被引条文换版提示，168 个有相对引用需要结合上下文或被引条文再定位，去重后共 474 个。已核验一个具体问题的答案，引用另一条来处理其他问题时仍须核对适用版本。13 处疑似错引涉及的 12 个版本均列在「第二套规则有缺项」中。
+其中 629 处指向其他加州法典或州宪法的 157 条。对照州议会 2023–24、2025–26 两个会期的 186 份正文，607 处在所列每个版本都找到各编号的候选范围，5 处只在部分版本中找到，17 处均缺相应编号。Lean 核对被引版号、正文摘要和段落的起止位置。打开该条的 `sourceReview.relativeCitations` 可以查看逐项依据。适用哪版法律，还要看生效日期和事实发生日期。[加州法典和宪法](https://leginfo.legislature.ca.gov/faces/codes.xhtml)
+
+- **加州 §17041 的税档与非居民所得。** (h) 调整税档，(i)(1) 定义非居民和部分年度居民的加州应税所得。原定位把开头的 (i) 读成上款中的罗马数字。已分别检查指向这两款的 57 处引用。[颁布法第 10 页](https://www.leginfo.ca.gov/pub/09-10/bill/sen/sb_0401-0450/sb_401_bill_20100412_chaptered.pdf#page=10)
+- **联邦 §1202 的股票收益与资产门槛。** 法典保留两个 (b)(4)。第 25、26、34 段指向第一个，即每发行人的收益限额。该项改法适用于 2025-07-04 后开始的税年。2025 历年夫妻分报，固定额起点为 500 万美元，仍要计入先前用量，并与十倍税基比较。公司总资产门槛上调至 7,500 万美元则以 2025-07-04 后发行股票为界。[2024 年版](https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapP-partI-sec1202.htm) · [修法 §70431](https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm)
+- **亏损结转和账户税基。** 加州 §§17276.1(c)、24416.1(d) 对特定已选择结转的纳税人援引 1997-01-01 前的资格定义。§17507 对指定历史期间的账户或年金计入未获准扣除的供款。已更正这几处的历史版本和金额口径说明。[加州 §17276.1](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17276.1.) · [§24416.1](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=24416.1.) · [§17507](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17507.)
+
+例如加州 §17053.98.1(l)(2)(G) 按数字 (1) 至 (6) 引用同段的六项绩效指标，印本却用字母编号。记录保留这个分歧。其他疑似款项错引也单独说明，与按条号回查的 13 处分别计数。[加州原文](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17053.98.1.)
+
+在 1,942 个核验了所列范围的版本中，422 个有被引条文换版提示，130 个有相对引用需要结合上下文或被引条文再定位，去重后共 456 个。已核验一个具体问题的答案，引用另一条来处理其他问题时仍须核对适用版本。按条号回查的 13 处疑似错引涉及的 12 个版本均列在「第二套规则有缺项」中。
 
 第 119 届国会立法对照表涉及 185 个联邦版本，加州颁布法对照涉及 481 个版本。对照记录也包括注记、拨款和编排调整。`LawAudit` 逐项核对这 666 个版本都有第二套规则。其中 332 个已核验所列范围，334 个列明缺项。
 
@@ -339,23 +347,34 @@ LEAN
 
 </details>
 
+### 公司最低税、零售计税价和自住房估值
+
+这组证明直接核对公司联算、发票和房产评估程序，单独复验下列事实和金额。[源码](CaliforniaAmounts.lean)
+
+- **C 公司。** 加州非金融 C 公司适用 800 美元最低税时，按整美元申报，抵免前常规税恰为 800 美元的充要条件是州应税所得不超过 9,055 美元。合资格首年按所得计税。州内经营的公司税前利润 700 美元，合规采用现金制、当年缴足州税，首年两地合计税额为 196 美元（州 62，联邦 134），续存年度为 800 美元（州 800，联邦零）。[FTB Form 100](https://www.ftb.ca.gov/forms/2025/2025-100.pdf) · [最低税和首年豁免](https://www.ftb.ca.gov/forms/2025/2025-100-booklet.html)
+- **州税在哪个年度抵减联邦所得。** 另一家续存公司两年都当年缴足按所得计征的加州特许经营税，2024 年为 884 美元，2025 年为 1,768 美元。2025 年税前利润 20,000 美元，采用权责发生制，当年联邦扣除 884 美元，两地合计缴税 5,782。合规采用现金制，当年扣除 1,768 美元，两地合计缴税 5,597。例中无其他调整、抵免或亏损结转。须按会计方法、实缴日期和税款性质确定输入。平额最低税、终止年度须另核。[IRS Rev. Rul. 2003-90](https://www.irs.gov/irb/2003-33_IRB#RR-2003-90) · [2025 Form 1120](https://www.irs.gov/pub/irs-prior/i1120--2025.pdf)
+- **零售商自己送货。** 普通货物售价 1,000 美元，直送买方，运费 125 美元单列，合理运费为 100 美元。货到才转移所有权，计税价为 1,125 美元。有明确书面协议并已在起运前转移所有权，计税价为 1,025 美元。对任意货价、运费和合理上限，`truck_basis` 同时核对销售税和使用税的计算。[CDTFA 条例 1628(b)](https://cdtfa.ca.gov/lawguides/vol1/sutr/1628.html)
+- **免费填埋料的运费有口径分歧。** 零售商从开挖地点自运到买方指定的填埋地点，只收单列运费。运费 125 美元、合理额 100 美元时，程序按法条的独立条件排除 125 美元。条例第 (c)(2) 款在超额时排除这项特别规定的适用。`landfill_gap` 证明在所给前提下，分歧恰好发生在超额时。须再核对交易是否应税及一般运输规则，才能确定计税价。[§6011(c)(8)](https://cdtfa.ca.gov/lawguides/vol1/sutl/6011.html) · [§6012(c)(8)](https://cdtfa.ca.gov/lawguides/vol1/sutl/6012.html) · [条例 1628(c)](https://cdtfa.ca.gov/lawguides/vol1/sutr/1628.html)
+- **自住房临时跌价后回升。** 2025–26 年调整系数为 1.02。上年调整后基值 750,000 美元，临时因跌价按 600,000 估值，本年上限为 765,000。按 1 月 1 日市值和上限取低值。假定产权未变，无新建或灾损，继续享有 7,000 美元自住减免，只计 1% 基本税。[BOE 年度系数](https://www.boe.ca.gov/proptaxes/pdf/lta24053.pdf) · [跌价恢复规则](https://www.boe.ca.gov/proptaxes/decline-in-value/faq.htm) · [自住减免](https://www.boe.ca.gov/proptaxes/homeowners_exemption.htm)
+
+| 房产市值（美元） | 减免前估值 | 基本税 | 下一留置权日须因本次跌价继续复核 |
+|---:|---:|---:|:---:|
+| 690,000 | 690,000 | 6,830 | 是 |
+| 765,000 | 765,000 | 7,580 | 是 |
+| 810,000 | 765,000 | 7,580 | 否 |
+
+市值须超过调整后基值，才结束这项逐年复核义务。业主无需为此提出申诉。`assessed2025` 核验上述条件下任意整美元基值和市值的评估额与基本税。[RTC §51(e)](https://www.leginfo.ca.gov/pub/99-00/bill/sen/sb_2151-2200/sb_2170_bill_20000926_chaptered.pdf#page=5)
+
+```sh
+lake build +TaxLaw.CompanyChecks +TaxLaw.GrossOrPurchase +TaxLaw.BaseYear +California.Sales
+lake env lean CaliforniaAmounts.lean
+```
+
 ### 季度交界的加州零售税
 
 CDTFA 的 2025 年四份季度表按县和计税地区配对，共 483 组、1,932 个税率。逐项比对时有 161 个地区年内改过税率。以 Humboldt 县的 Arcata 为例，已核定在当地纳税的普通零售，税前价 10,000 美元，3 月 31 日税额为 850 美元，4 月 1 日为 1,025 美元。地址归属、计税价、卖方征收义务和豁免条件须先核实。[第一季度](https://cdtfa.ca.gov/taxes-and-fees/archivesrates01-01-2025-03-31-2025.pdf#page=1) · [第二季度](https://cdtfa.ca.gov/taxes-and-fees/archivesrates-04-01-2025-06-30-2025.pdf#page=1) · [第三季度](https://cdtfa.ca.gov/taxes-and-fees/archivesrates-07-01-2025-09-30-2025.pdf) · [第四季度](https://cdtfa.ca.gov/taxes-and-fees/archivesrates-10-01-2025-12-31-2025.pdf)
 
-```sh
-lake build +California.Sales
-lake env lean --stdin <<'LEAN'
-import California.Sales
-open California California.Sales
-set_option maxRecDepth 20000
-def arcata (d : Date) :=
-  (compute ⟨d, .verifiedCity "Humboldt" "Arcata", .retailSale, 1000000, .ordinary, 0⟩).toOption.map Receipt.netCents
-theorem localChange : arcata ⟨2025,3,31⟩ = some 85000 ∧
-    arcata ⟨2025,4,1⟩ = some 102500 := by decide +kernel
-#print axioms localChange
-LEAN
-```
+复验上面的 `CaliforniaAmounts.lean` 时，`TaxLaw.LocalRate.april_first` 一并核对两天的税额。
 
 ### 平台代收与买方申报
 

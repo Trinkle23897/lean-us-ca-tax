@@ -46,6 +46,17 @@ structure Possible where
   positions : List (Nat × Nat)
   deriving FromJson
 
+def Possible.fits (count : Nat) (sole : Bool) (p : Possible) : Bool :=
+  !p.labels.isEmpty && (!sole || p.positions.length == 1) &&
+    p.positions.all fun (i,j) => decide (i < j ∧ j ≤ count)
+
+theorem bounded_label (p : Possible) (count : Nat) (sole : Bool)
+    (fits : p.fits count sole) {i j : Nat} (mem : (i,j) ∈ p.positions) :
+    i < j ∧ j ≤ count := by
+  unfold Possible.fits at fits
+  rw [Bool.and_eq_true] at fits
+  exact of_decide_eq_true (List.all_eq_true.mp fits.2 (i,j) mem)
+
 structure Identification where
   finding : String
   note : String
@@ -61,6 +72,7 @@ structure Target where
   item : String
   resolution : String
   identification : Option Identification := none
+  otherCode : Option Json := none
   deriving FromJson
 
 def Target.gap (t : Target) : Bool :=
@@ -81,15 +93,61 @@ theorem lookup_gap_explained (ts : List Target) (ok : ts.all Target.traced)
 
 structure Named where
   position : Nat
+  offset : Nat
+  basis : String
   targets : List Target
   rangeInterior : Option (List Target)
   deriving FromJson
+
+structure Edition where
+  version : String
+  digest : String
+  deriving FromJson, BEq
+
+structure OutsideLabel where
+  code : String
+  number : String
+  version : String
+  digest : String
+  count : Nat
+  resolution : String
+  labels : List Possible
+  deriving FromJson
+
+/-- An address in another California code must refer to a specific edition
+    of the numbered citation. Dates of operation can differ by edition. -/
+private def checkAntecedent (named : List Named) (ref : Json) (sole : Bool) : Except String Unit := do
+  let .ok a := ref.getObjVal? "antecedent" | do
+    unless sole || (ref.getObjVal? "otherText").isOk do
+      throw "Unexplained relative reference"
+    return
+  let .ok external := a.getObjVal? "externalVersions" | do
+    unless sole do
+      let note ← a.getObjValAs? String "note"
+      if note.trimAscii.isEmpty then throw "Missing context for relative label"
+    return
+  let position ← ref.getObjValAs? Nat "position"
+  let offset ← ref.getObjValAs? Nat "sectionOffset"
+  let some n := named.find? (fun c => c.position == position && c.offset == offset)
+    | throw "Missing numbered citation for external label"
+  let versions ← fromJson? (α := List OutsideLabel) external
+  if versions.isEmpty then throw "No edition for external label"
+  for v in versions do
+    let some t := n.targets.find? (fun t => t.item == v.number) | throw "Wrong section"
+    let some o := t.otherCode | throw "Missing external editions"
+    let current ← o.getObjValAs? (List Edition) "records"
+    let earlier ← o.getObjValAs? (Option (List Edition)) "prior"
+    let editions := current ++ earlier.getD []
+    unless n.basis == v.code && editions.contains ⟨v.version,v.digest⟩ &&
+        !v.labels.isEmpty && v.labels.all (Possible.fits v.count (v.resolution == "candidate")) do
+      throw ("Wrong version or label positions in " ++ v.version)
 
 /-- An inferred local address must designate a nonempty interval inside
     a version in this edition. Preserve ambiguous and missing labels. -/
 def checkTargets (roster : Std.HashMap String Entry) (info : Json)
     (explained : Array Bool) : Except String Unit := do
-  for row in (← info.getObjValAs? (List Named) "citations") do
+  let named ← info.getObjValAs? (List Named) "citations"
+  for row in named do
     let targets := row.targets ++ row.rangeInterior.getD []
     unless targets.all Target.traced do throw "Undocumented statutory reference"
     let disputed := targets.any fun t => t.identification.any (·.finding == "unresolved")
@@ -97,17 +155,13 @@ def checkTargets (roster : Std.HashMap String Entry) (info : Json)
       throw s!"No interpretation of disputed reference at position {row.position}"
   for ref in (← info.getObjValAs? (List Json) "relativeCitations") do
     let sole := (← ref.getObjValAs? String "resolution") == "candidate"
+    checkAntecedent named ref sole
     let .ok key := ref.getObjValAs? String "section" | do
       if sole then throw "Relative label without a target version" else continue
     let some target := roster[key]? | throw ("Unknown target version " ++ key)
     let possible ← ref.getObjValAs? (List Possible) "possible"
-    if possible.isEmpty then throw ("Missing relative label at " ++ key)
-    for label in possible do
-      if label.labels.isEmpty || (sole && label.positions.length != 1) then
-        throw ("Ambiguous reference at " ++ key)
-      for (i,j) in label.positions do
-        unless i < j && j ≤ target.positionCount do
-          throw ("Invalid target interval in " ++ key)
+    unless !possible.isEmpty && possible.all (Possible.fits target.positionCount sole) do
+      throw ("Invalid target labels in " ++ key)
 
 def Entry.validate (e : Entry) (anchor : Anchor) (body : Array (String × String))
     (unconfirmed : Bool) (roster : Std.HashMap String Entry) (explained : Array Bool) : Except String Nat := do
