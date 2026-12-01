@@ -20,7 +20,7 @@ def renewableLaborRows (x : RenewableClaim) : CreditRows :=
   let violated := useLabor && !w.isEmpty
   let intentional := w.filter (·.intentionalDisregard)
   let missed := useLabor && !(qualifiedHours b t && participation t)
-  let fees := missed && !goodFaithException t && !(t.penaltyReliefApplies && !t.intentionalDisregard)
+  let fees := missed && !goodFaithException t && !t.penaltyReliefApplies
   [[countWhen on (outputMultiplier q)],
    [note inc "At least one route to the increased credit."],
    [countWhen (on && q.netWatts < 1000000) q.netWatts],
@@ -43,7 +43,7 @@ def renewableLaborRows (x : RenewableClaim) : CreditRows :=
    [note violated "Deficiency procedures under chapter 63 do not apply to this penalty."],
    [countWhen violated intentional.length],
    [money (violated && !intentional.isEmpty) (intentional.map workerDue).sum],
-   [money (violated && !intentional.isEmpty) (10000*intentional.length)],
+   [money (violated && !intentional.isEmpty) (intentional.map workerPenalty).sum],
    [clause violated (w.any (fun f => f.daysAfterFinalDetermination.any (· > 180)))
       (.instruction "Complete corrections and penalty payments within 180 days of a final determination.")],
    -- Construction apprentices.

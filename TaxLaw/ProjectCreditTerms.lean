@@ -30,6 +30,9 @@ structure WorkerCorrection where
   wageShortfall : Nat
   interestAtSpecialRate : Nat
   intentionalDisregard : Bool
+  /-- Relief from this worker's applicable penalty. For intentional disregard
+      §1.45-7(c)(6)(ii) requires a qualifying project labor agreement and
+      payment of all required corrections by the date of the increased claim. -/
   penaltyReliefApplies : Bool
   paidToWorker : Nat
   paidPenalty : Nat
@@ -40,8 +43,8 @@ def workerDue (w : WorkerCorrection) :=
   if w.wageShortfall == 0 then 0 else
     (w.wageShortfall+w.interestAtSpecialRate)*(if w.intentionalDisregard then 3 else 1)
 def workerPenalty (w : WorkerCorrection) :=
-  if w.wageShortfall == 0 then 0 else if w.intentionalDisregard then 10000
-  else if w.penaltyReliefApplies then 0 else 5000
+  if w.wageShortfall == 0 || w.penaltyReliefApplies then 0
+  else if w.intentionalDisregard then 10000 else 5000
 def wageMet (w : WorkerCorrection) :=
   w.wageShortfall == 0 ||
     (w.daysAfterFinalDetermination.getD 0 ≤ 180 && w.paidToWorker ≥ workerDue w &&
@@ -58,6 +61,8 @@ structure ApprenticeWork where
   unexcusedFailedHours : Nat
   intentionalDisregard : Bool
   paidPenalty : Nat
+  /-- All otherwise penalized work qualifies for relief at the applicable
+      rate, including §1.45-8(f)(2)(v) for intentional disregard. -/
   penaltyReliefApplies : Bool
   deriving Repr, ToJson, FromJson
 
@@ -70,10 +75,11 @@ def participation (a : ApprenticeWork) :=
 def goodFaithException (a : ApprenticeWork) :=
   a.validRequestCoversShortfall && !a.refusedToComply && (a.denied || a.unansweredBusinessDays ≥ 5)
 def apprenticePenalty (a : ApprenticeWork) :=
-  a.unexcusedFailedHours * if a.intentionalDisregard then 500 else 50
+  if a.penaltyReliefApplies then 0
+  else a.unexcusedFailedHours * if a.intentionalDisregard then 500 else 50
 def apprenticeshipMet (began : Date) (a : ApprenticeWork) :=
   (qualifiedHours began a && participation a) || goodFaithException a ||
-    (a.penaltyReliefApplies && !a.intentionalDisregard) ||
+    a.penaltyReliefApplies ||
     (a.unexcusedFailedHours > 0 && a.paidPenalty ≥ apprenticePenalty a)
 
 structure LaborCompliance where

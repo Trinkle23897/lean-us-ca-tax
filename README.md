@@ -2,6 +2,10 @@
 
 本项目以 2025 纳税年度为主，包含美国《国内税收法典》（Title 26）与加州《税收法典》（RTC）的条文、计算规则、证明和合成算例。加州普通担保房产税算例采用 2025–26 财年。
 
+[2025 年联邦与加州税法冲突记录](LAW_CONFLICTS.md)
+
+下列编译、测试和内核复验命令在 Linux devbox 的源码根目录运行。
+
 ## 先验一个个人所得税证明
 
 用 Lean 4.35.0 和 Lake，在仓库根目录编译申报身份模块及其依赖。只验这个算例可以省去整库编译。[安装 Lean 4.35.0](https://github.com/leanprover/lean4/releases/tag/v4.35.0)
@@ -233,6 +237,52 @@ FTB 两个示例的联邦应税分配额都是 800 美元。例一剩余州税�
 2026 年通过的 P.L. 119-108 §2 追溯适用于 2024-12-31 后开始的税年。设总统依 Stafford Act §401 宣告某地发生重大灾害，FEMA 确定灾害发生期从 2025-11-01 开始。合报夫妻在该地的两项资产于 11 月 2 日因这场灾害受损。联邦净损失 73,000 美元，减去一次 500 美元后，采用标准扣除仍可另扣 72,500 美元。[联邦修法 §2](https://www.govinfo.gov/content/pkg/PLAW-119publ108/html/PLAW-119publ108.htm)
 
 按该例不同的州税基，加州净损失为 61,000 美元。采用分项扣除时，减去一次 100 美元及 199,000 美元联邦调整后总收入的 10%，可列 41,000 美元。本例没有个人财产灾损收益，也未选择计入上一年。[加州 Schedule CA](https://www.ftb.ca.gov/forms/2025/2025-540-ca-instructions.html) · [FTB Pub. 1034](https://www.ftb.ca.gov/forms/misc/1034.pdf#page=4)
+
+### 申报、公司亏损、房产税和处罚的专题证明
+
+法条与税表在同一事实下给出不同结果时，可按条号查两项结果和执行依据。[法源冲突记录](LAW_CONFLICTS.md)
+
+完成整库编译后，在 Linux devbox 的项目目录检查全部 8 份工作表。它们的 263 项证明单独计数。以下命令逐篇编译，随后在空环境中重新检查。运行时输出文件只写入 devbox 的临时目录。
+
+```sh
+(
+  set -e
+  proofs=$(mktemp -d)
+  trap 'rm -rf "$proofs"' EXIT
+  export LEAN_PATH="$proofs:$PWD/.lake/build/lib/lean"
+  for module in CaliforniaAmounts IncomeAmounts CaliforniaFiling HistoricalBasis \
+                FilingAmounts CorporationAmounts CaliforniaPenalties LawConflictExamples
+  do
+    lake env lean --trust=0 -DElab.async=false -o "$proofs/$module.olean" "$module.lean"
+    printf 'import %s\n' "$module" >> "$proofs/SupplementAudit.lean"
+  done
+  lake env lean --root="$proofs" --trust=0 -o "$proofs/SupplementAudit.olean" "$proofs/SupplementAudit.lean"
+  lake env leanchecker --fresh SupplementAudit
+)
+```
+
+`CaliforniaPenalties` 对 28 个加州单段罚条逐一核对全文，证明在已认定责任原因、税款归属、期间和适用条件的前提下，两种算法对所有输入给出相同判断。过失或欺诈只涉及部分欠税时，要分清用来触发处罚的部分和计罚基数。销售税部门的并罚和宽免政策须按税种核实。[罚款证明](CaliforniaPenalties.lean)
+
+| 算例 | 定理 |
+|---|---|
+| 工资恰好达到门槛，全年单身且失明的人要申报吗 | [closed_conflict_range](FilingAmounts.lean) |
+| 母亲只有 1,351 美元应税利息时，谁需要申报 | [dependent_interest](FilingAmounts.lean) |
+| 先分报再合报，核税期限从哪天算 | [manual_four_and_five](FilingAmounts.lean) |
+| 改合报时，税表和退款请求各用哪一天 | [holiday_recovery](FilingAmounts.lean) |
+| 两笔转存税额相同，为什么一笔仍要报 Form 8889 | [trustee_or_indirect](FilingAmounts.lean) |
+| 同一笔 800 美元 HSA 提款，两地净税差 167 美元 | [medical_expense_state_credit](FilingAmounts.lean) |
+| 雇主次年付款，怎样对应本年 W-2 和 Form 8889 | [cross_year_hsa_tax](FilingAmounts.lean) |
+| 加州所得多 1 美元，公司的亏损抵扣和两地税额怎样变 | [ordinary_and_disaster](CorporationAmounts.lean) |
+| 暂停抵扣时哪一年的亏损余额可延期 | [one_dollar_extends_balance](CorporationAmounts.lean) |
+| 公司当年可扣的州税、估税与两地应补退额 | [separate_balances](CorporationAmounts.lean) |
+| 转出 50.01% 的表决权，哪些房产重估、由谁申报 | [voting_share_boundary](CorporationAmounts.lean) |
+| 七月转让后，全年税额、当年补征和迟报罚金各是多少 | [supplement_for_equity](CorporationAmounts.lean) |
+| BOE-100-B 的 90 日期限和两种罚金减免 | [entity_abatement](CorporationAmounts.lean) |
+| 年中跌价，但没有重估，按哪天的税册计迟报罚金 | [july_decline](CorporationAmounts.lean) |
+| 少报 8,900 美元销售税，过错只涉及一美分时怎样计罚 | [one_cent_on_a_return](CaliforniaPenalties.lean) |
+| 漏报、欺诈和无牌经营发生在同一期间时 | [manual_8900](CaliforniaPenalties.lean) |
+| 保险税漏报与已申报的缺额，过失罚能否叠加 | [insurance_causal_boundaries](CaliforniaPenalties.lean) |
+| 旧亏损已经抵过一年，第二次回抵的 unused 填多少 | [carryback_pool_for_2012](LawConflictExamples.lean) |
 
 ### 加州申报义务、退休账户和历史税基
 
