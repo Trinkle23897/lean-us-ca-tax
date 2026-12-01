@@ -6,29 +6,27 @@
 
 ## 当前进度（2026 年 12 月 1 日）
 
-**整条法律解释经外部独立审定的有 0 / 9,284 个。** 第一批逐条复核正在进行。由另一位 AI 审读者先查官方原文和年度效力，记下完整判断与边界，再对照现有程序。
+**正在和其他开源项目交叉验证。** 我们用一套 Lean 4 模型处理联邦和加州税法。先在各仓库中找出计算同一事项的规则，固定代码版本、税年和事实，比较结果。遇到差异，再逐项核对当年有效的法条、施行日期、规章、判决和报税说明。
 
-以有正文的**条文版本**为单位，同号的不同版本分别计数。9,284 个版本都已写入第一套 Lean 规则，完成逐段登记和机器审读。2,383 个版本还写了复算规则。
+对照项目包括 [CraneQ](https://github.com/craneq-io/engine)、[us-tax-code-lean](https://github.com/kavanaghpatrick/us-tax-code-lean)、[us-tax-model](https://github.com/emmilco/us-tax-model)、[PolicyEngine US](https://github.com/PolicyEngine/policyengine-us) 和 [RuleSpec US](https://github.com/TheAxiomFoundation/rulespec-us)。
 
-| 范围 | 第一套规则 | 第二套规则 | 其中已核验所列范围 | 其中仍有缺项 | 待写第二套 | 整条独立审定 |
+**整条法律解释经外部人工审定的有 0 / 9,284 个。** 下表按有正文的条文版本计数。同号的不同版本分别计数。
+
+| 范围 | 已逐段建模 | 有条文复算入口 | 已核对所列范围 | 仍有缺项 | 待补复算入口 | 外部人工审定 |
 |---|---:|---:|---:|---:|---:|---:|
 | 联邦 Title 26 | 1,900 | 286（15.1%） | 122 | 164 | 1,614 | 0 |
 | 加州 RTC | 7,384 | 2,097（28.4%） | 1,863 | 234 | 5,287 | 0 |
 | 合计 | 9,284 | 2,383（25.7%） | 1,985 | 398 | 6,901 | 0 |
 
-百分比分母是同一行的版本总数。长条、短条各算一个版本。按正文位置数，第二套已写出解释的有 14,372 / 87,647（16.4%）。位置也包括标题和表格单元。
+“已核对所列范围”和“仍有缺项”合计为有复算入口的版本数。按正文位置算，复算规则已写出解释的有 14,372 / 87,647（16.4%），包含标题和表格单元。
 
-## 两套 Lean 各能查到什么
+## 怎么核实一条法律
 
-- **第一套逐段执行。** 把每个判断的适用条件、例外、法律效果放回原文对应的位置。Lean 证明输入满足哪些条件时会得到哪个结果。9,166 个版本仍需从外部确认条文适用，部分结果是文字指引。
-- **第二套从具体事实复算。** 重读指定年度的条文，另写事实输入、法律要件和计算方法，列出前提与遗漏。Lean 证明这份程序对任意输入都符合写下的要件。用边界算例或两份规则之间的证明找差异，再回查原文。
-- **整条独立审定。** 先核实当年有效的全文及其引用，再核对程序中的每项要件、例外和效果。两份规则可能沿用同一个错误前提。表中的“已核验所列范围”只涵盖已写明的前提和范围。[核验标准](TaxLaw/StatutoryProof.lean) · [整条审定条件](TaxLaw/Whole.lean)
+在同一模型里，`assess` 按条号列出年度依据、适用条件、例外和待补资料。`calc` 接受具体事实。`witness` 返回计算结果及可重验的 Lean 证明。逐段判断中有 9,166 个版本需要外部确认适用性，部分效果是文字指引。[查询示例](#逐条复核-2025-年的法律解释) · [复验证明](#复验证明)
 
-例如，加州 §41007.4 把转移所有权、转移占有、交换、易货列入“购买”。第一套曾多要求一项对价。用**转移占有、没有对价**复算，两份答案不同。核对法条后，改正了第一套，并证明无论有无对价，两份规则对该定义的结论一致。是否实际征收电话附加费，还要核对零售、地点和豁免。[法条](https://cdtfa.ca.gov/lawguides/vol4/etusl/etusl-41007-4.html) · [对应证明](TaxLaw/CheckEmergencyServices.lean#L124)
+Lean 能证明程序对所有输入都符合写下的条件。要判断解释是否完整，还要查法律是否适用于该税年、条件有没有漏写、引用的其他规定会不会改变结果。来自其他项目的算例和另一位 AI 根据官方法源作出的判断都可以用来找反例。外部人工审定逐条登记审读者、日期、所审版本和结论。[核验条件](TaxLaw/StatutoryProof.lean) · [整条审定条件](TaxLaw/Whole.lean)
 
-## 接下来补什么
-
-优先完成整条解释的独立核实。每条保留原文出处、年度依据、复核者的判断、仍有疑点的部分和可复验的证明。需要时才另写一份规则找反例。独立 AI 对照与外部人工签认分别计数。外部签认要有可查验的审读者、所审版本、结论和日期。现版审定清单为空，正在补登记入口。遇到同一事实下两条规定给出不同结果，记录双方原文、适用日期、采用哪种读法及其依据。仍有分歧时保留两种结果或标明待核。[冲突笔记](LAW_CONFLICTS.md) · [按条号查看前提、遗漏和算例](#逐条复核-2025-年的法律解释) · [复验证明](#复验证明)
+例如，加州 RTC §41007.4 把转移占有列入“购买”。用**转移占有、没有对价**的事实复算，发现代码多加了对价条件。我们查回条文，删掉了多余条件。实际是否征收电话附加费，还要核对零售、地点和豁免。法源对同一事实给出不同结果时，记录各自的依据和对金额的影响。[法条](https://cdtfa.ca.gov/lawguides/vol4/etusl/etusl-41007-4.html) · [对应证明](TaxLaw/CheckEmergencyServices.lean#L124) · [冲突笔记](LAW_CONFLICTS.md)
 
 下列编译、测试和内核复验命令在 Linux devbox 的源码根目录运行。
 
@@ -107,15 +105,15 @@ Lean 核对登记的规范正文和顺序，证明每段至少有一个判断。
 
 ## 逐条复核 2025 年的法律解释
 
-用 `assess KEY` 查任意有正文的条文版本。结果包括年度依据、原文引用、机器审读意见、原算例的试算差异和第二套规则的核验状态。加州同号多版时须指定完整版本号。单用 `assess` 列出已有第二套规则的版本。
+用 `assess KEY` 查任意有正文的条文版本。结果包括年度依据、原文引用、机器审读意见、原算例的试算差异和条文复算规则的核验状态。加州同号多版时须指定完整版本号。单用 `assess` 列出已有条文复算规则的版本。
 
-已有第二套规则的 2,383 个版本共有 27,829 个正文位置，其中 14,372 个写有解释。其余 6,901 个版本的 59,818 个位置也有原规则和机器审读记录。按版本数计算，短条和有几百段的长条权重相同。
+已有条文复算规则的 2,383 个版本共有 27,829 个正文位置，其中 14,372 个写有解释。其余 6,901 个版本的 59,818 个位置也有逐段判断和机器审读记录。按版本数计算，短条和有几百段的长条权重相同。
 
-第二套规则从事实计算结果，逐项列明前提、遗漏、法源和年度依据。Lean 核对版本摘要及每段原文的顺序，证明对任意输入，程序返回一个结果当且仅当它满足写明的法律关系。每段都附有解释且未列遗漏，才登记为 `withinStatedScope`。列有遗漏的标为 `partial`，暂缺第二套规则的标为 `unresolved`。解释是否充分、所依赖的法律和事实是否成立，仍需独立确认。[逐条规则](TaxLaw/StatutoryCases.lean) · [范围内的证明与登记条件](TaxLaw/StatutoryProof.lean) · [条文和算例核验](StatutoryChecks.lean)
+条文复算规则从事实计算结果，逐项列明前提、遗漏、法源和年度依据。Lean 核对版本摘要及每段原文的顺序，证明对任意输入，程序返回一个结果当且仅当它满足写明的法律关系。每段都附有解释且未列遗漏，才登记为 `withinStatedScope`。列有遗漏的标为 `partial`，暂缺条文复算规则的标为 `unresolved`。解释是否充分、所依赖的法律和事实是否成立，仍需独立确认。[逐条规则](TaxLaw/StatutoryCases.lean) · [范围内的证明与登记条件](TaxLaw/StatutoryProof.lean) · [条文和算例核验](StatutoryChecks.lean)
 
-在原规则需要外部确认适用的 9,166 个版本中，1,917 个已有第二套规则并核验了所列范围，394 个有部分规则，6,855 个待建。上述 1,917 个版本中，1,798 个另列有前提。原算例出现文字指引的 4,759 个版本中，对应的数目是 1,270、278 和 3,211。原算例的 25,181 项文字指引分布在 23,472 个正文位置，其中 18,101 个位置尚缺第二套解释，涉及 3,351 个版本。要查某条指引能否直接计算，须核对第二套规则对应段落的解释和前提。
+在逐段判断需要外部确认适用的 9,166 个版本中，1,917 个已有条文复算规则并核验了所列范围，394 个有部分规则，6,855 个待建。上述 1,917 个版本中，1,798 个另列有前提。原算例出现文字指引的 4,759 个版本中，对应的数目是 1,270、278 和 3,211。原算例的 25,181 项文字指引分布在 23,472 个正文位置，其中 18,101 个位置尚缺可复算的解释，涉及 3,351 个版本。要查某条指引能否直接计算，须核对条文复算规则对应段落的解释和前提。
 
-使用第二套规则时，从 `statutoryReading.template` 取事实，保留年份、版本及摘要。例中 `US:55` 复算一笔股票出售的联邦常规税、净投资所得税和最低税。可以改查加州非居民税额 `CA:17041` 或两地分项扣除 `CA:17077`。
+使用条文复算规则时，从 `statutoryReading.template` 取事实，保留年份、版本及摘要。例中 `US:55` 复算一笔股票出售的联邦常规税、净投资所得税和最低税。可以改查加州非居民税额 `CA:17041` 或两地分项扣除 `CA:17077`。
 
 ```sh
 lake build taxlaw
@@ -125,7 +123,7 @@ taxlaw=.lake/build/bin/taxlaw
 "$taxlaw" witness < facts.json | jq -r .source | lake env lean --stdin
 ```
 
-`StatutoryChecks.every_version` 证明复核记录与两地有正文版本的清单一致。`LawAudit` 逐条核验原规则是否需外部确认、原算例中文字指引与待核判断的位置。对 33,336 处带条号的引用和 28,277 处按款项等编号的引用，程序复核所在原句及偏移。位置和判断编号从 0 起算。[法源对照记录](TaxLaw/StatutorySources.lean) · [定位与校验](TaxLaw/StatutoryBasis.lean)
+`StatutoryChecks.every_version` 证明复核记录与两地有正文版本的清单一致。`LawAudit` 逐条核验逐段判断是否需外部确认、原算例中文字指引与待核判断的位置。对 33,336 处带条号的引用和 28,277 处按款项等编号的引用，程序复核所在原句及偏移。位置和判断编号从 0 起算。[法源对照记录](TaxLaw/StatutorySources.lean) · [定位与校验](TaxLaw/StatutoryBasis.lean)
 
 136 处带条号的范围引用按法典、法规或颁布法列出中间目标，共 1,142 项。`otherCode` 记录 1,935 个不同目标的查证方法和结果，包括已废止、仅核到法规标题等情况。
 
@@ -139,7 +137,7 @@ taxlaw=.lake/build/bin/taxlaw
 - **房地产投资信托的租金特别税。** 法典编者在 §857 脚注 2 推定，§856(d)(8)(F) 应为 (d)(9)(F)。以 §52 判断客户关联关系时，本例若适用可比服务豁免，§857(b)(7) 特别税从 900 美元降到 650 美元。另一项租金豁免成立时，剩余特别税为 100 美元。获豁免部分仍可能按 §482 调整所得。[§857 脚注 2](https://uscode.house.gov/us/usc/t26/s857/) · [IRS 裁定 2002-38](https://www.irs.gov/pub/irs-drop/rr-02-38.pdf#page=4)
 - **加州两项亏损规则适用的年份互不重叠。** §24416.22 写的是 §22416.7。即使按 §24416.7 理解，后者的特殊农损只涉及 2001、2002 年开始的税年。前者的 20 年结转期从 2008 年开始的税年才适用。[§24416.22](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=24416.22.) · [§24416.7](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=24416.7.)
 
-用 `assess KEY` 查 `sourceReview.citations` 中的 `identification` 和 `statutoryReading.paragraphs` 中同一段的解释。`LawAudit` 检查每处疑似错引都附有第二套解释。要复算上面的年金罚款，运行下列命令。[两种罚款结果](TaxLaw/CheckFederalDisputes.lean) · [农损期间证明](TaxLaw/CheckFederalCaliforniaLoss.lean)
+用 `assess KEY` 查 `sourceReview.citations` 中的 `identification` 和 `statutoryReading.paragraphs` 中同一段的解释。`LawAudit` 检查每处疑似错引都附有条文复算解释。要复算上面的年金罚款，运行下列命令。[两种罚款结果](TaxLaw/CheckFederalDisputes.lean) · [农损期间证明](TaxLaw/CheckFederalCaliforniaLoss.lean)
 
 ```sh
 lake build +TaxLaw.CheckFederalDisputes
@@ -161,22 +159,22 @@ LEAN
 
 例如加州 §17053.98.1(l)(2)(G) 按数字 (1) 至 (6) 引用同段的六项绩效指标，印本却用字母编号。记录保留这个分歧。其他疑似款项错引也单独说明，与按条号回查的 13 处分别计数。[加州原文](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17053.98.1.)
 
-在 1,985 个核验了所列范围的版本中，424 个有被引条文换版提示，130 个有相对引用需要结合上下文或被引条文再定位，去重后共 458 个。已核验一个具体问题的答案，引用另一条来处理其他问题时仍须核对适用版本。按条号回查的 13 处疑似错引涉及的 12 个版本均列在「第二套规则有缺项」中。
+在 1,985 个核验了所列范围的版本中，424 个有被引条文换版提示，130 个有相对引用需要结合上下文或被引条文再定位，去重后共 458 个。已核验一个具体问题的答案，引用另一条来处理其他问题时仍须核对适用版本。按条号回查的 13 处疑似错引涉及的 12 个版本均列在「条文复算规则有缺项」中。
 
-第 119 届国会立法对照表涉及 185 个联邦版本，加州颁布法对照涉及 481 个版本。对照记录也包括注记、拨款和编排调整。`LawAudit` 逐项核对这 666 个版本都有第二套规则。其中 332 个已核验所列范围，334 个列明缺项。
+第 119 届国会立法对照表涉及 185 个联邦版本，加州颁布法对照涉及 481 个版本。对照记录也包括注记、拨款和编排调整。`LawAudit` 逐项核对这 666 个版本都有条文复算规则。其中 332 个已核验所列范围，334 个列明缺项。
 
 - 加州租房抵免。`CA:17053.5` 采用 2025 年 Form 540 表册的合报门槛，FTB 的抵免简介低 1 美元。合报且满足其他条件、剩余税额足够时，调整后总收入 107,988 美元可抵 120 美元，107,989 美元超限。[2025 年 Form 540](https://www.ftb.ca.gov/forms/2025/2025-540-booklet.html) · [FTB 抵免简介](https://www.ftb.ca.gov/file/personal/credits/nonrefundable-renters-credit.html)
 - S 公司内含收益税。`CA:23809` 算例中，一家非金融 C 公司于 2019 年 1 月 1 日转为 S 公司，2025 年 2 月 1 日出售资产。2 万美元内含收益已过联邦五年认列期，还在加州十年期内。该笔收益的公司层面内含收益税分别为 0 和 1,768 美元。[联邦申报说明](https://www.irs.gov/instructions/i1120ssd) · [加州 2025 年 Form 100S](https://www.ftb.ca.gov/forms/2025/2025-100s-booklet.html)
 
 加州议会列示生效日晚于 2025 年的 193 个版本已与 44 部颁布法逐段比对，并分别记录对 2025 年事项的影响。91 个已核验所列范围，102 个仍有缺项。运行 `assess KEY` 时，先读 `sourceReview.comparison.dateReading` 和 `statutoryReading.yearBasis`。原算例按所给版本的文字与假设演算，可能包含以后年度才适用的规定。
 
-例如，`CA:17138.8` 和 `CA:24308.10` 的第二套规则按 SB 946 核对收款人、项目和住宅减灾费用。示例款项为 2,500 美元，按 FTB 对 2025 年的解释可排除 0 美元，按 SB 195 扩大后的定义可排除 2,500 美元。`differentYears` 同时列出两项结果。若改为此前已适用的政府法 §8654.2 项目并满足费用条件，两种口径均排除 2,500 美元。[Lean 规则](TaxLaw/CheckWildfire.lean) · [2025 年申报说明](https://www.ftb.ca.gov/forms/2025/2025-4197-instructions.pdf) · [FTB 对修法适用时间的分析，第 2 页](https://www.ftb.ca.gov/tax-pros/law/legislation/2025-2026/SB195-082826.pdf#page=2)
+例如，`CA:17138.8` 和 `CA:24308.10` 的条文复算规则按 SB 946 核对收款人、项目和住宅减灾费用。示例款项为 2,500 美元，按 FTB 对 2025 年的解释可排除 0 美元，按 SB 195 扩大后的定义可排除 2,500 美元。`differentYears` 同时列出两项结果。若改为此前已适用的政府法 §8654.2 项目并满足费用条件，两种口径均排除 2,500 美元。[Lean 规则](TaxLaw/CheckWildfire.lean) · [2025 年申报说明](https://www.ftb.ca.gov/forms/2025/2025-4197-instructions.pdf) · [FTB 对修法适用时间的分析，第 2 页](https://www.ftb.ca.gov/tax-pros/law/legislation/2025-2026/SB195-082826.pdf#page=2)
 
 联邦有 1,878 条与 2024 年官方法典逐段按出现顺序对照，22 条为新增条文。对直接改动，`comparison` 列明修法条款及其生效规则，也标出 119-138 发布版之后的变化。加州有 6,903 个版本与上一会期的版本及完整段落序列相同，其余 481 个版本核对通过的法案文本。正文相同仍可能因适用日期、其他条文或外部条件而产生不同结果。[联邦历史正文](https://www.govinfo.gov/app/details/USCODE-2024-title26) · [第 119 届国会第一会期](https://uscode.house.gov/classification/tbl119cd_1st.html) · [第二会期](https://uscode.house.gov/classification/tbl119cd_2nd.html) · [加州议会](https://leginfo.legislature.ca.gov/faces/codesTOCSelected.xhtml?tocCode=RTC)
 
 联邦还逐条比对了 119-73 与 119-138 两个发布版的条款层级、编号、状态和文字。119-73 截至 2026-01-23，已收录 2025 年末的修法。主快照的 1,900 个正文版本中，1,879 个一致，11 个有编注、标点等变化，8 个经修法改写，2 个后加。前后都收录的条文中，另有 14 个版本的生效或未来调整注记变化，其中 3 个的正文也变了。[119-73 下载页](https://uscode.house.gov/download/releasepoints/us/pl/119/73/usc-rp@119-73.htm) · [第 119 届国会第二会期对照表](https://uscode.house.gov/classification/tbl119cd_2nd.html)
 
-改写的 8 条是 §§62、63、165、4980D、9503、9504、9508、9831。后加的两条是 §§139M、9826。这 10 条均已有第二套规则。灾害损失修法追溯适用于 2025 年。§139M 适用于 2025 年后开始的税年，2025 年山火救济款另依 P.L. 118-148 §3 处理。主快照之后，§7803 关于纳税人权益保护办公室权限的修法也有追溯效力。[灾害损失及山火救济修法](https://www.govinfo.gov/content/pkg/PLAW-119publ108/html/PLAW-119publ108.htm) · [山火救济的旧法](https://www.govinfo.gov/content/pkg/PLAW-118publ148/html/PLAW-118publ148.htm) · [§7803 修法](https://www.govinfo.gov/content/pkg/PLAW-119publ139/html/PLAW-119publ139.htm)
+改写的 8 条是 §§62、63、165、4980D、9503、9504、9508、9831。后加的两条是 §§139M、9826。这 10 条均已有条文复算规则。灾害损失修法追溯适用于 2025 年。§139M 适用于 2025 年后开始的税年，2025 年山火救济款另依 P.L. 118-148 §3 处理。主快照之后，§7803 关于纳税人权益保护办公室权限的修法也有追溯效力。[灾害损失及山火救济修法](https://www.govinfo.gov/content/pkg/PLAW-119publ108/html/PLAW-119publ108.htm) · [山火救济的旧法](https://www.govinfo.gov/content/pkg/PLAW-118publ148/html/PLAW-118publ148.htm) · [§7803 修法](https://www.govinfo.gov/content/pkg/PLAW-119publ139/html/PLAW-119publ139.htm)
 
 例如，`assess US:68` 列出原算例实际计算的年份 2026，以及适用于 2025 年的旧法。`assess CA:17077` 按加州指定日期核对旧版 §68，并处理州法修改。两地使用同一组夫妻合报事实，联邦分项扣除额为 42,000 美元，加州按适用门槛和受保护项目计算后扣减 6,000 美元，余 19,000 美元。[计算和证明](TaxLaw/CheckItemization.lean) · [联邦修法 §70111](https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm) · [加州工作表](https://www.ftb.ca.gov/forms/2025/2025-540-ca-instructions.html)
 
@@ -194,7 +192,7 @@ LEAN
 
 - **加州居民的 HSA 医疗支出。** 州扣除额可以计入合格的州医疗费增额。计算高收入扣除削减和 AMT 调整时，两张工作表第 2 行都使用联邦 Schedule A 的医疗费。55 岁单身居民的工资为 400,000 美元，已付州和地方税 32,000，其中房产税 2,000，合格 HSA 医疗支出为 55,000。修正前多保护了 25,000 美元的医疗费。修正后州分项扣除从 25,400 降至 18,132，州净税从 31,308 升至 32,056，增加 748 美元。联邦净税为 100,147，两地实际 AMT 均为零。[FTB 分项扣除工作表](https://www.ftb.ca.gov/forms/2025/2025-540-ca-instructions.html) · [Schedule P 第 2 行](https://www.ftb.ca.gov/forms/2025/2025-540-p.pdf#page=1) · [证明](TaxLaw/CheckWorksheetItemizers.lean)
 - **S 公司收益结转。** 对适用财政部条例的资产组，只有实际认列额达到应税所得上限，才列出因该上限而结转的超额。净内含收益 20,000 美元、应税所得上限 10,000 美元、未认列余额 5,000 美元时，加州一般公司税为 442 美元，结转由 10,000 修正为零。余额与上限同为 10,000 时，结转为 10,000。次年使用仍须核对剩余额度。分期收款、过渡期选举与多组分摊列为缺项。[财政部条例第 (c) 款](https://www.govinfo.gov/content/pkg/CFR-2025-title26-vol13/xhtml/CFR-2025-title26-vol13-sec1-1374-2.html) · [FTB 征管手册第 5 章](https://www.ftb.ca.gov/tax-pros/procedures/s-corp-handbook/s-corp-chapter-5.pdf#page=27) · [证明](TaxLaw/CheckWorksheetFirm.lean)
-- **联邦学生贷款利息。** 一名单身雇员有 86,000 美元工资、2,500 美元合格利息，先扣 2,400 美元传统 IRA 缴款后，利息可全额扣除。取消同一笔 IRA 缴款，利息扣除为 2,333。第二套规则逐笔核对原贷款用途、日期和重融资，证明在指定取整方式下，递减公式与按剩余比例算出的扣除额一致。[Schedule 1 第 21 行](https://www.irs.gov/pub/irs-prior/i1040gi--2025.pdf#page=99) · [IRS 学生贷款说明](https://www.irs.gov/pub/irs-prior/p970--2025.pdf#page=30) · [证明](TaxLaw/CheckWorksheetEducation.lean)
+- **联邦学生贷款利息。** 一名单身雇员有 86,000 美元工资、2,500 美元合格利息，先扣 2,400 美元传统 IRA 缴款后，利息可全额扣除。取消同一笔 IRA 缴款，利息扣除为 2,333。条文复算规则逐笔核对原贷款用途、日期和重融资，证明在指定取整方式下，递减公式与按剩余比例算出的扣除额一致。[Schedule 1 第 21 行](https://www.irs.gov/pub/irs-prior/i1040gi--2025.pdf#page=99) · [IRS 学生贷款说明](https://www.irs.gov/pub/irs-prior/p970--2025.pdf#page=30) · [证明](TaxLaw/CheckWorksheetEducation.lean)
 - **境外收入加回。** 2025 年 IRS 申报表取 Form 2555 第 45 行和第 50 行之和。按这一口径，第一对夫妻的老年人扣除为 6,000 美元，另一合报算例的小费扣除 25,000 美元，加班扣除 15,000 美元。单身算例的州和地方税扣除上限为 28,000 美元。程序另按第 43 行毛额作字面推算，以上各项依次为 5,880、24,900、14,900、25,000 美元。第 44 和第 50 行相等时，两种加回额相同。[Form 2555](https://www.irs.gov/pub/irs-prior/f2555--2025.pdf#page=3) · [Schedule 1-A](https://www.irs.gov/pub/irs-prior/f1040s1a--2025.pdf) · [Schedule A](https://www.irs.gov/pub/irs-prior/i1040sca--2025.pdf#page=7) · [证明](TaxLaw/CheckWorksheetSchedule1A.lean)
 - **加州租房抵免。** 对一位可被他人申报为受扶养人、但实际无人申报的单身租户，按条文与申报表问法分别得 60 美元和零。只在加州居住部分年度的另一位单身租户，按 9 个居住整月或其中 6 个付租整月计算，抵免分别为 45 和 30 美元。[加州 §17053.5](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17053.5.) · [FTB 540NR 表册](https://www.ftb.ca.gov/forms/2025/2025-540nr-booklet.html) · [证明](TaxLaw/CheckWorksheetFirm.lean)
 - **境外住房费。** 2024 年递延扣除 5,000 美元。2025 年单身受雇者收入 160,000 美元，无当年可扣住房额。按 §911 及条例使用上年余额，普通税为 2,220 美元。若因 Form 2555 第 33 行为零而跳过第 IX 部分，普通税为 3,420 美元。两项结果均采用 IRS 税率叠加工作表。计算合并两地住房限额时，先相加美分，在填第 29b 行时取整。[联邦 §911](https://uscode.house.gov/us/usc/t26/s911/) · [Form 2555](https://www.irs.gov/pub/irs-prior/f2555--2025.pdf#page=3) · [住房费、结转和两地联算](TaxLaw/CheckForeignResidence.lean)
@@ -238,7 +236,7 @@ lake env lean IncomeAmounts.lean
 
 沿用 IRS 的境外自雇例，收入 150,000 美元，费用 50,000 美元，可扣的一半自雇税为 7,065 美元。补设夫妻合报，双方均符合老年人扣除条件，境外合格天数 365 天，住房费用 25,800 美元，另有境内应税利息 92,065 美元。Form 2555 第 43、44、45、50 行依次为 130,000、49,456、80,544、5,000 美元。[IRS 自雇算例](https://www.irs.gov/individuals/international-taxpayers/figuring-the-foreign-earned-income-exclusion) · [Form 2555](https://www.irs.gov/pub/irs-prior/f2555--2025.pdf#page=3)
 
-两人支付合格学贷利息 2,500 美元。按工作表，用于计算学贷扣除递减额的收入（MAGI）为 185,000 美元，可扣 1,250 美元。如果漏加住房扣除，会算出 1,667 美元。改加第 43 行会算出零。固定学贷扣除 1,250 美元后，按申报表两人合计可扣的老年人扣除额为 7,950 美元，按毛额推算则为 2,615.28 美元。使用 §221 第二套规则时，若已在输入所得中撤回这两项境外调整，直接使用该数额。[IRS 学贷工作表](https://www.irs.gov/pub/irs-prior/p970--2025.pdf#page=35)
+两人支付合格学贷利息 2,500 美元。按工作表，用于计算学贷扣除递减额的收入（MAGI）为 185,000 美元，可扣 1,250 美元。如果漏加住房扣除，会算出 1,667 美元。改加第 43 行会算出零。固定学贷扣除 1,250 美元后，按申报表两人合计可扣的老年人扣除额为 7,950 美元，按毛额推算则为 2,615.28 美元。复算 §221时，若已在输入所得中撤回这两项境外调整，直接使用该数额。[IRS 学贷工作表](https://www.irs.gov/pub/irs-prior/p970--2025.pdf#page=35)
 
 #### 夫妻分报与合报的每发行人限额
 
@@ -392,9 +390,9 @@ FTB 工作表 I 按持有人合并传统 IRA。每人填自己的应税分配、
 
 在已核验所列范围的 1,985 个版本中，119 个未另列前提或缺项。其他 AI 对照公开法源、目录、年度和交叉引用，另写一套判断。联邦 48 个，加州 71 个，共 226 个正文位置。
 
-这 119 个版本涉及 42 条联邦查阅指引、51 条法定名称、4 项加州销售和使用税定义、1 项议会征管义务、2 个因加州第 15 号提案未获通过而未施行的候选版本、9 项电话附加费规定和 10 项赛马税规定。Lean 核对摘要、正文和顺序，证明两套判断对各条所问问题的每个输入都给出相同结果。逐条记录列明需另核的法律和事实。
+这 119 个版本涉及 42 条联邦查阅指引、51 条法定名称、4 项加州销售和使用税定义、1 项议会征管义务、2 个因加州第 15 号提案未获通过而未施行的候选版本、9 项电话附加费规定和 10 项赛马税规定。Lean 核对摘要、正文和顺序，证明对各条所问问题，所有输入的结果都符合独立写下的判断。逐条记录列明需另核的法律和事实。
 
-原规则对这 119 个版本均要求先确认适用性。58 个原算例曾返回文字指引。第二套规则可直接回答其中 43 个名称问题、10 个转引问题，以及加州议会的征管义务、负责征收的部门、两种附加费、赛马住所和州委员会制定规则及表格的义务。
+逐段判断对这 119 个版本均要求先确认适用性。58 个原算例曾返回文字指引。条文复算规则可直接回答其中 43 个名称问题、10 个转引问题，以及加州议会的征管义务、负责征收的部门、两种附加费、赛马住所和州委员会制定规则及表格的义务。
 
 - **条号找得到，所指事项仍可能改过位置。** 联邦 §7103(a)(4) 关于暂缓征收罚款的担保仍指向 §6672(b)。1996 年改号后，(b) 是预先通知，担保在 (c)。依 §7806(a)，原句中的 `see` 只供查阅。将原句和改号依据一同列在 `US:7103`。[§7103](https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleF-chap73-sec7103.htm) · [§6672 及修法注记](https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleF-chap68-subchapB-partI-sec6672.htm) · [§7806](https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleF-chap80-subchapA-sec7806.htm)
 - **定义中的否定结果有适用边界。** 加州 §§6005、6013 采用开放列举，`false` 只表示这项事实未满足本条列明的条件。2025 年的 §6016 核对动产是否可由感官感知，租赁固定装置、已安装的公共事业线路等还要分别核对特别规定。[§6002](https://cdtfa.ca.gov/lawguides/vol1/sutl/6002.html) · [§6016.3](https://cdtfa.ca.gov/lawguides/vol1/sutl/6016-3.html) · [§6016.5](https://cdtfa.ca.gov/lawguides/vol1/sutl/6016-5.html)
@@ -417,7 +415,7 @@ LEAN
 
 - **继承后迟收财产。** 普通继承适用 §1014 时，取得日追溯至死亡日。本例被继承人于 2024 年 1 月 1 日去世，受益人于 2025 年 4 月 30 日收到财产，次日出售，持有期为 486 天。取得后一年内出售有单独的长期认定规则。[联邦 §1223](https://uscode.house.gov/us/usc/119-138/t26/s1223/) · [26 CFR §1.1014-4(a)(2)](https://www.govinfo.gov/content/pkg/CFR-2025-title26-vol13/xhtml/CFR-2025-title26-vol13-sec1-1014-4.html)
 - **加州旧股递延。** 本例于 2012 年 12 月 31 日出售合格旧股，2013 年 2 月 28 日购入替代股，恰在含出售当日的 60 日期限内。递延额为 55,000 美元，替代股税基为 45,000 美元，2025 年出售时的利得为 90,000 美元。晚一天购入，递延额为零，2025 年利得为 35,000 美元。[AB 1412](https://www.leginfo.ca.gov/pub/13-14/bill/asm/ab_1401-1450/ab_1412_bill_20131004_chaptered.htm)
-- **加州房产分类。** 原模型把仍扎根在地的七龄枣椰树判为动产。现按土地处理。本例的树由人种植，已过免税期，满八龄后列为土地改良物。新证明同时核对原模型和第二套规则对各树龄的分类。[加州 §105](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=105.) · [BOE 规则 121](https://www.boe.ca.gov/proptaxes/pdf/rules/Rule121.pdf) · [规则 131](https://www.boe.ca.gov/proptaxes/pdf/rules/Rule131.pdf)
+- **加州房产分类。** 原模型把仍扎根在地的七龄枣椰树判为动产。现按土地处理。本例的树由人种植，已过免税期，满八龄后列为土地改良物。程序现已对各树龄的分类作逐输入核验。[加州 §105](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=105.) · [BOE 规则 121](https://www.boe.ca.gov/proptaxes/pdf/rules/Rule121.pdf) · [规则 131](https://www.boe.ca.gov/proptaxes/pdf/rules/Rule131.pdf)
 
 各项在 Lean 中都有边界算例，可以分别运行 `assess US:1223`、`assess CA:18036.5`、`assess CA:104` 查适用前提和计算规则。[持有期](TaxLaw/CheckFederalHistoricalTerm.lean) · [替代股税基](TaxLaw/CheckFormerShares.lean) · [不动产分类](TaxLaw/CheckCaliforniaElectionResult.lean)
 
