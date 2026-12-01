@@ -46,9 +46,55 @@ structure Possible where
   positions : List (Nat × Nat)
   deriving FromJson
 
+structure Identification where
+  finding : String
+  note : String
+  sources : List String
+  deriving FromJson
+
+def Identification.documented (r : Identification) : Bool :=
+  ["former","moved","located","otherLaw","notCitation","unresolved"].contains r.finding &&
+    !r.note.trimAscii.isEmpty && !r.sources.isEmpty &&
+    r.sources.all (fun u => u.startsWith "https://")
+
+structure Target where
+  item : String
+  resolution : String
+  identification : Option Identification := none
+  deriving FromJson
+
+def Target.gap (t : Target) : Bool :=
+  ["noCurrentSection","noBody","missingSubdivision","checkSubdivision","checkUnitStatus"].contains t.resolution
+
+def Target.traced (t : Target) : Bool :=
+  match t.identification with
+  | none => !t.gap
+  | some r => r.documented
+
+theorem lookup_gap_explained (ts : List Target) (ok : ts.all Target.traced)
+    (t : Target) (mem : t ∈ ts) (h : t.gap) :
+    ∃ r, t.identification = some r ∧ r.documented := by
+  have a := List.all_eq_true.mp ok t mem
+  cases e : t.identification with
+  | none => simp [Target.traced, e, h] at a
+  | some r => exact ⟨r, rfl, by simpa [Target.traced, e] using a⟩
+
+structure Named where
+  position : Nat
+  targets : List Target
+  rangeInterior : Option (List Target)
+  deriving FromJson
+
 /-- An inferred local address must designate a nonempty interval inside
     a version in this edition. Preserve ambiguous and missing labels. -/
-def checkTargets (roster : Std.HashMap String Entry) (info : Json) : Except String Unit := do
+def checkTargets (roster : Std.HashMap String Entry) (info : Json)
+    (explained : Array Bool) : Except String Unit := do
+  for row in (← info.getObjValAs? (List Named) "citations") do
+    let targets := row.targets ++ row.rangeInterior.getD []
+    unless targets.all Target.traced do throw "Undocumented statutory reference"
+    let disputed := targets.any fun t => t.identification.any (·.finding == "unresolved")
+    if disputed && explained[row.position]? != some true then
+      throw s!"No interpretation of disputed reference at position {row.position}"
   for ref in (← info.getObjValAs? (List Json) "relativeCitations") do
     let sole := (← ref.getObjValAs? String "resolution") == "candidate"
     let .ok key := ref.getObjValAs? String "section" | do
@@ -64,7 +110,7 @@ def checkTargets (roster : Std.HashMap String Entry) (info : Json) : Except Stri
           throw ("Invalid target interval in " ++ key)
 
 def Entry.validate (e : Entry) (anchor : Anchor) (body : Array (String × String))
-    (unconfirmed : Bool) (roster : Std.HashMap String Entry) : Except String Nat := do
+    (unconfirmed : Bool) (roster : Std.HashMap String Entry) (explained : Array Bool) : Except String Nat := do
   let info ← e.review
   let old ← info.getObjVal? "originalModel"
   if anchor != e.anchor || body.size != e.positionCount ||
@@ -84,7 +130,7 @@ def Entry.validate (e : Entry) (anchor : Anchor) (body : Array (String × String
   let relatives ← info.getObjValAs? (List Citation) "relativeCitations"
   unless citations.all (Citation.bound body) && relatives.all (Citation.bound body) do
     throw ("Wrong source citation at " ++ anchor.key)
-  checkTargets roster info
+  checkTargets roster info explained
   let questions ← info.getObjValAs? (List StatutoryQuestion.Issue) "questions"
   unless StatutoryQuestion.partition 0 body.size questions &&
       questions.all (StatutoryQuestion.Issue.bound body) do

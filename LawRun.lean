@@ -1,7 +1,7 @@
 import TaxLaw.API
 import TaxLaw.VersionExamples
 import TaxLaw.ReviewCatalogue
-import TaxLaw.StatutoryCases
+import TaxLaw.ReviewedTexts
 import TaxLaw.StatutorySources
 import TaxLaw.StatutoryExperiment
 
@@ -31,6 +31,7 @@ private def assess (key : String) (experiment : Option String := none) : Except 
     ("originalSample", toJson name), ("status", toJson status),
     ("questionMethod", toJson "GPT-6-Luna proposed edits and predictions. GPT-6.1-Terra drafted readings from the text and observations without the predictions. These notes concern the original example and have no external legal signoff."),
     ("sourceReview", evidence), ("observations", toJson results),
+    ("textComparison", toJson (TaxLaw.ReviewedTexts.reports.find? (·.anchor.key == version))),
     ("statutoryReading", toJson (site.map (·.describe)))]
 
 private def experimentWitnesses : Except String Json := do

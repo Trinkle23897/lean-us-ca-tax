@@ -8,6 +8,7 @@ def doubleTax : Article "CA:102" :=
 inductive Object where
   | landRight | mineMineralQuarryStandingTimberOrIncident
   | buildingStructureFixtureFenceOnLand
+  /-- A perennial tree or vine still growing on the land. Use other for a detached plant. -/
   | fruitNutOrnamentalTreeOrVine (natural exempt : Bool) (datePalmAge : Option Nat)
   | other
   deriving Repr, DecidableEq
@@ -19,17 +20,19 @@ def improved : Object → Bool
   | .buildingStructureFixtureFenceOnLand => true
   | .fruitNutOrnamentalTreeOrVine natural exempt palm => !natural && !exempt && !(palm.any (· < 8))
   | _ => false
+/-- Under BOE Rules 121 and 131(f), rooted perennials excluded from
+    improvements (including a taxable date palm under eight) are land.
+    Rule 131(g) separately governs the roll column for exempt plants. -/
 def real (q : Asset) :=
-  q.privateOwnershipPossible &&
-    (q.category == .landRight || q.category == .mineMineralQuarryStandingTimberOrIncident || improved q.category)
+  q.privateOwnershipPossible && q.category != .other
 def active88 (otherRequirements : Bool) := decide (8213054 > 8885569) && otherRequirements
 def property : Article "CA:103" := ⟨onFacts Asset.privateOwnershipPossible⟩
 def land : Article "CA:104" := ⟨onFacts real⟩
 def structureAssets : Article "CA:105" :=
-  ⟨direct (fun x : Bool × Asset => !active88 x.1) (fun x => improved x.2.category)⟩
+  ⟨direct (fun x : Bool × Asset => !active88 x.1) (fun x => x.2.privateOwnershipPossible && improved x.2.category)⟩
 def alternateAssets : Article "CA:105" :=
   ⟨direct (fun x : Bool × Asset => active88 x.1)
-     (fun x => improved x.2.category && !x.2.hypothetical83_5Solar)⟩
+     (fun x => x.2.privateOwnershipPossible && improved x.2.category && !x.2.hypothetical83_5Solar)⟩
 def personalGoods : Article "CA:106" :=
   ⟨direct (fun x : Bool × Asset => !active88 x.1) (fun x => x.2.privateOwnershipPossible && !real x.2)⟩
 def alternateGoods : Article "CA:106" :=

@@ -102,6 +102,22 @@ theorem income_limit_is_strict :
     audit .recession true {x with claimYear := 2025} = .ordinary (0,0) :=
   by decide +kernel
 
+/-- RTC §24416.22 prints §22416.7. Even reading it as §24416.7,
+    those two origin windows are disjoint. This does not determine
+    extensions for an older unused loss. -/
+theorem affected_farm_not_twenty (x : Situs) (h : qualifyAtSource true true x) :
+    x.source.starts.year + 9 ≤ 2011 ∧ periods x.source.starts.year = .outside := by
+  have orig : x.source.area = .affectedFarm ∧ Loss.sourceEligible x.source := by
+    simp [qualifyAtSource] at h
+    grind
+  have year : x.source.starts.year < 2003 := by
+    have ok := orig.2
+    simp [Loss.sourceEligible,orig.1] at ok
+    grind
+  have first : ¬2008 ≤ x.source.starts.year := by omega
+  have last : ¬x.source.starts.year > 2025 := by omega
+  exact ⟨by omega, by simp [periods,since08,first,last,liftAnswer]⟩
+
 theorem old_programs_expire :
     area false true {localFarm false true with year := 2025} = .ordinary (2010,0) ∧
     area true false {localFarm true false with year := 2025} = .ordinary (2011,0) :=

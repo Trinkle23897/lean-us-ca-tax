@@ -9,6 +9,7 @@ import ReplayAll
 import BookChecks
 import ReviewChecks
 import StatutoryChecks
+import TaxLaw.ReviewedTexts
 import TaxLaw.StatutorySources
 import TaxLaw.StatutoryExperiment
 import Lean
@@ -131,7 +132,7 @@ def classify (env : Environment) (key : String) (side : TaxLaw.SectionRule.Branc
 /-- Check the public command's output and the exact set of follow-up addresses,
     independently of the source generator and of the stated totals. -/
 def checkFollowUps (sources : Std.HashMap String TaxLaw.StatutoryBasis.Entry)
-    (modelled : Std.HashSet String) :
+    (modelled : Std.HashMap String (Array Bool)) :
     Except String (Array (String × List TaxLaw.StatutoryQuestion.Observation)) := do
   let roster := Required.usBody ++ Required.caBody
   let mut observations := #[]
@@ -196,23 +197,31 @@ run_cmd do
   let fragments := Registered.fragments ++ ReviewChecks.fragments
   for item in fragments do
     for w in item.facts do wanted := wanted.insert w.label
-  for label in TaxLaw.StatutoryCases.theorems do
+  let names := TaxLaw.StatutoryCases.theorems ++ TaxLaw.ReviewedTexts.theorems
+  for label in names do
     if wanted.contains label then throwError "Duplicate statutory theorem {label}"
     wanted := wanted.insert label
+  for report in TaxLaw.ReviewedTexts.reports do
+    let name := report.lemma.toName
+    let site := Name.str `TaxLaw.StatutoryCases report.anchor.key
+    let some d := env.find? name | throwError "Missing text comparison {name}"
+    unless d.isTheorem && d.type.isAppOfArity ``TaxLaw.TextReading.Confirms 3 &&
+        d.type.getAppArgs[0]!.isConstOf site do
+      throwError "Unrelated statutory reading {name}"
   let statutory := StatutoryChecks.assessments
   let roster := TaxLaw.StatutoryCases.sites.map (·.anchor)
   unless statutory.map (·.site.anchor) == roster do throwError "Incomplete statutory checks"
-  let mut seen : Std.HashSet String := {}
+  let mut explained : Std.HashMap String (Array Bool) := {}
   for s in TaxLaw.StatutoryCases.sites do
     let key := s.anchor.key
-    if seen.contains key then throwError "Duplicate statutory model {key}"
-    seen := seen.insert key
+    if explained.contains key then throwError "Duplicate statutory model {key}"
+    explained := explained.insert key (s.paragraphs.map (fun p => !p.interpretation.trimAscii.isEmpty)).toArray
     unless wanted.contains s.lemma do throwError "Unknown statutory agreement {s.lemma}"
     let n := Name.str `StatutoryChecks key
     let some d := env.find? n | throwError "No section correspondence at {n}"
     unless d.isTheorem && d.type.isAppOf ``TaxLaw.StatutoryCheck.Checked do
       throwError "Invalid section correspondence at {n}"
-  let observations ← match RulesInspect.checkFollowUps sources seen with
+  let observations ← match RulesInspect.checkFollowUps sources explained with
     | .ok xs => pure xs
     | .error msg => throwError "{msg}"
   let mut axioms : Std.HashSet Name := {}
@@ -339,7 +348,7 @@ run_cmd do
   for p in Registered.positionIndex do
     let a := p.model.sectionVersion
     let some entry := sources[a.key]? | throwError "Missing source evidence for {a.key}"
-    match entry.validate a p.body.toArray (unconfirmed.contains a.key) sources with
+    match entry.validate a p.body.toArray (unconfirmed.contains a.key) sources (explained.getD a.key #[]) with
     | .error msg => throwError "{msg}"
     | .ok n => boundCitations := boundCitations + n
   let shown ← liftTermElabM <| RulesInspect.extract (mkConst ``Incorporated.registry)
@@ -367,7 +376,8 @@ run_cmd do
     ("boundCitations", toJson boundCitations),
     ("observations", toJson observations),
     ("scopedRegister", toJson (TaxLaw.StatutoryCheck.register statutory 2025)),
-    ("assessmentTheorems", toJson TaxLaw.StatutoryCases.theorems),
+    ("assessmentTheorems", toJson names),
+    ("textComparisons", toJson TaxLaw.ReviewedTexts.reports),
     ("records", toJson Required.records), ("closed", toJson closed),
     ("drafts", toJson (Incorporated.drafts.map (fun d => (d.sectionVersion, d.year)))),
     ("allModelled", toJson (TaxLaw.Whole.allModelled Required.records Incorporated.drafts 2025)),
