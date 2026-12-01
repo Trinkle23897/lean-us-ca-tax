@@ -30,6 +30,7 @@ def refundAuthority (p : Account) (o : RefundOrigin) : DefendantAuthority :=
   if p == .motorFuel && o == .thisChaptersArticle1 then .controller else .taxAgency
 
 structure SuitClaim where
+  paymentRecord : Nat
   form : WrittenClaim
   article : RefundOrigin
   addressedTo : DefendantAuthority
@@ -57,10 +58,10 @@ theorem claimPrecedes_agrees (c : SuitClaim) (d : Date) : claimPrecedes c d = tr
 def refundPaper (p : Account) (c : SuitClaim) (d : Date) : Bool :=
   allowedOrigin p c.article && c.addressedTo == refundAuthority p c.article &&
     claimRun p c.form == .ordinary .meetsThisSectionsForm && claimPrecedes c d &&
-    !c.individualGrounds.isEmpty && includesAll c.particularsIncluded c.furtherRequiredParticulars
+    c.individualGrounds.any (fun s => !s.toList.all Char.isWhitespace) && includesAll c.particularsIncluded c.furtherRequiredParticulars
 
 def administrativeClaim (p : Account) (c : SuitClaim) (d : Date) : Prop :=
-  deposited c d ∧ c.individualGrounds ≠ [] ∧ (∀ s ∈ c.furtherRequiredParticulars, s ∈ c.particularsIncluded) ∧
+  deposited c d ∧ (∃ s ∈ c.individualGrounds, s.toList.all Char.isWhitespace = false) ∧ (∀ s ∈ c.furtherRequiredParticulars, s ∈ c.particularsIncluded) ∧
     claimLaw p c.form (.ordinary .meetsThisSectionsForm) ∧
     c.addressedTo = refundAuthority p c.article ∧ originRequirement p c.article
 
@@ -84,6 +85,7 @@ structure CourtRecovery where
   allegesIllegalOrErroneousDetermination : Bool
   allegesIllegalOrErroneousAssessment : Bool
   amountPaidOrCollected : Bool
+  recoverPayment : Nat
   claim : SuitClaim
   asOf : Date
   deriving Repr, ToJson, FromJson
@@ -107,12 +109,12 @@ structure CourtAccess where
 
 def accessRun (p : Account) (x : CourtRecovery) : Outcome CourtAccess :=
   recordWhen (p == x.account && x.asOf.year == 2025 && x.seeksRecoveryInCourt && subjectToClaim p x)
-    (claimDates x.claim && x.asOf.valid) "Claim and litigation dates" ⟨!refundPaper p x.claim x.asOf⟩
+    (claimDates x.claim && x.asOf.valid) "Claim and litigation dates" ⟨x.recoverPayment != x.claim.paymentRecord || !refundPaper p x.claim x.asOf⟩
 
 def accessLaw (p : Account) (x : CourtRecovery) : Outcome CourtAccess → Prop :=
   recordLaw (x.seeksRecoveryInCourt ∧ x.account = p ∧ x.asOf.year = 2025 ∧ requiresClaim p x)
     (x.asOf.valid ∧ validDocket x.claim) "Claim and litigation dates" fun r =>
-      r.barredForWantOfAdministrativeClaim ↔ ¬administrativeClaim p x.claim x.asOf
+      r.barredForWantOfAdministrativeClaim ↔ ¬(x.claim.paymentRecord = x.recoverPayment ∧ administrativeClaim p x.claim x.asOf)
 
 theorem access_agrees (p : Account) (x : CourtRecovery) (y : Outcome CourtAccess) :
     accessRun p x = y ↔ accessLaw p x y := by
@@ -121,22 +123,26 @@ theorem access_agrees (p : Account) (x : CourtRecovery) (y : Outcome CourtAccess
   · simp [claimDates_agrees,and_comm]
   · rintro ⟨a⟩
     rw [CourtAccess.mk.injEq,bool_equivalence _ a,← refundPaper_agrees]
-    simp
+    simp; grind
 
 def sampleSuitClaim (p : Account) : SuitClaim :=
   let o := if p == .insurance then .insuranceChapter7Article2
     else if p == .motorFuel || p == .diesel then .thisChaptersArticle2 else .thisChaptersArticle1
-  ⟨⟨p,.taxRefund,true,true,.claimant,[]⟩,o,refundAuthority p o,
+  ⟨42,⟨p,.taxRefund,true,true,.claimant,[]⟩,o,refundAuthority p o,
     some ⟨2025,1,10⟩,some ⟨2025,6,30⟩,[],[],["duplicate payment"]⟩
 
 def courtAccess (p : Account) : Rule :=
   rule (accessLaw p) (accessRun p) (access_agrees p)
-    ⟨p,true,true,false,false,true,sampleSuitClaim p,⟨2025,10,20⟩⟩
+    ⟨p,true,true,false,false,true,42,sampleSuitClaim p,⟨2025,10,20⟩⟩
 
 theorem separate_motor_fuel_addressees :
     let c := sampleSuitClaim .motorFuel
     refundPaper .motorFuel c ⟨2025,4,15⟩ = true ∧
     refundPaper .motorFuel {c with article := .thisChaptersArticle1} ⟨2025,4,15⟩ = false ∧
     refundPaper .motorFuel {c with filed := none} ⟨2025,4,15⟩ = false := by decide +kernel
+
+theorem refund_claim_must_concern_this_payment :
+    accessRun .motorFuel ⟨.motorFuel,true,true,false,false,true,41,
+      sampleSuitClaim .motorFuel,⟨2025,4,15⟩⟩ = .ordinary ⟨true⟩ := by decide +kernel
 
 end TaxLaw.CheckCalifornia

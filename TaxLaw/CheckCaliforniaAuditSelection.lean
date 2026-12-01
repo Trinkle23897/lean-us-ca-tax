@@ -66,21 +66,19 @@ inductive AuditDecision where
   | agencyDecidesVoluntaryProgram (standard : EligibilityStandard)
   deriving Repr, DecidableEq, ToJson
 
-/-- Each of the two sections has a distinct consequence. Clearing the
-    statutory screens never obligates the authority to select the account. -/
-def selectionRun (p : Account) (testCriteria : Bool) (x : AuditApplication) : Outcome AuditDecision :=
+def selectionRun (p : Account) (x : AuditApplication) : Outcome AuditDecision :=
   resolveCases (p == x.account && (actors p).contains x.role)
-    (testCriteria && !auditCriteria p x)
+    (!auditCriteria p x)
     (.agencyDecidesVoluntaryProgram .efficientAuditingResourcesAndMaximumEffectiveness)
     .failsNecessaryConditions
 
-def selectionLaw (p : Account) (testCriteria : Bool) (x : AuditApplication) : Outcome AuditDecision → Prop :=
-  legalCases (x.role ∈ actors p ∧ x.account = p) (¬(testCriteria → necessaryConditions p x))
+def selectionLaw (p : Account) (x : AuditApplication) : Outcome AuditDecision → Prop :=
+  legalCases (x.role ∈ actors p ∧ x.account = p) (¬necessaryConditions p x)
     (.agencyDecidesVoluntaryProgram .efficientAuditingResourcesAndMaximumEffectiveness)
     .failsNecessaryConditions
 
-theorem selection_agrees (p : Account) (t : Bool) (x : AuditApplication) (y : Outcome AuditDecision) :
-    selectionRun p t x = y ↔ selectionLaw p t x y := by
+theorem selection_agrees (p : Account) (x : AuditApplication) (y : Outcome AuditDecision) :
+    selectionRun p x = y ↔ selectionLaw p x y := by
   apply cases_agree
   · simp; grind
   · simp [← criteria_agree]
@@ -90,15 +88,15 @@ def auditRole (p : Account) := (actors p).headD .other
 def auditApplication (p : Account) : AuditApplication :=
   ⟨p,auditRole p,(charges p).headD .other,0,false,[true],false,true,true⟩
 
-def selection (p : Account) (criteria : Bool) : Rule :=
-  rule (selectionLaw p criteria) (selectionRun p criteria) (selection_agrees p criteria) (auditApplication p)
+def selection (p : Account) : Rule :=
+  rule (selectionLaw p) (selectionRun p) (selection_agrees p) (auditApplication p)
 
 theorem oil_fee_alternatives :
     auditCriteria .oil {auditApplication .oil with charge := .gov867048} = true ∧
     auditCriteria .oil {auditApplication .oil with charge := .prc48000} = false ∧
-    selectionRun .oil true {auditApplication .oil with agreedToParticipate := false} =
+    selectionRun .oil {auditApplication .oil with agreedToParticipate := false} =
       .special .failsNecessaryConditions ∧
-    selectionRun .emergencyPhone true {auditApplication .emergencyPhone with role := .feePayer} =
+    selectionRun .emergencyPhone {auditApplication .emergencyPhone with role := .feePayer} =
       .outside := by decide +kernel
 
 end TaxLaw.CheckCalifornia

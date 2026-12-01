@@ -22,13 +22,14 @@ structure Office where
 structure Duties where
   mustAppointLocalAdvocates : Bool
   additionalAdvocatesNeededInThisState : Nat
+  responsibleAndEmpoweredToAppointCounsel : Bool
   counselAppointmentWithinMandate : Bool
   authorityToEvaluateOrTakePersonnelActionIncludingDismissal : Bool
   mayConsultInCarryingOutTheseDuties : Bool
   deriving DecidableEq, Repr, ToJson
 
 def amended (x : Office) : Duties :=
-  ⟨true, 1 - x.assignedToState,
+  ⟨true, 1 - x.assignedToState, true,
    x.counselInOffice && [.nationalAdvocate, .delegate].contains x.counselReportsDirectlyTo,
    x.employee != .outsideOffice, x.appropriateIRSSupervisor⟩
 
@@ -39,6 +40,7 @@ def Authority (x : Office) (r : Duties) : Prop :=
   1 ≤ r.additionalAdvocatesNeededInThisState + x.assignedToState ∧
   (r.additionalAdvocatesNeededInThisState = 0 ∨
    r.additionalAdvocatesNeededInThisState + x.assignedToState = 1) ∧
+  r.responsibleAndEmpoweredToAppointCounsel ∧
   (r.counselAppointmentWithinMandate ↔ x.counselInOffice ∧
     (x.counselReportsDirectlyTo = .nationalAdvocate ∨ x.counselReportsDirectlyTo = .delegate)) ∧
   (r.authorityToEvaluateOrTakePersonnelActionIncludingDismissal ↔

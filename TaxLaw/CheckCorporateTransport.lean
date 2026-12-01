@@ -72,7 +72,9 @@ structure Buyout where
   acquiredTitle : Date
   transferredTitleToThirdParty : Option Date
   transferredRegistrationToSameThirdParty : Option Date
-  usedByLesseeAfterEndBeforeResale : Bool
+  purchaseDate : Date
+  postLeaseOwnUseDatesBeforeResale : List Date
+  usedAfterPurchaseOnThatSameDay : Bool
   otherEvidenceNotForResaleBeforeUse : Bool
   deriving Repr, ToJson, FromJson
 
@@ -95,14 +97,30 @@ structure LeaseResale where
 
 def validBuyout (x : Buyout) :=
   x.acquiredTitle.valid && x.transferredTitleToThirdParty.all Date.valid &&
-    x.transferredRegistrationToSameThirdParty.all Date.valid
+    x.transferredRegistrationToSameThirdParty.all Date.valid && x.purchaseDate.valid &&
+    x.postLeaseOwnUseDatesBeforeResale.all Date.valid &&
+    (!x.usedAfterPurchaseOnThatSameDay || x.postLeaseOwnUseDatesBeforeResale.contains x.purchaseDate)
+
+/-- Title transfer controls the ten days. Purchase controls the rebuttal.
+    When the dates coincide, retain the order of purchase and personal use. -/
+def usedAfterBuying (x : Buyout) :=
+  x.postLeaseOwnUseDatesBeforeResale.any (fun d =>
+    x.purchaseDate.stamp < d.stamp || (x.purchaseDate == d && x.usedAfterPurchaseOnThatSameDay))
+
+def OwnUseAsBuyer (x : Buyout) :=
+  (x.usedAfterPurchaseOnThatSameDay ∧ x.purchaseDate ∈ x.postLeaseOwnUseDatesBeforeResale) ∨
+   ∃ d ∈ x.postLeaseOwnUseDatesBeforeResale, x.purchaseDate.stamp < d.stamp
+
+theorem use_in_buyout_period (x : Buyout) : usedAfterBuying x ↔ OwnUseAsBuyer x := by
+  simp [usedAfterBuying,OwnUseAsBuyer,List.any_eq_true]
+  grind
 
 def buyout6277 (x : Buyout) : Option LeaseResale :=
   if !validBuyout x then none else
     let applies := x.vehicleAcquiredAtExpirationOrTerminationFromLessor372 &&
       promptTransfer x.acquiredTitle x.transferredTitleToThirdParty &&
       promptTransfer x.acquiredTitle x.transferredRegistrationToSameThirdParty
-    some ⟨applies,applies && !x.usedByLesseeAfterEndBeforeResale &&
+    some ⟨applies,applies && !usedAfterBuying x &&
            !x.otherEvidenceNotForResaleBeforeUse,false⟩
 
 def TenDayTransfer (x : Buyout) (r : LeaseResale) :=
@@ -111,23 +129,24 @@ def TenDayTransfer (x : Buyout) (r : LeaseResale) :=
      WithinTen x.acquiredTitle x.transferredRegistrationToSameThirdParty ∧
      WithinTen x.acquiredTitle x.transferredTitleToThirdParty) ∧
     (r.presumptionSurvives ↔ r.presumedInitially ∧
-       ¬(x.usedByLesseeAfterEndBeforeResale ∨ x.otherEvidenceNotForResaleBeforeUse)) ∧
+       ¬(OwnUseAsBuyer x ∨ x.otherEvidenceNotForResaleBeforeUse)) ∧
     ¬r.ownUseExemptByThisSection
 
 theorem both_transfers_and_rebuttal (x : Buyout) (r : LeaseResale) :
     buyout6277 x = some r ↔ TenDayTransfer x r := by
   rcases r with ⟨i,b,u⟩
-  simp [buyout6277,TenDayTransfer,←elapsed_ten]
+  simp [buyout6277,TenDayTransfer,←elapsed_ten,←use_in_buyout_period]
   grind
 
-def buyoutExample : Buyout := ⟨true,⟨2025,1,22⟩,some ⟨2025,2,1⟩,some ⟨2025,2,1⟩,false,false⟩
-def endOfLease := established "Valid transfer dates" both_transfers_and_rebuttal buyoutExample
+def buyoutExample : Buyout := ⟨true,⟨2025,1,22⟩,some ⟨2025,2,1⟩,some ⟨2025,2,1⟩,
+  ⟨2025,1,22⟩,[⟨2025,1,2⟩],false,false⟩
+def endOfLease := established "核实购入、转移和自用的法律日期及同日先后" both_transfers_and_rebuttal buyoutExample
 
 theorem eleventh_day_or_early_use :
     buyout6277 buyoutExample = some ⟨true,true,false⟩ ∧
     buyout6277 {buyoutExample with transferredRegistrationToSameThirdParty := some ⟨2025,2,2⟩} =
       some ⟨false,false,false⟩ ∧
-    buyout6277 {buyoutExample with usedByLesseeAfterEndBeforeResale := true} =
+    buyout6277 {buyoutExample with postLeaseOwnUseDatesBeforeResale := [⟨2025,1,23⟩]} =
       some ⟨true,false,false⟩ := by decide +kernel
 
 end TaxLaw.CheckCorporate

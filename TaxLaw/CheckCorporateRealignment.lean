@@ -31,32 +31,31 @@ def AlreadyMet (d : Date) (directorFoundExcess : Bool) :=
 theorem all_credits_stand (d : Date) (over : Bool) :
     frozenPeriod d over ↔ AlreadyMet d over := GoodsLaw.no_adjustment _
 
-inductive SafetyDeposit where
-  | noAdjustment
-  | treasuryToLocalRevenueFund2011ForPublicSafetyOnly (cents : Nat)
+structure SafetyDeposit where
+  newCentsToFund2011ForPublicSafetyOnly : Nat
+  priorExcessSatisfiesWithoutAdjustment : Bool
   deriving Repr, ToJson, DecidableEq
 
+/-- The inputs are the current receipts and offsets still to be posted.
+    They exclude prior credits, including any protected historical excess. -/
 def safetyTransfer (p : StateEarmark) : SafetyDeposit :=
-  if frozenPeriod p.transaction p.directorFound2011FundExcess then .noAdjustment
-  else .treasuryToLocalRevenueFund2011ForPublicSafetyOnly
-    (p.receiptsNetOfRefundsAt10625PPM - otherEarmarkTaxes p)
+  ⟨p.receiptsNetOfRefundsAt10625PPM - otherEarmarkTaxes p,
+    frozenPeriod p.transaction p.directorFound2011FundExcess⟩
 
-def TreasuryDuty (p : StateEarmark) : SafetyDeposit → Prop
-  | .noAdjustment => AlreadyMet p.transaction p.directorFound2011FundExcess
-  | .treasuryToLocalRevenueFund2011ForPublicSafetyOnly cents =>
-    ¬AlreadyMet p.transaction p.directorFound2011FundExcess ∧
-     cents + min (laterDeposits p.otherTaxDepositsByEnactment) p.receiptsNetOfRefundsAt10625PPM =
-       p.receiptsNetOfRefundsAt10625PPM
+def TreasuryDuty (p : StateEarmark) (v : SafetyDeposit) :=
+  (v.priorExcessSatisfiesWithoutAdjustment ↔ AlreadyMet p.transaction p.directorFound2011FundExcess) ∧
+   v.newCentsToFund2011ForPublicSafetyOnly +
+      min (laterDeposits p.otherTaxDepositsByEnactment) p.receiptsNetOfRefundsAt10625PPM =
+      p.receiptsNetOfRefundsAt10625PPM
 
 theorem offset_without_double_counting (p : StateEarmark) (o : SafetyDeposit) :
     safetyTransfer p = o ↔ TreasuryDuty p o := by
-  cases o <;> unfold TreasuryDuty safetyTransfer
-  all_goals rw [← all_credits_stand]
-  all_goals split <;> simp_all [deposits_by_enactment]
-  omega
+  cases o
+  simp [safetyTransfer,TreasuryDuty,←all_credits_stand,deposits_by_enactment]
+  grind
 
 def allocationDates (p : StateEarmark) :=
-  p.transaction.valid && 20110701 ≤ p.transaction.stamp && p.transaction.stamp < 20260101 &&
+  p.transaction.valid && p.transaction.stamp < 20260101 &&
     p.otherTaxDepositsByEnactment.all (fun r => r.1.valid && r.1.stamp < 20260101)
 
 def allocationGap := "Allocation or correction through 2025, with valid dates of enactment"
@@ -78,8 +77,11 @@ def safeEarmark := rule Fund2011 fund2011 public_safety_deposit
   {StateProcedureLaw.earmarkedDeposit with transaction := ⟨2025,5,1⟩}
 
 theorem closed_period_and_first_day :
-    safetyTransfer {StateProcedureLaw.earmarkedDeposit with transaction := ⟨2016,6,30⟩} = .noAdjustment ∧
-    safetyTransfer StateProcedureLaw.earmarkedDeposit =
-      .treasuryToLocalRevenueFund2011ForPublicSafetyOnly 34500 := by decide +kernel
+    safetyTransfer {StateProcedureLaw.earmarkedDeposit with transaction := ⟨2016,6,30⟩} = ⟨34500,true⟩ ∧
+    safetyTransfer StateProcedureLaw.earmarkedDeposit = ⟨34500,false⟩ ∧
+    fund2011 {StateProcedureLaw.earmarkedDeposit with
+      transaction := ⟨2011,6,30⟩
+      receiptsNetOfRefundsAt10625PPM := 10000
+      otherTaxDepositsByEnactment := [] } = .ordinary ⟨10000,false⟩ := by decide +kernel
 
 end TaxLaw.CheckCorporate

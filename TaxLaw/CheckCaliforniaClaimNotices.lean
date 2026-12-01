@@ -108,7 +108,7 @@ theorem waiverScope_agrees (p : Account) (separate : Bool) (x : NoticedClaim) (d
 def ninetyRun (p : Account) (separate : Bool) (x : NoticedClaim) : Outcome NoticeSuitEffect :=
   let last := (suitDeadline x).getD x.mailing
   let authorized := refundPaper p x.claim x.mailing && x.stepDate.stamp ≤ last.stamp &&
-    withinClaim p x.claim.article x.claim.individualGrounds x.disallowedCents x.step && atCourt p x.court
+    withinClaim p x.claim.article x.claim.individualGrounds x.disallowedCents x.claim.paymentRecord x.step && atCourt p x.court
   let lost := waivedDemand p separate x last
   recordWhen (x.stepDate.year == 2025 && p == x.claim.form.account && x.disallowedCents > 0 &&
     allowedOrigin p x.claim.article)
@@ -124,7 +124,7 @@ def ninetyLaw (p : Account) (separate : Bool) (x : NoticedClaim) : Outcome Notic
       | .lapseOnly w => separate ∧ waiverScope p separate x last w
       | .proposedSuit d allowed defended w => ¬separate ∧ d = last ∧
           (allowed ↔ courtLocation p x.court ∧ administrativeClaim p x.claim x.mailing ∧
-             originalGrounds p x.claim.article x.claim.individualGrounds x.disallowedCents x.step ∧
+             originalGrounds p x.claim.article x.claim.individualGrounds x.disallowedCents x.claim.paymentRecord x.step ∧
              x.stepDate.stamp ≤ d.stamp) ∧
           (defended ↔ allowed ∧ p = .insurance) ∧ waiverScope p separate x d w
 
@@ -139,7 +139,7 @@ theorem ninety_agrees (p : Account) (s : Bool) (x : NoticedClaim) (y : Outcome N
 
 def refundDenied (p : Account) : NoticedClaim :=
   let c := sampleSuitClaim p
-  ⟨c,⟨2025,7,31⟩,8000,⟨1,1,refundAuthority p c.article,c.individualGrounds,2100⟩,
+  ⟨c,⟨2025,7,31⟩,8000,⟨c.paymentRecord,1,1,refundAuthority p c.article,c.individualGrounds,2100⟩,
     ⟨true,true,"Sacramento",true,true⟩,⟨2025,10,29⟩,[],[],[]⟩
 
 def claimMailing (p : Account) (separate : Bool) : Rule :=

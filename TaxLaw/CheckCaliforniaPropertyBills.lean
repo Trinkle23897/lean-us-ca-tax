@@ -19,7 +19,7 @@ structure CountyBill where
   collectorEstablishedProcedures : Bool
   proceduresIncludeNewOwnerProvision : Bool
   acquiredAfterLienDate : Bool
-  provedFailureToNotifyNewOwnerCausedDelinquency : Bool
+  assesseeOrOwnerProvedToCollectorThatNoNoticeCausedDelinquency : Bool
   june30OfFiscalYearNamedAsAssessee : Int
   collectorRecommendsCancellation : Bool
   deriving Repr, ToJson, FromJson
@@ -56,7 +56,7 @@ def billingRun (x : CountyBill) : Outcome BillingDuty :=
     ⟨if x.taxDueCents > 0 then some ⟨x.roll.fiscalYear.start,11,1⟩ else none,
      false,30,cancelForBill x,procedures,
      procedures && x.proceduresIncludeNewOwnerProvision && x.acquiredAfterLienDate &&
-     x.provedFailureToNotifyNewOwnerCausedDelinquency && x.collectorRecommendsCancellation &&
+     x.assesseeOrOwnerProvedToCollectorThatNoNoticeCausedDelinquency && x.collectorRecommendsCancellation &&
      x.fullPrincipalPaidDay.any (· ≤ x.june30OfFiscalYearNamedAsAssessee)⟩
 
 def billingLaw (x : CountyBill) : Outcome BillingDuty → Prop :=
@@ -68,7 +68,7 @@ def billingLaw (x : CountyBill) : Outcome BillingDuty → Prop :=
       x.proceduresRecommendedByCollector ∧ x.collectorEstablishedProcedures) ∧
     (a.supervisorsMayCancelByResolutionForNewOwner ↔
       (∃ paid, x.fullPrincipalPaidDay = some paid ∧ paid ≤ x.june30OfFiscalYearNamedAsAssessee) ∧
-      x.provedFailureToNotifyNewOwnerCausedDelinquency ∧ x.acquiredAfterLienDate ∧
+      x.assesseeOrOwnerProvedToCollectorThatNoNoticeCausedDelinquency ∧ x.acquiredAfterLienDate ∧
       x.collectorRecommendsCancellation ∧ x.proceduresIncludeNewOwnerProvision ∧
       a.mayConsiderCancellationUnderCountyProcedures)
 

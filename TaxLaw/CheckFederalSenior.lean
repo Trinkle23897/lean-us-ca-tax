@@ -116,8 +116,9 @@ theorem units_match (x : Profile) : numberQualified x = unitCount x := by
     numberQualified, married, joint, Bool.and_eq_true, beq_iff_eq]
   cases h : x.spouse <;> simp [and_assoc]
 
--- The 2025 Schedule 1-A §911 component includes both Form 2555
--- lines 45 and 50, including the housing deduction under §911(c)(4).
+-- The statute adds exclusions from gross income. Use Form 2555
+-- line 43. Schedule 1-A lines 2b and 2c describe a different sum.
+-- The excluded and deducted parts of a housing amount are distinct.
 structure Income where
   grossCents : Int
   aboveLineCents : Nat
@@ -128,6 +129,21 @@ structure Income where
 
 def agi (i : Income) := i.grossCents - i.aboveLineCents
 def modified (i : Income) := agi i + i.section911AdjustmentCents + i.excluded931Cents + i.excluded933Cents
+
+-- Start from the net amount on Form 2555 line 45 and restore
+-- the allocable deductions on line 44 to obtain the gross exclusion.
+def Income.from2555 (i : Income) (line45 line44 : Nat) :=
+  {i with section911AdjustmentCents := line45 + line44}
+
+def scheduleMagi (i : Income) (line45 line50 : Nat) :=
+  agi i + line45 + line50 + i.excluded931Cents + i.excluded933Cents
+
+theorem foreign_reconciliation (i : Income) (net disallowed housingDeducted : Nat) :
+    modified (i.from2555 net disallowed) = scheduleMagi i net housingDeducted ↔
+      disallowed = housingDeducted := by
+  unfold modified Income.from2555 scheduleMagi agi
+  simp
+  omega
 
 def eachHundredths (x : Profile) (i : Income) :=
   let over := (modified i - if joint x then 15000000 else 7500000).toNat

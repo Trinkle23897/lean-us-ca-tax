@@ -106,18 +106,18 @@ structure ProjectTransfer where
   leased : Bool
   toParticipant : Bool
   toContractorForParticipantConstruction : Bool
-  propertyIntegralToApprovedProject : Bool
+  participantWillUsePropertyAsIntegralPartOfApprovedProject : Bool
   deriving Repr, ToJson, FromJson
 
 def equipment2025 (f : ProjectTransfer) :=
   tpp f.goods && f.projectApprovedUnder26003a8B && f.participatingPartyUnder26003a7B &&
    (f.titleTransferred || f.leased) &&
-   (f.toParticipant || (f.toContractorForParticipantConstruction && f.propertyIntegralToApprovedProject))
+   (f.toParticipant || (f.toContractorForParticipantConstruction && f.participantWillUsePropertyAsIntegralPartOfApprovedProject))
 
 def ProjectExclusion (f : ProjectTransfer) :=
   (f.leased ∨ f.titleTransferred) ∧ Physical f.goods ∧ f.participatingPartyUnder26003a7B ∧
     f.projectApprovedUnder26003a8B ∧
-    ((f.propertyIntegralToApprovedProject ∧ f.toContractorForParticipantConstruction) ∨ f.toParticipant)
+    ((f.participantWillUsePropertyAsIntegralPartOfApprovedProject ∧ f.toContractorForParticipantConstruction) ∨ f.toParticipant)
 
 def currentProject (requested : String) (f : ProjectTransfer) :=
   let active := if f.day.stamp < 20251001 then projectFormer else projectExtended
@@ -147,6 +147,7 @@ def subsequentProject := rule (ProjectLaw projectLater) (currentProject projectL
 theorem change_at_october_first :
     currentProject projectExtended {contractor with day := ⟨2025,9,30⟩} =
       .special ⟨projectFormer,false,true⟩ ∧
+    ¬equipment2025 {contractor with participantWillUsePropertyAsIntegralPartOfApprovedProject := false} ∧
     currentProject projectExtended contractor = .ordinary ⟨projectExtended,true,true⟩ ∧
     currentProject projectLater contractor = .special ⟨projectExtended,false,true⟩ := by decide +kernel
 

@@ -45,13 +45,14 @@ structure AdjustedRateQuery where
   deriving Repr, ToJson, FromJson
 
 def afterNotice (d : Date) (settled1992 : Bool) (n : PeriodNotice) : Bool :=
-  n.kind != .other && !n.withdrawn && (!settled1992 || n.issuedOrSent.year ≥ 1992) &&
+  (n.kind == .proposedDeficiency || n.kind == .noticeAndDemand) &&
+    !n.withdrawn && (!settled1992 || n.issuedOrSent.year ≥ 1992) &&
     n.taxAloneShownCents > 10000000 &&
     civilDay n.issuedOrSent + 30 < civilDay d &&
     paidThrough 30 n.payments - paidThrough (-1) n.payments < n.amountDueShownCents
 
 def pastApplicableDate (d : Date) (settled1992 : Bool) (n : PeriodNotice) : Prop :=
-  (n.kind = .proposedDeficiency ∨ n.kind = .noticeAndDemand ∨ n.kind = .taxAssessmentOutsideDeficiencyProcedures) ∧
+  (n.kind = .proposedDeficiency ∨ n.kind = .noticeAndDemand) ∧
     100000*100 < n.taxAloneShownCents ∧ ¬n.withdrawn ∧ (n.issuedOrSent.year < 1992 → ¬settled1992) ∧
     civilDay d > civilDay n.issuedOrSent + 30 ∧
     ∃ a b, paymentLedger (-1) n.payments a ∧ paymentLedger 30 n.payments b ∧
@@ -74,6 +75,16 @@ def largeUnpaid (x : AdjustedRateQuery) : Prop :=
 
 theorem increase_agrees (x : AdjustedRateQuery) : increase x = true ↔ largeUnpaid x := by
   simp [increase,largeUnpaid,pastApplicableDate_agrees]; grind
+
+/-- IRC §6621(c)(2)(B)(i) also describes nondeficiency letters. If one
+    would change this day's rate, establish its effect under §19521(c)(1)
+    before assessing interest. An independent qualifying demand suffices. -/
+def includeOtherAssessments (x : AdjustedRateQuery) : AdjustedRateQuery :=
+  {x with periodNotices := x.periodNotices.map fun n =>
+    if n.kind == .taxAssessmentOutsideDeficiencyProcedures then {n with kind := .noticeAndDemand} else n}
+
+def rateNoticeInfo :=
+  "Verify accrual dates, assessed amounts and the effect of a nondeficiency letter under RTC 19521(c)(1)."
 
 def incorporated (x : AdjustedRateQuery) : Bool :=
   x.incorporatedComputationSections.contains "19521" ||
@@ -108,13 +119,15 @@ def ftbRateRun (x : AdjustedRateQuery) : Outcome AdjustedRates :=
   let points := if increase x then 2 else 0
   let compound := incorporated x && x.basis != .addition19136 && x.basis != .addition19142
   let notices := x.periodNotices.all (fun n => n.issuedOrSent.valid && n.taxAloneShownCents ≤ n.amountDueShownCents)
-  recordWhen (x.onDay.year == 2025) (x.onDay.valid && notices) "Accrual and notice dates and amounts"
+  recordWhen (x.onDay.year == 2025)
+    (x.onDay.valid && notices && (increase x || !increase (includeOtherAssessments x))) rateNoticeInfo
     ⟨adjustedBase x.onDay.month credit + points, points, compound, false⟩
 
 def ftbRateLaw (x : AdjustedRateQuery) : Outcome AdjustedRates → Prop :=
   recordLaw (x.onDay.year = 2025)
-    (x.onDay.valid ∧ ∀ n ∈ x.periodNotices, n.issuedOrSent.valid ∧ n.amountDueShownCents ≥ n.taxAloneShownCents)
-    "Accrual and notice dates and amounts" fun r =>
+    (x.onDay.valid ∧ (∀ n ∈ x.periodNotices, n.issuedOrSent.valid ∧ n.amountDueShownCents ≥ n.taxAloneShownCents) ∧
+     (largeUnpaid (includeOtherAssessments x) → largeUnpaid x))
+    rateNoticeInfo fun r =>
       let corporate := x.basis = .taxOverpayment ∧ x.taxpayer ≠ .noncorporate
       (∃ base, ordinaryAnnual x.onDay.month (decide corporate) base ∧
         base + r.largeCorporateIncreasePoints = r.annualPercent) ∧
@@ -126,7 +139,7 @@ theorem ftbRate_agrees (x : AdjustedRateQuery) (y : Outcome AdjustedRates) :
     ftbRateRun x = y ↔ ftbRateLaw x y := by
   apply record_agrees
   · simp
-  · simp
+  · simp [← increase_agrees]; grind
   · rintro ⟨n,d,a,b⟩
     have cc : (x.taxpayer != .noncorporate && x.basis == .taxOverpayment) =
         decide (x.basis = .taxOverpayment ∧ x.taxpayer ≠ .noncorporate) := by simp; grind
@@ -145,6 +158,9 @@ theorem penalty_threshold_and_first_increased_day :
     ftbRateRun {x with onDay := ⟨2025,6,30⟩} = .ordinary ⟨8,0,true,false⟩ ∧
     ftbRateRun {x with basis := .addition19142} = .ordinary ⟨7,0,false,false⟩ ∧
     ftbRateRun {x with basis := .taxOverpayment} = .ordinary ⟨4,0,true,false⟩ ∧
+    ftbRateRun {x with
+      periodNotices := x.periodNotices.map (fun n => {n with kind := .taxAssessmentOutsideDeficiencyProcedures})}
+      = .needs rateNoticeInfo ∧
     increase {x with timelyPaidOrCreditedTax := 100000} = false ∧
     increase {x with periodNotices := x.periodNotices.map (fun n => {n with payments := [(30,10099000)]})} =
       false := by decide +kernel

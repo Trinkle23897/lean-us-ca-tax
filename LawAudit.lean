@@ -10,6 +10,7 @@ import BookChecks
 import ReviewChecks
 import StatutoryChecks
 import TaxLaw.StatutorySources
+import TaxLaw.StatutoryExperiment
 import Lean
 
 /-! Check definitions as well as theorems. In particular, Registered embeds
@@ -129,8 +130,10 @@ def classify (env : Environment) (key : String) (side : TaxLaw.SectionRule.Branc
 
 /-- Check the public command's output and the exact set of follow-up addresses,
     independently of the source generator and of the stated totals. -/
-def checkFollowUps (sources : Std.HashMap String TaxLaw.StatutoryBasis.Entry) : Except String Unit := do
+def checkFollowUps (sources : Std.HashMap String TaxLaw.StatutoryBasis.Entry) :
+    Except String (Array (String × List TaxLaw.StatutoryQuestion.Observation)) := do
   let roster := Required.usBody ++ Required.caBody
+  let mut observations := #[]
   let mut outstanding := roster.foldl (fun (acc : Std.HashSet String) a => acc.insert a.key) {}
   let mut versions : Std.HashMap String String := {}
   for (version, sample) in TaxLaw.API.versionExamples do
@@ -148,12 +151,13 @@ def checkFollowUps (sources : Std.HashMap String TaxLaw.StatutoryBasis.Entry) : 
   for ((sample, req), index) in TaxLaw.API.samples.zipIdx do
     let some version := versions[sample]? | continue
     versions := versions.erase sample
-    let result := toJson (← TaxLaw.API.evaluate req)
-    let fields ← (← result.getObjVal? "effect").getObjVal? "result"
-    let [(_, values)] := (← fields.getObj?).toList | throw s!"Invalid reading {version}"
-    let rows ← (← values.getObjVal? "v").getArr?
+    let rows ← TaxLaw.StatutoryExperiment.rows (← TaxLaw.API.evaluate req)
     let some source := sources[version]? | throw s!"No source evidence for {version}"
-    let old ← (← source.review).getObjVal? "originalModel"
+    let evidence ← source.review
+    let old ← evidence.getObjVal? "originalModel"
+    let questions ← evidence.getObjValAs? (List TaxLaw.StatutoryQuestion.Issue) "questions"
+    let measured ← TaxLaw.StatutoryExperiment.results req rows questions
+    observations := observations.push (version, measured)
     let mut instructions := #[]
     let mut pending := #[]
     for (row, i) in rows.toList.zipIdx do
@@ -174,13 +178,16 @@ def checkFollowUps (sources : Std.HashMap String TaxLaw.StatutoryBasis.Entry) : 
       throw s!"Stale original judgments at {version}"
   unless versions.isEmpty && remaining.isEmpty do
     throw s!"Unmatched versions ({versions.size}) or follow-ups ({remaining.size})"
+  return observations
 
 end RulesInspect
 run_cmd do
   let sources := TaxLaw.StatutorySources.records.foldl
     (fun (s : Std.HashMap String TaxLaw.StatutoryBasis.Entry) row => s.insert row.anchor.key row) {}
   unless sources.size == Registered.positionIndex.length do throwError "Missing statutory source evidence"
-  if let .error msg := RulesInspect.checkFollowUps sources then throwError "{msg}"
+  let observations ← match RulesInspect.checkFollowUps sources with
+    | .ok xs => pure xs
+    | .error msg => throwError "{msg}"
   let env ← getEnv
   let mut wanted : Std.HashSet String := {}
   let fragments := Registered.fragments ++ ReviewChecks.fragments
@@ -326,7 +333,7 @@ run_cmd do
   for p in Registered.positionIndex do
     let a := p.model.sectionVersion
     let some entry := sources[a.key]? | throwError "Missing source evidence for {a.key}"
-    match entry.validate a p.body.toArray (unconfirmed.contains a.key) with
+    match entry.validate a p.body.toArray (unconfirmed.contains a.key) sources with
     | .error msg => throwError "{msg}"
     | .ok n => boundCitations := boundCitations + n
   let shown ← liftTermElabM <| RulesInspect.extract (mkConst ``Incorporated.registry)
@@ -352,6 +359,7 @@ run_cmd do
     ("bodies", toJson (Required.usBody ++ Required.caBody)),
     ("statutoryLiterals", toJson StatutoryChecks.literals),
     ("boundCitations", toJson boundCitations),
+    ("observations", toJson observations),
     ("scopedRegister", toJson (TaxLaw.StatutoryCheck.register statutory 2025)),
     ("assessmentTheorems", toJson TaxLaw.StatutoryCases.theorems),
     ("records", toJson Required.records), ("closed", toJson closed),

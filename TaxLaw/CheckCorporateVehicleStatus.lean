@@ -106,7 +106,8 @@ theorem resident_or_actual_use (t : Traveler) : localLink t ↔ CaliforniaTest t
     simp [localLink,CaliforniaTest,←beneficial_percentage,Share.moreThanHalf,h] <;> grind
 
 structure Restoration where
-  enteredExclusivelyForWork : Bool
+  enteredExclusivelyForRepairRetrofitOrModification : Bool
+  vehicleEntryAndUseExclusivelyForWarrantyOrRepair : Bool
   vesselPermit : Bool
   localLicenseRequired : Bool
   localLicenseHeld : Bool
@@ -118,13 +119,13 @@ structure Restoration where
   deriving Repr, ToJson, FromJson
 
 def facility (x : Restoration) (a : Asset) :=
-  x.enteredExclusivelyForWork && match a with
+  x.enteredExclusivelyForRepairRetrofitOrModification && match a with
     | .vehicle => false
     | .vessel => x.vesselPermit && (!x.localLicenseRequired || x.localLicenseHeld)
     | .aircraft => x.aircraftFAACertifiedStation || x.aircraftManufacturersMaintenanceFacility
 
 def Repair (x : Restoration) (a : Asset) :=
-  x.enteredExclusivelyForWork ∧
+  x.enteredExclusivelyForRepairRetrofitOrModification ∧
     ((a = .vessel ∧ x.vesselPermit ∧ (x.localLicenseRequired → x.localLicenseHeld)) ∨
      (a = .aircraft ∧ (x.aircraftFAACertifiedStation ∨ x.aircraftManufacturersMaintenanceFacility)))
 
@@ -133,12 +134,12 @@ theorem facility_credentials (x : Restoration) (a : Asset) : facility x a ↔ Re
   grind
 
 def repairs30 (x : Restoration) (a : Asset) (entry : Date) :=
-  a == .vehicle && x.enteredExclusivelyForWork && x.vehicleWorkOrderWithPossessionDates &&
+  a == .vehicle && x.vehicleEntryAndUseExclusivelyForWarrantyOrRepair && x.vehicleWorkOrderWithPossessionDates &&
     x.vehicleOwnerStatementOfTravelDates && x.vehicleReturnedOutsideOn.any
       (fun d => Home.ordinal entry ≤ Home.ordinal d && Home.ordinal d < Home.ordinal entry + 30)
 
 def CarWarranty (x : Restoration) (a : Asset) (entry : Date) :=
-  a = .vehicle ∧ x.enteredExclusivelyForWork ∧ x.vehicleWorkOrderWithPossessionDates ∧
+  a = .vehicle ∧ x.vehicleEntryAndUseExclusivelyForWarrantyOrRepair ∧ x.vehicleWorkOrderWithPossessionDates ∧
     x.vehicleOwnerStatementOfTravelDates ∧ ∃ d, x.vehicleReturnedOutsideOn = some d ∧
       Home.ordinal entry ≤ Home.ordinal d ∧ Home.ordinal d + 1 - Home.ordinal entry ≤ 30
 

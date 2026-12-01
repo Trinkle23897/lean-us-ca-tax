@@ -95,7 +95,7 @@ structure Recovery where
   account : Account
   judgmentForPlaintiff : Bool
   judgmentAgainstFTB : Bool
-  rtcCauseOfAction : Nat
+  rtcJudgmentBasis : Nat
   awardedCents : Nat
   status : TaxpayerStatus
   balances : List DebtorBalance
@@ -111,11 +111,11 @@ structure Allocation where
 def judgmentRun (p : Account) (k : OffsetScope) (x : Recovery) : Outcome Allocation :=
   let won := if p == .income then x.judgmentAgainstFTB else x.judgmentForPlaintiff
   let n := dueTotal p k x.balances
-  ordinaryWhen (x.account == p && won && (p != .storage || x.rtcCauseOfAction == 50145))
+  ordinaryWhen (x.account == p && won && (p != .storage || x.rtcJudgmentBasis == 50145))
     ⟨min x.awardedCents n, x.awardedCents - n, if p == .income then payee x.status else .plaintiff, p == .income⟩
 
 def judgmentLaw (p : Account) (k : OffsetScope) (x : Recovery) : Outcome Allocation → Prop :=
-  effectLaw (p = x.account ∧ (p = .storage → x.rtcCauseOfAction = 50145) ∧
+  effectLaw (p = x.account ∧ (p = .storage → x.rtcJudgmentBasis = 50145) ∧
     ((p = .income ∧ x.judgmentAgainstFTB) ∨ (p ≠ .income ∧ x.judgmentForPlaintiff))) fun a =>
     (∃ n, debtLedger p k x.balances n ∧ a.creditFirstCents ≤ n ∧
       a.creditFirstCents + a.refundBalanceCents = x.awardedCents ∧
@@ -149,6 +149,6 @@ theorem credits_exhaust_balance_first :
     judgmentRun .diesel .fuelAmounts (recoverySample .diesel) = .ordinary ⟨2200,7800,.plaintiff,false⟩ ∧
     judgmentRun .income .taxAndInterest { recoverySample .income with status := .merged, awardedCents := 50 } =
       .ordinary ⟨50,0,.mergerSuccessor,true⟩ ∧
-    judgmentRun .storage .fees { recoverySample .storage with rtcCauseOfAction := 50146 } = .outside := by decide +kernel
+    judgmentRun .storage .fees { recoverySample .storage with rtcJudgmentBasis := 50146 } = .outside := by decide +kernel
 
 end TaxLaw.CheckCalifornia

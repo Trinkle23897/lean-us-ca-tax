@@ -3,22 +3,49 @@ import TaxLaw.VersionExamples
 import TaxLaw.ReviewCatalogue
 import TaxLaw.StatutoryCases
 import TaxLaw.StatutorySources
+import TaxLaw.StatutoryExperiment
 
 open Lean TaxLaw.API
+open TaxLaw.StatutoryExperiment (typedWitness)
 
-private def assess (key : String) : Except String Json := do
+private def assess (key : String) (experiment : Option String := none) : Except String Json := do
   let name ← exampleName key
   let some (version, _) := versionExamples.find? (·.2 == name)
     | throw ("No statutory version for " ++ key)
   let some entry := TaxLaw.StatutorySources.records.find? (·.anchor.key == version)
     | throw ("No edition comparison for " ++ version)
+  let some req := samples.lookup name | throw ("Missing original facts for " ++ version)
+  let evidence ← entry.review
+  let questions ← evidence.getObjValAs? (List TaxLaw.StatutoryQuestion.Issue) "questions"
+  if let some i := experiment then
+    let some index := i.toNat? | throw "Expected a zero-based question number."
+    let some question := questions[index]? | throw "No question with this index."
+    return ← TaxLaw.StatutoryExperiment.edited (toJson req) question
+  let rows ← TaxLaw.StatutoryExperiment.rows (← evaluate req)
+  let results ← TaxLaw.StatutoryExperiment.results req rows questions
   let site := TaxLaw.StatutoryCases.sites.find? (·.anchor.key == version)
   let status := match site with
     | none => "unresolved"
     | some s => if s.omissions.isEmpty then "withinStatedScope" else "partial"
   return Json.mkObj [("version", toJson version), ("year", toJson 2025),
     ("originalSample", toJson name), ("status", toJson status),
-    ("sourceReview", ← entry.review), ("statutoryReading", toJson (site.map (·.describe)))]
+    ("questionMethod", toJson "GPT-6-Luna proposed edits and predictions. GPT-6.1-Terra drafted readings from the text and observations without the predictions. These notes concern the original example and have no external legal signoff."),
+    ("sourceReview", evidence), ("observations", toJson results),
+    ("statutoryReading", toJson (site.map (·.describe)))]
+
+private def experimentWitnesses : Except String Json := do
+  let names := Std.HashMap.ofList versionExamples
+  let requests := Std.HashMap.ofList samples
+  let mut rows := #[]
+  for entry in TaxLaw.StatutorySources.records do
+    let k := entry.anchor.key
+    let some sample := names[k]? | throw ("Missing statutory version " ++ k)
+    let some request := requests[sample]? | throw ("Missing statutory example " ++ sample)
+    let data ← entry.review
+    let groups ← data.getObjValAs? (List TaxLaw.StatutoryQuestion.Issue) "questions"
+    let proofs ← TaxLaw.StatutoryExperiment.witnesses k (toJson request) groups
+    rows := rows.push (k, proofs)
+  return toJson rows
 
 private def followUps (key : String) : Except String (List TaxLaw.ReviewEvidence.Site) :=
   match exampleName key with
@@ -44,6 +71,8 @@ def main (args : List String) : IO Unit := do
     | ["template"] => pure <| toJson (samples.map Prod.fst)
     | ["versions"] => pure (toJson versionExamples)
     | ["assess", key] => IO.ofExcept (assess key)
+    | ["experiment", key, index] => IO.ofExcept (assess key (some index))
+    | ["experiment-witnesses"] => IO.ofExcept experimentWitnesses
     | ["assess"] => pure (toJson (TaxLaw.StatutoryCases.sites.map (·.anchor.key)))
     | ["assessments"] => pure (toJson (TaxLaw.StatutoryCases.sites.map (·.describe)))
     | ["assessment-witnesses"] => do
@@ -69,11 +98,11 @@ def main (args : List String) : IO Unit := do
       else
         let result ← IO.ofExcept (evaluate req)
         if args == ["example", key] then pure (toJson result)
-        else pure (Json.mkObj [("source", toJson (witness 0 req result)),("result", toJson result)])
+        else pure (Json.mkObj [("source", toJson (typedWitness 0 req result)),("result", toJson result)])
     | ["witnesses"] => do
       let witnesses ← samples.zipIdx.mapM fun ((key, req),i) => do
         let result ← IO.ofExcept (evaluate req)
-        pure (key,i,witness i req result)
+        pure (key,i,typedWitness i req result)
       pure (toJson witnesses)
     | ["calc"] | ["witness"] =>
       let line ← (← IO.getStdin).getLine
@@ -86,6 +115,6 @@ def main (args : List String) : IO Unit := do
         let req ← IO.ofExcept (parse json)
         let result ← IO.ofExcept (evaluate req)
         if args == ["calc"] then pure (toJson result)
-        else pure (Json.mkObj [("source", toJson (witness 0 req result)),("result", toJson result)])
-    | _ => throw (IO.userError "Use versions, assess [KEY], examples, reviews [KEY], template, example, witness or calc.")
+        else pure (Json.mkObj [("source", toJson (typedWitness 0 req result)),("result", toJson result)])
+    | _ => throw (IO.userError "Use versions, assess [KEY], experiment KEY INDEX, examples, reviews [KEY], template, example, witness or calc.")
   IO.println reply.compress

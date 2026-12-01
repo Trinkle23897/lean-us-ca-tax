@@ -5,6 +5,7 @@ namespace TaxLaw.CheckCalifornia
 open Lean California StatutoryCheck
 
 structure SuitPosition where
+  paymentRecord : Nat
   claimantID : Nat
   plaintiffID : Nat
   defendant : DefendantAuthority
@@ -13,20 +14,20 @@ structure SuitPosition where
   deriving Repr, ToJson, FromJson
 
 def withinClaim (p : Account) (o : RefundOrigin) (grounds : List String)
-    (maximum : Nat) (x : SuitPosition) : Bool :=
-  x.claimantID == x.plaintiffID && x.defendant == refundAuthority p o &&
-    !x.groundsPressed.isEmpty && includesAll grounds x.groundsPressed &&
+    (maximum paymentRecord : Nat) (x : SuitPosition) : Bool :=
+  x.paymentRecord == paymentRecord && x.claimantID == x.plaintiffID && x.defendant == refundAuthority p o &&
+    x.groundsPressed.any (fun s => !s.toList.all Char.isWhitespace) && includesAll grounds x.groundsPressed &&
     1 ≤ x.amountSoughtCents && x.amountSoughtCents ≤ maximum
 
 def originalGrounds (p : Account) (o : RefundOrigin) (grounds : List String)
-    (maximum : Nat) (x : SuitPosition) : Prop :=
-  x.plaintiffID = x.claimantID ∧ x.defendant = refundAuthority p o ∧
-    (∀ g ∈ x.groundsPressed, g ∈ grounds) ∧ x.groundsPressed ≠ [] ∧
+    (maximum paymentRecord : Nat) (x : SuitPosition) : Prop :=
+  paymentRecord = x.paymentRecord ∧ x.plaintiffID = x.claimantID ∧ x.defendant = refundAuthority p o ∧
+    (∀ g ∈ x.groundsPressed, g ∈ grounds) ∧ (∃ s ∈ x.groundsPressed, s.toList.all Char.isWhitespace = false) ∧
     x.amountSoughtCents ≠ 0 ∧ maximum ≥ x.amountSoughtCents
 
 theorem withinClaim_agrees (p : Account) (o : RefundOrigin) (grounds : List String)
-    (maximum : Nat) (x : SuitPosition) :
-    withinClaim p o grounds maximum x = true ↔ originalGrounds p o grounds maximum x := by
+    (maximum paymentRecord : Nat) (x : SuitPosition) :
+    withinClaim p o grounds maximum paymentRecord x = true ↔ originalGrounds p o grounds maximum paymentRecord x := by
   simp [withinClaim,originalGrounds,includesAll_iff]; grind
 
 inductive DelayRemedy where
@@ -44,6 +45,7 @@ structure PendingRefund where
   mailedInterestDisallowanceBeforeStep : Bool
   bankruptcyUnderTitle11 : Bool
   trusteeRequestedEstateRefund : Bool
+  appealFiledWithOTA : Bool
   step : SuitPosition
   stepDate : Date
   deriving Repr, ToJson, FromJson
@@ -75,15 +77,15 @@ theorem silentDate_agrees (p : Account) (a : DelayRemedy) (x : PendingRefund) (d
 
 def permittedStep (p : Account) (a : DelayRemedy) (x : PendingRefund) : Bool :=
   match a with
-  | .otaAppeal => x.step.plaintiffID == x.step.claimantID
-  | .refundSuit => withinClaim p x.claim.article x.claim.individualGrounds x.refundClaimed x.step
-  | .interestSuit => withinClaim p x.claim.article x.interestGrounds x.interestClaimed x.step
+  | .otaAppeal => x.appealFiledWithOTA && x.step.paymentRecord == x.claim.paymentRecord && x.step.plaintiffID == x.step.claimantID
+  | .refundSuit => withinClaim p x.claim.article x.claim.individualGrounds x.refundClaimed x.claim.paymentRecord x.step
+  | .interestSuit => withinClaim p x.claim.article x.interestGrounds x.interestClaimed x.claim.paymentRecord x.step
 
 def permissibleStep (p : Account) (a : DelayRemedy) (x : PendingRefund) : Prop :=
   match a with
-  | .otaAppeal => x.step.claimantID = x.step.plaintiffID
-  | .refundSuit => originalGrounds p x.claim.article x.claim.individualGrounds x.refundClaimed x.step
-  | .interestSuit => originalGrounds p x.claim.article x.interestGrounds x.interestClaimed x.step
+  | .otaAppeal => x.step.claimantID = x.step.plaintiffID ∧ x.claim.paymentRecord = x.step.paymentRecord ∧ x.appealFiledWithOTA
+  | .refundSuit => originalGrounds p x.claim.article x.claim.individualGrounds x.refundClaimed x.claim.paymentRecord x.step
+  | .interestSuit => originalGrounds p x.claim.article x.interestGrounds x.interestClaimed x.claim.paymentRecord x.step
 
 theorem step_agrees (p : Account) (a : DelayRemedy) (x : PendingRefund) :
     permittedStep p a x = true ↔ permissibleStep p a x := by
@@ -131,7 +133,7 @@ def waitingClaim (p : Account) (a : DelayRemedy) : PendingRefund :=
   let c := sampleSuitClaim p
   let interest := ["delayed refund"]
   ⟨c,some ⟨2025,1,12⟩,interest,7000,500,false,false,false,false,
-    ⟨1,1,refundAuthority p c.article,if a == .interestSuit then interest else c.individualGrounds,500⟩,
+    a == .otaAppeal,⟨c.paymentRecord,1,1,refundAuthority p c.article,if a == .interestSuit then interest else c.individualGrounds,500⟩,
     ⟨2025,7,15⟩⟩
 
 def refundSilence (p : Account) (a : DelayRemedy) : Rule :=
@@ -146,5 +148,9 @@ theorem before_mailing_and_original_grounds :
     silenceRun .income .refundSuit
       { x with bankruptcyUnderTitle11 := true, trusteeRequestedEstateRefund := true, stepDate := ⟨2025,5,10⟩ } =
       .ordinary ⟨some ⟨2025,5,10⟩,true,true,.refundSuit⟩ := by decide +kernel
+
+theorem correct_recipient_for_appeal :
+    silenceRun .income .otaAppeal {waitingClaim .income .otaAppeal with appealFiledWithOTA := false} =
+      .ordinary ⟨some ⟨2025,7,11⟩,true,false,.otaAppeal⟩ := by decide +kernel
 
 end TaxLaw.CheckCalifornia

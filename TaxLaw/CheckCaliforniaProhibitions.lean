@@ -9,7 +9,7 @@ inductive ProcessDefendant where
 
 inductive Restraint where
   | collectTax | assessTax | assessProperty | collectFee | collectSurcharge | collectOtherRequiredAmount
-  | revokePermit | otherEnforcementOfRequiredPayment | other
+  | revokePermitIssuedUnderThisPart | revokeOtherPermitWithoutPaymentEnforcement | otherEnforcementOfRequiredPayment | other
   deriving Repr, DecidableEq, ToJson, FromJson
 
 structure JudicialProcess where
@@ -55,7 +55,7 @@ def protectedActivity (r : ProtectedActivity) (x : JudicialProcess) : Bool :=
   | .feeCollection => x.conduct == .collectFee
   | .surchargeCollection => x.conduct == .collectSurcharge
   | .collectionOrEnforcement =>
-      anyCollection || x.conduct == .revokePermit || x.conduct == .otherEnforcementOfRequiredPayment
+      anyCollection || x.conduct == .revokePermitIssuedUnderThisPart || x.conduct == .otherEnforcementOfRequiredPayment
   | .assessmentOrCollection => tax || x.conduct == .assessTax
   | .railProperty => anyCollection || x.conduct == .assessProperty
 
@@ -65,7 +65,7 @@ def activityLaw (r : ProtectedActivity) (x : JudicialProcess) : Prop :=
   | .assessedMotorFuelTax => x.agencyDeterminedTax ∧ x.conduct = .collectTax
   | .feeCollection => x.conduct = .collectFee
   | .surchargeCollection => x.conduct = .collectSurcharge
-  | .collectionOrEnforcement => x.conduct ∈ [Restraint.revokePermit,.collectTax,.collectOtherRequiredAmount,
+  | .collectionOrEnforcement => x.conduct ∈ [Restraint.revokePermitIssuedUnderThisPart,.collectTax,.collectOtherRequiredAmount,
       .collectFee,.collectSurcharge,.otherEnforcementOfRequiredPayment]
   | .assessmentOrCollection => x.conduct ∈ [Restraint.assessTax,.collectTax]
   | .railProperty => x.conduct ∈ [Restraint.assessProperty,.collectTax,.collectOtherRequiredAmount,
@@ -111,6 +111,6 @@ theorem different_subjects :
     processRun .stateProperty .local .taxCollection
       ⟨.stateProperty,.county,.assessProperty,true,true⟩ = .ordinary ⟨false,true⟩ ∧
     processRun .useFuel .stateAndOfficer .collectionOrEnforcement
-      ⟨.useFuel,.stateOfficer,.revokePermit,false,false⟩ = .ordinary ⟨true,false⟩ := by decide +kernel
+      ⟨.useFuel,.stateOfficer,.revokePermitIssuedUnderThisPart,false,false⟩ = .ordinary ⟨true,false⟩ := by decide +kernel
 
 end TaxLaw.CheckCalifornia

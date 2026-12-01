@@ -27,14 +27,17 @@ structure Cutoff where
 
 def Cutoff.time (c : Cutoff) : Int := c.day*86400 + c.secondOfDay
 
-def closesAt (d : CountyDay) := max 61200 d.ordinaryClosingSecond
+def actualClose (d : CountyDay) : Nat :=
+  min d.ordinaryClosingSecond (d.closureBySupervisorsAtSecond.getD d.ordinaryClosingSecond)
+
+def closesAt (d : CountyDay) := max 61200 (actualClose d)
 
 def isClosed (afterHoliday : Bool) (n : Int) (d : CountyDay) : Bool :=
   (n+1)%7 ≥ 5 || d.legalHoliday || (afterHoliday && d.closureBySupervisorsAtSecond.any (· < closesAt d))
 
 def businessDay (next : Bool) (n : Int) (d : CountyDay) : Prop :=
   (n+1)%7 < 5 ∧ ¬d.legalHoliday ∧
-    (∀ t, next → d.closureBySupervisorsAtSecond = some t → t ≥ 61200 ∧ t ≥ d.ordinaryClosingSecond)
+    (∀ t, next → d.closureBySupervisorsAtSecond = some t → t ≥ 61200 ∧ t ≥ actualClose d)
 
 theorem open_day_agrees (next : Bool) (n : Int) (d : CountyDay) :
     isClosed next n d = false ↔ businessDay next n d := by
@@ -51,8 +54,8 @@ def allowedCutoff (next : Bool) (n : Int) (calendar : List CountyDay) (t : Cutof
   match calendar with
   | [] => False
   | d :: more => d.ordinaryClosingSecond ≤ 86400 ∧
-    ((businessDay next n d ∧ t.day = n ∧ t.secondOfDay ≥ 61200 ∧ t.secondOfDay ≥ d.ordinaryClosingSecond ∧
-       (t.secondOfDay = 61200 ∨ t.secondOfDay = d.ordinaryClosingSecond)) ∨
+    ((businessDay next n d ∧ t.day = n ∧ t.secondOfDay ≥ 61200 ∧ t.secondOfDay ≥ actualClose d ∧
+       (t.secondOfDay = 61200 ∨ t.secondOfDay = actualClose d)) ∨
       (¬businessDay next n d ∧ allowedCutoff true (n+1) more t))
 
 theorem cutoff_agrees (days : List CountyDay) (n : Int) (next : Bool) (t : Cutoff) :
@@ -142,7 +145,8 @@ theorem later_order_impound_and_existing_plan :
     fireCancellation {fireExample with thisTaxDelinquentOnJanuary6 := true} 100 = false ∧
     fireCancellation ⟨91103,false,true,.chapterAt4186,true⟩ 100 = true ∧
     fireCancellation fireExample 465 = false ∧
-    nextCutoff false 100 [⟨true,61200,none⟩,⟨false,64800,some 61200⟩,openCounty,openCounty,openCounty] =
+    nextCutoff false 100 [⟨true,61200,none⟩,⟨false,64800,some 63000⟩] = some ⟨101,63000⟩ ∧
+    nextCutoff false 100 [⟨true,61200,none⟩,⟨false,64800,some 61199⟩,openCounty,openCounty,openCounty] =
       some ⟨104,61200⟩ := by decide +kernel
 
 end TaxLaw.CheckCalifornia

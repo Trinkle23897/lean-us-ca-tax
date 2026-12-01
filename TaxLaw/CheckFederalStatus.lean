@@ -171,4 +171,20 @@ theorem widowed_and_released :
 
 def statuses := rule law run agrees widowed
 
+-- Pub. 501, Table 4. An unmarried qualifying child can confer
+-- HOH status even when §152(b)(3) prevents a dependency claim.
+def nondependentChild (marriedChild : Bool) : Facts :=
+  let h := {mother.household with
+    unionAtMeasurement := .noMarriage, children := [⟨.byBirth,.neither,200,none,none⟩]}
+  ⟨h,[⟨false,true,marriedChild,true,false⟩],none,[],false,false⟩
+
+theorem unmarried_child_nationality :
+    run (nondependentChild false) = .ordinary ⟨.hoh,true,false⟩ ∧
+    run (nondependentChild true) = .ordinary ⟨.single,true,false⟩ := by decide +kernel
+
+theorem half_of_time_alive :
+    let r := nondependentChild false
+    let h := {r.household with children := [⟨.byBirth,.neither,100,some ⟨2025,7,1⟩,none⟩]}
+    run {r with household := h} = .ordinary ⟨.hoh,true,false⟩ := by decide +kernel
+
 end TaxLaw.CheckFederalStatus

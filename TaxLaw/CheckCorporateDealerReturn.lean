@@ -29,7 +29,7 @@ def coherentFiling (f : DealerFiling) :=
        t.originallyLicensed.valid && t.originallyLicensed.stamp ≤ q.assessed.stamp &&
        q.timelyReturnsPaymentsPrepaymentsForLastTwelveQuarters.length == 12 && authorized q t.asOf)) &&
     (!licensedRetail t ||
-      (t.originallyLicensed.valid && t.startApprovedForOperationalNeeds.all Date.valid &&
+      (t.originallyLicensed.valid && t.originallyLicensed.stamp ≤ t.sale.stamp && t.startApprovedForOperationalNeeds.all Date.valid &&
        Registration.withinSchedule (dealerRecord t) &&
        f.reportingPeriodBegan.valid && f.reportingPeriodBegan.stamp ≤ t.sale.stamp &&
        f.application.all (fun r => r.submitted.valid &&
@@ -67,8 +67,9 @@ theorem independent_application_and_tax_defaults (a : Registration.Application) 
 
 inductive DealerPayment where
   | outsideDealerSale
-  | directlyToCDTFA (cents : Nat)
-  | continueCDTFAUntilNotified (cents : Nat)
+  | directlyToCDTFA (cents : Nat) (defaultsWhenPhaseBegan : Option Registration.Default)
+  | statutoryDMVWithCDTFADirectPendingNotice (cents : Nat) (deemedFiledOnlyFor : Option ReportedAmount)
+      (defaults : Registration.Default)
   | toDMVAsCDTFAAgent (cents : Nat) (deemedFiledOnlyFor : Option ReportedAmount)
       (defaults : Registration.Default)
   deriving Repr, ToJson, DecidableEq
@@ -77,16 +78,24 @@ def salesAndDistrict (f : DealerFiling) := f.salesTaxCents + f.districtUseTaxCen
 
 def sendPayment (f : DealerFiling) : DealerPayment :=
   if !licensedRetail f.transaction then .outsideDealerSale else
-  if !remitsToDMV f.transaction then .directlyToCDTFA (salesAndDistrict f) else
-  if !f.notifiedOfDMVPaymentMethod then .continueCDTFAUntilNotified (salesAndDistrict f) else
-    .toDMVAsCDTFAAgent (salesAndDistrict f) (amountAlreadyFiled f) (Registration.defaults (dmvFiling f))
+  let defaults := Registration.defaults (dmvFiling f)
+  if !remitsToDMV f.transaction then
+    let active := Registration.start (dealerRecord f.transaction) ≤ f.transaction.sale.stamp
+    .directlyToCDTFA (salesAndDistrict f) (if active then some defaults else none)
+  else if !f.notifiedOfDMVPaymentMethod then
+    .statutoryDMVWithCDTFADirectPendingNotice (salesAndDistrict f) (amountAlreadyFiled f) defaults
+  else .toDMVAsCDTFAAgent (salesAndDistrict f) (amountAlreadyFiled f) defaults
 
 def PayThrough (f : DealerFiling) : DealerPayment → Prop
   | .outsideDealerSale => ¬CoveredDealerSale f.transaction
-  | .directlyToCDTFA n => CoveredDealerSale f.transaction ∧ ¬ByVehicleDepartment f.transaction ∧
-      n = f.districtUseTaxCents + f.salesTaxCents
-  | .continueCDTFAUntilNotified n => ByVehicleDepartment f.transaction ∧ ¬f.notifiedOfDMVPaymentMethod ∧
-      n = f.districtUseTaxCents + f.salesTaxCents
+  | .directlyToCDTFA n c => CoveredDealerSale f.transaction ∧ ¬ByVehicleDepartment f.transaction ∧
+      n = f.districtUseTaxCents + f.salesTaxCents ∧
+      ((f.transaction.sale.stamp < Registration.start (dealerRecord f.transaction) ∧ c = none) ∨
+       (Registration.start (dealerRecord f.transaction) ≤ f.transaction.sale.stamp ∧
+         ∃ d, c = some d ∧ DefaultsFor (dmvFiling f) d))
+  | .statutoryDMVWithCDTFADirectPendingNotice n r c => ByVehicleDepartment f.transaction ∧
+      ¬f.notifiedOfDMVPaymentMethod ∧ n = f.districtUseTaxCents + f.salesTaxCents ∧
+        RetroactiveFiling f r ∧ DefaultsFor (dmvFiling f) c
   | .toDMVAsCDTFAAgent n r c => ByVehicleDepartment f.transaction ∧ f.notifiedOfDMVPaymentMethod ∧
       n = f.districtUseTaxCents + f.salesTaxCents ∧ RetroactiveFiling f r ∧ DefaultsFor (dmvFiling f) c
 
@@ -113,7 +122,7 @@ def dealer2025 (f : DealerFiling) : VehicleDealership :=
    t.license == .licensed11700 && t.decision.any eligibleGrant,
    t.license == .licensed11700 && t.decision.any (fun q => canRevokeOn q t.asOf),
    licensedRetail t, true,
-   remitsToDMV t && f.notifiedOfDMVPaymentMethod && (amountAlreadyFiled f).isSome⟩
+   remitsToDMV t && (amountAlreadyFiled f).isSome⟩
 
 def Dealership (f : DealerFiling) (v : VehicleDealership) :=
   let t := f.transaction
@@ -127,7 +136,7 @@ def Dealership (f : DealerFiling) (v : VehicleDealership) :=
   (v.section6452ReturnStillDueForDealer ↔ CoveredDealerSale t) ∧
   v.dmvMustAdoptAdditionalImplementationRequirementsByRegulation ∧
   (v.registrationApplicationUnderPartOneWhenDeemedReturn ↔
-     ByVehicleDepartment t ∧ f.notifiedOfDMVPaymentMethod ∧ ∃ r, RetroactiveFiling f (some r))
+     ByVehicleDepartment t ∧ ∃ r, RetroactiveFiling f (some r))
 
 theorem deadlines_and_powers (f : DealerFiling) (v : VehicleDealership) :
     dealer2025 f = v ↔ Dealership f v := by
@@ -171,7 +180,8 @@ theorem retrospective_filing_keeps_6452 :
     amountAlreadyFiled {juneReturn with transaction.asOf := ⟨2025,6,26⟩} = none ∧
     sendPayment juneReturn = .toDMVAsCDTFAAgent 73500 juneReturn.application ⟨false,0⟩ ∧
     (dealer2025 juneReturn).section6452ReturnStillDueForDealer ∧
-    sendPayment {juneReturn with notifiedOfDMVPaymentMethod := false} = .continueCDTFAUntilNotified 73500 := by
+    sendPayment {juneReturn with notifiedOfDMVPaymentMethod := false} =
+      .statutoryDMVWithCDTFADirectPendingNotice 73500 juneReturn.application ⟨false,0⟩ := by
   decide +kernel
 
 def julyRelease : Permission :=
@@ -182,5 +192,18 @@ theorem exemption_survives_thirty_days :
     eligibleGrant julyRelease ∧ ¬canRevokeOn julyRelease ⟨2025,8,1⟩ ∧
     canRevokeOn julyRelease ⟨2025,8,2⟩ ∧ protectedOn julyRelease ⟨2025,8,1⟩ ∧
     ¬protectedOn julyRelease ⟨2025,8,2⟩ := by decide +kernel
+
+theorem exemption_only_changes_collection_route :
+    let record := { juneReturn with
+      transaction.sale := ⟨2025,7,10⟩
+      transaction.asOf := ⟨2025,9,1⟩
+      transaction.decision := some julyRelease
+      reportingPeriodBegan := ⟨2025,7,1⟩
+      application := some ⟨⟨2025,8,15⟩,0,0⟩
+      delinquentRegistrationOrTransferPenalty := true
+      unpaidWhenRequiredCents := 73500
+      untimely6452 := true }
+    coherentFiling record ∧ sendPayment record = .directlyToCDTFA 73500 (some ⟨true,73500⟩) := by
+  decide +kernel
 
 end TaxLaw.CheckCorporate

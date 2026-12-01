@@ -5,7 +5,7 @@ open Lean StatutoryCheck
 
 inductive AgencyCommunication where
   | initialAudit | proposedAdditionalLiability | subsequentAmountDue | substantiveNotice
-  | mailedAnnualTaxInformationBulletin | annualMailedIndividualOrCorporateTaxBooklet
+  | mailedAnnualTaxOrFeeInformationBulletinForThisPart | annualMailedIndividualOrCorporateTaxBooklet
   | otherTaxBooklet | other
   deriving Repr, DecidableEq, ToJson, FromJson
 
@@ -26,7 +26,7 @@ def statementRun (p : Account) (x : RightsNotice) : Outcome StatementDuty :=
   let notice := m == .initialAudit || m == .proposedAdditionalLiability ||
     m == .subsequentAmountDue || m == .substantiveNotice
   let annual := if p == .income then m == .annualMailedIndividualOrCorporateTaxBooklet
-    else m == .mailedAnnualTaxInformationBulletin
+    else m == .mailedAnnualTaxOrFeeInformationBulletinForThisPart
   ordinaryWhen (p == x.account)
     ⟨true,annual || (notice && x.statementAppropriateInNotice),
       p == .income && (m == .annualMailedIndividualOrCorporateTaxBooklet || m == .otherTaxBooklet)⟩
@@ -38,7 +38,7 @@ def statementLaw (p : Account) (x : RightsNotice) : Outcome StatementDuty → Pr
       (x.statementAppropriateInNotice ∧ x.communication ∈ [AgencyCommunication.substantiveNotice,.initialAudit,
          .proposedAdditionalLiability,.subsequentAmountDue]) ∨
       (p = .income ∧ x.communication = .annualMailedIndividualOrCorporateTaxBooklet) ∨
-      (p ≠ .income ∧ x.communication = .mailedAnnualTaxInformationBulletin)) ∧
+      (p ≠ .income ∧ x.communication = .mailedAnnualTaxOrFeeInformationBulletinForThisPart)) ∧
     (r.adviseCopiesOfStateOrFederalReturnsRelatedToFederalAuditMayBeRequested ↔
        x.communication ∈ [AgencyCommunication.otherTaxBooklet,.annualMailedIndividualOrCorporateTaxBooklet] ∧ p = .income)
 
@@ -52,7 +52,7 @@ theorem statement_agrees (p : Account) (x : RightsNotice) (y : Outcome Statement
 
 def statement (p : Account) : Rule :=
   let publication := if p == .income then .annualMailedIndividualOrCorporateTaxBooklet
-    else AgencyCommunication.mailedAnnualTaxInformationBulletin
+    else AgencyCommunication.mailedAnnualTaxOrFeeInformationBulletinForThisPart
   rule (statementLaw p) (statementRun p) (statement_agrees p) ⟨p,publication,false⟩
 
 inductive HearingForum where

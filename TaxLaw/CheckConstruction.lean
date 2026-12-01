@@ -39,6 +39,9 @@ structure Pointer where
 
 def Pointer.text (p : Pointer) := "For " ++ p.topic ++ " see " ++ p.destination ++ "."
 
+def Pointer.pairText (a b : Pointer) :=
+  "For " ++ a.topic ++ " see " ++ a.destination ++ ", and " ++ b.topic ++ " see " ++ b.destination ++ "."
+
 structure Citation where
   targetAsPrinted : String
   independentLegalEffect : Bool

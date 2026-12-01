@@ -208,4 +208,38 @@ theorem six_months_ignore_tacking :
 
 def rollover := rule law run agrees investor
 
+
+-- When preparing a subsequent return, restore the replacement's
+-- original investment and show the §1045 reduction separately.
+-- A positive reduction establishes §1223(13) tacking. Purchases to
+-- which no gain is traced, or several sales financing one replacement,
+-- require a separate tracing of each part.
+def replacementLot (x : Facts) (id : Nat) (sold : Date) (salePrice : Nat) :
+    Option Lot := do
+  let .ordinary b := run x | none
+  let p ← x.purchases.find? (fun p => p.id == id)
+  let entry ← b.replacementBases.find? (fun row => row.id == id)
+  let day := CheckFederalReplacements.acquired p
+  guard (entry.basisReductionCents > 0 && p.takenOnPriorSalesCents == 0 &&
+    sold.valid && day.stamp ≤ sold.stamp && p.disposed.all (· == sold))
+  let prior := x.sale.stock
+  let gap := civilDay day - civilDay x.sale.sold
+  let stock : CheckFederalShareHistory.Stock :=
+    ⟨p.issued,[],none,some (CheckFederalShareHistory.exclusionStart prior),[],
+      some (CheckFederalShareHistory.lostDays prior + gap)⟩
+  return ⟨stock,⟨p.costCents,0,entry.basisReductionCents,[],0,0⟩,sold,salePrice,0,
+    .outsideOrDistrictOfColumbia⟩
+
+theorem replacement_tracks_two_periods :
+    (replacementLot investor 1 ⟨2025,12,31⟩ 250000000).map (fun p =>
+      (CheckFederalShareHistory.trueBasis p.basis,CheckFederalShareHistory.lostDays p.stock,
+       CheckFederalStartupGains.mature p.stock p.sold,longEnough p)) =
+      some (10000000,59,true,false) ∧
+    (replacementLot investor 3 ⟨2025,12,31⟩ 9000000).isNone := by decide +kernel
+
+theorem nonholding_days (prior priorSale bought last missingDays : Nat)
+    (a : prior+missingDays ≤ priorSale) (b : priorSale ≤ bought) (c : bought ≤ last) :
+    last-prior-(missingDays+(bought-priorSale)) = (priorSale-prior-missingDays)+(last-bought) := by
+  omega
+
 end TaxLaw.CheckFederalRollover

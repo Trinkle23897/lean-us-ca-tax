@@ -36,7 +36,7 @@ def methodTime (p : Account) (d : NoticeDocument) : Option Int :=
   | .mail t site prepared =>
       let regular := site != .otherMaintainedByUSPS || p == .motorFuel || p == .useFuel || p == .diesel
       if site != .other && regular && prepared && d.addressedToPartyAtRecordedAddress then some t else none
-  | .hand t direct corp representative => if direct || (corp && representative) then some t else none
+  | .hand t direct corp representative => if (corp && representative) || (!corp && direct) then some t else none
   | .portal t requested evidence email =>
       if p != .insurance && (requested || (evidence && email)) then some t else none
 
@@ -46,7 +46,7 @@ def completedAt (p : Account) (d : NoticeDocument) (time : Int) : Prop :=
   | .mail t site paid => time = t ∧ paid ∧ d.addressedToPartyAtRecordedAddress ∧
       (site ∈ [MailSite.namedPostFacility,.otherRegularlyMaintainedByUSPS,.otherProvidedByUSPS] ∨
         (site = .otherMaintainedByUSPS ∧ p ∈ [Account.motorFuel,.useFuel,.diesel]))
-  | .hand t direct corp agent => time = t ∧ ((agent ∧ corp) ∨ direct)
+  | .hand t direct corp agent => time = t ∧ ((agent ∧ corp) ∨ (direct ∧ ¬corp))
   | .portal t requested evidence email => time = t ∧ ((email ∧ evidence) ∨ requested) ∧ p ≠ .insurance
 
 theorem methodTime_agrees (p : Account) (d : NoticeDocument) (time : Int) :
@@ -154,6 +154,7 @@ theorem secure_or_personal_service :
     methodTime .sales ⟨true,false,.portal 23 false true true⟩ = some 23 ∧
     methodTime .insurance ⟨true,true,.portal 23 true true true⟩ = none ∧
     methodTime .motorFuel ⟨true,false,.hand 19 false false true⟩ = none ∧
+    methodTime .useFuel ⟨true,false,.hand 19 true true false⟩ = none ∧
     methodTime .motorFuel ⟨true,false,.hand 19 false true true⟩ = some 19 := by decide +kernel
 
 end TaxLaw.CheckCalifornia

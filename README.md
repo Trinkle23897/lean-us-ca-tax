@@ -77,22 +77,60 @@ Lean 核对登记的规范正文和顺序，证明每段至少有一个判断。
 
 ## 逐条复核 2025 年的法律解释
 
-用 `assess` 列出有第二套规则的版本，用 `assess KEY` 查看具体条款的解释、年度依据、法源、事实假设、尚未处理的问题和新输入。加州同号多版时须指定完整版本号。可以用野火赔偿算例查看联邦应税收入如何调整为加州应税收入。
+用 `assess KEY` 查任意有正文的条文版本。结果包括年度依据、原文引用、机器审读意见、原算例的试算差异和第二套规则的核验状态。加州同号多版时须指定完整版本号。单用 `assess` 列出已有第二套规则的版本。
+
+| 2025 年条文版本 | 已核验所列范围 | 第二套规则有缺项 | 待建第二套规则 | 整条法律审定 |
+|---|---:|---:|---:|---:|
+| 联邦 1,900 个 | 100 | 19 | 1,781 | 0 |
+| 加州 7,384 个 | 1,687 | 29 | 5,668 | 0 |
+| 合计 9,284 个 | 1,787 | 48 | 7,449 | 0 |
+
+已有第二套规则的 1,835 个版本共有 8,571 个正文位置，其中 6,974 个写有解释。按版本数计算，短条和有几百段的长条权重相同。
+
+第二套规则从事实计算结果，逐项列明前提、遗漏、法源和年度依据。Lean 核对版本摘要及每段原文的顺序，证明对任意输入，程序返回一个结果当且仅当它满足写明的法律关系。每段都附有解释且未列遗漏，才登记为 `withinStatedScope`。列有遗漏的标为 `partial`，暂缺第二套规则的标为 `unresolved`。解释是否充分、所依赖的法律和事实是否成立，仍需独立确认。[逐条规则](TaxLaw/StatutoryCases.lean) · [范围内的证明与登记条件](TaxLaw/StatutoryProof.lean) · [条文和算例核验](StatutoryChecks.lean)
+
+在原规则需要外部确认适用的 9,166 个版本中，1,722 个已有第二套规则并核验了所列范围，44 个有部分规则，7,400 个待建。原算例出现文字指引的 4,759 个版本中，对应的数目是 1,175、28 和 3,556。要查某条指引能否直接计算，须核对第二套规则对应段落的解释和前提。
+
+使用第二套规则时，从 `statutoryReading.template` 取事实，保留年份、版本及摘要。例中 `US:55` 复算一笔股票出售的联邦常规税、净投资所得税和最低税。可以改查加州非居民税额 `CA:17041` 或两地分项扣除 `CA:17077`。
 
 ```sh
-lake exe taxlaw assess CA:17158.5
-lake exe taxlaw assess CA:17158.5 | jq -c .statutoryReading.template > facts.json
-lake exe taxlaw calc < facts.json
-lake exe taxlaw witness < facts.json
+lake build taxlaw
+taxlaw=.lake/build/bin/taxlaw
+"$taxlaw" assess US:55 | python3 -c 'import json,sys; print(json.dumps(json.load(sys.stdin)["statutoryReading"]["template"]))' > facts.json
+"$taxlaw" calc < facts.json
+"$taxlaw" witness < facts.json | jq -r .source | lake env lean --stdin
 ```
 
-对 9,284 个有正文的版本，`assess KEY` 均返回 `sourceReview`。`StatutoryChecks.every_version` 证明复核记录与两地有正文版本的清单一致。`LawAudit` 对照原始算例，逐条校验外部适用前提、文字指引和待核判断的位置，并在原文核对 33,336 处带条号的转引。位置和判断编号均从 0 起算。查到目标条文后，仍须确认适用版本、细分条款、州法修改及被引条文的具体效力。涉及连续条号的转引只标注两端。段内引用和日期、例外等关键词的所在位置列在 `positionsToCheck`。[法源对照记录](TaxLaw/StatutorySources.lean) · [原文定位与校验](TaxLaw/StatutoryBasis.lean)
+`StatutoryChecks.every_version` 证明复核记录与两地有正文版本的清单一致。`LawAudit` 逐条核验原规则是否需外部确认、原算例中文字指引与待核判断的位置。对 33,336 处带条号的引用和 28,279 处按款项等编号的引用，程序复核所在原句及偏移。位置和判断编号从 0 起算。[法源对照记录](TaxLaw/StatutorySources.lean) · [定位与校验](TaxLaw/StatutoryBasis.lean)
+
+在带条号的引用中，106 个范围列出本版可查到的中间目标，共 757 项。另有 30 个范围仅标首尾，见 `endpointsOnly`。其他法典中 1,650 个不同目标的查证状态见 `otherCode`。在相对引用中，26,133 处的各标签都有一个候选范围，928 处缺编号，58 处有歧义，900 处需查被引版本，260 处需查其他上下文。识别到的引用仍需核实适用版本、法律效力、州法修改和历史条款。
 
 联邦有 1,878 条与 2024 年官方法典逐段按出现顺序对照，22 条为新增条文。对直接改动，`comparison` 列明修法条款及其生效规则，也标出 119-138 发布版之后的变化。加州有 6,903 个版本与上一会期的版本及完整段落序列相同，其余 481 个版本核对通过的法案文本。正文相同仍可能因适用日期、其他条文或外部条件而产生不同结果。[联邦历史正文](https://www.govinfo.gov/app/details/USCODE-2024-title26) · [第 119 届国会第一会期](https://uscode.house.gov/classification/tbl119cd_1st.html) · [第二会期](https://uscode.house.gov/classification/tbl119cd_2nd.html) · [加州议会](https://leginfo.legislature.ca.gov/faces/codesTOCSelected.xhtml?tocCode=RTC)
 
-对第二套规则，Lean 逐项核对版本摘要、每段原文及顺序，证明程序对任意输入给出的结果恰好满足列出的法律关系。每个输入都带版本、摘要和年份。缺少必要事实时，规则可给出具体原因。1,151 个版本已有第二套规则，其中 1,140 个覆盖所述范围（`withinStatedScope`），11 个列出了遗漏（`partial`）。其余 8,133 个版本标为 `unresolved`。范围内的结论依赖所列假设，法律解释的独立签核另行登记。[逐条规则](TaxLaw/StatutoryCases.lean) · [证明与登记标准](TaxLaw/StatutoryProof.lean) · [条文和算例核验](StatutoryChecks.lean)
-
 例如，`assess US:68` 列出原算例实际计算的年份 2026，以及适用于 2025 年的旧法。`assess CA:17077` 按加州指定日期核对旧版 §68，并处理州法修改。两地使用同一组夫妻合报事实，联邦分项扣除额为 42,000 美元，加州按适用门槛和受保护项目计算后扣减 6,000 美元，余 19,000 美元。[计算和证明](TaxLaw/CheckItemization.lean) · [联邦修法 §70111](https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm) · [加州工作表](https://www.ftb.ca.gov/forms/2025/2025-540-ca-instructions.html)
+
+### 检验原算例对一项事实的反应
+
+两轮机器审读覆盖 87,647 个正文位置，分为 17,461 组。每组只选一处重点。GPT-6-Luna 提出事实改动，预测所选判断是否变化。GPT-6.1-Terra 另读法条和实算结果，在未获知预测的情况下写出解读与疑点。这些文字意见待独立核实。Lean 检查分组连续且不重叠、所选引文确实出自相应位置、改动前的值与原输入一致。[分组和引文](TaxLaw/StatutoryQuestion.lean) · [试算与证明生成](TaxLaw/StatutoryExperiment.lean)
+
+7,725 个版本合计试算 11,879 次。8,555 次与预测一致。另有 1,377 次所选判断未变而其他判断有变，1,837 次预测有变但全部判断保持原值，110 次预测不变但该项发生变化。1,559 个版本没有这样的试算。差异可能来自选错观察项、预测错误、遗漏条件或实现错误。
+
+例如，`CA:17077` 原算例中，把户主的联邦 AGI 从 408,310 调为 378,310 美元，门槛仍为 378,310 美元，扣除额削减从 400 降为零。可对照原算例与改动后的完整答案。
+
+```sh
+"$taxlaw" assess CA:17077 | jq '{questions: .sourceReview.questions, observations}'
+"$taxlaw" example CA:17077
+"$taxlaw" experiment CA:17077 0 | "$taxlaw" calc
+```
+
+`experiment-witnesses` 按版本和组号导出全部成功试算的 Lean 等式证明。按版本字典序、组号升序拼接各段 UTF-8 源码的 SHA-256 为 `a194f217a7e11f9741a7c7a60cddb99524e8ed29342a37581d5c718bd4dc3801`。本批 11,879 段证明已在 Linux 分批通过内核校验。可独立复验单组。
+
+```sh
+lake build +TaxLaw.Replay
+"$taxlaw" experiment CA:17077 0 | "$taxlaw" witness |
+  jq -r '"import TaxLaw.Replay\nset_option maxRecDepth 100000\nset_option maxHeartbeats 10000000\n" + .source' |
+  lake env lean --stdin
+```
 
 ## 复验证明
 
@@ -109,6 +147,95 @@ lake env leanchecker --fresh LawAudit
 - 可以另跑 `lake env lean Election.lean` 和 `lake env lean StockCredit.lean`，分别检查扣除选择和股票利得对抵免的影响。
 
 ## 更多联算示例
+
+### 持股刚满五年与多持一天
+
+两名 40 岁的加州全年居民夫妻合报，工资共 150,000 美元。2020 年 10 月 30 日以 100,000 美元认购原发股份，出售利得 1,000,000 美元。发行人和经营期间采用 `founderIssue` 的合成事实。夫妻用标准扣除，无其他投资所得或损失，以前未占用同一发行人的排除限额，本次未选 §1045 递延。[发行人事实](TaxLaw/CheckFederalIssuer.lean) · [出售及联邦三项税额](TaxLaw/CheckFederalMinimumInvestor.lean)
+
+| 出售日 | 联邦 AGI | 联邦税额（含 NIIT） | 加州 AGI | 加州个人免税抵免 | 加州税额 | 两地合计 |
+|---|---:|---:|---:|---:|---:|---:|
+| 2025-10-30 | 1,150,000 | 226,021 | 1,150,000 | 0 | 106,579 | 332,600 |
+| 2025-10-31 | 150,000 | 15,898 | 1,150,000 | 306 | 106,273 | 122,171 |
+
+这批股票在 2025 年 7 月修法前取得。第二天达到旧批次持有超过五年的条件，联邦可排除全部利得。加州两天都计入全部利得，常规税额均为 105,193 美元，另有行为健康服务税 1,386 美元。加州按联邦 AGI 减少个人免税抵免，第二天保留每人 153 美元。两例、两地的追加最低税均为零。[联邦 §1202](https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapP-partI-sec1202.htm) · [修法 §70431](https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm) · [加州 Schedule D](https://www.ftb.ca.gov/forms/2025/2025-540-d-instructions.html) · [Form 540 第 7 行](https://www.ftb.ca.gov/forms/2025/2025-540.pdf) · [第 32、62 行及税率表](https://www.ftb.ca.gov/forms/2025/2025-540-booklet.html)
+
+<details>
+<summary>复验两天的排除额、税额和抵免</summary>
+
+```sh
+lake build +TaxLaw.CheckFederalMinimumInvestor +California.Income
+lake env lean --stdin <<'LEAN'
+import TaxLaw.CheckFederalMinimumInvestor
+import California.Income
+
+open TaxLaw
+
+structure Figures where
+  excluded : Nat
+  federalAGI : Int
+  regular : Nat
+  tentative : Nat
+  amt : Nat
+  federalWithNIIT : Nat
+  stateAGI : Int
+  stateRegular : Int
+  stateExemptionCredit : Int
+  stateTentative : Int
+  stateAMT : Int
+  behavioralHealthTax : Int
+  stateNet : Int
+  deriving Repr, DecidableEq
+
+def couple (salary : Nat) : CheckFederalStandard.Return :=
+  let person := {CheckFederalSenior.senior with birthday65 := ⟨2050, 6, 1⟩}
+  let pair := {CheckFederalSenior.couple with
+    taxpayer := person, spouse := some ⟨person, .hasGross, false⟩}
+  {CheckFederalStandard.disaster with
+    persons := pair, income := ⟨100 * salary, 0, 0, 0, 0⟩,
+    earnedIncludingTaxableScholarshipsCents := 100 * salary,
+    spouseSightAtCloseOrDeath := .doesNotQualify, deductions := ⟨0, 0, 0, 0, 0, 0⟩}
+
+def stockSale (date sold : California.Date) (salary gain : Nat) : Option Figures :=
+  let x := CheckFederalOwnerSale.investor
+  let lot := x.stock.stock
+  let issue := {lot.issued with
+    corporation := {lot.issued.corporation with date},
+    periods := lot.issued.periods.map (fun p => {p with corporateFormation := date})}
+  let stock := {x.stock with
+    stock := {lot with issued := issue}, sold,
+    proceedsCents := x.stock.basis.originalCents + 100 * gain}
+  let trade := {x with individual := couple salary, stock, priorUseHalfCents := 0}
+  match CheckFederalMinimumInvestor.run ⟨trade, 0, {}⟩ with
+  | .ordinary u =>
+    let excluded := (u.sale.stock.excluded200thsOfCent + 10000) / 20000
+    let agi := (salary : Int) + u.sale.changeToIncomeDollars
+    let h : TaxCode.Individual.Household :=
+      {filing := .mfj, head := {age := 40}, spouse := some {age := 40},
+       wages := salary, longTermGains := u.sale.changeToIncomeDollars}
+    let c : California.Facts :=
+      {residence := .resident, items := {propertyPaid := 0},
+       adjustments := {excluded1202Gain := excluded}}
+    let state := California.individual h c agi 0 none
+    let t := u.minimum.tax
+    some ⟨excluded, agi, t.comparativeRegular, t.tentativeMinimum, t.additional55,
+      u.comparativeRegularPlusAMTAndNIIT, state.worldAGI, state.worldRegular,
+      state.exemptionCredit, state.source.tmt, state.amt, state.behavioralHealthTax, state.netTax⟩
+  | _ => none
+
+set_option maxRecDepth 100000
+set_option maxHeartbeats 10000000
+
+theorem sale0 : stockSale ⟨2020,10,30⟩ ⟨2025,10,30⟩ 150000 1000000 =
+    some ⟨0,1150000,191821,179303,0,226021,1150000,105193,0,80500,0,1386,106579⟩ := by decide +kernel
+#print axioms sale0
+
+theorem sale1 : stockSale ⟨2020,10,30⟩ ⟨2025,10,31⟩ 150000 1000000 =
+    some ⟨1000000,150000,15898,3380,0,15898,1150000,105193,306,80500,0,1386,106273⟩ := by decide +kernel
+#print axioms sale1
+LEAN
+```
+
+</details>
 
 ### 平台代收与买方申报
 

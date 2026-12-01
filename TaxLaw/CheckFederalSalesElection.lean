@@ -1,6 +1,6 @@
 import TaxLaw.StatutoryCheck
 import TaxLaw.CheckFederalLevies
-import TaxLaw.OptionalReport
+import TaxLaw.CheckFederalSalesWorksheet
 
 namespace TaxLaw.CheckFederalSalesElection
 open Lean StatutoryCheck
@@ -55,9 +55,7 @@ def tableParts (s : Filing) (agi : Int) (q : TableDistricts) : Option (List Part
   guard (q.excluded.rollovers ≤ q.excluded.otherRetirementExcludedIncludingRollovers)
   let size := covered ⟨s,agi,q.excluded,q.dependents,q.eligibleNonjointSpouse,none⟩
   let income := (totalIncome agi q.excluded).toNat
-  let parts ← year income size q.first q.moved
-  guard (!ratioMoves parts)
-  return parts
+  CheckFederalSalesWorksheet.travel income size q.first q.moved
 
 def enabled (m : Election) (p : Payor) (other : Option Election) (xs : List Charge) :=
   permitted m (separate p) other && xs.all reconciled && decide (xs.map Charge.id).Nodup
@@ -72,7 +70,7 @@ def salesCents (p : Payor) (agi : Int) (spouse : Option Election) (m : Method) :
     let .person filing := p | none
     guard (enabled .table p spouse xs)
     let parts ← tableParts filing agi q
-    return 100*finalDollars (totalSales parts (line7 xs))
+    return 100*finalDollars (totalSales (CheckFederalSalesWorksheet.worksheets parts) (line7 xs))
 
 def ruleSales (p : Payor) (agi : Int) (spouse : Option Election) (m : Method) : Option Nat :=
   match m with
@@ -84,7 +82,7 @@ def ruleSales (p : Payor) (agi : Int) (spouse : Option Election) (m : Method) : 
     | .person filing =>
       if enabled .table p spouse xs then
         (tableParts filing agi q).map fun parts =>
-          100*finalDollars (totalSales parts (xs.map (charge164 true)).sum)
+          100*finalDollars (CheckFederalSalesWorksheet.totalDue parts (xs.map (charge164 true)).sum)
       else none
     | _ => none
 
@@ -99,7 +97,7 @@ theorem election_exact (p : Payor) (agi : Int) (spouse : Option Election) (m : M
     cases p with
     | person status =>
       cases t : enabled .table (.person status) spouse xs <;> cases a : tableParts status agi q <;>
-        simp [salesCents,ruleSales,guard,line7,k,t,a]
+        simp [salesCents,ruleSales,guard,line7,k,t,a,CheckFederalSalesWorksheet.every_worksheet]
     | _ => rfl
 
 end TaxLaw.CheckFederalSalesElection

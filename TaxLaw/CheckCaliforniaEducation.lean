@@ -10,12 +10,12 @@ inductive EducationElement where
   | identifyConfusingFormsProcessesRulesOrLawsCausingErrors | actOnThemIncludingRemedialLegislation
   | simpleWrittenExplanationOfNewRegistrantsDuties
   | permitOrUseRegistrantDutiesAndCommonIndustryProblemsInWriting
-  | mailOrEffectiveContactExplainingLikelyNoncomplianceInSimpleTerms
-  | contactReportedGroupsOnCommonErrorsPreventionAndCorrection
+  | mailOrEffectiveContactExplainingMostCommonLikelyNoncomplianceSimply
+  | explainMostCommonErrorsAndPreventionOrCorrectionToReportedGroupsSimply
   | federalStateLocalSeminarsAndSimilarPrograms
   | federalStateLocalSmallBusinessSeminarsAndSimilarPrograms
   | stateLocalSmallBusinessSeminarsAndSimilarPrograms
-  | updateMaterialsOnCommonNoncomplianceInSimpleTerms | updateMaterialsOnErrorAvoidanceAndCorrection
+  | updateMaterialsOnCommonNoncomplianceInSimpleTerms | reviseMaterialsOnMostCommonErrorsAndPreventionOrCorrectionInSimpleTerms
   | trainAuditAndComplianceOnNewLawRecurringErrorsAndInconsistentAdministration
   | trainAuditorsOnNewLawToReduceErrorsAndInconsistentAdministration
   deriving Repr, DecidableEq, ToJson, FromJson
@@ -25,20 +25,22 @@ def curriculum (p : Account) : List EducationElement :=
   if p == .income then
     [.consultRightsAdvocate,.directedAtReportedPayerOrIndustryGroups,
       .identifyConfusingFormsProcessesRulesOrLawsCausingErrors,.actOnThemIncludingRemedialLegislation,
-      .contactReportedGroupsOnCommonErrorsPreventionAndCorrection,
-      .stateLocalSmallBusinessSeminarsAndSimilarPrograms,.updateMaterialsOnErrorAvoidanceAndCorrection,
+      .explainMostCommonErrorsAndPreventionOrCorrectionToReportedGroupsSimply,
+      .stateLocalSmallBusinessSeminarsAndSimilarPrograms,.reviseMaterialsOnMostCommonErrorsAndPreventionOrCorrectionInSimpleTerms,
       .trainAuditorsOnNewLawToReduceErrorsAndInconsistentAdministration]
   else
     [.directedAtNewRegistrants,.updateMaterialsOnCommonNoncomplianceInSimpleTerms,
       .trainAuditAndComplianceOnNewLawRecurringErrorsAndInconsistentAdministration] ++
     if p == .sales then
       [.directedAtReportedPayerOrIndustryGroups,.permitOrUseRegistrantDutiesAndCommonIndustryProblemsInWriting,
-        .mailOrEffectiveContactExplainingLikelyNoncomplianceInSimpleTerms,
+        .mailOrEffectiveContactExplainingMostCommonLikelyNoncomplianceSimply,
         .federalStateLocalSmallBusinessSeminarsAndSimilarPrograms]
     else [.simpleWrittenExplanationOfNewRegistrantsDuties,.federalStateLocalSeminarsAndSimilarPrograms]
 
 structure EducationProgram where
   account : Account
+  targetGroupIds : List Nat
+  contactedWithRequiredExplanation : List Nat
   completed : List EducationElement
   depictsVoiceImageOrNameOfBoardMemberOrControllerInElectronicMedia : Bool
   deriving Repr, ToJson, FromJson
@@ -51,13 +53,15 @@ structure EducationResponse where
 
 def educationRun (p : Account) (x : EducationProgram) : Outcome EducationResponse :=
   ordinaryWhen (p == x.account)
-    ⟨curriculum p,includesAll x.completed (curriculum p),
+    ⟨curriculum p,includesAll x.completed (curriculum p) &&
+       ((p != .income && p != .sales) || includesAll x.contactedWithRequiredExplanation x.targetGroupIds),
      x.depictsVoiceImageOrNameOfBoardMemberOrControllerInElectronicMedia && p != .income && p != .emergencyPhone⟩
 
 def educationLaw (p : Account) (x : EducationProgram) : Outcome EducationResponse → Prop :=
   effectLaw (x.account = p) fun r =>
     r.requiredElements = curriculum p ∧
-    (r.minimumProgramComplete ↔ ∀ a ∈ r.requiredElements, a ∈ x.completed) ∧
+    (r.minimumProgramComplete ↔ (∀ a ∈ r.requiredElements, a ∈ x.completed) ∧
+       (p ∈ [Account.income,.sales] → ∀ g ∈ x.targetGroupIds, g ∈ x.contactedWithRequiredExplanation)) ∧
     (r.mediaViolatesRepresentationBan ↔ p ∉ [Account.emergencyPhone,.income] ∧
        x.depictsVoiceImageOrNameOfBoardMemberOrControllerInElectronicMedia)
 
@@ -70,7 +74,7 @@ theorem education_agrees (p : Account) (x : EducationProgram) (y : Outcome Educa
     simp [includesAll_iff]; grind
 
 def education (p : Account) : Rule :=
-  rule (educationLaw p) (educationRun p) (education_agrees p) ⟨p,curriculum p,true⟩
+  rule (educationLaw p) (educationRun p) (education_agrees p) ⟨p,[1,2],[1,2],curriculum p,true⟩
 
 inductive ComplianceElement where
   | identifyRecurrentNoncomplianceAnnually | compileAndAnalyzeAuditSamples
@@ -93,6 +97,7 @@ def complianceElements (p : Account) : List ComplianceElement :=
   else []
 
 structure PublicHearing where
+  partOfAnnualIdentificationProcess : Bool
   beforeFullBoardOrStatutorySuccessor : Bool
   industryRepresentativesMayPresent : Bool
   individualPayersMayPresent : Bool
@@ -108,13 +113,15 @@ structure AnnualRecord where
   deriving Repr, ToJson, FromJson
 
 def qualifyingForum (p : Account) (h : PublicHearing) : Bool :=
-  (p == .emergencyPhone || h.beforeFullBoardOrStatutorySuccessor) &&
+  ((p != .sales && p != .income) || h.partOfAnnualIdentificationProcess) &&
+   (p == .emergencyPhone || h.beforeFullBoardOrStatutorySuccessor) &&
     h.industryRepresentativesMayPresent && h.individualPayersMayPresent && h.programLawProposalsAllowed
 
 def creditedHearings (p : Account) : List PublicHearing → Nat → Prop
   | [], n => n = 0
   | h :: tail, n =>
-    let publicMeeting := h.programLawProposalsAllowed ∧ h.individualPayersMayPresent ∧
+    let publicMeeting := (p ∈ [Account.income,.sales] → h.partOfAnnualIdentificationProcess) ∧
+      h.programLawProposalsAllowed ∧ h.individualPayersMayPresent ∧
       h.industryRepresentativesMayPresent ∧ (h.beforeFullBoardOrStatutorySuccessor ∨ p = .emergencyPhone)
     (publicMeeting ∧ 1 ≤ n ∧ creditedHearings p tail (n-1)) ∨ (¬publicMeeting ∧ creditedHearings p tail n)
 
@@ -164,7 +171,7 @@ theorem publicReview_agrees (p : Account) (x : AnnualRecord) (y : Outcome Public
     simp [← hearing_count_agrees,includesAll_iff]; grind
 
 def annualExample (p : Account) : AnnualRecord :=
-  ⟨p,[⟨true,true,true,true⟩,⟨true,true,false,true⟩],[]⟩
+  ⟨p,[⟨true,true,true,true,true⟩,⟨true,true,true,false,true⟩],[]⟩
 
 def publicReview (p : Account) : Rule :=
   rule (publicReviewLaw p) (publicReviewRun p) (publicReview_agrees p) (annualExample p)
@@ -172,7 +179,13 @@ def publicReview (p : Account) : Rule :=
 theorem industry_only_meeting_insufficient :
     publicReviewRun .cigarettes (annualExample .cigarettes) = .ordinary ⟨2,1,.noReportDirectedHere,[],true⟩ ∧
     publicReviewRun .alcohol (annualExample .alcohol) = .ordinary ⟨1,0,.noReportDirectedHere,[],true⟩ ∧
-    educationRun .emergencyPhone ⟨.emergencyPhone,[],true⟩ =
+    educationRun .emergencyPhone ⟨.emergencyPhone,[],[],[],true⟩ =
       .ordinary ⟨curriculum .emergencyPhone,false,false⟩ := by decide +kernel
+
+theorem every_reported_group_and_related_hearings :
+    educationRun .sales ⟨.sales,[1,2],[1],curriculum .sales,false⟩ =
+      .ordinary ⟨curriculum .sales,false,false⟩ ∧
+    ¬qualifyingForum .income ⟨false,true,true,true,true⟩ ∧
+    ¬qualifyingForum .sales ⟨false,true,true,true,true⟩ := by decide +kernel
 
 end TaxLaw.CheckCalifornia

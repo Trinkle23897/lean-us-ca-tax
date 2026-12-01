@@ -128,13 +128,15 @@ theorem pre_amendment_vehicle (x : BorderEntry) (y : Outcome (Enactment EntrySta
 def newVisit : BorderEntry :=
   ⟨⟨⟨.vehicle,⟨2024,8,15⟩,false,none,false⟩,.closeCorpOrLLC,false,⟨1,2⟩,
     false,false,⟨100,365⟩,⟨0,0⟩⟩,true,none,⟨2025,5,1⟩,
-    ⟨true,false,false,false,false,false,some ⟨2025,5,30⟩,true,true⟩,false⟩
+    ⟨true,true,false,false,false,false,false,some ⟨2025,5,30⟩,true,true⟩,false⟩
 def importedVehicle := rule PriorUse borderVehicle pre_amendment_vehicle newVisit
 
 theorem owner_fraction_and_travel :
     (arrival2025 newVisit).documentaryRebuttalSucceeded ∧
     (arrival2025 {newVisit with
        repair := {newVisit.repair with vehicleReturnedOutsideOn := some ⟨2025,5,31⟩}}).deemedCaliforniaPurposeAndUseTaxUnder6248a ∧
+    (arrival2025 {newVisit with
+       repair := {newVisit.repair with vehicleEntryAndUseExclusivelyForWarrantyOrRepair := false}}).deemedCaliforniaPurposeAndUseTaxUnder6248a ∧
     ¬(arrival2025 {newVisit with facts := {newVisit.facts with purchaserKind := .partnershipLPOrLLP}}).presumptionArose := by
   decide +kernel
 

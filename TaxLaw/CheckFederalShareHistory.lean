@@ -109,10 +109,30 @@ structure Stock where
   -- of property transferred under §1202(i).
   priorStockTackingStart1223 : Option Date
   positions : List ShortPosition
+  daysBetweenReinvestments : Option Nat := none
   deriving Repr, ToJson, FromJson
 
 def issueDay (q : Stock) := q.issued.corporation.date
 def exclusionStart (q : Stock) := q.priorStockTackingStart1223.getD (issueDay q)
+
+-- The first tacked date selects the percentage. Calendar days with no
+-- stock between two qualifying purchases never count toward maturity.
+def lostDays (q : Stock) := q.daysBetweenReinvestments.getD 0
+
+def overYears (q : Stock) (last : Date) (n : Nat) : Bool :=
+  let first := exclusionStart q
+  last.stamp > first.stamp+10000*n &&
+    civilDay last > civilDay (Procedure.months first (12*n)) + lostDays q
+
+def enoughDays (q : Stock) (last : Date) (n : Nat) : Prop :=
+  let first := exclusionStart q
+  first.stamp + n*10000 < last.stamp ∧
+    civilDay (Procedure.months first (n*12)) < civilDay last - lostDays q
+
+theorem counted_days (q : Stock) (d : Date) (years : Nat) :
+    overYears q d years = true ↔ enoughDays q d years := by
+  simp [overYears,enoughDays,Nat.mul_comm]
+  omega
 
 def validTransfer (first last : Date) : Transfer → Bool
   | .partnerDistribution d => d.valid && d.stamp ≤ last.stamp
@@ -127,11 +147,17 @@ def testThrough (q : Stock) (last : Date) :=
         if !small b && b.date.stamp < last.stamp then some b.date else none
     | _ => none).getD last
 
+def exchangeDate : Transfer → Option Date
+  | .exchange351 _ _ record _ | .reorganization368 record _ => some record.date
+  | _ => none
+
 def recordDates (x : Stock) (last : Date) :=
   let first := issueDay x
   last.valid && first.stamp ≤ last.stamp &&
   (exclusionStart x).valid && (exclusionStart x).stamp ≤ first.stamp &&
+  lostDays x ≤ civilDay first - civilDay (exclusionStart x) &&
   x.transfersInOrder.all (validTransfer first last) &&
+  decide (List.Pairwise (fun a b : Date => a.stamp ≤ b.stamp) (x.transfersInOrder.filterMap exchangeDate)) &&
   x.passThrough.all (fun p => p.lastUninterruptedInterestBegan.valid && p.boughtByEntity.valid &&
     first.stamp ≤ p.boughtByEntity.stamp && p.boughtByEntity.stamp ≤ last.stamp) &&
   x.positions.all (fun h => h.day.valid && h.day.stamp ≤ last.stamp)

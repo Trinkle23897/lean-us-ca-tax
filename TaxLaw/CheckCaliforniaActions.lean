@@ -99,13 +99,13 @@ def trial (p : Account) (c : Bool) (r : CourtProvision) : Rule :=
     ⟨p,true,if c then .collectDelinquency else .recoverErroneousCredit,true,true,false⟩
 
 inductive FurnishedAt where
-  | sellerPermitApplication | otherPermitApplication | licenseApplication | registrationNumberApplication
+  | sellerPermitApplication | permitApplicationUnderAccountPart | licenseApplication | registrationNumberApplication
   | permitIssuance | licenseIssuance | registrationNumberIssuance | timberOwnerRegistration | laterOrNever
   deriving Repr, DecidableEq, ToJson, FromJson
 
 structure FirmRecord where
   account : Account
-  debtorIsPartnership : Bool
+  applicantIsPartnership : Bool
   writtenAgreement : Bool
   titleToAllBusinessAssetsInPartnershipNameRequired : Bool
   applicantFurnishedToAgencyAt : FurnishedAt
@@ -119,8 +119,8 @@ def partnershipRun (p : Account) (x : FirmRecord) : Outcome FirmProtection :=
   let d := x.applicantFurnishedToAgencyAt
   let timely := if p == .sales then d == .sellerPermitApplication
     else if p == .timber then d == .timberOwnerRegistration
-    else d != .laterOrNever && d != .timberOwnerRegistration
-  resolveCases (x.debtorIsPartnership && x.account == p)
+    else d != .sellerPermitApplication && d != .laterOrNever && d != .timberOwnerRegistration
+  resolveCases (x.applicantIsPartnership && x.account == p)
     (timely && x.writtenAgreement && x.titleToAllBusinessAssetsInPartnershipNameRequired)
     .agencyExemptFromCorporations16307cAndD .preserveCorporations16307cAndD
 
@@ -129,9 +129,9 @@ def partnershipLaw (p : Account) (x : FirmRecord) : Outcome FirmProtection → P
   let timing :=
     (p = .sales ∧ d = .sellerPermitApplication) ∨ (p = .timber ∧ d = .timberOwnerRegistration) ∨
     (p ≠ .sales ∧ p ≠ .timber ∧
-      (d = .sellerPermitApplication ∨ d = .otherPermitApplication ∨ d = .licenseApplication ∨
+      (d = .permitApplicationUnderAccountPart ∨ d = .licenseApplication ∨
        d = .registrationNumberApplication ∨ d = .permitIssuance ∨ d = .licenseIssuance ∨ d = .registrationNumberIssuance))
-  legalCases (x.account = p ∧ x.debtorIsPartnership)
+  legalCases (x.account = p ∧ x.applicantIsPartnership)
     (x.writtenAgreement ∧ x.titleToAllBusinessAssetsInPartnershipNameRequired ∧ timing)
     .agencyExemptFromCorporations16307cAndD .preserveCorporations16307cAndD
 
@@ -143,7 +143,8 @@ theorem partnership_agrees (p : Account) (x : FirmRecord) (y : Outcome FirmProte
 
 def partnership (p : Account) : Rule :=
   rule (partnershipLaw p) (partnershipRun p) (partnership_agrees p)
-    ⟨p,true,true,true,if p == .timber then .timberOwnerRegistration else .sellerPermitApplication⟩
+    ⟨p,true,true,true,if p == .timber then .timberOwnerRegistration else
+      if p == .sales then .sellerPermitApplication else .permitApplicationUnderAccountPart⟩
 
 theorem venue_and_agreement_requirements :
     trialRun .income true .ftbCollection ⟨.income,true,.collectDelinquency,false,true,false⟩ =
@@ -153,5 +154,9 @@ theorem venue_and_agreement_requirements :
     partnershipRun .sales ⟨.sales,true,true,true,.permitIssuance⟩ = .ordinary .agencyExemptFromCorporations16307cAndD ∧
     partnershipRun .diesel ⟨.diesel,true,true,true,.permitIssuance⟩ = .special .preserveCorporations16307cAndD :=
   by decide +kernel
+
+theorem seller_permit_not_diesel_application :
+    partnershipRun .diesel ⟨.diesel,true,true,true,.sellerPermitApplication⟩ =
+      .ordinary .agencyExemptFromCorporations16307cAndD := by decide +kernel
 
 end TaxLaw.CheckCalifornia

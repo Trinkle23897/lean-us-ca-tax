@@ -167,4 +167,15 @@ theorem book_charged_once :
     chargeLayer false .reserve bookUsed = .ordinary ⟨false,3200,2500,8000000⟩ := by
   decide +kernel
 
+theorem mandatory_charges_in_drop_shipment :
+    let order := { bookUsed with
+      entry.vendor.exchange.deliveryByOwnerFormerOwnerFactorOrAgentToConsumerOrForRedelivery := true
+      entry.vendor.exchange.sellingRetailerNotDoingBusinessHere := true
+      entry.vendor.exchange.retailPriceCents := 8000
+      entry.grossReceipts6012 := 10000
+      entry.purchasePrice6011 := 10000 }
+    transferorLiable order.entry.vendor.exchange ∧
+    chargeLayer true .base order = .ordinary ⟨true,10000,47500,475000000⟩ ∧
+    chargeLayer false .reserve order = .ordinary ⟨false,10000,2500,25000000⟩ := by decide +kernel
+
 end TaxLaw.CheckCorporate

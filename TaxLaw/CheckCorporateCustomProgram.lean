@@ -13,6 +13,10 @@ inductive ProgramOrigin where
   | specialModificationLumpSumUnmarketed (customServicesSupportedByRecordsCents : Nat)
   deriving Repr, ToJson, FromJson
 
+inductive Documentation where
+  | requiredForUse | manualForUse | optionalWrittenGuide | unrelatedOrAbsent
+  deriving Repr, DecidableEq, ToJson, FromJson
+
 structure ProgramWork where
   computerAsDefinedIn1502 : Bool
   excludedTapeControlledMachinery : Bool
@@ -20,7 +24,8 @@ structure ProgramWork where
   basicOperational995point2 : Bool
   origin : ProgramOrigin
   programChargeCents : Nat
-  relatedCustomProgramDocumentationChargeCents : Nat
+  documentation : Documentation
+  documentChargeCents : Nat
   deriving Repr, ToJson, FromJson
 
 def validProgramPrice (p : ProgramWork) :=
@@ -72,6 +77,7 @@ structure ProgramTreatment where
   scopeExcludedFromSaleAndPurchase : Portion
   programAmountExcludedCents : Nat
   relatedCustomDocumentationExcludedCents : Nat
+  excludedUnderReg1502Cents : Nat
   vendorConsumesCustomDocumentation : Bool
   deriving Repr, ToJson, DecidableEq
 
@@ -82,36 +88,46 @@ def programInvoice (x : ProgramWork) : Option ProgramTreatment :=
     | .entire => x.programChargeCents
     | .modifications c => c
     | .none => 0
-  some ⟨k,n,if k == .none then 0 else x.relatedCustomProgramDocumentationChargeCents,k != .none⟩
+  let guides := k != .none && x.documentation != .unrelatedOrAbsent
+  let stated := guides && x.documentation != .optionalWrittenGuide
+  some ⟨k,n,if stated then x.documentChargeCents else 0,
+    if guides then x.documentChargeCents else 0,guides⟩
 
 def InScope6010point9 (p : ProgramWork) (v : ProgramTreatment) :=
   validProgramPrice p ∧ CustomerProgram p v.scopeExcludedFromSaleAndPurchase ∧
-    match v.scopeExcludedFromSaleAndPurchase with
-    | .none => v.programAmountExcludedCents = 0 ∧ v.relatedCustomDocumentationExcludedCents = 0 ∧
-        ¬v.vendorConsumesCustomDocumentation
-    | .entire => v.programAmountExcludedCents = p.programChargeCents ∧
-        v.vendorConsumesCustomDocumentation ∧
-        v.relatedCustomDocumentationExcludedCents = p.relatedCustomProgramDocumentationChargeCents
-    | .modifications n => v.programAmountExcludedCents = n ∧
-        v.vendorConsumesCustomDocumentation ∧
-        v.relatedCustomDocumentationExcludedCents = p.relatedCustomProgramDocumentationChargeCents
+  (v.scopeExcludedFromSaleAndPurchase = .none → v.programAmountExcludedCents = 0) ∧
+  (v.scopeExcludedFromSaleAndPurchase = .entire → v.programAmountExcludedCents = p.programChargeCents) ∧
+  (∀ n, v.scopeExcludedFromSaleAndPurchase = .modifications n → v.programAmountExcludedCents = n) ∧
+  (v.relatedCustomDocumentationExcludedCents =
+    if v.scopeExcludedFromSaleAndPurchase ≠ .none ∧
+       p.documentation ∈ [Documentation.requiredForUse,.manualForUse]
+    then p.documentChargeCents else 0) ∧
+  (v.vendorConsumesCustomDocumentation ↔ v.scopeExcludedFromSaleAndPurchase ≠ .none ∧
+    p.documentation ∈ [Documentation.requiredForUse,.manualForUse,.optionalWrittenGuide]) ∧
+  (v.excludedUnderReg1502Cents = if v.vendorConsumesCustomDocumentation then p.documentChargeCents else 0)
 
 theorem charges_for_custom_program_only (p : ProgramWork) (v : ProgramTreatment) :
     programInvoice p = some v ↔ InScope6010point9 p v := by
-  rcases v with ⟨k,n,a,b⟩
+  rcases v with ⟨k,n,a,r,b⟩
   simp only [programInvoice,InScope6010point9,←separate_charge_or_new_custom]
-  cases programPortion p <;> cases k <;> simp <;> grind
+  cases p.documentation <;> cases programPortion p <;> cases k <;> simp <;> grind
 
 def tailored : ProgramWork :=
-  ⟨true,false,true,false,.specialModificationLumpSumMarketed 250000,500000,17000⟩
+  ⟨true,false,true,false,.specialModificationLumpSumMarketed 250000,500000,.manualForUse,17000⟩
 
 def customProgram := established "Separate charge or substantiated services and program price"
   charges_for_custom_program_only tailored
 
 theorem marketed_and_unmarketed_at_half :
-    programInvoice tailored = some ⟨.entire,500000,17000,true⟩ ∧
+    programInvoice tailored = some ⟨.entire,500000,17000,17000,true⟩ ∧
     programPortion {tailored with origin := .specialModificationLumpSumUnmarketed 250000} = .none ∧
     programPortion {tailored with origin := .specialModificationLumpSumUnmarketed 250001} = .entire ∧
     programPortion {tailored with basicOperational995point2 := true} = .none := by decide +kernel
+
+theorem noninstructional_charges :
+    programInvoice {tailored with documentation := .unrelatedOrAbsent} =
+      some ⟨.entire,500000,0,0,false⟩ ∧
+    programInvoice {tailored with documentation := .optionalWrittenGuide} =
+      some ⟨.entire,500000,0,17000,true⟩ := by decide +kernel
 
 end TaxLaw.CheckCorporate

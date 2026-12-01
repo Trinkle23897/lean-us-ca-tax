@@ -25,15 +25,15 @@ def continuity : Preliminary → String × List (Judgment ConstructionEffect)
   | .ordinaryMail notice express => ("25",[given notice express .mayUseCivilProcedureMailService])
   | .unseveredRemainder invalid =>
     ("26",[given invalid false .restAndOtherApplicationsUnaffected])
-  | .codeCommencement original => ("27",[given original false (.starts commencement)])
+  | .codeCommencement originalOrSession53 => ("27",[given originalOrSession53 false (.starts commencement)])
   | .chooseCounty authorized special =>
     ("29",[given authorized special .mayCommenceAndProsecuteInChosenCounty])
   | .sisterState lawfullyImposed reciprocal =>
     ("30",[given (reciprocal && lawfullyImposed) false .courtsMustRecognizeAndEnforce])
-  | .sueAcrossStates division part official legallyDue sisterState certificate =>
+  | .sueAcrossStates division part official dueToCalifornia collectingReciprocalStatesTax certificate =>
     let barred := division == 2 && [8,9].contains part
-    ("31",[given (official && legallyDue) barred .outwardSuitAuthorized,
-           given sisterState barred .inwardSuitAuthorized,
+    ("31",[given (official && dueToCalifornia) barred .outwardSuitAuthorized,
+           given collectingReciprocalStatesTax barred .inwardSuitAuthorized,
            given certificate barred .authorityConclusivelyEstablished])
   | .certifiedMail required registered certified =>
     ("36",[given (required && (certified || registered)) false .mailMethodSatisfied])

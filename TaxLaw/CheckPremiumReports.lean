@@ -67,7 +67,7 @@ def duties (x : Purchaser) (p : Payments) (r s : Date) : Reports :=
     else .furnishReturnAndContemporaneousIRSCopy
   ⟨r,[.issuerNameAndTIN,.certified,.ownerName,.insuredAndRelationship,.annualPremium,
       .otherRequiredInformation],p.premiumCents,
-   s,[.contactNameAddressPhone,.paidPremiumAndCharges],p.premiumCents + p.otherChargeCents,
+   s,[.contactNameAddressPhone,.paidPremiumAndCharges],p.premiumCents + x.total.otherChargeCents,
    true,!x.insuredIsOwner,early⟩
 
 theorem early_request_preserves_annual_duties (x : Purchaser) (p : Payments) (r s : Date) :
@@ -123,6 +123,14 @@ def issuer : Rule := rule Law run agrees sample
 
 theorem both_nominal_dates_fall_on_weekend :
     (reports sample).map (fun d => (d.secretaryDue,d.individualDue,d.aggregateCents)) =
-      some (Date.mk 2026 2 2,Date.mk 2026 2 2,221500) := by decide +kernel
+      some (Date.mk 2026 2 2,Date.mk 2026 2 2,224000) := by decide +kernel
+
+/-- Section 6050Z(c) allocates premiums. Section (b)(2) also requires
+    the charges paid under the contract or coverage of this individual. -/
+theorem statement_includes_contract_charges (x : Purchaser) (d : Reports)
+    (ok : reports x = some d) :
+    d.aggregateCents = d.premiumsReportedCents + x.total.otherChargeCents := by
+  obtain ⟨p, r, s, _, _, _, rfl⟩ := (reporting x d).1 ok
+  rfl
 
 end TaxLaw.CheckPremiumReports

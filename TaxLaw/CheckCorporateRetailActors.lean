@@ -31,16 +31,20 @@ structure Vendor where
   raceOrganizerUnderBusinessProfessionsCode : Bool
   horseClaimedAtMeeting : Bool
   newspaperDeliveryForPublisherOrDistributor : Bool
+  currentItemIsNewspaperOnThisRoute : Bool
   agentOrder : AgentOrder
   deriving Repr, ToJson, FromJson
+
+def carrierDelivery (v : Vendor) :=
+  v.newspaperDeliveryForPublisherOrDistributor && v.currentItemIsNewspaperOnThisRoute
 
 def mandate (v : Vendor) :=
   let p := v.agentOrder
   p.intermediary != .other && p.source != .other && p.operatingUnderOrObtainingGoodsFromSource &&
-    !v.newspaperDeliveryForPublisherOrDistributor && p.boardFindsNecessaryForEfficientAdministration
+    !(carrierDelivery v) && p.boardFindsNecessaryForEfficientAdministration
 
 def MayDesignate (v : Vendor) :=
-  ¬v.newspaperDeliveryForPublisherOrDistributor ∧
+  ¬carrierDelivery v ∧
    v.agentOrder.boardFindsNecessaryForEfficientAdministration ∧
    v.agentOrder.operatingUnderOrObtainingGoodsFromSource ∧
    v.agentOrder.intermediary ∈ [SalesAgent.salesman,.representative,.peddler,.canvasser] ∧
@@ -80,7 +84,7 @@ structure VendorResult where
   deriving DecidableEq, Repr, ToJson
 
 def vendorFindings (v : Vendor) : VendorResult :=
-  let named := if v.newspaperDeliveryForPublisherOrDistributor then
+  let named := if carrierDelivery v then
       GoodsLaw.Account.publisherOrDistributorNotCarrier v.exchange.retailPriceCents
     else if mandate v && v.agentOrder.boardTreatsSourceAsRetailer then .designatedPrincipal
     else if ordinarySeller v then .sellerAuctioneerOrRaceOrganizer
@@ -88,11 +92,11 @@ def vendorFindings (v : Vendor) : VendorResult :=
   ⟨mandate v,mandate v && v.agentOrder.boardTreatsIntermediaryAsAgent,named⟩
 
 def Identity (v : Vendor) : GoodsLaw.Account → Prop
-  | .publisherOrDistributorNotCarrier n => v.newspaperDeliveryForPublisherOrDistributor ∧ n = v.exchange.retailPriceCents
+  | .publisherOrDistributorNotCarrier n => carrierDelivery v ∧ n = v.exchange.retailPriceCents
   | .designatedPrincipal => MayDesignate v ∧ v.agentOrder.boardTreatsSourceAsRetailer
-  | .sellerAuctioneerOrRaceOrganizer => ¬v.newspaperDeliveryForPublisherOrDistributor ∧
+  | .sellerAuctioneerOrRaceOrganizer => ¬carrierDelivery v ∧
        ¬(MayDesignate v ∧ v.agentOrder.boardTreatsSourceAsRetailer) ∧ OrdinarySeller v
-  | .noRetailerHere => ¬v.newspaperDeliveryForPublisherOrDistributor ∧
+  | .noRetailerHere => ¬carrierDelivery v ∧
        ¬(MayDesignate v ∧ v.agentOrder.boardTreatsSourceAsRetailer) ∧ ¬OrdinarySeller v
 
 def Class6015 (v : Vendor) (r : VendorResult) :=
@@ -102,7 +106,7 @@ def Class6015 (v : Vendor) (r : VendorResult) :=
 
 theorem designated_or_actual (v : Vendor) (r : VendorResult) :
     vendorFindings v = r ↔ Class6015 v r := by
-  have no : mandate v → ¬v.newspaperDeliveryForPublisherOrDistributor :=
+  have no : mandate v → ¬carrierDelivery v :=
     fun h => ((discretionary_authority v).1 h).1
   obtain ⟨a,r,m⟩ := r
   cases m <;>
@@ -120,12 +124,18 @@ theorem determine_vendor (v : Vendor) (y : Outcome VendorResult) :
   cases y <;> simp [Determination,designated_or_actual]
 
 def bookseller : Vendor :=
-  ⟨bookSeller,bookstore,0,false,false,false,false,false,⟨.other,.other,false,false,false,false⟩⟩
+  ⟨bookSeller,bookstore,0,false,false,false,false,false,false,⟨.other,.other,false,false,false,false⟩⟩
 
 def sellerRole := rule LawVendor runVendor determine_vendor bookseller
 
-theorem newspaper_carrier_not_vendor (v : Vendor) (d : v.newspaperDeliveryForPublisherOrDistributor) :
+theorem newspaper_carrier_not_vendor (v : Vendor) (d : carrierDelivery v) :
     vendorFindings v = ⟨false,false,.publisherOrDistributorNotCarrier v.exchange.retailPriceCents⟩ := by
   simp [vendorFindings,mandate,d]
+
+theorem other_work_does_not_make_book_a_newspaper :
+    let v := { bookseller with newspaperDeliveryForPublisherOrDistributor := true }
+    (vendorFindings v).namedRetailer = .sellerAuctioneerOrRaceOrganizer ∧
+    (vendorFindings {v with currentItemIsNewspaperOnThisRoute := true}).namedRetailer =
+       .publisherOrDistributorNotCarrier 3200 := by decide +kernel
 
 end TaxLaw.CheckCorporate

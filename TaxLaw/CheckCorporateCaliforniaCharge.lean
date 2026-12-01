@@ -138,7 +138,7 @@ def endedCalifornia (i : Industry) : CaliforniaYear :=
   let closed := California.Date.mk 2025 5 1
   let stopped := California.Date.mk 2024 11 30
   let enrollment := Enrollment.mk false opened (some closed) (some opened) (some stopped)
-  ⟨{m with enrollments := [enrollment]},i,.chapter2,false,none,
+  ⟨{m with enrollments := [enrollment]},i,.chapter2,some opened,false,none,
     some ⟨stopped,false,false,some 2500000⟩,
     some ⟨.foreignWithdrawal,⟨2025,4,25⟩,some closed⟩⟩
 
@@ -159,6 +159,10 @@ theorem amounts_preserve_fractions :
     runCharge .income x = .outside ∧
     runCharge .income fromOutside = .ordinary ⟨.current,.chapter3,⟨884,100000,0,88400000,88400000⟩⟩ :=
   by decide +kernel
+
+theorem inactive_source_after_cessation :
+    runCharge .income ceasedLastPeriod = .ordinary ⟨.current,.chapter3,⟨884,100000,0,88400000,88400000⟩⟩ ∧
+    runCharge .ordinary ceasedLastPeriod = .outside := by decide +kernel
 
 theorem protected_trade_still_has_a_floor :
     let m := {fromOutside.minimum with contact := {fromOutside.minimum.contact with nexus := agentSales}}

@@ -36,14 +36,14 @@ theorem constitutional_ground (q : FundJudgment) :
 
 inductive LocalQuestion where
   | levy (act : RetailAct)
-  | revenue (saleDay : Date) (collectedCents : Nat) (financeFoundHistoricalExcess : Bool)
+  | revenue (saleDay : Date) (newlyReceivedCents : Nat) (financeFoundHistoricalExcess : Bool)
   | effectOfJudgment (decision : FundJudgment)
   deriving Repr, ToJson, FromJson
 
 inductive HalfCent where
   | additional (tax : ComponentTax)
   | treasuryToLocalRevenueFund17600 (cents : Nat)
-  | satisfiedNoAllocationAdjustment
+  | priorSatisfiedNoAdjustmentAndCurrentDeposit17600 (cents : Nat)
   | ceases (firstInoperativeDay : Date)
   deriving Repr, DecidableEq, ToJson
 
@@ -70,7 +70,7 @@ def processing1991Fund (d : Date) :=
 def halfLevy (s : Bool) : LocalQuestion → Outcome HalfCent
   | .levy x => identified HalfCent.additional (chargeLayer s .realignment x)
   | .revenue d n excess => requireFacts (processing1991Fund d) allocationGap
-      (if frozenPeriod d excess then .special .satisfiedNoAllocationAdjustment
+      (if frozenPeriod d excess then .special (.priorSatisfiedNoAdjustmentAndCurrentDeposit17600 n)
        else .ordinary (.treasuryToLocalRevenueFund17600 n))
   | .effectOfJudgment q => prospectiveNotice q
 
@@ -78,7 +78,7 @@ def HalfLaw (s : Bool) (q : LocalQuestion) (y : Outcome HalfCent) : Prop :=
   match q with
   | .levy x => Assigned HalfCent.additional (LayerLaw s .realignment x) y
   | .revenue d n excess => Supported (processing1991Fund d) allocationGap
-      ((AlreadyMet d excess ∧ y = .special .satisfiedNoAllocationAdjustment) ∨
+      ((AlreadyMet d excess ∧ y = .special (.priorSatisfiedNoAdjustmentAndCurrentDeposit17600 n)) ∨
        (¬AlreadyMet d excess ∧ y = .ordinary (.treasuryToLocalRevenueFund17600 n))) y
   | .effectOfJudgment j => Ends j y
 
@@ -104,5 +104,11 @@ theorem notice_rolls_to_next_quarter :
     prospectiveNotice ⟨.californiaSupreme,true,.allocatedLocalProceeds,none⟩ = .outside ∧
     prospectiveNotice ⟨.other,true,.allocatedLocalProceeds,some ⟨2025,3,1⟩⟩ = .outside := by
   decide +kernel
+
+theorem new_receipts_do_not_reopen_prior_credits :
+    halfLevy true (.revenue ⟨2015,7,1⟩ 45000 true) =
+      .special (.priorSatisfiedNoAdjustmentAndCurrentDeposit17600 45000) ∧
+    halfLevy false (.revenue ⟨2016,7,1⟩ 45000 true) =
+      .ordinary (.treasuryToLocalRevenueFund17600 45000) := by decide +kernel
 
 end TaxLaw.CheckCorporate

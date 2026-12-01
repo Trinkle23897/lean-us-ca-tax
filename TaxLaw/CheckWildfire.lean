@@ -143,6 +143,14 @@ def hardeningLaw (p : Hardening) (n : Nat) : Prop :=
     2024≤p.taxYear ∧ p.taxYear≤2030
   then n=p.eligibleActivityFinancialAssistanceReceived else n=0
 
+def disputedMitigation (p : Hardening) :=
+  p.ownsTarget && p.activity == .wildfireLossMitigation &&
+    !p.reducesRiskToResidentialStructureOrContents &&
+    (p.authority == .mitigation8654_2 || p.authority == .publicResources91510)
+
+def definitionScope : Outcome Answer :=
+  .needs "Resolve whether wildfire mitigation in (b)(1) is limited by the residential definition in (b)(3)."
+
 def decideClaim (co : Bool) (r : Option Route) (q : Question) : Outcome Answer :=
   match q, r with
   | .payment p, some route =>
@@ -153,7 +161,8 @@ def decideClaim (co : Bool) (r : Option Route) (q : Question) : Outcome Answer :
   | .reporting p, _ =>
     liftAnswer (published (offices co r) p) (fun b => .ordinary (.reportCompliant b))
       (if p.deliveryDate.valid then .outside else .needs "Check the delivery date.")
-  | .hardening p, none => inYear p.taxYear (.ordinary (.excluded (hardenStructure p)))
+  | .hardening p, none =>
+    inYear p.taxYear (if disputedMitigation p then definitionScope else .ordinary (.excluded (hardenStructure p)))
   | .confidentiality p, none =>
     let (allowed, secret) := shareWithAuthority p
     if co then .outside else .ordinary (.data allowed secret)
@@ -171,7 +180,8 @@ def claimLaw (co : Bool) (r : Option Route) (q : Question) (y : Outcome Answer) 
         (b = true ↔ TimelyMeasure p)) (fun b => .ordinary (.reportCompliant b))
       (if p.deliveryDate.valid then .outside else .needs "Check the delivery date.") y
   | .hardening p, none =>
-    thisYear p.taxYear (fun v => ∃ n, hardeningLaw p n ∧ v = .ordinary (.excluded n)) y
+    thisYear p.taxYear (fun v => (disputedMitigation p ∧ v = definitionScope) ∨
+      (¬disputedMitigation p ∧ ∃ n, hardeningLaw p n ∧ v = .ordinary (.excluded n))) y
   | .confidentiality p, none =>
     if co then y = .outside else ∃ a b, y = .ordinary (.data a b) ∧
       (a=true ↔ p.requestedByJointPowersAuthority ∧ p.availableExcludedAmountDataWithin17138_8c) ∧
@@ -190,7 +200,7 @@ theorem claim_agrees (co : Bool) (r : Option Route) (q : Question) (y : Outcome 
     have eq (n) : hardeningLaw p n ↔ hardenStructure p = n :=
       (owner_in_program p n).symm.trans (by simp)
     simp only [eq, exists_eq_left']
-    exact eq_comm
+    grind
   case confidentiality.none p =>
     cases co
     · simp only [Bool.false_eq_true, ↓reduceIte]
@@ -208,5 +218,11 @@ def california (co : Bool) (r : Option Route) : Rule :=
     | some a => Question.payment (incidentFacts a)
     | none => .hardening ⟨.fuelModification,2025,.publicResources91510,true,false,2500⟩
   rule (claimLaw co r) (decideClaim co r) (claim_agrees co r) sample
+
+theorem disputed_property :
+    let x : Hardening := ⟨.wildfireLossMitigation,2025,.publicResources91510,true,false,2500⟩
+    decideClaim false none (.hardening x) = definitionScope ∧
+    decideClaim false none (.hardening {x with activity := .fuelModification}) =
+      .ordinary (.excluded 2500) := by decide +kernel
 
 end TaxLaw.CheckWildfire

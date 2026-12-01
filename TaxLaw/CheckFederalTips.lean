@@ -56,13 +56,15 @@ inductive Document where
 
 def documented (employee : Bool) (d : Document) :=
   match d with
-  | .miscWithRecords | .necWithRecords | .kWithRecords => !employee
+  -- §1.224-1(d)(2) accepts a valid 2025 aggregate statement,
+  -- including a payment platform statement issued to an employee.
+  | .miscWithRecords | .necWithRecords | .kWithRecords => true
   | .absent => false
   | _ => employee
 
 def statement (employee : Bool) (d : Document) : Prop :=
   (employee = true ∧ d ∈ [.w2Box7,.w2With4070,.w2WithEmployerBreakdown,.w2WithTRDAorGITCA,.form4137]) ∨
-  (employee = false ∧ d ∈ [.miscWithRecords,.necWithRecords,.kWithRecords])
+  d ∈ [.miscWithRecords,.necWithRecords,.kWithRecords]
 
 theorem statement_exact (b : Bool) (d : Document) :
     documented b d = true ↔ statement b d := by
@@ -165,6 +167,11 @@ theorem limit_each_trade (tr : Bool) (w : Work) : amount tr w = serviceAmount tr
 
 def cafe : Receipt :=
   ⟨101,.moneyOrCashSettlement,760000,10000,true,true,false,false,false,.permitted,false,.unrelated,false,.w2Box7⟩
+
+theorem direct_platform_tip :
+    let entry := {cafe with paidCents := 1000, requiredOrDistributedCents := 0, record := .kWithRecords}
+    amount true ⟨[entry],none,false⟩ = 1000 ∧
+    amount true ⟨[{entry with record := .absent}],none,false⟩ = 0 := by decide +kernel
 
 theorem ownership_pool_and_loss :
     amount true ⟨[{cafe with directHolding := .corporateVoteOrValue 5 100}],none,false⟩ = 0 ∧

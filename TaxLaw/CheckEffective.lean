@@ -92,8 +92,7 @@ theorem window_agrees (x : ChangeFacts) (w : Window) (a : Effect) :
     simp [Window.compare,Reaches,c,d,same,show (w = period) ↔ (period = w) from eq_comm]
 
 def usable (x : ChangeFacts) :=
-  x.effective.valid && x.yearBegins.valid2025 && x.event.valid &&
-    x.yearBegins.stamp ≤ x.event.stamp && match x.actProvides with
+  x.effective.valid && x.yearBegins.valid2025 && x.event.valid && match x.actProvides with
     | .differentTest => false
     | .express w => w.first.valid && w.before.all (fun d => d.valid && w.first.stamp < d.stamp)
     | .absent => true
@@ -129,5 +128,9 @@ def timing (p : Part) : Rule :=
   rule (periodLaw p) (period p) (period_agrees p)
     ⟨p,.computation,provision,⟨2026,9,14⟩,⟨2025,1,1⟩,⟨2025,10,31⟩,
       if p = .procedure then .absent else .express (annual 2025)⟩
+
+theorem notice_before_fiscal_year :
+    period .procedure ⟨.procedure,.other,0,⟨2025,1,1⟩,⟨2025,7,1⟩,⟨2025,3,1⟩,.absent⟩ =
+      .ordinary ⟨eventWindow ⟨2025,1,1⟩,true⟩ := by decide +kernel
 
 end TaxLaw.CheckEffective

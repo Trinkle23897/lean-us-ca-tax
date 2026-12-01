@@ -115,7 +115,7 @@ def hearingRun (p : Account) (x : FiledPetition) : Outcome HearingDuty :=
   let q := x.request
   let requested := x.oralHearingRequestedInPetition
   let special := p == .insurance && requested
-  let timing := x.noticeIssuedDay ≤ x.filedDay && x.filedDay ≤ petitionDeadline q
+  let timing := x.noticeIssuedDay ≤ q.effectiveServiceDay && q.effectiveServiceDay ≤ x.filedDay && x.filedDay ≤ petitionDeadline q
   ordinaryWhen (p == q.account && entitled p q && !(p == .hazardous && q.challengesDirectorsHazardousWasteClassification)
     && timing)
     ⟨true, if requested then some (if special then 20 else 10) else none,special,special,
@@ -127,7 +127,7 @@ def hearingLaw (p : Account) (x : FiledPetition) : Outcome HearingDuty → Prop 
   let q := x.request
   let hearing := x.oralHearingRequestedInPetition
   effectLaw (x.filedDay - q.effectiveServiceDay ≤ 30 + (q.daysClosedFromThirtiethDay : Int) ∧
-    x.noticeIssuedDay ≤ x.filedDay ∧ q.account = p ∧ canPetition p q ∧
+    x.noticeIssuedDay ≤ q.effectiveServiceDay ∧ q.effectiveServiceDay ≤ x.filedDay ∧ q.account = p ∧ canPetition p q ∧
     (q.challengesDirectorsHazardousWasteClassification → p ≠ .hazardous)) fun r =>
     r.mustReconsider ∧ r.mayContinueIfNecessary ∧
     (r.grantOralHearingWithTimeAndPlaceNoticeDays =
@@ -152,6 +152,7 @@ def hearing (p : Account) : Rule :=
 theorem holiday_and_hazardous_waste_classification :
     hearingRun .insurance ⟨petitionRequest .insurance,100,132,true⟩ =
       .ordinary ⟨true,some 20,true,true,false,none,true⟩ ∧
+    hearingRun .sales ⟨petitionRequest .sales,90,95,true⟩ = .outside ∧
     hearingRun .insurance ⟨petitionRequest .insurance,100,133,true⟩ = .outside ∧
     redeterminationRun .hazardous
       { petitionRequest .hazardous with challengesDirectorsHazardousWasteClassification := true } =

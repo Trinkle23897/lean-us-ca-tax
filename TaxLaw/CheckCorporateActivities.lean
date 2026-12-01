@@ -70,28 +70,32 @@ structure Exhibition where
 def showGaps := "Taxable period, show dates or parts of days and §25105 controlled-group receipts"
 def showLedger (x : Exhibition) :=
   let e := x.visits
-  x.period.ordered && e.daysAndGroup25105Complete && !e.daysOrPortions.isEmpty &&
+  x.period.ordered && e.daysAndGroup25105Complete &&
     e.daysOrPortions.all x.period.contains && !e.groupIncludingSelf.isEmpty &&
     decide (e.groupIncludingSelf.map EnterpriseLaw.GroupMember.key).Nodup
 
 def LedgerShow (x : Exhibition) : Prop :=
-  x.period.ordered ∧ x.visits.daysAndGroup25105Complete ∧ x.visits.daysOrPortions ≠ [] ∧
+  x.period.ordered ∧ x.visits.daysAndGroup25105Complete ∧
     (∀ d ∈ x.visits.daysOrPortions, d.valid ∧ x.period.first.stamp ≤ d.stamp ∧ d.stamp ≤ x.period.last.stamp) ∧
     x.visits.groupIncludingSelf ≠ [] ∧ (x.visits.groupIncludingSelf.map EnterpriseLaw.GroupMember.key).Nodup
 
 def runShow (x : Exhibition) : Outcome Bool :=
   let e := x.visits
   requireFacts (showLedger x) showGaps
-    (exception (Franchise.showEligible e.incorporatedHere (EnterpriseLaw.convention e)))
+    (exception (!e.daysOrPortions.isEmpty && Franchise.showEligible e.incorporatedHere (EnterpriseLaw.convention e)))
 
 def LawShow (x : Exhibition) (y : Outcome Bool) :=
-  Supported (LedgerShow x) showGaps (Exception (EnterpriseLaw.TradeDays x.visits) y) y
+  Supported (LedgerShow x) showGaps (Exception (x.visits.daysOrPortions ≠ [] ∧ EnterpriseLaw.TradeDays x.visits) y) y
 
 theorem shows (x : Exhibition) (y : Outcome Bool) :
     runShow x = y ↔ LawShow x y := by
   have ok : showLedger x ↔ LedgerShow x := by
     simp [showLedger, LedgerShow, Dates.contains, and_assoc]
-  exact supported ok (exceptions (CorpContact.sole_convention ..) y)
+  have actual : Franchise.showEligible x.visits.incorporatedHere (EnterpriseLaw.convention x.visits)
+      ↔ EnterpriseLaw.TradeDays x.visits := CorpContact.sole_convention ..
+  apply supported ok
+  apply exceptions
+  simp [actual]
 
 def groupShows (extraCents : Nat) : Exhibition :=
   ⟨⟨⟨2025,10,1⟩,⟨2026,9,30⟩⟩,⟨false,true,
@@ -102,6 +106,9 @@ def showRule : Rule := rule LawShow runShow shows (groupShows 0)
 theorem trade_show_at_fiscal_boundary :
     runShow (groupShows 0) = .special true ∧
     runShow (groupShows 1) = .ordinary false := by decide +kernel
+
+theorem confirmed_no_exhibit :
+    runShow ⟨(groupShows 0).period,⟨true,false,[],[⟨1,0⟩],true⟩⟩ = .ordinary false := by decide +kernel
 
 def receivePapers (x : EnterpriseLaw.Delivered) :=
   finding "Receipt, filing and certificate dates" (EnterpriseLaw.notice x)

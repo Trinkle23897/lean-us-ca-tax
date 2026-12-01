@@ -36,24 +36,29 @@ def guideCost (x : HomeContract) :=
   x.allConsiderationIncludingLocationAccessoriesAndDocumentation -
     (x.separateEscrowIncluded+x.separateRegistrationIncluded)
 
-def quotedAmount (x : HomeContract) : Option Nat :=
-  match x.currentApprovedGuide with
-  | none => none
-  | some (.modelAndManufacturer n) =>
-      if guideCost x < n && !x.purchaseDocumentsSupportPrice then none else some (min (guideCost x) n)
-  | some (.modelOrManufacturerMissing n) => some (min (guideCost x) n)
+/-- The guide values the mobilehome itself. Separately stated contract
+    fees can only be subtracted from a base that contains those charges. -/
+def guideValue : GuideQuote → Nat
+  | .modelAndManufacturer n | .modelOrManufacturerMissing n => n
+
+def quotedAmount (x : HomeContract) : Option Nat := do
+  let n := guideValue (← x.currentApprovedGuide)
+  if x.allConsiderationIncludingLocationAccessoriesAndDocumentation < n then
+    if x.purchaseDocumentsSupportPrice then some (guideCost x) else none
+  else some n
 
 def Valuation (x : HomeContract) (v : Nat) :=
-  ∃ n, ((x.currentApprovedGuide = some (.modelAndManufacturer n) ∧
-           (guideCost x < n → x.purchaseDocumentsSupportPrice)) ∨
-          x.currentApprovedGuide = some (.modelOrManufacturerMissing n)) ∧
-     v ≤ n ∧ v ≤ guideCost x ∧ (v = n ∨ v = guideCost x)
+  ∃ n, (x.currentApprovedGuide = some (.modelAndManufacturer n) ∨
+        x.currentApprovedGuide = some (.modelOrManufacturerMissing n)) ∧
+       ((n ≤ x.allConsiderationIncludingLocationAccessoriesAndDocumentation ∧ v = n) ∨
+        (x.allConsiderationIncludingLocationAccessoriesAndDocumentation < n ∧
+         x.purchaseDocumentsSupportPrice ∧ v = guideCost x))
 
 theorem documented_price_caps_guide (x : HomeContract) (n : Nat) :
     quotedAmount x = some n ↔ Valuation x n := by
   cases h : x.currentApprovedGuide with
   | none => simp [quotedAmount,Valuation,h]
-  | some g => cases g <;> simp [quotedAmount,Valuation,h] <;> grind
+  | some g => cases g <;> simp [quotedAmount,Valuation,h,guideValue] <;> grind
 
 /-- §6276 was repealed operative August 1, 1991. In 2025 the
     independently enacted §6012.2 still supplies the guide rule.
@@ -104,5 +109,15 @@ theorem guide_does_not_restore_repealed_presumption :
     mobileValuation {throughDealer with saleMethod := .other, currentApprovedGuide := none} =
       some ⟨none,50000,3000,true,false⟩ ∧
     mobileValuation {throughDealer with purchaseDocumentsSupportPrice := false} = none := by decide +kernel
+
+theorem fees_not_embedded_in_guide :
+    let h := { throughDealer with
+      allConsiderationIncludingLocationAccessoriesAndDocumentation := 10100
+      separateEscrowIncluded := 200
+      separateRegistrationIncluded := 0
+      currentApprovedGuide := some (.modelAndManufacturer 10000) }
+    quotedAmount h = some 10000 ∧
+    quotedAmount {h with currentApprovedGuide := some (.modelOrManufacturerMissing 10300)} =
+      some 9900 := by decide +kernel
 
 end TaxLaw.CheckCorporate

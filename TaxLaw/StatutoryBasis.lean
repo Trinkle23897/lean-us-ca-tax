@@ -1,4 +1,4 @@
-import TaxLaw.Evidence
+import TaxLaw.StatutoryQuestion
 
 namespace TaxLaw.StatutoryBasis
 open Lean Evidence
@@ -41,20 +41,48 @@ def Entry.review (e : Entry) : Except String Json := do
   let fields ← data.getObj?
   return .obj ((fields.insert "anchor" (toJson e.anchor)).insert "positionCount" (toJson e.positionCount))
 
+structure Possible where
+  labels : List String
+  positions : List (Nat × Nat)
+  deriving FromJson
+
+/-- An inferred local address must designate a nonempty interval inside
+    a version in this edition. Preserve ambiguous and missing labels. -/
+def checkTargets (roster : Std.HashMap String Entry) (info : Json) : Except String Unit := do
+  for ref in (← info.getObjValAs? (List Json) "relativeCitations") do
+    let sole := (← ref.getObjValAs? String "resolution") == "candidate"
+    let .ok key := ref.getObjValAs? String "section" | do
+      if sole then throw "Relative label without a target version" else continue
+    let some target := roster[key]? | throw ("Unknown target version " ++ key)
+    let possible ← ref.getObjValAs? (List Possible) "possible"
+    if possible.isEmpty then throw ("Missing relative label at " ++ key)
+    for label in possible do
+      if label.labels.isEmpty || (sole && label.positions.length != 1) then
+        throw ("Ambiguous reference at " ++ key)
+      for (i,j) in label.positions do
+        unless i < j && j ≤ target.positionCount do
+          throw ("Invalid target interval in " ++ key)
+
 def Entry.validate (e : Entry) (anchor : Anchor) (body : Array (String × String))
-    (unconfirmed : Bool) : Except String Nat := do
+    (unconfirmed : Bool) (roster : Std.HashMap String Entry) : Except String Nat := do
   let info ← e.review
   let old ← info.getObjVal? "originalModel"
   if anchor != e.anchor || body.size != e.positionCount ||
       (← old.getObjValAs? Bool "scopeAssumed") != unconfirmed then
     throw ("Stale statutory evidence for " ++ anchor.key)
   let citations ← info.getObjValAs? (List Citation) "citations"
-  unless citations.all (Citation.bound body) do
+  let relatives ← info.getObjValAs? (List Citation) "relativeCitations"
+  unless citations.all (Citation.bound body) && relatives.all (Citation.bound body) do
     throw ("Wrong source citation at " ++ anchor.key)
+  checkTargets roster info
+  let questions ← info.getObjValAs? (List StatutoryQuestion.Issue) "questions"
+  unless StatutoryQuestion.partition 0 body.size questions &&
+      questions.all (StatutoryQuestion.Issue.bound body) do
+    throw ("Wrong assessment passage at " ++ anchor.key)
   for (_,ids) in (← (← info.getObjVal? "positionsToCheck").getObj?).toList do
     for id in (← fromJson? (α := List Nat) ids) do
       unless id < body.size do throw ("Invalid source position at " ++ anchor.key)
-  return citations.length
+  return citations.length + relatives.length
 
 abbrev Blocks := List (List Entry)
 def anchors (blocks : Blocks) : List Anchor :=

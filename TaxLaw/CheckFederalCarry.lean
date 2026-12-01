@@ -249,5 +249,11 @@ theorem carry_tags_income_floor_and_election :
     statuteBack (account {regulated with filingOrEstateTrust := none}) = ⟨0,0,0⟩ := by decide +kernel
 
 def carry : Rule := rule law run agrees (.owner regulated)
+-- "Net capital loss" in §1212(c)(4)(A) is defined by §1222(10).
+-- Apply §1211 before comparing the contract-only and mixed records.
+theorem small_contract_loss_with_other_losses :
+    let o := { regulated with contracts1256 := some ⟨-800,-1200⟩, otherItems := some ⟨-10000,0⟩ }
+    limitBack (account o) = 0 ∧
+    limitBack (account {o with filingOrEstateTrust := some .mfs}) = 500 := by decide +kernel
 
 end TaxLaw.CheckFederalCarry

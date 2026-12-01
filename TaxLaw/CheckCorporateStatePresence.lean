@@ -7,6 +7,38 @@ open EnterpriseLaw (Nexus Petition Events)
 
 def Dates.dayCount (d : Dates) := civilDay d.last + 1 - civilDay d.first
 
+/-- An order must remain effective through the entire interval of the
+    relevant activity. The office evidence is taken at the interval's end. -/
+structure OfficeInterval where
+  starts : Date
+  ends : Petition
+  deriving Repr, ToJson, FromJson
+
+def validInterval (y : Dates) (q : OfficeInterval) :=
+  y.contains q.starts && y.contains q.ends.asOf && q.starts.stamp ≤ q.ends.asOf.stamp &&
+    EnterpriseLaw.verified q.ends
+
+def coversActivity (source : Bool) (q : OfficeInterval) :=
+  (EnterpriseLaw.inForce q.ends).any fun d =>
+    d.effective.stamp ≤ q.starts.stamp && (if source then d.noChapter3Source else d.noChapter2Business)
+
+def Throughout (source : Bool) (q : OfficeInterval) :=
+  ∃ d, EnterpriseLaw.LiveOrder q.ends d ∧ d.effective.stamp ≤ q.starts.stamp ∧
+    (if source then d.noChapter3Source else d.noChapter2Business)
+
+theorem granted_before_and_valid_through (source : Bool) (q : OfficeInterval) :
+    coversActivity source q ↔ Throughout source q := by
+  simp only [Throughout,←EnterpriseLaw.remains_five_years,coversActivity]
+  cases EnterpriseLaw.inForce q.ends <;> simp
+
+structure OfficeContacts where
+  allActivityAndSitusIntervals : List OfficeInterval
+  allSourceIntervals : List OfficeInterval
+  deriving Repr, ToJson, FromJson
+
+def OfficeContacts.select (p : OfficeContacts) (source : Bool) :=
+  if source then p.allSourceIntervals else p.allActivityAndSitusIntervals
+
 /-- `activeCAForPecuniaryGain` includes transactions attributable to the
     company. Incorporation alone does not defeat the 15-day exception. -/
 structure Contacts where
@@ -14,22 +46,25 @@ structure Contacts where
   nexus : Nexus
   portfolio : Option Franchise.Passive
   exhibits : Option Events
-  office : Option Petition
+  office : Option OfficeContacts
   deriving Repr, ToJson, FromJson
 
 def supportsContact (x : Contacts) :=
   x.year.ordered && EnterpriseLaw.completeRows x.nexus &&
     x.exhibits.all (fun e => showLedger ⟨x.year,e⟩) &&
-    x.office.all (fun s => EnterpriseLaw.verified s && x.year.contains s.asOf)
+    x.office.all fun s =>
+      s.allActivityAndSitusIntervals.all (validInterval x.year) &&
+        s.allSourceIntervals.all (validInterval x.year)
 
-def officeFinding (x : Contacts) := x.office.map EnterpriseLaw.officeOrder
+def orderCovers (x : Contacts) (source : Bool) :=
+  x.office.any fun s => !(s.select source).isEmpty && (s.select source).all (coversActivity source)
 
 def exceptBusiness (x : Contacts) :=
   x.portfolio.any EnterpriseLaw.passive ||
-    x.exhibits.any (fun e => Franchise.showEligible e.incorporatedHere (EnterpriseLaw.convention e)) ||
-    (officeFinding x).any (·.noChapter2Business)
+    x.exhibits.any (fun e => !e.daysOrPortions.isEmpty && Franchise.showEligible e.incorporatedHere (EnterpriseLaw.convention e)) ||
+    orderCovers x false
 
-def exceptSource (x : Contacts) := (officeFinding x).any (·.noChapter3Source)
+def exceptSource (x : Contacts) := orderCovers x true
 
 def doing (x : Contacts) :=
   (EnterpriseLaw.createReport x.nexus).doingUnder23101 && !exceptBusiness x
@@ -40,13 +75,18 @@ def economicActivity (x : Contacts) :=
 
 def shortDormant (x : Contacts) := x.year.dayCount ≤ 15 && !economicActivity x
 
-def CoveredByOrder (x : Contacts) (chapter : EnterpriseLaw.Determination → Bool) :=
-  ∃ q, x.office = some q ∧ ∃ d, EnterpriseLaw.LiveOrder q d ∧ chapter d
+def CoveredByOrder (x : Contacts) (source : Bool) :=
+  ∃ s, x.office = some s ∧ s.select source ≠ [] ∧ ∀ q ∈ s.select source, Throughout source q
+
+theorem all_activity_dates (x : Contacts) (source : Bool) :
+    orderCovers x source ↔ CoveredByOrder x source := by
+  cases h : x.office <;>
+    simp [CoveredByOrder,orderCovers,h,List.all_eq_true,granted_before_and_valid_through]
 
 def NoOperations (x : Contacts) :=
   (∃ p, x.portfolio = some p ∧ EnterpriseLaw.PassiveOnly p) ∨
-  (∃ e, x.exhibits = some e ∧ EnterpriseLaw.TradeDays e) ∨
-    CoveredByOrder x (·.noChapter2Business)
+  (∃ e, x.exhibits = some e ∧ e.daysOrPortions ≠ [] ∧ EnterpriseLaw.TradeDays e) ∨
+    CoveredByOrder x false
 
 def Business (x : Contacts) := EnterpriseLaw.DoesBusiness x.nexus ∧ ¬NoOperations x
 
@@ -65,13 +105,10 @@ theorem contacts_exclusions (x : Contacts) :
       EnterpriseLaw.TradeDays e := CorpContact.sole_convention ..
   have pf (p : Franchise.Passive) : EnterpriseLaw.passive p ↔ EnterpriseLaw.PassiveOnly p :=
     (EnterpriseLaw.just_holding p _).mp rfl
-  cases s : x.office <;> simp [exceptBusiness, NoOperations, CoveredByOrder, officeFinding, s,
-    EnterpriseLaw.officeOrder, ← EnterpriseLaw.remains_five_years, ← sh, ← pf, any_witness, or_assoc]
+  simp [exceptBusiness, NoOperations, ← sh, ← pf, any_witness, or_assoc, all_activity_dates]
 
-theorem source_order (x : Contacts) :
-    exceptSource x ↔ CoveredByOrder x (·.noChapter3Source) := by
-  cases s : x.office <;> simp [exceptSource, CoveredByOrder, officeFinding, s, EnterpriseLaw.officeOrder,
-    ← EnterpriseLaw.remains_five_years, any_witness]
+theorem source_order (x : Contacts) : exceptSource x ↔ CoveredByOrder x true :=
+  all_activity_dates x true
 
 theorem doing_business (x : Contacts) : doing x ↔ Business x := by
   simp [doing, Business, ← contacts_exclusions, ← EnterpriseLaw.affirmative_contact]
@@ -126,5 +163,20 @@ def periodSection : Rule := rule LawPeriod runPeriod short_period (lateRegistrat
 theorem one_day_can_consume_first_year :
     runPeriod (lateRegistration 17) = .special ⟨15,true,true,0⟩ ∧
     runPeriod (lateRegistration 16) = .ordinary ⟨16,true,false,1⟩ := by decide +kernel
+
+def officeEvent (day : Nat) : OfficeInterval :=
+  let on := Date.mk 2025 12 day
+  ⟨on, {procurement with
+    determinationFTB := some ⟨⟨2020,12,21⟩,false,true,true,true⟩,
+    asOf := on, fiscalYearEnd := calendar.last}⟩
+
+theorem transaction_after_order_expired :
+    let short := {lateRegistration 17 with
+      nexus := ⟨false,false,true,true,[]⟩,
+      office := some ⟨[officeEvent 19],[officeEvent 19]⟩}
+    runPeriod short = .special ⟨15,true,true,0⟩ ∧
+    runPeriod {short with office := some ⟨[officeEvent 19,officeEvent 29],[officeEvent 19]⟩} =
+      .ordinary ⟨15,true,false,1⟩ ∧
+    ¬exceptSource {short with office := some ⟨[officeEvent 19],[officeEvent 29]⟩} := by decide +kernel
 
 end TaxLaw.CheckCorporate

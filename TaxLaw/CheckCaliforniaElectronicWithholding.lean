@@ -26,10 +26,10 @@ inductive ElectronicPermission where
   deriving Repr, DecidableEq, ToJson
 
 def wageRun (p : Account) (x : EarningsExchange) : Outcome ElectronicPermission :=
-  if x.account != p || !(x.counterpartyToAgency == .governmentEmployer ||
-                         x.counterpartyToAgency == .privateEmployer) then .outside
+  if x.account != p then .outside
   else if x.sentByAgency then
-    if x.document == .taxEarningsOrder || x.document == .requiredRelatedArticle4Document then
+    if (x.counterpartyToAgency == .governmentEmployer || x.counterpartyToAgency == .privateEmployer) &&
+        (x.document == .taxEarningsOrder || x.document == .requiredRelatedArticle4Document) then
       match x.employerConsents with
       | none => .needs "Employer consent to electronic service"
       | some false => .special .employerConsentRequired
@@ -44,7 +44,7 @@ def wageLaw (p : Account) (x : EarningsExchange) (y : Outcome ElectronicPermissi
     (x.counterpartyToAgency = .governmentEmployer ∨ x.counterpartyToAgency = .privateEmployer)
   let out := employer ∧ x.sentByAgency ∧
     (x.document = .taxEarningsOrder ∨ x.document = .requiredRelatedArticle4Document)
-  let reply := employer ∧ ¬x.sentByAgency ∧ x.document = .section706126EmployerReturn
+  let reply := x.account = p ∧ ¬x.sentByAgency ∧ x.document = .section706126EmployerReturn
   match y with
   | .outside => ¬out ∧ ¬reply
   | .needs item => out ∧ x.employerConsents = none ∧ item = "Employer consent to electronic service"
@@ -64,7 +64,7 @@ def wageService (p : Account) : Rule :=
 theorem wage_consent_direction :
     wageRun .income ⟨.income,.governmentEmployer,.taxEarningsOrder,true,some false⟩ =
       .special .employerConsentRequired ∧
-    wageRun .sales ⟨.sales,.governmentEmployer,.section706126EmployerReturn,false,none⟩ =
+    wageRun .sales ⟨.sales,.other,.section706126EmployerReturn,false,none⟩ =
       .ordinary (.mayReceiveUnderArticle4 ["706.071","706.073","706.080","706.101","706.125","706.126"]) := by
   decide +kernel
 

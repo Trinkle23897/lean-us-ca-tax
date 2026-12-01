@@ -82,6 +82,7 @@ structure LocalCollection where
   year : CaliforniaYear
   askedOfficer : Bool
   stateLocalCollectorReceivedRealOrPersonalPropertyTax : Bool
+  firstDayOfTaxYearOnRoll : California.Date
   receipt : EnterpriseLaw.Receipt
   deriving Repr, ToJson, FromJson
 
@@ -91,19 +92,21 @@ def receiptOwed (x : LocalCollection) :=
 def FurnishReceipt (x : LocalCollection) :=
   x.askedOfficer ∧ TaxpayerTwo x.year ∧ x.stateLocalCollectorReceivedRealOrPersonalPropertyTax
 
-def receiptContents (r : EnterpriseLaw.Receipt) :=
-  !r.description.isEmpty && r.rateDenominator > 0 && (Dates.mk r.first r.last).ordered
+def receiptContents (x : LocalCollection) :=
+  let r := x.receipt
+  !r.description.isEmpty && r.rateDenominator > 0 && (Dates.mk r.first r.last).ordered &&
+    r.first == x.firstDayOfTaxYearOnRoll && California.Statute.tomorrow r.last == Procedure.months r.first 12
 
 def collectionGap := "Official property description, assessed value, rate, amount and covered dates"
 def runReceipt (x : LocalCollection) :=
   requireFacts (taxRecords x.year) chapterGaps <|
-    if receiptOwed x then requireFacts (receiptContents x.receipt) collectionGap (.ordinary x.receipt)
+    if receiptOwed x then requireFacts (receiptContents x) collectionGap (.ordinary x.receipt)
     else .outside
 
 def LawReceipt (x : LocalCollection) (y : Outcome EnterpriseLaw.Receipt) :=
   Supported (taxRecords x.year) chapterGaps
     ((¬FurnishReceipt x ∧ y = .outside) ∨ (FurnishReceipt x ∧
-      Supported (receiptContents x.receipt) collectionGap (y = .ordinary x.receipt) y)) y
+      Supported (receiptContents x) collectionGap (y = .ordinary x.receipt) y)) y
 
 theorem request_and_payment (x : LocalCollection) (y : Outcome EnterpriseLaw.Receipt) :
     runReceipt x = y ↔ LawReceipt x y := by
@@ -112,9 +115,15 @@ theorem request_and_payment (x : LocalCollection) (y : Outcome EnterpriseLaw.Rec
     grind
   apply supported Iff.rfl
   simp only [←yes, Supported, requireFacts]
-  cases receiptOwed x <;> cases receiptContents x.receipt <;> simp [eq_comm]
+  cases receiptOwed x <;> cases receiptContents x <;> simp [eq_comm]
 
-def propertyReceipt := rule LawReceipt runReceipt request_and_payment
-  ⟨activeCalifornia bank,true,true,⟨"Lot",8500000,1,100,85000,⟨2025,7,1⟩,⟨2026,6,30⟩⟩⟩
+def paidLocal : LocalCollection :=
+  ⟨activeCalifornia bank,true,true,⟨2025,7,1⟩,⟨"Lot",8500000,1,100,85000,⟨2025,7,1⟩,⟨2026,6,30⟩⟩⟩
 
+def propertyReceipt := rule LawReceipt runReceipt request_and_payment paidLocal
+
+theorem whole_year_of_assessment :
+    runReceipt paidLocal = .ordinary paidLocal.receipt ∧
+    runReceipt {paidLocal with receipt := {paidLocal.receipt with last := ⟨2025,7,2⟩}} =
+      .needs collectionGap := by decide +kernel
 end TaxLaw.CheckCorporate

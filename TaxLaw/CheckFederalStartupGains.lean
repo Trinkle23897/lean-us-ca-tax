@@ -11,13 +11,13 @@ open CheckFederalIssuer (test eligibility qualification)
 -- All gains taxable in a 2025-starting year necessarily use the
 -- legacy holding test. The 2025 issue-size change is separate.
 def mature (q : Stock) (last : Date) :=
-  decide (last.stamp > (exclusionStart q).stamp + 50000)
+  overYears q last 5
 
 theorem new_stock_not_mature (q : Stock) (day : Date)
     (h : 20250704 < (exclusionStart q).stamp) (y : day.stamp ≤ 20261231) :
     mature q day = false ∧ QSBS.tier (exclusionStart q).stamp day.stamp = .unavailable := by
   have := QSBS.new_holding (exclusionStart q).stamp day.stamp h
-  simp only [mature,decide_eq_false_iff_not]
+  simp only [mature,overYears]
   grind
 
 def offsetPermitted (q : Stock) :=
@@ -117,7 +117,7 @@ def analyze (x : Lot) : Option Columns := do
 noncomputable def required (x : Lot) : Option Columns := by
   classical
   let qualified := eligibility x.stock.issued (testThrough x.stock x.sold)
-  let long := x.sold.stamp > (exclusionStart x.stock).stamp+50000
+  let long := enoughDays x.stock x.sold 5
   let noSale := (some ⟨0,recognized x,{}⟩ : Option Columns)
   exact if entitled x.stock then match qualified with
     | none => none
@@ -131,7 +131,7 @@ noncomputable def required (x : Lot) : Option Columns := by
 
 theorem lot_exact (x : Lot) : analyze x = required x := by
   classical
-  simp only [analyze,required,← path_exact,qualification,by_acquisition,mature]
+  simp only [analyze,required,← path_exact,qualification,by_acquisition,mature,← counted_days]
   cases a : path x.stock <;> simp
   cases b : eligibility x.stock.issued (testThrough x.stock x.sold) <;> simp
   rename_i q
@@ -169,7 +169,7 @@ def lotOK (first last : Date) (t : Lot) :=
     | _ => true
 
 def founder : Lot :=
-  ⟨⟨CheckFederalIssuer.founderIssue,[],none,none,[]⟩,⟨10000000,0,0,[],0,0⟩,
+  ⟨⟨CheckFederalIssuer.founderIssue,[],none,none,[],none⟩,⟨10000000,0,0,[],0,0⟩,
     ⟨2025,11,1⟩,1270000000,0,.outsideOrDistrictOfColumbia⟩
 
 theorem floor_and_stock_period :

@@ -37,15 +37,15 @@ theorem third_counted_sale (a : ActivitySeries) : seriesPermit a ↔ SufficientS
 structure WithoutHay where
   substantialSalesInTwelveMonths : Nat
   substantialNumberOfSmallSalesInTwelveMonths : Bool
-  heldOrUsedInOtherPermitActivity : Bool
+  heldOrUsedInOtherActivityRequiringPermitHereOrIfHere : Bool
   deriving Repr, ToJson, FromJson
 
 def anotherPermit (a : WithoutHay) :=
   a.substantialSalesInTwelveMonths ≥ 3 || a.substantialNumberOfSmallSalesInTwelveMonths ||
-    a.heldOrUsedInOtherPermitActivity
+    a.heldOrUsedInOtherActivityRequiringPermitHereOrIfHere
 
 def ProducerException (a : WithoutHay) :=
-  a.substantialSalesInTwelveMonths ≤ 2 ∧ ¬a.heldOrUsedInOtherPermitActivity ∧
+  a.substantialSalesInTwelveMonths ≤ 2 ∧ ¬a.heldOrUsedInOtherActivityRequiringPermitHereOrIfHere ∧
    ¬a.substantialNumberOfSmallSalesInTwelveMonths
 
 theorem nonhay_activities (a : WithoutHay) : ¬anotherPermit a ↔ ProducerException a := by
@@ -160,5 +160,10 @@ theorem trailer_alone_excluded_and_special_relief_preserved :
     reliefForTransfer initialTransfer = some ⟨true,true,false⟩ ∧
     reliefForTransfer {initialTransfer with property := .vessel true} = some ⟨true,false,false⟩ := by
   decide +kernel
+
+theorem hay_license_alone :
+    let x := {initialTransfer with producerOfHay := true, includedInBusinessTransfer := none}
+    reliefForTransfer {x with seriesExcludingHay := ⟨1,false,false⟩} = some ⟨true,true,false⟩ ∧
+    reliefForTransfer {x with seriesExcludingHay := ⟨1,false,true⟩} = some ⟨false,false,false⟩ := by decide +kernel
 
 end TaxLaw.CheckCorporate

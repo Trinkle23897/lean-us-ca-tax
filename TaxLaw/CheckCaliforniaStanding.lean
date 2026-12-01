@@ -23,7 +23,7 @@ structure RecoveryParties where
   account : Account
   defendant : DefendantAuthority
   recoveryOfPaidItem : Option PaidItem
-  rtcCauseOfAction : Nat
+  rtcJudgmentBasis : Nat
   payerId : Nat
   broughtById : Nat
   inNameOfId : Nat
@@ -64,7 +64,7 @@ def standingRun (p : Account) (scope : RecoveryAmount) (successorException : Boo
   let defendant := if p == .motorFuel then x.defendant == .treasurer else
     p == .insurance || x.defendant == .taxAgency
   ordinaryWhen (x.account == p && defendant && amountIn scope x.recoveryOfPaidItem &&
-    (p != .storage || x.rtcCauseOfAction == 50145))
+    (p != .storage || x.rtcJudgmentBasis == 50145))
     ⟨x.assignments.any (fun t => (t.assigneeId == x.broughtById || t.assigneeId == x.inNameOfId) &&
        !(successorException && t.acquiredUnderlyingBusiness && t.succeededToInterestByAcquisition)),
      p != .privateRail && p != .useFuel && x.payerId != x.broughtById⟩
@@ -72,7 +72,7 @@ def standingRun (p : Account) (scope : RecoveryAmount) (successorException : Boo
 def standingLaw (p : Account) (scope : RecoveryAmount) (successorException : Bool)
     (x : RecoveryParties) : Outcome JudgmentBars → Prop :=
   effectLaw (soughtBack scope x.recoveryOfPaidItem ∧ x.account = p ∧
-    (p = .storage → x.rtcCauseOfAction = 50145) ∧
+    (p = .storage → x.rtcJudgmentBasis = 50145) ∧
     (p = .motorFuel → x.defendant = .treasurer) ∧
     (p ≠ .insurance → p ≠ .motorFuel → x.defendant = .taxAgency)) fun b =>
       (b.assigneeBar ↔ ∃ t ∈ x.assignments,

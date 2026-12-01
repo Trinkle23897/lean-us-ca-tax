@@ -53,6 +53,8 @@ structure Distribution where
   statement : Statement
   premiumsPaidOrAssessedCents : Nat
   vestedPresentValueCents : Nat
+  /-- Annual taxable limit for the employer's plans treated as one
+      contract under §402(l)(3)(B), including earlier qualifying draws. -/
   wouldBeTaxableUnder402l3Cents : Nat
   usedPreviouslyThisYearCents : Nat
   grossThisTimeCents : Nat
@@ -170,5 +172,14 @@ theorem two_days_and_two_filing_statuses :
     applyBenefit .additionalTax joint = .special ⟨260000,260000,260000⟩ ∧
     applyBenefit .additionalTax {joint with jointReturn := false} = .special ⟨260000,0,260000⟩ := by
   decide +kernel
+
+theorem draws_on_both_december_dates :
+    let x := {payment .definedContribution401 with
+      premiumsPaidOrAssessedCents := 100000, vestedPresentValueCents := 1000000,
+      wouldBeTaxableUnder402l3Cents := 30000, grossThisTimeCents := 10000}
+    applyBenefit .trust x = .special ⟨10000,10000,10000⟩ ∧
+    applyBenefit .trust {x with
+      day := ⟨2025,12,31⟩, usedPreviouslyThisYearCents := 10000, grossThisTimeCents := 20000} =
+      .special ⟨20000,20000,20000⟩ := by decide +kernel
 
 end TaxLaw.CheckRetirementCare

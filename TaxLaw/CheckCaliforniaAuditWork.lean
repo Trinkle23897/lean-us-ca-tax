@@ -61,7 +61,7 @@ theorem includesAll_iff {α} [DecidableEq α] (haveItems required : List α) :
 def workRun (p : Account) (x : AuditWork) : Outcome AuditDuties :=
   let identify := schedule p x.additionalCriteriaImposed
   let review := materials p false
-  let disclose := .computations :: review
+  let disclose := .computations :: review.filter x.examinedForUnreportedLiability.contains
   ordinaryWhen (x.account == p && (actors p).contains x.role && x.selectedByAgency)
     ⟨identify,review,disclose,includesAll x.agencyIdentified identify,
       includesAll x.examinedForUnreportedLiability review,
@@ -71,12 +71,14 @@ def workLaw (p : Account) (x : AuditWork) : Outcome AuditDuties → Prop :=
   effectLaw (x.selectedByAgency ∧ x.role ∈ actors p ∧ p = x.account) fun d =>
     d.agencyMustIdentify = schedule p x.additionalCriteriaImposed ∧
     d.participantMustReviewForUnreportedLiability = materials p false ∧
-    d.participantMustMakeAvailable = .computations :: d.participantMustReviewForUnreportedLiability ∧
+    d.participantMustMakeAvailable = .computations ::
+      d.participantMustReviewForUnreportedLiability.filter x.examinedForUnreportedLiability.contains ∧
     (d.agencyRequirementsIdentified ↔ ∀ t ∈ d.agencyMustIdentify, t ∈ x.agencyIdentified) ∧
     (d.examinationComplete ↔ ∀ t ∈ d.participantMustReviewForUnreportedLiability,
        t ∈ x.examinedForUnreportedLiability) ∧
     (d.disclosureComplete ↔ AuditMaterial.computations ∈ x.madeAvailableForVerification ∧
-       ∀ t ∈ d.participantMustReviewForUnreportedLiability, t ∈ x.madeAvailableForVerification) ∧
+       ∀ t ∈ d.participantMustReviewForUnreportedLiability,
+         t ∈ x.examinedForUnreportedLiability → t ∈ x.madeAvailableForVerification) ∧
     d.sameInformationRequiredInOtherAudits
 
 theorem work_agrees (p : Account) (x : AuditWork) (y : Outcome AuditDuties) :
@@ -85,7 +87,7 @@ theorem work_agrees (p : Account) (x : AuditWork) (y : Outcome AuditDuties) :
   · simp; grind
   · rintro ⟨i,m,ds,a,b,c,d⟩
     rw [AuditDuties.mk.injEq,bool_equivalence _ a,bool_equivalence _ b,bool_equivalence _ c]
-    simp only [includesAll_iff,List.forall_mem_cons]
+    simp [includesAll_iff]
     grind
 
 def work (p : Account) : Rule :=
@@ -128,5 +130,10 @@ theorem agency_can_examine_papers :
       .ordinary (.managedAuditDoesNotLimitExamination 7054) ∧
     examinationRun .emergencyPhone 41130 ⟨.emergencyPhone,.seller,41130,.returns⟩ =
       .special (.managedAuditDoesNotLimitInspectionAndAudit 41130) := by decide +kernel
+
+theorem disclosure_can_precede_complete_examination :
+    workRun .oil ⟨.oil,.feePayer,true,false,schedule .oil false,[.books],[.computations,.books]⟩ =
+      .ordinary ⟨schedule .oil false,[.books,.records],[.computations,.books],true,false,true,true⟩ :=
+    by decide +kernel
 
 end TaxLaw.CheckCalifornia
