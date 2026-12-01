@@ -111,7 +111,8 @@ taxlaw=.lake/build/bin/taxlaw
 
 余下 13 处疑似错引，分布在 12 个版本。每处都保留印本条号、备选依据和影响判断。涉及联邦 §§857、6724，以及加州 §§422.7、6902.8、6902.10、17307、19141、19192、23704.6、24357.7、24416.22、45652。加州 §45652 有两处。12 个版本均标为部分覆盖。
 
-- **罚款可能相差 340 美元。** 联邦 §6724(g)(2) 的年金交换条款指向 §72(q)(3)(C)，同一部修法在 §72(q)(3) 中增设的是 (B)。本例若按印本未获免责，保留 340 美元罚款。若按 (B) 解释且交换、分配和书面证明符合条件，罚款为 0 美元。[联邦 §6724](https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleF-chap68-subchapB-partII-sec6724.htm) · [SECURE 2.0 §323](https://www.govinfo.gov/content/pkg/PLAW-117publ328/html/PLAW-117publ328.htm)
+- **年金换约的申报人罚款。** §6724(g)(2) 指向 §72(q)(3)(C)，修法实际增设的是 (B)，第 (g)(3) 项也指向 (B)(iii)。IRS 允许符合条件的非合格年金换约合并计算后续付款。领款人的等额支付能否延续，与申报人能否免责是两个问题。算例先假定已发生应罚 340 美元的申报违规。按印本且未获免责时保留 340 美元。按 (B) 理解且满足本款条件时，罚额为零。若正确申报，或符合 §6724(a) 关于合理原因且无故意疏忽的免责条件，罚额为零。[联邦 §6724](https://uscode.house.gov/us/usc/t26/s6724/) · [国会税务联合委员会说明](https://www.govinfo.gov/content/pkg/CPRT-117JPRT53965/pdf/CPRT-117JPRT53965.pdf#page=462) · [IRS 年金指引](https://www.irs.gov/pub/irs-prior/p575--2025.pdf#page=31) · [免责法规](https://www.govinfo.gov/content/pkg/CFR-2025-title26-vol20/pdf/CFR-2025-title26-vol20-sec301-6724-1.pdf#page=3)
+- **房地产投资信托的租金特别税。** 法典编者在 §857 脚注 2 推定，§856(d)(8)(F) 应为 (d)(9)(F)。以 §52 判断客户关联关系时，本例若适用可比服务豁免，§857(b)(7) 特别税从 900 美元降到 650 美元。另一项租金豁免成立时，剩余特别税为 100 美元。获豁免部分仍可能按 §482 调整所得。[§857 脚注 2](https://uscode.house.gov/us/usc/t26/s857/) · [IRS 裁定 2002-38](https://www.irs.gov/pub/irs-drop/rr-02-38.pdf#page=4)
 - **加州两项亏损规则适用的年份互不重叠。** §24416.22 写的是 §22416.7。即使按 §24416.7 理解，后者的特殊农损只涉及 2001、2002 年开始的税年。前者的 20 年结转期从 2008 年开始的税年才适用。[§24416.22](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=24416.22.) · [§24416.7](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=24416.7.)
 
 用 `assess KEY` 查 `sourceReview.citations` 中的 `identification` 和 `statutoryReading.paragraphs` 中同一段的解释。`LawAudit` 检查每处疑似错引都附有第二套解释。要复算上面的年金罚款，运行下列命令。[两种罚款结果](TaxLaw/CheckFederalDisputes.lean) · [农损期间证明](TaxLaw/CheckFederalCaliforniaLoss.lean)
@@ -149,6 +150,10 @@ LEAN
 
 联邦有 1,878 条与 2024 年官方法典逐段按出现顺序对照，22 条为新增条文。对直接改动，`comparison` 列明修法条款及其生效规则，也标出 119-138 发布版之后的变化。加州有 6,903 个版本与上一会期的版本及完整段落序列相同，其余 481 个版本核对通过的法案文本。正文相同仍可能因适用日期、其他条文或外部条件而产生不同结果。[联邦历史正文](https://www.govinfo.gov/app/details/USCODE-2024-title26) · [第 119 届国会第一会期](https://uscode.house.gov/classification/tbl119cd_1st.html) · [第二会期](https://uscode.house.gov/classification/tbl119cd_2nd.html) · [加州议会](https://leginfo.legislature.ca.gov/faces/codesTOCSelected.xhtml?tocCode=RTC)
 
+联邦还逐条比对了 119-73 与 119-138 两个发布版的条款层级、编号、状态和文字。119-73 截至 2026-01-23，已收录 2025 年末的修法。主快照的 1,900 个正文版本中，1,879 个一致，11 个有编注、标点等变化，8 个经修法改写，2 个后加。前后都收录的条文中，另有 14 个版本的生效或未来调整注记变化，其中 3 个的正文也变了。[119-73 下载页](https://uscode.house.gov/download/releasepoints/us/pl/119/73/usc-rp@119-73.htm) · [第 119 届国会第二会期对照表](https://uscode.house.gov/classification/tbl119cd_2nd.html)
+
+改写的 8 条是 §§62、63、165、4980D、9503、9504、9508、9831。后加的两条是 §§139M、9826。这 10 条均已有第二套规则。灾害损失修法追溯适用于 2025 年。§139M 适用于 2025 年后开始的税年，2025 年山火救济款另依 P.L. 118-148 §3 处理。主快照之后，§7803 关于纳税人权益保护办公室权限的修法也有追溯效力。[灾害损失及山火救济修法](https://www.govinfo.gov/content/pkg/PLAW-119publ108/html/PLAW-119publ108.htm) · [山火救济的旧法](https://www.govinfo.gov/content/pkg/PLAW-118publ148/html/PLAW-118publ148.htm) · [§7803 修法](https://www.govinfo.gov/content/pkg/PLAW-119publ139/html/PLAW-119publ139.htm)
+
 例如，`assess US:68` 列出原算例实际计算的年份 2026，以及适用于 2025 年的旧法。`assess CA:17077` 按加州指定日期核对旧版 §68，并处理州法修改。两地使用同一组夫妻合报事实，联邦分项扣除额为 42,000 美元，加州按适用门槛和受保护项目计算后扣减 6,000 美元，余 19,000 美元。[计算和证明](TaxLaw/CheckItemization.lean) · [联邦修法 §70111](https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm) · [加州工作表](https://www.ftb.ca.gov/forms/2025/2025-540-ca-instructions.html)
 
 ### 普通所得税表和抵免表
@@ -166,7 +171,7 @@ LEAN
 - **加州居民的 HSA 医疗支出。** 州扣除额可以计入合格的州医疗费增额。计算高收入扣除削减和 AMT 调整时，两张工作表第 2 行都使用联邦 Schedule A 的医疗费。55 岁单身居民的工资为 400,000 美元，已付州和地方税 32,000，其中房产税 2,000，合格 HSA 医疗支出为 55,000。修正前多保护了 25,000 美元的医疗费。修正后州分项扣除从 25,400 降至 18,132，州净税从 31,308 升至 32,056，增加 748 美元。联邦净税为 100,147，两地实际 AMT 均为零。[FTB 分项扣除工作表](https://www.ftb.ca.gov/forms/2025/2025-540-ca-instructions.html) · [Schedule P 第 2 行](https://www.ftb.ca.gov/forms/2025/2025-540-p.pdf#page=1) · [证明](TaxLaw/CheckWorksheetItemizers.lean)
 - **S 公司收益结转。** 对适用财政部条例的资产组，只有实际认列额达到应税所得上限，才列出因该上限而结转的超额。净内含收益 20,000 美元、应税所得上限 10,000 美元、未认列余额 5,000 美元时，加州一般公司税为 442 美元，结转由 10,000 修正为零。余额与上限同为 10,000 时，结转为 10,000。次年使用仍须核对剩余额度。分期收款、过渡期选举与多组分摊列为缺项。[财政部条例第 (c) 款](https://www.govinfo.gov/content/pkg/CFR-2025-title26-vol13/xhtml/CFR-2025-title26-vol13-sec1-1374-2.html) · [FTB 征管手册第 5 章](https://www.ftb.ca.gov/tax-pros/procedures/s-corp-handbook/s-corp-chapter-5.pdf#page=27) · [证明](TaxLaw/CheckWorksheetFirm.lean)
 - **联邦学生贷款利息。** 一名单身雇员有 86,000 美元工资、2,500 美元合格利息，先扣 2,400 美元传统 IRA 缴款后，利息可全额扣除。取消同一笔 IRA 缴款，利息扣除为 2,333。第二套规则逐笔核对原贷款用途、日期和重融资，证明在指定取整方式下，递减公式与按剩余比例算出的扣除额一致。[Schedule 1 第 21 行](https://www.irs.gov/pub/irs-prior/i1040gi--2025.pdf#page=99) · [IRS 学生贷款说明](https://www.irs.gov/pub/irs-prior/p970--2025.pdf#page=30) · [证明](TaxLaw/CheckWorksheetEducation.lean)
-- **境外收入加回。** 依 §911 排除额取 Form 2555 第 43 行，与依税表取第 45、50 行之和，在第 44、50 行不等时会有差异。按这两种口径，一对夫妻的老年人扣除分别为 5,880 和 6,000 美元。另一合报算例的小费和加班扣除各差 100 美元。单身算例的州和地方税扣除上限分别为 25,000 和 28,000 美元。逐条记录保留两种结果及前提。[Form 2555](https://www.irs.gov/pub/irs-prior/f2555--2025.pdf#page=3) · [Schedule 1-A](https://www.irs.gov/pub/irs-prior/f1040s1a--2025.pdf) · [Schedule A](https://www.irs.gov/pub/irs-prior/i1040sca--2025.pdf#page=7) · [证明](TaxLaw/CheckWorksheetSchedule1A.lean)
+- **境外收入加回。** 2025 年 IRS 申报表取 Form 2555 第 45 行和第 50 行之和。按这一口径，第一对夫妻的老年人扣除为 6,000 美元，另一合报算例的小费扣除 25,000 美元，加班扣除 15,000 美元。单身算例的州和地方税扣除上限为 28,000 美元。程序另按第 43 行毛额作字面推算，以上各项依次为 5,880、24,900、14,900、25,000 美元。第 44 和第 50 行相等时，两种加回额相同。[Form 2555](https://www.irs.gov/pub/irs-prior/f2555--2025.pdf#page=3) · [Schedule 1-A](https://www.irs.gov/pub/irs-prior/f1040s1a--2025.pdf) · [Schedule A](https://www.irs.gov/pub/irs-prior/i1040sca--2025.pdf#page=7) · [证明](TaxLaw/CheckWorksheetSchedule1A.lean)
 - **加州租房抵免。** 对一位可被他人申报为受扶养人、但实际无人申报的单身租户，按条文与申报表问法分别得 60 美元和零。只在加州居住部分年度的另一位单身租户，按 9 个居住整月或其中 6 个付租整月计算，抵免分别为 45 和 30 美元。[加州 §17053.5](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17053.5.) · [FTB 540NR 表册](https://www.ftb.ca.gov/forms/2025/2025-540nr-booklet.html) · [证明](TaxLaw/CheckWorksheetFirm.lean)
 
 ```sh
@@ -188,6 +193,46 @@ open TaxLaw
 #print axioms CheckStateEnterprise.carry_requires_binding_income_limit
 LEAN
 ```
+
+### 核对申报口径与计算金额
+
+下面 8 项命题在 macOS 和 Linux 单独复验。核验对象是所列事实或证明中指定的全部输入，单列在 `LawAudit` 登记数之外。[Lean 源码](IncomeAmounts.lean)
+
+```sh
+lake build +TaxLaw.CheckFederalStockExclusion +TaxLaw.CheckStateIncome \
+  +TaxLaw.CheckWorksheetEducation +TaxLaw.CheckWorksheetSchedule1A \
+  +TaxLaw.LegacyPlanBasis +TaxLaw.CheckFederalCaliforniaSavings \
+  +TaxLaw.CheckLosses +TaxLaw.CheckFederalStandard
+lake env lean IncomeAmounts.lean
+```
+
+#### 境外收入按 Form 2555 第 45、50 行加回
+
+沿用 IRS 的境外自雇例，收入 150,000 美元，费用 50,000 美元，可扣的一半自雇税为 7,065 美元。补设夫妻合报，双方均符合老年人扣除条件，境外合格天数 365 天，住房费用 25,800 美元，另有境内应税利息 92,065 美元。Form 2555 第 43、44、45、50 行依次为 130,000、49,456、80,544、5,000 美元。[IRS 自雇算例](https://www.irs.gov/individuals/international-taxpayers/figuring-the-foreign-earned-income-exclusion) · [Form 2555](https://www.irs.gov/pub/irs-prior/f2555--2025.pdf#page=3)
+
+两人支付合格学贷利息 2,500 美元。按工作表，用于计算学贷扣除递减额的收入（MAGI）为 185,000 美元，可扣 1,250 美元。如果漏加住房扣除，会算出 1,667 美元。改加第 43 行会算出零。固定学贷扣除 1,250 美元后，按申报表两人合计可扣的老年人扣除额为 7,950 美元，按毛额推算则为 2,615.28 美元。使用 §221 第二套规则时，若已在输入所得中撤回这两项境外调整，直接使用该数额。[IRS 学贷工作表](https://www.irs.gov/pub/irs-prior/p970--2025.pdf#page=35)
+
+#### 夫妻分报与合报的每发行人限额
+
+这批合格小企业股票于 2015-12-01 发行，适用 100% 排除比例。2025-11-01 出售，净对价 1,270 万美元，税基 10 万美元。两种申报身份下都假设以前已用掉该发行人 60 万美元限额。夫妻分报可排除 440 万美元，合报可排除 940 万美元，两者都高于十倍税基。[联邦 §1202(b)](https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapP-partI-sec1202.htm)
+
+另设一家新公司，发行后的总资产为 50,000,000.01 美元。2025-07-04 发行超限，07-05 发行则低于新门槛 7,500 万美元。此处查截至 2025 年底的记录，发行后两年的回购观察期还没结束。[修法 §70431](https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm)
+
+#### 部分年度居民的亏损与有效税率
+
+夫妻合报，假设全年都是居民时，应税所得为 125,000 美元，普通税额 4,768 美元。按 540NR 取四位小数，有效税率为 0.0381。以前年度可结转亏损为 12,000 美元，其中居民期间 2,000 美元、非居民期间加州来源 3,000 美元。计入这 5,000 美元后，加州应税所得为 62,500 美元，抵免前普通税为 2,381 美元。若保持全年所得和扣除总额相同，改为没有可结转亏损，加州应税所得为 66,667 美元，抵免前普通税为 2,540 美元。[540NR 第 32–38 行](https://www.ftb.ca.gov/forms/2025/2025-540nr-booklet.html)
+
+#### 1982 至 1986 年的州 IRA 税基
+
+对同一账户，§17507(b) 计入 1982 至 1986 年开始的税年依旧 §17272(a)、(e) 或 (g) 未获准扣除的供款。先取联邦应税分配额，州额外税基只计尚未收回的部分。Lean 证明，给定一致的应税分配额和剩余州税基，按历史批次计算与按 §17085(b) 计算都取两者较小值作州减项。[加州 §17507](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17507.)
+
+FTB 两个示例的联邦应税分配额都是 800 美元。例一剩余州税基 300 美元，加州计税 500 美元，用尽税基。例二剩余州税基 6,000 美元，加州计税为零，还可结转 5,200 美元。[FTB Pub. 1005 工作表 I](https://www.ftb.ca.gov/forms/2025/2025-1005-publication.pdf#page=8)
+
+#### 追溯修法后的 2025 年灾害损失
+
+2026 年通过的 P.L. 119-108 §2 追溯适用于 2024-12-31 后开始的税年。设 2025 年 11 月的一宗灾害符合重大灾害条件，夫妻合报，两项资产在同一事件中受损。联邦净损失 73,000 美元，减去一次 500 美元后，采用标准扣除仍可另扣 72,500 美元。[联邦修法 §2](https://www.govinfo.gov/content/pkg/PLAW-119publ108/html/PLAW-119publ108.htm)
+
+按该例不同的州税基，加州净损失为 61,000 美元。采用分项扣除时，减去一次 100 美元及 199,000 美元调整后总收入的 10%，可列 41,000 美元。本例没有个人财产灾损收益，也未选择计入上一年。[加州 Schedule CA](https://www.ftb.ca.gov/forms/2025/2025-540-ca-instructions.html)
 
 ### 依全文独立核对所有输入
 
