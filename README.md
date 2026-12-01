@@ -214,9 +214,9 @@ lake env lean IncomeAmounts.lean
 
 #### 夫妻分报与合报的每发行人限额
 
-这批合格小企业股票于 2015-12-01 发行，适用 100% 排除比例。2025-11-01 出售，净对价 1,270 万美元，税基 10 万美元。两种申报身份下都假设以前已用掉该发行人 60 万美元限额。夫妻分报可排除 440 万美元，合报可排除 940 万美元，两者都高于十倍税基。[联邦 §1202(b)](https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapP-partI-sec1202.htm)
+这批合格小企业股票于 2015-12-01 发行，适用 100% 排除比例。2025-11-01 出售，净对价 1,270 万美元，税基 10 万美元。以前年度合报的用量须在夫妻之间平分。本例按申报身份分别设定，分报人本人以前已用 60 万美元，合报情形下两人以前合计已用 60 万美元。夫妻分报可排除 440 万美元，合报可排除 940 万美元，两者都高于十倍税基。[联邦 §1202(b)](https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapP-partI-sec1202.htm)
 
-另设一家新公司，发行后的总资产为 50,000,000.01 美元。2025-07-04 发行超限，07-05 发行则低于新门槛 7,500 万美元。此处查截至 2025 年底的记录，发行后两年的回购观察期还没结束。[修法 §70431](https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm)
+另设一家新公司，发行后的总资产为 50,000,000.01 美元。2025-07-04 发行超限，07-05 发行则低于新门槛 7,500 万美元。发行人向纳税人及其关联方回购，查发行前两年起的四年。大额回购另查发行前一年起的两年。两段期间到 2025 年底都还没结束。[修法 §70431](https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm) · [回购规则](https://www.ecfr.gov/current/title-26/section-1.1202-2)
 
 #### 部分年度居民的亏损与有效税率
 
@@ -224,15 +224,95 @@ lake env lean IncomeAmounts.lean
 
 #### 1982 至 1986 年的州 IRA 税基
 
-对同一账户，§17507(b) 计入 1982 至 1986 年开始的税年依旧 §17272(a)、(e) 或 (g) 未获准扣除的供款。先取联邦应税分配额，州额外税基只计尚未收回的部分。Lean 证明，给定一致的应税分配额和剩余州税基，按历史批次计算与按 §17085(b) 计算都取两者较小值作州减项。[加州 §17507](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17507.)
+同一人有多个传统 IRA，要合并各账户填写工作表 I。夫妻或注册伴侣各填一表。§17507(b) 计入 1982 至 1986 年开始的税年依旧 §17272(a)、(e) 或 (g) 未获准扣除的供款。先取联邦应税分配额，州额外税基只计尚未收回的部分。Lean 证明，给定一致的应税分配额和剩余州税基，按历史批次计算与按 §17085(b) 计算都取两者较小值作州减项。[加州 §17507](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17507.) · [FTB 合并账户说明](https://www.ftb.ca.gov/forms/2025/2025-1005-publication.pdf#page=7)
 
 FTB 两个示例的联邦应税分配额都是 800 美元。例一剩余州税基 300 美元，加州计税 500 美元，用尽税基。例二剩余州税基 6,000 美元，加州计税为零，还可结转 5,200 美元。[FTB Pub. 1005 工作表 I](https://www.ftb.ca.gov/forms/2025/2025-1005-publication.pdf#page=8)
 
 #### 追溯修法后的 2025 年灾害损失
 
-2026 年通过的 P.L. 119-108 §2 追溯适用于 2024-12-31 后开始的税年。设 2025 年 11 月的一宗灾害符合重大灾害条件，夫妻合报，两项资产在同一事件中受损。联邦净损失 73,000 美元，减去一次 500 美元后，采用标准扣除仍可另扣 72,500 美元。[联邦修法 §2](https://www.govinfo.gov/content/pkg/PLAW-119publ108/html/PLAW-119publ108.htm)
+2026 年通过的 P.L. 119-108 §2 追溯适用于 2024-12-31 后开始的税年。设总统依 Stafford Act §401 宣告某地发生重大灾害，FEMA 确定灾害发生期从 2025-11-01 开始。合报夫妻在该地的两项资产于 11 月 2 日因这场灾害受损。联邦净损失 73,000 美元，减去一次 500 美元后，采用标准扣除仍可另扣 72,500 美元。[联邦修法 §2](https://www.govinfo.gov/content/pkg/PLAW-119publ108/html/PLAW-119publ108.htm)
 
-按该例不同的州税基，加州净损失为 61,000 美元。采用分项扣除时，减去一次 100 美元及 199,000 美元调整后总收入的 10%，可列 41,000 美元。本例没有个人财产灾损收益，也未选择计入上一年。[加州 Schedule CA](https://www.ftb.ca.gov/forms/2025/2025-540-ca-instructions.html)
+按该例不同的州税基，加州净损失为 61,000 美元。采用分项扣除时，减去一次 100 美元及 199,000 美元联邦调整后总收入的 10%，可列 41,000 美元。本例没有个人财产灾损收益，也未选择计入上一年。[加州 Schedule CA](https://www.ftb.ca.gov/forms/2025/2025-540-ca-instructions.html) · [FTB Pub. 1034](https://www.ftb.ca.gov/forms/misc/1034.pdf#page=4)
+
+### 加州申报义务、退休账户和历史税基
+
+在 Linux 上对照 2025 年 FTB 工作表、法律和旧法档案，单独核验居民身份及 IRA 的 10 个命题，以及历史税基的 31 个命题。计算使用合成事实。各项命题可在完成相应模块编译后直接核验。[居民、非居民和 IRA](CaliforniaFiling.lean) · [历史税基](HistoricalBasis.lean)
+
+```sh
+lake build +TaxLaw.ResidentDates +TaxLaw.CaliforniaIncomeThresholds \
+  +TaxLaw.LegacyPlanBasis +TaxLaw.PredecessorActs +TaxLaw.StatutoryCheck
+lake env lean --trust=0 -DElab.async=false CaliforniaFiling.lean
+lake env lean --trust=0 -DElab.async=false HistoricalBasis.lean
+```
+
+#### 加州非居民有 1 美元州内工资时是否须申报
+
+2025 年，假设 40 岁单身、无受抚养人、本人也不能被他人申报为受抚养人。只收到普通工资和直接持有普通股的正收益，无特别申报事由。非居民只要有加州来源收入，全球总收入超过 22,941 美元或全球调整后总收入超过 18,353 美元，就触发普通申报义务。这里没有亏损和调整项，两项全球收入相等。[FTB Pub. 1031 第 3 页](https://www.ftb.ca.gov/forms/2025/2025-1031-publication.pdf#page=3) · [540NR 申报门槛](https://www.ftb.ca.gov/forms/2025/2025-540nr-booklet.html) · [加州 §18501](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=18501.)
+
+就这些证券而言，如果投资人只通过本州经纪商、交易商或投资顾问与加州发生联系，§17955 可排除这笔非居民利得。投资与本人或其持有权益的州内独立业务有关联，或购买动用了本人持有权益的州内企业的营运资金时，还须判断 §17952 的营业所在地或经常、系统、持续交易构成营业并从中获利的条件。[加州 §17955](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17955.) · [加州 §17952](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17952.)
+
+工资 100,000 美元，长期股票利得 200,000 美元，证券只有经纪商与加州有关。假定符合外派安全港。全部工资均来自州外时，未触发上述申报义务。若其中 1 美元是补发的加州劳务报酬，须报 540NR。两种情形的联邦税都是 47,255 美元，加州税都是零。[加州 §17951](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17951.)
+
+#### 股票利得多 1 美元，外派安全港和两地税额怎样变
+
+假设一名以加州为住所的单身居民，2024-07-04 至 2025-12-31 依同一雇佣合同在州外工作，含首尾 546 天。2025 年回州 45 天，其他时间均在州外。避税并非外派主要目的。2024 和 2025 年本人从无形财产取得的收入均不超过 200,000 美元时，符合本例的安全港。任一年度超额，就需要另按全部事实判断离州是否临时。[加州 §17014](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17014.) · [FTB Pub. 1031 第 4 页](https://www.ftb.ca.gov/forms/2025/2025-1031-publication.pdf#page=4)
+
+2024 年没有无形财产收入。2025 年工资 100,000 美元全部来自州外，另有长期股票利得 200,001 美元，仅通过加州经纪商持有。普通居住事实不明，程序返回待核。若事实足以认定全年为非居民，加州税为零。若属于临时离州、仍为全年居民，加州税为 23,775 美元。两种情形的联邦税均为 47,255 美元。
+
+本例的可列项支出低于标准扣除，未计其他抵免。联邦普通所得税 13,455 美元，长期利得税 30,000 美元，净投资所得税 3,800 美元。州居民应税所得为 294,295 美元，按税率表得 23,808 美元，减去按收入递减后剩余的个人抵免 33 美元。[1040 税额表](https://www.irs.gov/pub/irs-prior/i1040gi--2025.pdf#page=78) · [利得工作表](https://www.irs.gov/pub/irs-prior/i1040gi--2025.pdf#page=38) · [Form 8960](https://www.irs.gov/pub/irs-prior/f8960--2025.pdf#page=1) · [540 第 32 行和税率表 X](https://www.ftb.ca.gov/forms/2025/2025-540-booklet.html)
+
+#### 传统 IRA 的税基能否跨账户使用
+
+FTB 工作表 I 按持有人合并传统 IRA。每人填自己的应税分配、早年额外州税基和历年已收回金额。若 1986 年后两地供款处理不同，还须另用 Form 8606 算州的应税额，并核对 Schedule CA 第 4b 行。这里假定两地对这些后期供款的处理相同。[FTB Pub. 1005 第 7 页](https://www.ftb.ca.gov/forms/2025/2025-1005-publication.pdf#page=7) · [工作表 I](https://www.ftb.ca.gov/forms/2025/2025-1005-publication.pdf#page=14) · [IRC §408](https://uscode.house.gov/us/usc/t26/s408/)
+
+账户 A 剩余早年州税基 1,000 美元，今年未分配。账户 B 没有额外州税基，联邦应税分配 800 美元。同一人持有 A 和 B 时，加州可减 800 美元，余额 200 美元。若 B 归配偶持有，配偶的 800 美元仍全额计税，A 的 1,000 美元留待以后使用。
+
+#### 1954 年旧法的 11 个条号和双方税基
+
+加州众议院法令档案补齐了 §18039(b) 的 7 个旧条号、§24962(c) 的 3 个旧条号和 (d) 的认股权规定。主程序最初把前 10 项记作旧条原文待核。此处逐项补上议会原卷。2025 年实际处分还须核对适用的历史年份及取得后的税基调整。[加州 §18039](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=18039.) · [加州 §24962](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=24962.)
+
+1952 年有两个 §17788。1953 年换房条改号为 §17789，重组分股条保留 §17788。§24962(c) 写作 §25071(d)、(e)、(f)，在旧法原卷中找到的对应文字分别在独立条号 §25071d、§25071e、§25071f 下。程序将按此对应关系得出的公司税基记为有条件的结果。[1953 ch.135 §4](https://clerk.assembly.ca.gov/sites/clerk.assembly.ca.gov/files/archive/Statutes/1953/53Vol1_Chapters.pdf#page=290) · [1957 ch.544 §11](https://clerk.assembly.ca.gov/sites/clerk.assembly.ca.gov/files/archive/Statutes/1957/57Vol1_57Chapters.pdf#page=1062) · [1951 ch.73 §§13–14](https://clerk.assembly.ca.gov/sites/clerk.assembly.ca.gov/files/archive/Statutes/1951/51Vol1_Chapters.pdf#page=205)
+
+例中股东 1954-07-01 以税基 10,000 美元的无负债土地换取价值 14,000 美元的新股和 2,000 美元现金，随即拥有公司全部股份。股东确认 2,000 美元收益，新股税基 10,000 美元。按上述旧条号解释，公司取得土地的税基为 12,000 美元。[1945 ch.645 §§54–55](https://clerk.assembly.ca.gov/sites/clerk.assembly.ca.gov/files/archive/Statutes/1945/45Vol1_Chapters.pdf#page=967) · [旧 §17747](https://clerk.assembly.ca.gov/sites/clerk.assembly.ca.gov/files/archive/Statutes/1945/45Vol1_Chapters.pdf#page=970)
+
+<details>
+<summary>旧条号、生效年份和议会原卷页码</summary>
+
+个人所得税的旧法指 1943 ch.659 编入及 1955 年 1 月 1 日以前通过的修订。1955 年改制从该日起开始的税年适用。原 §18111(c) 保留七项，1983 年重编为 §18039(b)，2003 年再修。须为 1913 年 2 月 28 日后取得、确由该旧法规定税基的财产。§18039(a) 排除 IRC §1052(c)。[1955 ch.939 §§1–2，印页 1655、1657–1658](https://clerk.assembly.ca.gov/sites/clerk.assembly.ca.gov/files/archive/Statutes/1955/55Vol1_55Chapters.pdf#page=1230)，[§18111(c)，1798](https://clerk.assembly.ca.gov/sites/clerk.assembly.ca.gov/files/archive/Statutes/1955/55Vol1_55Chapters.pdf#page=1371)，[§46，1826](https://clerk.assembly.ca.gov/sites/clerk.assembly.ca.gov/files/archive/Statutes/1955/55Vol1_55Chapters.pdf#page=1399)，[1983 ch.488 §§62–63，1926、1928–1929](https://clerk.assembly.ca.gov/sites/clerk.assembly.ca.gov/files/archive/Statutes/1983/83Vol2.pdf#page=322)，[2003 ch.185 §21，1734](https://clerk.assembly.ca.gov/sites/clerk.assembly.ca.gov/files/archive/Statutes/2003/2003_Statutes_1668_Vol_2.pdf#page=30)。
+
+公司税的旧法指 1949 ch.557 编入及 1954 年 12 月 31 日以前通过的修订。1955 年改制从 1955 年 1 月 1 日起开始的收入年度适用。1957 年新增 §24962(c)，把原先的认股权规则移到 (d)。(c) 须为 1913 年 2 月 28 日后取得且适用旧法的交易，跨年收入年度要看年度起日。(d) 单独要求认股权在 1913 年 3 月 1 日到 1954 年 12 月 31 日之间取得，含两端。[1955 ch.938 §§1–5，1572–1573](https://clerk.assembly.ca.gov/sites/clerk.assembly.ca.gov/files/archive/Statutes/1955/55Vol1_55Chapters.pdf#page=1145)，[§§19–20，1577](https://clerk.assembly.ca.gov/sites/clerk.assembly.ca.gov/files/archive/Statutes/1955/55Vol1_55Chapters.pdf#page=1150)，[原 §24962，1642–1643](https://clerk.assembly.ca.gov/sites/clerk.assembly.ca.gov/files/archive/Statutes/1955/55Vol1_55Chapters.pdf#page=1215)，[§36，1654](https://clerk.assembly.ca.gov/sites/clerk.assembly.ca.gov/files/archive/Statutes/1955/55Vol1_55Chapters.pdf#page=1227)，[1957 ch.544 §11，1605](https://clerk.assembly.ca.gov/sites/clerk.assembly.ca.gov/files/archive/Statutes/1957/57Vol1_57Chapters.pdf#page=1062)。
+
+| 2025 年引用 | 旧条 | 计算与边界 | 末次相关颁布法及印页 |
+|---|---|---|---|
+| §18039(b) | §17747 | §§17673–17676、17678、17682–17684、17686 所列交换。换出资产税基减现金和对方承接的债务，加已确认收益，减已确认损失。夹带其他非现金财产时，先按交换日公允市价给这部分分配税基。 | [1945 ch.645 §67，1277–1278](https://clerk.assembly.ca.gov/sites/clerk.assembly.ca.gov/files/archive/Statutes/1945/45Vol1_Chapters.pdf#page=970) |
+| §18039(b) | §17751 | 合伙企业取得财产且第 6 章第 4 节没有其他定基规则时，沿用转让人税基并加减其确认损益。合伙人收到实物分配时，从其合伙权益税基中分出应分摊额。 | [1943 ch.659 §1，2381](https://clerk.assembly.ca.gov/sites/clerk.assembly.ca.gov/files/archive/Statutes/1943/43Vol1_Chapters.pdf#page=2274) |
+| §18039(b) | §17755 | 公司向股东分发认股权。取得税年始于 1937 年前，受下条例外制约。税年始于 1937 年起，分发须在美国宪法第十六修正案意义上不构成所得。按 FTB 规章在原股和认股权间分配原股已调整税基。 | [1951 ch.70 §1，245–246](https://clerk.assembly.ca.gov/sites/clerk.assembly.ca.gov/files/archive/Statutes/1951/51Vol1_Chapters.pdf#page=126) |
+| §18039(b) | §17756 | 1935 年 1 月 1 日前取得且构成上述所得的认股权按取得日市价定基。原股税基不变。 | [1943 ch.659 §1，2382](https://clerk.assembly.ca.gov/sites/clerk.assembly.ca.gov/files/archive/Statutes/1943/43Vol1_Chapters.pdf#page=2275) |
+| §18039(b) | §17757 | 取得税年始于 1941 年前，已售权利且全额计入售出年度总收入，1941 年 7 月 19 日前从未以退税、抵免或其他方式主张排除卖价。原股定基忽略前两条，卖价不得排除。 | [1943 ch.659 §1，2382–2383](https://clerk.assembly.ca.gov/sites/clerk.assembly.ca.gov/files/archive/Statutes/1943/43Vol1_Chapters.pdf#page=2275) |
+| §18039(b) | §17758 | 有实现收益并有效选择 §17688 的完全清算。财产税基为注销或赎回股税基减现金加确认收益。全部财产转移须在 1951、1952 或 1953 年的同一日历月完成。1954 年修订限于 1952 年末以后结束的税年。 | [1951 ch.662 §2，1874](https://clerk.assembly.ca.gov/sites/clerk.assembly.ca.gov/files/archive/Statutes/1951/51Vol1_Chapters.pdf#page=1754)，[1954 ch.4 §§1、3，111–112](https://clerk.assembly.ca.gov/sites/clerk.assembly.ca.gov/files/archive/Statutes/1955/55Vol1_54Chapters.pdf#page=110) |
+| §18039(b) | §17788 | 按重组计划分得另一参与方的非优先股，未交出旧股。§17689 规定持续经营意图及变相分利例外。依 FTB 规章在新旧股间分配原股已调整税基。 | [1952 ch.5 §§1–4，121–122](https://clerk.assembly.ca.gov/sites/clerk.assembly.ca.gov/files/archive/Statutes/1953/53Vol1_52Chapters.pdf#page=120) |
+| §24962(c) | §25071d | §§25031a–25034、25041 所列交换。税基、债务及其他财产的分配同上列个人 §17747。排除 §25071l 及公司发行自身股票或证券作为全部或部分对价所取得的财产。 | [1949 ch.557 §1，1009–1010](https://clerk.assembly.ca.gov/sites/clerk.assembly.ca.gov/files/archive/Statutes/1949/49Vol1_Chapters.pdf#page=1008) |
+| §24962(c) | §25071e | 重组受让公司沿用转让人税基并加减转让人确认损益。1936 年前开始的收入年度须在 1917 年后取得且原当事人随即保有至少 50% 权益或控制。接收重组方股票或证券时，受让公司也须以自身股票或证券支付至少部分对价。 | [1951 ch.73 §13，324](https://clerk.assembly.ca.gov/sites/clerk.assembly.ca.gov/files/archive/Statutes/1951/51Vol1_Chapters.pdf#page=205) |
+| §24962(c) | §25071f | 1920 年后，公司在 §25031e 或 §17676 转让中发行股票或证券，包括额外支付货币或财产，或以缴入盈余、资本投入方式取得财产。税基取转让人税基加减其确认损益。 | [1951 ch.73 §14，324–325](https://clerk.assembly.ca.gov/sites/clerk.assembly.ca.gov/files/archive/Statutes/1951/51Vol1_Chapters.pdf#page=205) |
+| §24962(d) | §25071m | 独立条号。(1)(A) 和 (B) 分别对应 1937 年前开始的收入年度（受 (2) 约束）和 1937 年起开始的收入年度（分发不构成第十六修正案意义上的所得），依 FTB 规章分配原股税基。(2) 原股税基不变。构成所得的认股权，第 2 章取 1928 年前、第 3 章取 1937 年前的取得日市价。(3) 已售且全额列入总收入的特殊情形须在 1943 年前开始的收入年度取得，并在 1943 年 5 月 7 日前未曾主张排除。此时原股定基忽略 (1)、(2)，卖价不得排除。 | [1951 ch.73 §17，325–326](https://clerk.assembly.ca.gov/sites/clerk.assembly.ca.gov/files/archive/Statutes/1951/51Vol1_Chapters.pdf#page=206)，[同年 ch.71 先印作 (a)–(c)，283](https://clerk.assembly.ca.gov/sites/clerk.assembly.ca.gov/files/archive/Statutes/1951/51Vol1_Chapters.pdf#page=164) |
+
+- 1943 年将原个人所得税法（1935 ch.329 及修订）§9.3(a)(6)、(10)、(14) 三句分别编为 §§17747、17751、17755–17757。[议会来源表，3564](https://clerk.assembly.ca.gov/sites/clerk.assembly.ca.gov/files/archive/Statutes/1943/43Vol1_AppendStat.pdf#page=156)，[原法去向表，3572](https://clerk.assembly.ca.gov/sites/clerk.assembly.ca.gov/files/archive/Statutes/1943/43Vol1_AppendStat.pdf#page=164)。
+- 1949 年将 1929 ch.13 §21(a)(4)–(6)、(15) 和 1937 ch.765 §12(a)(4)–(6)、(14) 对应到 §§25071d、e、f、m。[来源表，3489–3490](https://clerk.assembly.ca.gov/sites/clerk.assembly.ca.gov/files/archive/Statutes/1949/49Vol1_AppendStat.pdf#page=61)，[去向表，3498](https://clerk.assembly.ca.gov/sites/clerk.assembly.ca.gov/files/archive/Statutes/1949/49Vol1_AppendStat.pdf#page=70)，[3505–3506](https://clerk.assembly.ca.gov/sites/clerk.assembly.ca.gov/files/archive/Statutes/1949/49Vol1_AppendStat.pdf#page=77)。
+- 逐年核改号、修订、废止及重新订立。[1945 记录，3295](https://clerk.assembly.ca.gov/sites/clerk.assembly.ca.gov/files/archive/Statutes/1945/45Vol1_AppenStat.pdf#page=118)，[1947 记录，4008](https://clerk.assembly.ca.gov/sites/clerk.assembly.ca.gov/files/archive/Statutes/1947/47Vol1_AppenStat.pdf#page=168)，[1948 记录，370](https://clerk.assembly.ca.gov/sites/clerk.assembly.ca.gov/files/archive/Statutes/1948/48Vol1_Stat_Index.pdf#page=4)，[1949–1955 个人，4580–4581](https://clerk.assembly.ca.gov/sites/clerk.assembly.ca.gov/files/archive/Statutes/1955/55Vol2_Appen_Stat.pdf#page=313)，[公司，4593](https://clerk.assembly.ca.gov/sites/clerk.assembly.ca.gov/files/archive/Statutes/1955/55Vol2_Appen_Stat.pdf#page=326)。
+
+| 旧条 | 计算入口 | 要核对的事实与补充法源 |
+|---|---|---|
+| §17747、§25071d、§25071f(1) | `exchange` | 换出单项资产。按有表决权比例和至多一类无表决权股的股数分别核对 80% 控制线。多人须符合实质比例条件。负债在定基和确认收益时分别处理。涉及外国公司时，核对相关日期和事先认定。[1945 ch.645，1273–1275](https://clerk.assembly.ca.gov/sites/clerk.assembly.ca.gov/files/archive/Statutes/1945/45Vol1_Chapters.pdf#page=966)，[1949 ch.557，1003、1005–1008](https://clerk.assembly.ca.gov/sites/clerk.assembly.ca.gov/files/archive/Statutes/1949/49Vol1_Chapters.pdf#page=1002)，[1951 ch.70，244](https://clerk.assembly.ca.gov/sites/clerk.assembly.ca.gov/files/archive/Statutes/1951/51Vol1_Chapters.pdf#page=125)，[1953 ch.134，888](https://clerk.assembly.ca.gov/sites/clerk.assembly.ca.gov/files/archive/Statutes/1953/53Vol1_Chapters.pdf#page=283) |
+| §17747、§25071d 的特别交换 | `utilitySecurities` | 证券交易委员会依 1935 年公用事业控股公司法命令清算。旧 §§17754、25071p 在相应日期起另定同额税基，须核对承接依据。旧 §25071l 排除符合条件的公司清算。[1943 ch.659，2382](https://clerk.assembly.ca.gov/sites/clerk.assembly.ca.gov/files/archive/Statutes/1943/43Vol1_Chapters.pdf#page=2275)，[1949 ch.557，1013](https://clerk.assembly.ca.gov/sites/clerk.assembly.ca.gov/files/archive/Statutes/1949/49Vol1_Chapters.pdf#page=1012)，[1951 ch.73，325](https://clerk.assembly.ca.gov/sites/clerk.assembly.ca.gov/files/archive/Statutes/1951/51Vol1_Chapters.pdf#page=206)，[美国法典历史注释，49 Stat. 803](https://www.govinfo.gov/content/pkg/USCODE-2024-title15/html/USCODE-2024-title15-chap2C-sec79.htm) |
+| §25071d、§25071e、§25071f(2) | `inReorganization`、`corporatePlanTransfer`、`capitalContribution` | 依法设立的重组、权益保留比例、取得重组方证券时额外核对对价。公司按计划已分发的现金或其他财产不计入对应的收益确认上限。其他转入须查转让人按当年法确认的损益。[1951 ch.73 §§11–14，323–325](https://clerk.assembly.ca.gov/sites/clerk.assembly.ca.gov/files/archive/Statutes/1951/51Vol1_Chapters.pdf#page=204) |
+| §17751、§17755–§17757、§17788、§25071m | `partnershipReceipt`、`partnershipInKind`、`stockRights`、`underlyingStock`、`distributedStock`、`distributedOriginal` | 需分摊时输入按当时规则确定的比例。证明每笔可算出的分摊恰好保全全部税基。原股逐笔核对取得日。分配触及持续经营或变相分利例外时，保留涉税问题供核查。 |
+| §17758 | `liquidationBasis` | 完全清算，当事人在计划通过时持股，书面选择符合法规且涵盖至少 80% 的非公司表决权。股息先取实现收益与应占利润的较小值，再就现金和 1950 年 8 月 15 日后取得的证券超过应占利润的部分确认余下收益。合计不超过实现收益。[1951 ch.662，1872–1874](https://clerk.assembly.ca.gov/sites/clerk.assembly.ca.gov/files/archive/Statutes/1951/51Vol1_Chapters.pdf#page=1752)，[1952 ch.9，127–128](https://clerk.assembly.ca.gov/sites/clerk.assembly.ca.gov/files/archive/Statutes/1953/53Vol1_52Chapters.pdf#page=126)，[1954 ch.4，111–112](https://clerk.assembly.ca.gov/sites/clerk.assembly.ca.gov/files/archive/Statutes/1955/55Vol1_54Chapters.pdf#page=110) |
+
+`both_sides` 对本例这类无负债转让的每种金额证明双方的税基。另一算例中，公司依重组计划转让税基 50,000 美元的资产，取得公允市价 75,000 美元的证券和 10,000 美元现金。若按计划分发现金 8,000 美元，公司确认收益 2,000 美元，受让公司的资产税基为 **52,000 美元**。分发全部 10,000 美元时，该税基为 **50,000 美元**。两种估算均受旧条号解释约束。
+
+实际核定仍要查当年的适用身份、早期法律与旧条的对应关系，以及截至处置日的调整记录。模型取实际的普通税年或收入年度，双方联算时年度起日相同。金额为整数美元。合伙财产和股票的分摊须有历史依据，股票还须核对当时 FTB 规章和第十六修正案意义上的所得性质。缺少适用比例、金额需要取整、书面选择的提交期限依赖修法生效日或额外宽限时，程序保留待核结果。清算给出非现金资产合计税基，多笔资产的逐笔分配另需依据。§24962(d) 的承接对象是认股权，原股在历史分配中的金额只作对照。
+
+</details>
 
 ### 依全文独立核对所有输入
 
