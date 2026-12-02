@@ -103,7 +103,7 @@ theorem valid_only_here (a : Assessment) (k : Anchor) (yr : Nat) :
   · rintro ⟨rfl, rfl, h⟩
     exact ⟨a.certificate h, rfl, rfl⟩
 
-/-- This register records the second model under its documented premises.
+/-- This register tracks the assessed provisions under their documented premises.
     It derives eligibility from the checked records, including exclusions. -/
 def register (xs : List Assessment) (year : Nat) : List Anchor :=
   (xs.filter (fun a => decide (year = 2025 ∧ a.site.omissions = []))).map (·.site.anchor)

@@ -144,4 +144,3 @@ theorem campus_housing_example :
       .ordinary (.lodging 600000) := by decide +kernel
 
 end TaxLaw.IndependentWorkplace
-
