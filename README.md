@@ -4,7 +4,7 @@
 
 项目最初受 Alan Yahya 于 2026 年 11 月 10 日在 Lexifina 发表的《Formalizing the US tax code》启发。我们沿用了对照版本化法条、用 Lean 检验规则、用具体算例寻找分歧的思路，并把它用到联邦与加州税额的联算。[原文](https://lexifina.com/blog/formalizing-the-us-tax-code)
 
-## 当前进度（2026 年 12 月 1 日）
+## 当前进度（2026 年 12 月 2 日）
 
 **联邦和加州共用一套 Lean 4 模型，目前正在和五个开源项目交叉验证。** 我们固定各项目的代码版本、税年和事实，比较同一事项的结果。遇到差异，就核对当年有效的法条、施行日期、规章、判决和报税说明。
 
@@ -77,7 +77,7 @@ lake exe taxlaw example salt-january
 
 ## 核验范围
 
-Linux devbox 已复算 22,230 个基础算例、696 个补充算例和 2,390 个条文复核算例。55 条法律解释的复核记录另附模板、结果和证明，部分与前述算例重合。整库复验命令见下文。
+Linux devbox 已复算 22,230 个基础算例、696 个补充算例和 2,390 个条文复核算例。55 条法律解释的复核记录另附模板、结果和证明，部分与前述算例重合。本次更新也已通过 `LawAudit` 和 `leanchecker --fresh` 整库复验。
 
 | 法典 | 有正文的版本 | 已有逐段证明 | 正文位置 | 默认算例含 `review` 的版本 | 补充算例 |
 |---|---:|---:|---:|---:|---:|
@@ -458,7 +458,7 @@ LEAN
 "$taxlaw" experiment CA:17077 0 | "$taxlaw" calc
 ```
 
-`experiment-witnesses` 按版本和组号导出全部成功试算的 Lean 等式证明。按版本字典序、组号升序拼接各段 UTF-8 源码的 SHA-256 为 `b11f3c0ee5137897c83738d09bb86ec843fc3513c5ee3d8460f709afc30f1da1`。以下命令可复验单组。
+`experiment-witnesses` 按版本和组号导出全部成功试算的 Lean 等式证明。按版本字典序、组号升序拼接各段 UTF-8 源码的 SHA-256 为 `b11f3c0ee5137897c83738d09bb86ec843fc3513c5ee3d8460f709afc30f1da1`。这 11,879 段证明已在 Linux 分批通过内核校验。以下命令可复验单组。
 
 ```sh
 lake build +TaxLaw.Replay
