@@ -376,7 +376,7 @@ def projection (taxes : TaxInputs → Nat → Tax) (x : Facts) (a b : Amount) (e
   let basis221 := x.agiBefore911and221 + x.excluded931and933
   let student : Nat := match A.studentLoanPhase x.filing with
     | none => 0
-    | some (lower,band) => (A.studentLoanCore x.eligibleStudentInterest lower band basis221).toNat
+    | some (lower,band) => (LoanRounding.amount x.eligibleStudentInterest lower band basis221).toNat
   let agi := x.agiBefore911and221 - (add : Int) - student
   let otherMagi := agi + x.excluded931and933
   let beforeFloor := agi - x.belowAGIDeductions

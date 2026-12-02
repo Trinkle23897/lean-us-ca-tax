@@ -17,8 +17,18 @@ structure Earners where
 
 def medicare (e : Earners) := e.first.medicare + e.spouse.medicare
 
+/-- Estimate Schedule 8812, line 21 by aggregating the covered amounts
+    before rounding the reported line. Actual W-2 boxes 4 and 6 can differ. -/
+private def employeeTax (first spouse wages : Int) : Int :=
+  let social := min 176100 first + min 176100 spouse
+  roundDollar (social * 620 + wages * 145) 10000
+
 def estimatedFICA (e : Earners) : Int :=
-  bp (min 176100 e.first.oasdi) 620 + bp (min 176100 e.spouse.oasdi) 620 + bp (medicare e) 145
+  employeeTax e.first.oasdi e.spouse.oasdi (medicare e)
+
+def forReturn (h : Household) : Option Earners → Int
+  | some e => estimatedFICA e
+  | none => employeeTax (A.headWages h) h.wagesSpouse h.wages
 
 def extraMedicare (h : Household) (w : Option Earners) : Int :=
   let base := (w.map fun e => (medicare e : Int)).getD h.wages

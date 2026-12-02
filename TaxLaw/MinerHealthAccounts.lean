@@ -59,6 +59,7 @@ structure MineFunding where
   relatedGuarantee : Bool := false
   assigned : Bool := false
   reviewPending : Bool := false
+  /-- The Commissioner found an assignment error on review under §9706(f)(2). -/
   reviewError : Bool := false
   reviewNotice : Option California.Date := none
   workInformation : Option California.Date := none
@@ -420,7 +421,10 @@ def minerAssignmentRows (x : MineFunding) : TradeRows :=
       [day x.reviewNotice],
       [day (x.reviewNotice.map (California.Statute.plusDays 30))],
       [day v.reviewRequest]],
-     List.replicate 3 [traceIf x.reviewError "Notify and reconsider assignment"],
+     [[traceIf x.reviewError "Notify and reconsider assignment"],
+      [traceIf x.reviewError
+        "Notify the operator and Combined Fund trustees. The trustees must offset all premiums paid for the beneficiary under section 9704 against the operator's premiums or repay them if none are due."],
+      [traceIf x.reviewError "Notify and reconsider assignment"]],
      [[ok (!x.reviewError && !x.reviewPending && x.workInformation.isSome)],
       [ok (!x.reviewPending && x.workInformation.isSome)],
       [premium x.reviewPending],

@@ -1,7 +1,7 @@
 import TaxLaw.API
 import TaxLaw.VersionExamples
 import TaxLaw.ReviewCatalogue
-import TaxLaw.ReviewedTexts
+import TaxLaw.SectionReviews
 import TaxLaw.StatutorySources
 import TaxLaw.StatutoryExperiment
 
@@ -31,6 +31,7 @@ private def assess (key : String) (experiment : Option String := none) : Except 
     ("originalSample", toJson name), ("status", toJson status),
     ("questionMethod", toJson "GPT-6-Luna proposed edits and predictions. GPT-6.1-Terra drafted readings from the text and observations without the predictions. These notes concern the original example and have no external legal signoff."),
     ("sourceReview", evidence), ("observations", toJson results),
+    ("sectionReview", toJson ((TaxLaw.SectionReviews.lookup version).map (·.describe))),
     ("textComparison", toJson (TaxLaw.ReviewedTexts.reports.find? (·.anchor.key == version))),
     ("statutoryReading", toJson (site.map (·.describe)))]
 
@@ -74,6 +75,7 @@ def main (args : List String) : IO Unit := do
     | ["assess", key] => IO.ofExcept (assess key)
     | ["experiment", key, index] => IO.ofExcept (assess key (some index))
     | ["experiment-witnesses"] => IO.ofExcept experimentWitnesses
+    | ["section-reviews"] => pure (toJson (TaxLaw.SectionReviews.entries.map (·.describe)))
     | ["assess"] => pure (toJson (TaxLaw.StatutoryCases.sites.map (·.anchor.key)))
     | ["assessments"] => pure (toJson (TaxLaw.StatutoryCases.sites.map (·.describe)))
     | ["assessment-witnesses"] => do
@@ -109,7 +111,7 @@ def main (args : List String) : IO Unit := do
       let line ← (← IO.getStdin).getLine
       let json ← IO.ofExcept (Json.parse line)
       if (json.getObjVal? "statute").isOk then
-        IO.ofExcept (TaxLaw.StatutoryCheck.evaluate TaxLaw.StatutoryCases.sites json (args == ["witness"]))
+        IO.ofExcept (TaxLaw.SectionReviews.evaluate json (args == ["witness"]))
       else if (json.getObjVal? "review").isOk then
         IO.ofExcept (TaxLaw.ReviewEvidence.evaluate TaxLaw.ReviewCatalogue.sites json (args == ["witness"]))
       else
@@ -117,5 +119,5 @@ def main (args : List String) : IO Unit := do
         let result ← IO.ofExcept (evaluate req)
         if args == ["calc"] then pure (toJson result)
         else pure (Json.mkObj [("source", toJson (typedWitness 0 req result)),("result", toJson result)])
-    | _ => throw (IO.userError "Use versions, assess [KEY], experiment KEY INDEX, examples, reviews [KEY], template, example, witness or calc.")
+    | _ => throw (IO.userError "Use versions, assess [KEY], section-reviews, experiment KEY INDEX, examples, reviews [KEY], template, example, witness or calc.")
   IO.println reply.compress

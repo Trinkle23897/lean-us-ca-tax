@@ -37,7 +37,7 @@ structure LoansThisYear where
   deriving Repr, ToJson, FromJson
 
 def loanForm (x : LoansThisYear) :=
-  A.studentLoanDeduction {California.Examples.worker with
+  LoanRounding.forHousehold {California.Examples.worker with
       filing := x.filing, canBeClaimedAsDependent := x.dependentDeductionAllowedToAnother,
       studentLoanInterest := annualInterest x.accounts} x.magi
 
@@ -47,13 +47,26 @@ def AfterPhase (x : LoansThisYear) (v : Int) :=
   let base := min 2500 (annualInterest x.accounts : Int)
   let zero := x.filing = .mfs ∨ x.dependentDeductionAllowedToAnother ∨ 15000*w ≤ gap
   (zero → v=0) ∧ (¬zero ∧ gap≤0 → v=base) ∧
-  (¬zero ∧ 0<gap → v + roundDollar (base*gap) (15000*w) = base)
+  (¬zero ∧ 0<gap → v = roundDollar (base*(15000*w-gap)) (15000*w))
+
+private theorem phaseAmount (n : Nat) (start w m : Int) (hw : w = 15000 ∨ w = 30000) :
+    LoanRounding.amount n start w m =
+      if m ≤ start then min 2500 (n : Int)
+      else if start+w ≤ m then 0 else roundDollar (min 2500 (n : Int) * (w - (m-start))) w := by
+  have cap : max 0 (min (n : Int) 2500) = min 2500 (n : Int) := by omega
+  simp only [LoanRounding.amount, A.studentLoanCap, cap]
+  split
+  · rw [show min w (max 0 (m-start)) = 0 by omega]
+    rcases hw with rfl | rfl <;> simp [roundDollar] <;> omega
+  split
+  · rw [show min w (max 0 (m-start)) = w by omega]
+    rcases hw with rfl | rfl <;> simp [roundDollar]
+  · rw [show min w (max 0 (m-start)) = m-start by omega]
 
 theorem annual_after_prior_adjustments (x : LoansThisYear) (v : Int) :
     some (loanForm x) = some v ↔ AfterPhase x v := by
   cases f : x.filing <;> cases d : x.dependentDeductionAllowedToAnother <;>
-    simp [loanForm,AfterPhase,A.studentLoanDeduction,A.studentLoanPhase,A.studentLoanCore,
-          A.studentLoanCap,d,f,Int.min_comm] <;> grind
+    simp [loanForm,AfterPhase,LoanRounding.forHousehold,A.studentLoanPhase,phaseAmount,d,f] <;> grind
 
 def loanTwo (paydown : Nat) : List Adjustment.Interest :=
    [⟨true,true,true,true,false,2100,0,0⟩,⟨true,true,true,true,false,0,0,paydown⟩]

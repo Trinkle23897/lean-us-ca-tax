@@ -1,11 +1,15 @@
 import California.Enterprise
 import Incorporated
 import TaxCode.Forms.ScheduleD
+import TaxLaw.AdditionalLocalMaximumRates
 import TaxLaw.AffordableHousing
 import TaxLaw.AnnualStateSAccounts
 import TaxLaw.AssessmentPeriod
 import TaxLaw.BasesOnPartnershipDistribution
+import TaxLaw.BusinessDeduction
 import TaxLaw.CaliforniaLossOrigins
+import TaxLaw.CaliforniaRetailSchedules
+import TaxLaw.CarePolicyProceeds
 import TaxLaw.ChargesForGoods
 import TaxLaw.CheckCaliforniaCountyAid
 import TaxLaw.CheckCaliforniaHearingLimits
@@ -17,42 +21,68 @@ import TaxLaw.CheckFederalCarDeductions
 import TaxLaw.CheckFederalChildCredit
 import TaxLaw.CheckFederalInvestment
 import TaxLaw.CheckFederalLevies
+import TaxLaw.CheckFederalPlacement2025
 import TaxLaw.CheckFederalRetrofit
+import TaxLaw.CheckFederalStandard
 import TaxLaw.CheckPreparerCharges
 import TaxLaw.CheckTrustAllocation
 import TaxLaw.CheckWorksheetSchedule1A
 import TaxLaw.CollectionNotice
 import TaxLaw.CompromiseLiabilities
+import TaxLaw.ConduitStartupAndAssets
+import TaxLaw.ConstructionFuel
 import TaxLaw.CountyServiceOffsets
+import TaxLaw.DesignationRules
 import TaxLaw.DifferentCatchUpLimits
 import TaxLaw.DisabilityComparisons
 import TaxLaw.EmployersCoveringLeave
+import TaxLaw.EnterpriseAreaAssessment
+import TaxLaw.EquityAndTransmission
+import TaxLaw.EventStatements
+import TaxLaw.ExchangeForControlledStock
+import TaxLaw.ExciseReliance
+import TaxLaw.ExcludingRetrofitFromTaxBase
 import TaxLaw.ExemptAndPlanReturns
+import TaxLaw.ExemptTenant
+import TaxLaw.ExemptionByCategory
 import TaxLaw.FamilyAndReleaseTests
 import TaxLaw.FamilyCoverage
 import TaxLaw.FederalLimitationClocks
+import TaxLaw.ForestParcels
 import TaxLaw.FormAndDisqualificationOfIRA
+import TaxLaw.FoundationDivestiture
 import TaxLaw.GasAwardRound
+import TaxLaw.GroupEnrollmentRights
 import TaxLaw.HealthEmployerOffers
 import TaxLaw.HomeAssistanceFacts
 import TaxLaw.HorseTax
 import TaxLaw.IRAPoolAndRedeposit
+import TaxLaw.Imported
 import TaxLaw.InformationReportingCharges
 import TaxLaw.InsurancePremiumBase
+import TaxLaw.InsurerHousingReturns
 import TaxLaw.InterestBeforeCapitalization
 import TaxLaw.InvestmentDisposition
 import TaxLaw.LastDayInternationalOwner
+import TaxLaw.LocalMembers
 import TaxLaw.MandatoryPlanDistributions
 import TaxLaw.MarineYears
 import TaxLaw.MarketAllowanceDates
+import TaxLaw.MinerHealthAccounts
 import TaxLaw.Minimum
 import TaxLaw.PassiveItems
 import TaxLaw.PayingApplicableCredits
 import TaxLaw.PostponedForms
 import TaxLaw.PrevailingProjectWage
 import TaxLaw.PropertyCarriers
+import TaxLaw.PropertyClassesAndBases
 import TaxLaw.QualifiedRefuelingStation
+import TaxLaw.RateBasis
 import TaxLaw.RecoveryEffects
+import TaxLaw.RegularUnderwriter
+import TaxLaw.RegulatedTradeBonds
+import TaxLaw.RegulatedTradeLicenses
+import TaxLaw.RegulationsAndAuthority
 import TaxLaw.RestrictedPlanTrade
 import TaxLaw.RetainedAssetValues
 import TaxLaw.ReviewCorporateChildElection
@@ -62,19 +92,24 @@ import TaxLaw.ReviewIncomeCalifornia
 import TaxLaw.ReviewIncomeContributions
 import TaxLaw.ReviewIncomeValuation
 import TaxLaw.ReviewMitigationSale
+import TaxLaw.ReviewProcedureFinality
+import TaxLaw.ReviewProcedureLien
 import TaxLaw.SelfEarnings
 import TaxLaw.SellerDefense
 import TaxLaw.ServiceLines
 import TaxLaw.SimpleArrangementAndTransition
 import TaxLaw.StatePreparerSanctions
+import TaxLaw.StateRetailTaxLayers
 import TaxLaw.StudentCreditReturns
 import TaxLaw.SupplementNotice
 import TaxLaw.TaxableBondYield
 import TaxLaw.TimeGrantedToFile
 import TaxLaw.TransferPrice
+import TaxLaw.TransportationBallotTax
 import TaxLaw.UnenforceableDeduction
 import TaxLaw.VehicleAdValoremAndHousehold
 import TaxLaw.VehicleUse
+import TaxLaw.WelfareOwnerAndUses
 import TaxLaw.YearOfInvestmentTax
 
 /-! Conflicting statutory, regulatory and filing instructions. The proofs
@@ -1512,3 +1547,749 @@ end TaxLaw.OpposingLevy
 #print axioms TaxLaw.OpposingLevy.supplemental_bill_sent_next_day
 #print axioms TaxLaw.OpposingLevy.larger_home_transfer_gap
 #print axioms TaxLaw.OpposingLevy.first_year_and_same_day_home
+
+namespace TaxLaw.FamilyEnrollmentDates
+open BusinessCreditsLaw
+
+-- §9801(f)(2)(B) and (C) compared with 26 CFR §54.9801-6(b)(3).
+-- All requests refer to a single plan participant and newborn.
+def delayedDependents : PlanEntry :=
+  { newbornEnrollment with
+    policy := { planTermsExample with scope := HealthPlans.ordinary 20, selfFunded := true }
+    request := { newbornEnrollment.request with
+      dependentCoverageAvailableFrom := ⟨2025,6,15⟩
+      requestedOn := ⟨2025,6,25⟩ } }
+
+theorem later_opening_changes_effective_date :
+    HealthPlans.mustAccept delayedDependents.request = true ∧
+    (enrollAccess delayedDependents).mustEnroll = true ∧
+    HealthPlans.latest delayedDependents.request = some ⟨2025,6,1⟩ ∧
+    (enrollAccess delayedDependents).effectiveBy = some ⟨2025,6,15⟩ := by
+  decide +kernel
+
+theorem birth_day_thirty_days_after :
+    HealthPlans.protectedThrough newbornEnrollment.request = ⟨2025,6,30⟩ ∧
+    HealthPlans.mustAccept newbornEnrollment.request = false ∧
+    (enrollAccess newbornEnrollment).protectedThrough = ⟨2025,7,1⟩ ∧
+    (enrollAccess newbornEnrollment).mustEnroll = true ∧
+    (enrollAccess newbornEnrollment).effectiveBy = some ⟨2025,6,1⟩ := by
+  decide +kernel
+
+-- Current Chapter 100 entry. Legal scope and plan-year classification
+-- precede the calculation of permissible preexisting-condition days.
+theorem exclusion_ends_in_2014 (x : PlanEntry) (h : 2014 ≤ x.year) :
+    (enrollAccess x).permittedExclusionDays = 0 := by
+  simp [enrollAccess, Nat.not_lt.mpr h]
+
+-- §9815(b) lists two exceptions for self-insured plans.
+theorem group_health_priority_and_exceptions :
+    let q := delayedDependents.policy
+    (benefitPolicy q).map (·.phsControlsConflict) = some true ∧
+    phsReform {q with publicHealthSection := 2716} = false ∧
+    phsReform {q with publicHealthSection := 2718} = false := by
+  decide +kernel
+
+end TaxLaw.FamilyEnrollmentDates
+#print axioms TaxLaw.FamilyEnrollmentDates.later_opening_changes_effective_date
+#print axioms TaxLaw.FamilyEnrollmentDates.birth_day_thirty_days_after
+#print axioms TaxLaw.FamilyEnrollmentDates.exclusion_ends_in_2014
+#print axioms TaxLaw.FamilyEnrollmentDates.group_health_priority_and_exceptions
+
+namespace TaxLaw.LatentLevy
+open StateProcedureLaw ReviewProcedure
+
+def finalitySections : List (String × String) :=
+  [("6565", "6481"), ("7713", "7670"), ("8854", "8776")]
+
+-- Principal due is $100. The amounts are credits in cents as of July 16.
+def finalityBalances (taxPaid interest : Nat) :=
+  finalitySections.map fun (number, basis) =>
+    finalityResult number basis ⟨{debtExample basis with
+      payments := [⟨⟨2025,7,16⟩,taxPaid,0⟩]
+      interestInDeterminationCents := interest
+      penaltiesInDeterminationCents := 0}, none⟩
+
+set_option maxRecDepth 14000 in
+theorem three_determinations_partly_paid :
+    finalityBalances 4000 0 =
+    List.replicate 3 (some ⟨⟨2025,7,16⟩,6000,0,1000,600,false⟩) :=
+  by decide +kernel
+
+set_option maxRecDepth 14000 in
+theorem interest_alone_and_full_payment :
+    finalityBalances 10000 200 =
+      List.replicate 3 (some ⟨⟨2025,7,16⟩,0,200,1000,0,false⟩) ∧
+    finalityBalances 10000 0 =
+      List.replicate 3 (some ⟨⟨2025,7,16⟩,0,0,0,0,false⟩) :=
+  by decide +kernel
+
+theorem waste_lien_dispute_excluded (n : String) (h : n ≠ "45451")
+    (x : LienDebt) (reason : String) :
+    lienCorrection n x ≠ .conflict reason := by
+  unfold lienCorrection
+  cases x.basis <;> simp [lateWaste, h] <;> split <;> simp_all
+  split <;> simp
+
+#print axioms three_determinations_partly_paid
+#print axioms interest_alone_and_full_payment
+#print axioms waste_lien_dispute_excluded
+end TaxLaw.LatentLevy
+
+namespace TaxLaw.CaliforniaLatent
+open StateProcedureLaw ReviewProcedure CodeConstructionLaw
+
+/-- Compare the 10% penalty on a gross determination with the CDTFA
+    calculation on unpaid principal. Both amounts use cents. -/
+theorem unpaid_penalty_gap (basis : String) (a : BalanceAtFinality)
+    (left : Nat × Nat) (valid : left.1 ≤ a.principalCents) :
+    let paid := a.principalCents - left.1
+    let charges := if excludesCharges basis then 0
+      else a.interestInDeterminationCents + a.penaltiesInDeterminationCents
+    let result := finalityFigures basis a left
+    result.1 ≠ result.2 ↔
+      0 < left.1 + left.2 ∧ 10 ≤ (left.1+5) % 10 + paid + charges := by
+  by_cases noDebt : left.1 + left.2 = 0
+  · simp [finalityFigures, noDebt]
+  · have due : ¬ (left.1 = 0 ∧ left.2 = 0) := by omega
+    cases h : excludesCharges basis <;>
+      simp [finalityFigures, Procedure.penaltyTen, due, h] <;> omega
+
+private def disputed (terms : List (Norm ReviewEvidence.Effect)) :=
+  (terms.map judge).any (fun
+    | .enacted (.conflict _) => true
+    | _ => false)
+
+-- Same timing and allocation of payments as the registered example.
+-- Removing the performed payment plan leaves both figures for review.
+private def finalityExample (p : String × String) (expected : Nat) :=
+  let original := performedExample p.2
+  let q := {original with agreement := none}
+  let facts := finalityResult p.1 p.2 q
+  facts == some ⟨⟨2025,7,16⟩,6000,200,expected,600,false⟩ &&
+    disputed (finalityEvidence p.1 p.2 q) &&
+    (finalityResult p.1 p.2 original).any (·.forgiven)
+
+set_option maxRecDepth 16384 in
+theorem five_finality_bases_exclude_charges :
+    [("30264","30201"), ("38446","38411"), ("40096","40071"),
+     ("41090","41070"), ("60355","60310")].all (fun p => finalityExample p 1000) := by
+  decide +kernel
+
+set_option maxRecDepth 16384 in
+theorem six_finality_bases_leave_charges_open :
+    [("32305","32271"), ("43306","43201"), ("45306","45201"),
+     ("46356","46201"), ("50119","50113"), ("55086","55061")].all
+    (fun p => finalityExample p 1020) := by
+  decide +kernel
+
+theorem other_lien_dates (s : String) (other : s ≠ "45451") (q : LienDebt) (msg : String) :
+    lienCorrection s q ≠ .conflict msg := by
+  cases hb : q.basis <;> simp [lienCorrection, lateWaste, other, hb] <;> grind
+
+-- A $4 balance allocated in the ratio 2:4. Even an approved cent ledger
+-- preserving the total cannot reproduce the exact first share.
+theorem pro_rata_cent_obstruction :
+    (∀ p : Nat, p * 6 ≠ 800) ∧
+    (let posting : ContributionEvidence.Posting :=
+       ⟨⟨⟨[⟨.parks,2⟩,⟨.wildlife,4⟩],false,0⟩,none,4,true,false⟩,
+        some [133,267],true⟩
+     disputed (ContributionEvidence.allocation posting) = true) := by
+  constructor
+  · intro p
+    omega
+  · decide +kernel
+
+end TaxLaw.CaliforniaLatent
+
+#print axioms TaxLaw.CaliforniaLatent.pro_rata_cent_obstruction
+
+#print axioms TaxLaw.CaliforniaLatent.unpaid_penalty_gap
+#print axioms TaxLaw.CaliforniaLatent.five_finality_bases_exclude_charges
+#print axioms TaxLaw.CaliforniaLatent.six_finality_bases_leave_charges_open
+#print axioms TaxLaw.CaliforniaLatent.other_lien_dates
+
+namespace TaxLaw.ReviewedDirections
+open BusinessCreditsLaw StateCreditLaw SourceReading
+
+/-- IRC 7702B(g)(4) is a compliance test. A level-premium policy
+must offer the protection. Failing to offer it changes the result to false. -/
+theorem missing_nonforfeiture (c : CareContract) :
+    coveredNonlapse c = false ↔ c.levelPremium = true ∧
+      (c.offeredNonlapse = .absent ∨ c.captionedAndPermittedAdjustments = false) := by
+  by_cases h : c.offeredNonlapse = .absent <;> simp [coveredNonlapse, h]
+
+/-- The credit posting in RTC 17053.40 and 23640 is independent of
+which project definition is used for a tax year beginning in 2025. -/
+theorem no_grid_credit_2025 (x : Lines) (hy : x.yearBeginning = 2025) :
+    (lineCredit x).proposed = 0 ∧ (lineCredit x).current = ⟨0,0,0⟩ := by
+  have equation := (once_per_participant x (lineCredit x)).1 rfl
+  simp [hy] at equation
+  simp [equation]
+
+theorem grid_credit_after_start :
+    (lineCredit (powerGrid 2026)).proposed = 20000000 ∧
+    (lineCredit (powerGrid 2026)).current = ⟨5000000,15000000,0⟩ := by
+  decide +kernel
+
+private def boardRestriction (aware participated material : Bool) : Decision Bool :=
+  CountyEqualization.recuse.rule.run (Subject.mk (some true) (aware, participated, material))
+
+/-- The false result describes a violation of the board-member restriction. -/
+theorem board_participation_violates (aware participated material : Bool) :
+    boardRestriction aware participated material = .effect false ↔
+    aware = true ∧ participated = true ∧ material = true := by
+  cases aware <;> cases participated <;> cases material <;> decide +kernel
+
+private def welfareValuation (incomeShare : Nat) : Option (WelfareLand.Basis × Nat × Nat) :=
+  let result := assessNonprofitUse {mixed := some (WelfareLand.occupiedPart incomeShare)}
+  result.mixed.map (fun v => (v.measure, v.taxableValueNumerator, v.taxableValueDenominator))
+
+/-- RTC 214.05: the fraction in the judgment is taxable dollars.
+The example switches between time on the affected part and statewide income. -/
+theorem taxable_share_at_three_quarters :
+    welfareValuation 7500 = some (.exemptTime, 75000 * 60, 60) ∧
+    welfareValuation 7501 = some (.stateIncome, 100000 * 10, 10) := by
+  decide +kernel
+
+open CorporateEarningsLaw RealEstateLaw
+
+theorem home_access_first_day :
+    let work : Build.Access := ⟨true,true,true,true,true,false,⟨31,false,false⟩⟩
+    let home : Build.Project := ⟨⟨1990,6,6⟩,true,.accessibility work⟩
+    Build.protectedPart {home with complete := ⟨1990,6,5⟩} = false ∧
+    Build.protectedPart home = true := by
+  decide +kernel
+
+theorem accessibility_completion_date :
+    let eligible := moreAccessible true
+    let earlier := match eligible with
+      | .retrofit p whole part =>
+        ImprovementEvent.retrofit {p with complete := ⟨1989,4,23⟩} whole part
+      | _ => eligible
+    retrofitValue "74.3" eligible = some 1400000 ∧
+    retrofitValue "74.3" earlier = none := by
+  decide +kernel
+
+#print axioms missing_nonforfeiture
+#print axioms no_grid_credit_2025
+#print axioms grid_credit_after_start
+#print axioms board_participation_violates
+#print axioms taxable_share_at_three_quarters
+#print axioms home_access_first_day
+#print axioms accessibility_completion_date
+end TaxLaw.ReviewedDirections
+
+namespace TaxLaw.DirectionLevy
+open SourceReading
+
+theorem zoning_requires_a_roll_label (z : Bool) (label : String) :
+    RestrictedLand.designation.rule.run (Subject.mk (some true) (z, label)) =
+      Decision.effect true ↔
+    (z = true → label = "Timberland Production Zone" ∨ label = "T.P.Z.") := by
+  change Decision.effect (!z || label == "Timberland Production Zone" || label == "T.P.Z.") =
+    Decision.effect true ↔ _
+  cases z <;> simp
+
+theorem aircraft_refund_bar (usedInCalifornia : Bool) :
+    ExciseReimbursement.noAircraft_8101_5.rule.run (Subject.mk (some true) usedInCalifornia) =
+      Decision.effect true ↔ usedInCalifornia = false := by
+  change Decision.effect (!usedInCalifornia) = Decision.effect true ↔ _
+  cases usedInCalifornia <;> simp
+
+theorem intent_changes_only_the_second_answer (p : SalesAct.Import)
+    (h : SalesAct.armedExclusion p = true) (ownIntent : Bool) :
+    let q := {p with independentCAIntentAtPurchase := ownIntent}
+    SalesAct.militaryVehicle.rule.run (Subject.mk (some true) q) =
+      Decision.effect ("No §6248 presumption.", ownIntent) := by
+  change applyWhen _ (SalesAct.armedExclusion p) _ = _
+  simp [applyWhen, h]
+
+def detector (year day : Nat) : Build.Project :=
+  ⟨⟨year,11,day⟩, true, .fire .detectAndSignal⟩
+
+theorem fire_alarm_cutoff_and_valuation_year :
+    Build.protectedPart (detector 1984 6) = false ∧
+    Build.protectedPart (detector 1984 7) = true ∧
+    CorporateEarningsLaw.retrofitValue "74" (.retrofit (detector 1984 7) 6000 6000) = none ∧
+    CorporateEarningsLaw.retrofitValue "74" (.retrofit (detector 2025 7) 6000 6000) =
+      some 600000 := by decide +kernel
+
+theorem camp_rebuild_after_transfer :
+    let x := Build.camp 250001 740000
+    ((Build.rebuildSite x).toOption.bind (·.baseCents)) = some 35500000 ∧
+    ((Build.rebuildSite x).toOption.map (·.bars69)) = some true ∧
+    ((Build.rebuildSite {x with received69 := true}).toOption.map (·.baseCents)) =
+      some none := by decide +kernel
+
+open Insurers
+
+theorem ocean_three_year_total (m : Sea) (third : m.consecutiveYearsHere = 3) :
+    let prior := (m.latestFirst.tail.map fun y => weighted [y]).sum
+    (prior : Int) + (bySea m).netTaxCents = 3 * ((bySea m).computedCents : Int) := by
+  simp [bySea, pooled, catchUp, third]
+  omega
+
+theorem ocean_first_three_year_return :
+    let m := seaDemo 3
+    completeSea m = true ∧
+    (m.latestFirst.tail.map fun y => weighted [y]) = [0,187500] ∧
+    (bySea m).computedCents = 110400 ∧ (bySea m).correctionCents = 33300 ∧
+    (bySea m).netTaxCents = 143700 ∧
+    (bySea (seaDemo 4)).netTaxCents = 110400 := by decide +kernel
+
+#print axioms zoning_requires_a_roll_label
+#print axioms aircraft_refund_bar
+#print axioms intent_changes_only_the_second_answer
+#print axioms fire_alarm_cutoff_and_valuation_year
+#print axioms camp_rebuild_after_transfer
+#print axioms ocean_three_year_total
+#print axioms ocean_first_three_year_return
+
+end TaxLaw.DirectionLevy
+
+namespace TaxLaw.StatutoryDirections
+open CodeConstructionLaw StateProcedureLaw BusinessCreditsLaw
+
+/-- The same licensed distributor and proposed §30144 suspension, tested
+    first for a statutory ground and then for §30459.6 preliminary mailing. -/
+def suspensionWithWarning (x : BondDiscipline) (w : LicenseWarning) :=
+  immediateSuspension x && w.sectionUnder == "30144" && sufficientWarning w
+
+theorem suspension_notice_gap (x : BondDiscipline) (w : LicenseWarning)
+    (h : w.sectionUnder = "30144") :
+    immediateSuspension x ≠ suspensionWithWarning x w ↔
+      immediateSuspension x = true ∧ sufficientWarning w = false := by
+  simp only [suspensionWithWarning, h]
+  cases immediateSuspension x <;> cases sufficientWarning w <;> decide
+
+theorem suspension_days_and_debt :
+    let x := {disciplineExample with
+      defectAtAction := .none, suspended30144 := false,
+      unpaidTaxOrPenaltyAtActionCents := 100, paymentsAppliedCents := 0}
+    let w : LicenseWarning := ⟨"30144",some ⟨2025,1,1⟩,true,⟨2025,3,2⟩⟩
+    immediateSuspension x ∧
+    !suspensionWithWarning x {w with preliminaryNoticeMailed := none} ∧
+    !suspensionWithWarning x {w with definiteDate := ⟨2025,3,1⟩} ∧
+    suspensionWithWarning x w ∧
+    !suspensionWithWarning {x with unpaidTaxOrPenaltyAtActionCents := 0} w := by
+  decide +kernel
+
+theorem hearing_and_preliminary_mail :
+    let x := licenseHearingExample "30148"
+    let w : LicenseWarning := ⟨"30148",none,false,⟨2025,1,20⟩⟩
+    licenseHearingFirst x = some ⟨2025,1,20⟩ ∧
+    disciplineAfterHearing true x ∧ !sufficientWarning w := by decide +kernel
+
+theorem mandate_excess_and_error :
+    let x : MandatedLevy := ⟨.court,860000,60000,500000000,some ⟨1976,7,1⟩,805000,
+      true,false,false,true,some ⟨1976,8,1⟩,true,false⟩
+    let finding := fun p => claimAt (decidePlan (mandatedRows "2271" p)) 1 1
+    let exactCost := {x with raised := 800000}
+    finding x = finding {x with controllerFindsNoMandate := true} ∧
+    finding exactCost = some .unmet ∧
+    finding {exactCost with controllerFindsNoMandate := true} = finding x ∧
+    finding x ≠ some .unmet := by decide +kernel
+
+theorem local_sales_quarter :
+    let x := {realignmentCharge true with
+      financeNoticeToBoard := some ⟨2025,9,30⟩,
+      finalCaliforniaSupremeOrAppellateJudgment := true, allocatedLocalProceeds := true}
+    let y := {x with tax := {x.tax with on := ⟨2025,10,1⟩}}
+    additionalHalf true x ∧ !additionalHalf true y ∧
+    additionalHalf true {y with financeNoticeToBoard := none} := by decide +kernel
+
+theorem college_administration_and_carry :
+    let read := fun (amount : Nat) =>
+      (StateCreditLaw.admit true ⟨⟨2025,amount,3000,true⟩,2000,2025⟩).map fun a =>
+        (a.subjectToAPA, a.award.earned, a.sharedBalance, a.current.carried)
+    read 5000 = some (false,2500,500,500) ∧ read 4000 = some (false,2000,1000,0) := by
+  decide +kernel
+
+theorem retention_is_a_dollar_amount :
+    let read := fun month => (retailExciseLedger (quarterSale month)).current.map fun z =>
+      (z.exciseCents, z.retainedCents, z.toRemitBeforePaymentsCents)
+    read 7 = some (1900,380,1520) ∧ read 10 = some (1500,300,1200) ∧
+    RetailExcise.retainCents ⟨2026,1,1⟩ true (some ⟨true,⟨2025,9,30⟩,none⟩) 1500 = 0 := by
+  decide +kernel
+
+theorem fiscal_basis_preserves_levy (n : Nat) :
+    let old := {assessedParcel false with fiscalStart := 1980, levyPerHundredCents := 4*n}
+    let new := {assessedParcel false with fiscalStart := 1981, levyPerHundredCents := n}
+    (classifyLevy old).levyPPM = (classifyLevy new).levyPPM := by
+  change 25*(4*n) = 100*n
+  omega
+
+theorem refinancing_selects_one_interest :
+    let x := {transitPledge 0 with
+      refinancingPrincipal := 100000, callPremium := 3000,
+      expensesOnRefund := 1000, refundingAccrued := 2000, oldAccrued := 4000}
+    (regionAndCountyFuel {x with countInterestOnNew := true}).refundingAmount = 106000 ∧
+    (regionAndCountyFuel {x with countInterestOnNew := false}).refundingAmount = 108000 := by
+  decide +kernel
+
+theorem als_designation_requires_surplus :
+    let x := (IncomeDeductionsLaw.sampleElection .als).filing
+    let read := fun a => (IncomeDeductionsLaw.payGifts a).map fun z => (z.totalPaid,z.candidateDeduction)
+    read x = some (153,153) ∧
+    read {x with paymentsOverLiability := 0} = some (0,0) ∧
+    read {x with paymentsOverLiability := -1} = some (0,0) ∧
+    read {x with individualOriginal := false} = none := by decide +kernel
+
+#print axioms suspension_notice_gap
+#print axioms suspension_days_and_debt
+#print axioms hearing_and_preliminary_mail
+#print axioms mandate_excess_and_error
+#print axioms local_sales_quarter
+#print axioms college_administration_and_carry
+#print axioms retention_is_a_dollar_amount
+#print axioms fiscal_basis_preserves_levy
+#print axioms refinancing_selects_one_interest
+#print axioms als_designation_requires_surplus
+
+end TaxLaw.StatutoryDirections
+
+namespace TaxLaw.FederalDirection
+open BusinessCreditsLaw CorporateEarningsLaw IncomeDeductionsLaw California
+
+-- §1397B(c) terminates the election. The zone designation and the
+-- availability of a replacement inside the zone are separate checks.
+def zoneJune (year : Nat) : EnterpriseSelection :=
+  { zoneFinancing with
+    term := StockExclusionLaw.zoneExpires year 6 1
+    swap := some (StockExclusionLaw.zoneReplacement year) }
+
+theorem zone_election_expires_first :
+    (considerDevelopment zoneFinancing).gains = some (60000,0) ∧
+    (considerDevelopment { zoneFinancing with
+      swap := some (StockExclusionLaw.zoneReplacement 2020) }).gains = none ∧
+    (considerDevelopment (zoneJune 2020)).gains = some (13000,47000) ∧
+    (considerDevelopment (zoneJune 2025)).gains = some (60000,0) := by
+  decide +kernel
+
+theorem preferred_share_changes_boot_only :
+    let p := {initialPreference with meaningfulSignificantParticipation := true}
+    let growth := {newShares with preference := some (p,12500)}
+    debtRecognition351 newShares = (0,25000) ∧ debtRecognition351 growth = (0,25000) ∧
+    (bootGain351 newShares,bootGain351 growth) = (20000,7500) ∧
+    (issueGain newShares,issueGain growth) = (some 45000,some 32500) := by
+  decide +kernel
+
+theorem longer_lease_fails_only_equity :
+    let q := fun n => Accounts.loss (exemptFacts (exemptLetting n))
+    q 60 = ⟨true,true,true,true,true,82000,0⟩ ∧
+    q 61 = ⟨true,false,true,true,false,50000,32000⟩ ∧
+    useExpense (exemptLetting 60 true) = some (50000,32000) := by
+  decide +kernel
+
+theorem premium_return_reports_prior_year :
+    let p : EarlyPremium := ⟨⟨2025,12,30⟩,true,1200,50,some ⟨2025,12,30⟩,[]⟩
+    earlyCareCopyValue p = .longTerm true 1250 (some ⟨2025,12,30⟩)
+      (some ⟨2026,2,2⟩) (some ⟨2026,2,2⟩) ∧
+    certifiedDistribution {p with distribution := ⟨2025,12,29⟩} = false := by
+  decide +kernel
+
+theorem barred_before_registration :
+    let p := regDelay.policy
+    Examination.barred p = true ∧
+    Examination.barred {p with yearEnd := p.filedRegister} = false ∧
+    Examination.barred {p with yearEnd := ⟨2025,12,31⟩} = false := by
+  decide +kernel
+
+-- §§860G(a)(4), (e)(5). Classification at startup, bona fide replacement
+-- rather than a mortgage swap, and defect status remain separate factual tests.
+theorem remic_replacement_iff (q : MortgageLot) :
+    replacementLoan q = true ↔
+      q.bonaFideReplacement = true ∧ q.wouldQualifyIfTransferredAtStartup = true ∧
+      q.day.valid = true ∧ q.startup.valid = true ∧ q.startup.stamp ≤ q.day.stamp ∧
+      ((q.defective = false ∧ q.day.stamp < (ISO.afterMonths q.startup 3).stamp) ∨
+       (q.defective = true ∧ q.day.stamp < (ISO.afterMonths q.startup 24).stamp)) := by
+  cases h : q.defective <;> simp [replacementLoan, mortgagePeriod, h, and_assoc]
+
+theorem remic_windows_and_no_swap :
+    let r : MortgageLot := {
+      startup := ⟨2025,1,2⟩, day := ⟨2025,4,1⟩,
+      bonaFideReplacement := true, wouldQualifyIfTransferredAtStartup := true }
+    replacementLoan {r with day := r.startup} = true ∧
+    replacementLoan r = true ∧
+    replacementLoan {r with bonaFideReplacement := false} = false ∧
+    replacementLoan {r with day := ⟨2025,4,2⟩} = false ∧
+    replacementLoan {r with defective := true, day := ⟨2027,1,1⟩} = true ∧
+    replacementLoan {r with defective := true, day := ⟨2027,1,2⟩} = false := by
+  decide +kernel
+
+open CodeConstructionLaw EntityIncomeLaw
+
+-- §501(p)(6)(A) requires a remedy. Paragraph (B) separately authorizes it
+-- when a legal bar would prevent payment and the one-year filing rule is met.
+theorem listing_refund_authority_iff (q : Designations) (principal : Nat) :
+    let covered := q.within501p2 = true ∧ q.exemptionSuspendedForOneOrMorePeriods = true ∧
+      q.everyDesignationFoundErroneousByAuthority = true ∧
+      q.incomeTaxOverpaymentDueToError = principal ∧ principal > 0
+    (refundAuthority q = .mandatoryWithInterest principal ↔
+      covered ∧ q.ordinaryClaimBarred = false) ∧
+    (refundAuthority q = .permittedDespiteBarWithInterest principal ↔
+      covered ∧ q.ordinaryClaimBarred = true ∧ q.claimedBeforeEndOfYearFromLastFinding = true) := by
+  simp [refundAuthority, overpaid]
+  grind
+
+def declarationRow (q : Designations) (pos : Nat) :=
+  let body := { insurerBody 52501 with designation := some q }
+  (claimAt (exemptionAnalysisRows body) pos 0).map judge
+
+set_option maxRecDepth 10000 in
+theorem suspension_starts_on_later_date :
+    let d := afterRescission true
+    let later := {d with firstPublicationStamp := 20250101}
+    declarationRow d 320 = some (.enacted (.units 20031111)) ∧
+    declarationRow d 321 = some (.enacted (.units 20030901)) ∧
+    declarationRow later 320 = some (.enacted (.units 20250101)) ∧
+    declarationRow later 322 = some (.enacted (.units 20031111)) ∧
+    declarationRow {d with within501p2 := false} 322 = some .unmet ∧
+    during {d with taxEventStamp := 20031110} = false ∧
+    during {d with taxEventStamp := 20031111} = true ∧
+    during {d with taxEventStamp := 20250529} = true ∧ during d = false := by
+  decide +kernel
+
+set_option maxRecDepth 10000 in
+theorem erroneous_listing_remedies :
+    let d := afterRescission true
+    let openCase := {d with ordinaryClaimBarred := false}
+    declarationRow d 330 = some .unmet ∧
+    declarationRow d 331 = some (.enacted (.amount 3200)) ∧
+    declarationRow openCase 330 = some (.enacted (.amount 3200)) ∧
+    declarationRow openCase 331 = some .unmet ∧
+    declarationRow (afterRescission false) 331 = some .unmet ∧
+    refundAuthority {d with everyDesignationFoundErroneousByAuthority := false} = .none := by
+  decide +kernel
+
+theorem assignment_credit_follows_error :
+    let pending := {survivorBill with reviewPending := true}
+    let corrected := {survivorBill with reviewError := true}
+    (claimAt (minerAssignmentRows pending) 25 0).map judge = some .unmet ∧
+    (claimAt (minerAssignmentRows pending) 29 0).map judge = some (.enacted (.amount 5150)) ∧
+    (claimAt (minerAssignmentRows corrected) 25 0).map judge = some (.enacted (.applies
+      "Notify the operator and Combined Fund trustees. The trustees must offset all premiums paid for the beneficiary under section 9704 against the operator's premiums or repay them if none are due.")) ∧
+    (minerBudget corrected).annualPremium = (minerBudget survivorBill).annualPremium := by
+  decide +kernel
+
+theorem restricted_gifts_and_waivers :
+    let p := stakeExample 201
+    let typeII := {p with
+      holder := .typeIIRestrictedGift,
+      contacts := p.contacts.map (fun a => {a with influentialWithinFiveYears := true})}
+    let excess := fun q => (estimateHoldings q).map (·.excessValue)
+    p.holder.supporting = false ∧ excess typeII = some 20100 ∧
+    excess {typeII with authorizedSupportingWaiver := true} = some 0 ∧
+    excess {typeII with holder := .otherSupporting} = some 0 ∧
+    excess {typeII with
+      holder := .supportingNonintegratedIII,
+      communityUnderStateDirectionSince20051118 := true} = some 0 := by
+  decide +kernel
+
+def autoSalvage (dollars : Nat) : Insurers.Accident :=
+  ⟨.autoDamage,2025,false,110000,none,dollars⟩
+
+theorem recoverable_salvage_offsets_losses :
+    let old := pcStatement
+    let updated := {old with book := {old.book with closingAccidents := [autoSalvage 10001]}}
+    (Insurers.officialReserves (autoSalvage 10000)).discountedSalvageCents = 980171 ∧
+    (Insurers.officialReserves (autoSalvage 10001)).discountedSalvageCents = 980269 ∧
+    (summary832 old).isSome = true ∧
+    summary832 updated = (summary832 old).map (fun x =>
+      (x.1 - 98, x.2.1 + 98, x.2.2.1 + 98, x.2.2.2 + 98)) := by
+  decide +kernel
+
+end TaxLaw.FederalDirection
+#print axioms TaxLaw.FederalDirection.zone_election_expires_first
+#print axioms TaxLaw.FederalDirection.preferred_share_changes_boot_only
+#print axioms TaxLaw.FederalDirection.longer_lease_fails_only_equity
+#print axioms TaxLaw.FederalDirection.premium_return_reports_prior_year
+#print axioms TaxLaw.FederalDirection.barred_before_registration
+#print axioms TaxLaw.FederalDirection.remic_replacement_iff
+#print axioms TaxLaw.FederalDirection.remic_windows_and_no_swap
+#print axioms TaxLaw.FederalDirection.listing_refund_authority_iff
+#print axioms TaxLaw.FederalDirection.suspension_starts_on_later_date
+#print axioms TaxLaw.FederalDirection.erroneous_listing_remedies
+#print axioms TaxLaw.FederalDirection.assignment_credit_follows_error
+#print axioms TaxLaw.FederalDirection.restricted_gifts_and_waivers
+#print axioms TaxLaw.FederalDirection.recoverable_salvage_offsets_losses
+
+namespace TaxLaw.IndependentNIIT
+
+open StatutoryCheck CheckFederalInvestment
+
+/-- All amounts are cents. Start with the taxable K-1 items already entered once.
+    For negative H, use some 0 for no required MAGI change, none for a pending breakdown. -/
+def magiChange (box14H : Int) (indicated : Option Int) : Option Int :=
+  if box14H < 0 then indicated else some box14H
+
+def posted (p : Person) (box14H delta : Int) : Person :=
+  { p with cfcPficMAGI := p.cfcPficMAGI + delta,
+           items := { p.items with
+             cfcPficIncomeAdjustment := p.items.cfcPficIncomeAdjustment + box14H } }
+
+def individualK1 (p : Person) (box14H : Int) (indicated : Option Int) : Outcome Tax :=
+  match magiChange box14H indicated with
+  | none => .needs "Signed MAGI change indicated by the trust for negative code H"
+  | some delta => surtax.run { taxpayer := .individual (posted p box14H delta) }
+
+theorem negative_code (p : Person) (h change : Int) (negative : h < 0) :
+    individualK1 p h (some change) =
+      surtax.run { taxpayer := .individual (posted p h change) } ∧
+    individualK1 p h none =
+      .needs "Signed MAGI change indicated by the trust for negative code H" := by
+  simp [individualK1, magiChange, negative, surtax, rule]
+
+/-- For a full year with the same line 12, this is exactly when the additional
+    MAGI reported on line 13 raises the tax before dollar rounding. -/
+theorem increase_iff (limit n delta : Nat) (a : Int) :
+    (assessment 12 limit n (a + delta)).tax12000thsOfCent >
+      (assessment 12 limit n a).tax12000thsOfCent ↔
+      delta > 0 ∧ n > 0 ∧ a + delta > (limit : Int) ∧ a < (limit : Int) + n := by
+  simp only [assessment]
+  omega
+
+theorem additional_magi (p : Person) (h : Nat) (status : jointPartOnly p.filing = false) :
+    let both := personal 12 (posted p h h)
+    let line7 := personal 12 (posted p h 0)
+    individualK1 p h none = .ordinary both ∧
+    both.taxableNIICents = line7.taxableNIICents ∧
+    (both.tax12000thsOfCent > line7.tax12000thsOfCent ↔
+      h > 0 ∧ line7.taxableNIICents > 0 ∧
+      line7.adjustedIncomeCents + h > (threshold p.filing : Int) ∧
+      line7.adjustedIncomeCents < (threshold p.filing : Int) + line7.taxableNIICents) := by
+  have hz : ¬ (h : Int) < 0 := by omega
+  refine ⟨?_, rfl, ?_⟩
+  · simp [individualK1, magiChange, hz, surtax, rule, run, posted, status]
+  · let a := Investment.adjusted p.agi62 p.excluded911a1 p.disallowed911d6 + p.cfcPficMAGI
+    let n := net (posted p h 0).items
+    simpa [personal, posted, a, n, assessment, Int.add_assoc] using
+      increase_iff (threshold p.filing) n h a
+
+private def single (agi interest : Nat) : Person :=
+  ⟨.resident .single, agi, 0, 0, 0,
+    { ordinary := ⟨[⟨.receipt .interest interest .investment, false⟩], 0⟩ }⟩
+
+private def amounts : Outcome Tax → Option (Int × Nat × Nat)
+  | .ordinary t => some (t.adjustedIncomeCents, t.taxableNIICents, t.tax12000thsOfCent)
+  | _ => none
+
+theorem positive_h :
+    let p := single 19800000 0
+    amounts (individualK1 p 500000 none) = some (20300000, 500000, 114 * 1200000) ∧
+    amounts (surtax.run { taxpayer := .individual (posted p 500000 0) }) =
+      some (19800000, 500000, 0) ∧
+    Investment.due (.filer .single 198000 0 0) 5000 = 0 := by decide
+
+theorem negative_h :
+    let provisional := posted (single 20700000 900000) 400000 0
+    let result := fun x => amounts (individualK1 provisional (-400000) (some x))
+    result 0 = some (20700000, 900000, 266 * 1200000) ∧
+    result (-100000) = some (20600000, 900000, 228 * 1200000) ∧
+    result (-400000) = some (20300000, 900000, 114 * 1200000) := by decide
+
+#print axioms negative_code
+#print axioms increase_iff
+#print axioms additional_magi
+#print axioms positive_h
+#print axioms negative_h
+
+end TaxLaw.IndependentNIIT
+
+namespace TaxLaw.SeparateCare
+
+open CheckFederalPlacement2025 PersonalCredit
+
+/-- A calendar-year married separate filer maintains this home. A qualifying
+    individual's principal-home days and the costs of keeping the home are known. -/
+def apart (days total paid : Nat) (spouseInHomeJulyToDecember : Bool) : Bool :=
+  decide (183 ≤ days ∧ days ≤ 365 ∧ paid ≤ total ∧ total < 2 * paid) &&
+    !spouseInHomeJulyToDecember
+
+theorem separate_care_boundaries :
+    apart 183 30000 15001 false = true ∧
+    apart 182 30000 15001 false = false ∧
+    apart 365 30000 15000 false = false ∧
+    apart 365 30000 20000 true = false := by decide +kernel
+
+/-- Care at home for a dependent mother incapable of self-care. -/
+def mother : CareEvent :=
+  ⟨8000, false, true, false, true, false, false, true, false, 0,
+    false, true, false, none, true⟩
+
+def family : Family :=
+  ⟨.mfs, 1, [mother], true, 5000, 120000, 1000, 120000, 120000, 17867⟩
+
+/-- Line 19 of Form 2441. The temporary status only selects the care rules. -/
+def formFamily : Family :=
+  if apart 365 30000 20000 false then {family with status := .single} else family
+
+def formExclusion := excludable (assistancePlan formFamily)
+def otherExclusion := min formExclusion family.spouseEarnings129
+
+theorem separate_care_income_ceiling (excludedByForm spouse : Nat) :
+    min excludedByForm spouse < excludedByForm ↔ spouse < excludedByForm := by omega
+
+theorem separate_care_form_and_raw_status :
+    dayCare.run formFamily = .ordinary ⟨5000, 0, 0, 20, 0⟩ ∧
+    dayCare.run {family with agiAfterBenefit := 124000} = .ordinary ⟨1000, 4000, 0, 20, 0⟩ := by
+  constructor <;> rfl
+
+theorem disabled_parent_separate_credit :
+    dayCare.run {formFamily with planPaid := 0} = .ordinary ⟨0, 0, 3000, 20, 600⟩ ∧
+    dayCare.run {family with planPaid := 0} = .ordinary ⟨0, 0, 0, 20, 0⟩ := by
+  constructor <;> rfl
+
+def wagesAfter (exclusion : Nat) :=
+  family.employeeEarnings129 + (family.planPaid - exclusion)
+
+/-- Hold §21(e)(4) constant under both §129(b) readings. -/
+def credit (exclusion : Nat) :=
+  let wages := wagesAfter exclusion
+  earnedCare ⟨formFamily.status, wages, 1, family.services, wages,
+    family.spouseEarnings129, exclusion, exclusion, 0⟩
+
+/-- This household takes the basic MFS standard deduction and has only wages. -/
+def taxBeforeCredits (exclusion : Nat) :=
+  let taxable := wagesAfter exclusion - CheckFederalStandard.baseCents family.status / 100
+  (Taxable.rateReadings family.status ⟨taxable, 0, 0, 0, 0, 0⟩).2.1
+
+theorem separate_care_form_and_paragraph_readings :
+    formExclusion = 5000 ∧ otherExclusion = 1000 ∧
+    credit formExclusion = 0 ∧ credit otherExclusion = 400 ∧
+    taxBeforeCredits formExclusion = 17867 ∧ taxBeforeCredits otherExclusion = 18827 ∧
+    (taxBeforeCredits otherExclusion - credit otherExclusion) -
+        (taxBeforeCredits formExclusion - credit formExclusion) = 560 := by decide +kernel
+
+#print axioms separate_care_boundaries
+#print axioms separate_care_income_ceiling
+#print axioms separate_care_form_and_raw_status
+#print axioms disabled_parent_separate_credit
+#print axioms separate_care_form_and_paragraph_readings
+
+end TaxLaw.SeparateCare
+
+namespace TaxLaw.QBIElection
+
+open TaxCode.Individual QBI
+
+/-- Compare the two §199A(a) ceilings at fixed taxable income and identical
+    §199A(b) components. Other effects of a §163(d) election are separate. -/
+theorem qbi_election_changes_limit (f : Filing) (ti gain elected : Nat) (p : Account) :
+    let base := worksheet f ti gain p
+    let shorter := worksheet f ti (gain - elected) p
+    base.underA < shorter.underA ↔
+      base.incomeCap < base.business + base.reitAndPTP.component ∧
+      base.incomeCap < shorter.incomeCap := by
+  simp only [worksheet]
+  omega
+
+theorem qbi_elected_gain_example :
+    let p : Account := {empty with columns := [asColumn (ordinary 1 90000 0)]}
+    (worksheet .single 100000 20000 p).underA = 16000 ∧
+      (worksheet .single 100000 (20000 - 10000) p).underA = 18000 := by decide +kernel
+
+#print axioms qbi_election_changes_limit
+#print axioms qbi_elected_gain_example
+
+end TaxLaw.QBIElection

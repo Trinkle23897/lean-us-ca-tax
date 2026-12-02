@@ -89,7 +89,7 @@ def homeCreditsFederal (x : HomeCreditsReturn) (p : Personal.Prepared) (current 
   let f := h.filing
   let magi := l.agi+p.events.excludedWages
   let half := (p.events.selfEmployment?.map SE.adjustment).getD (A.halfSeTax h)
-  let fica := (x.income.wageBases.map Wages.estimatedFICA).getD (ficaEmployee x.income.base.household)+half
+  let fica := Wages.forReturn x.income.base.household x.income.wageBases+half
   let earned := h.wages+h.seIncome-A.halfSeTax h+Personal.extraCreditPay x.income FilingCredit.ExcludedPay.actc
   let count := Personal.counts x.income h p.events.kin
   let child := D.ctcAfterPhaseout f magi count

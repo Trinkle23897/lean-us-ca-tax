@@ -1,3 +1,4 @@
+import TaxLaw.LoanRounding
 import TaxLaw.TraditionalContributionYears
 import TaxLaw.ShareLeasesAndFutureInterests
 
@@ -93,7 +94,7 @@ def loanRange (p : Borrower221) : Nat := if p.filing== .mfj then 30000 else 1500
 def interest221 (p : Borrower221) : Option Nat :=
   if p.year != 2025 && p.year != 2026 then none
   else if p.claimedByAnother || p.filing== .mfs then some 0
-  else (magiLoan p).map fun v => (TaxCode.Individual.A.studentLoanCore
+  else (magiLoan p).map fun v => (LoanRounding.amount
     (annualEligibleLoanInterest p) (loanThreshold p) (loanRange p) v).toNat
 
 def lines221 (p : Borrower221) : List EstimateLine :=

@@ -33,15 +33,13 @@ theorem disjoint_amounts (x : Personal.Input) (p : Prepared) (ite : Bool)
     (reg : x.lumpSum? = none) :
     let h := withScheduleCQbi p.h
     let t := federal x p ite
-    let y := A.agiSteps h x.elections.mfsApartAllYear
+    let y := agiSteps x h
     t.line.agi + y.sli + y.ira + A.fixedAdjustments h + p.events.excludedWages =
       A.grossIncomeExceptSS h + y.ss := by
-  have k : agiSteps x (withScheduleCQbi p.h) = A.agiSteps (withScheduleCQbi p.h) x.elections.mfsApartAllYear := by
-    simp only [agiSteps,reg,Benefits.steps]
   have e : (federal x p ite).line.agi = (agiSteps x (withScheduleCQbi p.h)).agi -
     p.events.excludedWages := rfl
   dsimp only
-  rw [e,k]
-  simp only [A.agiSteps,A.agiBase]
+  rw [e]
+  simp only [agiSteps,reg,Benefits.steps,A.agiSteps,A.agiBase]
   omega
 end TaxLaw.OrdinaryBase

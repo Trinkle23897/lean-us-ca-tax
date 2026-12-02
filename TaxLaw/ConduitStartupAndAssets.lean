@@ -213,9 +213,9 @@ def conduitInstruments (x : MortgageDefinitions) : List Finding :=
    rule "Regulatory exception.",
    rule "Treasury regulations.",
    rule "Prevent unreasonable accumulation.",
-   rule "Permit fair value determinations.",
-   rule "Require reporting to residual holders.",
-   rule "Rules for nonresident and foreign corporate holders.",
+   rule "Permit earlier fair market valuation of property transferred to a REMIC and earlier determination of the issue price of its interests.",
+   rule "Require reporting as often as needed for residual holders to compute their taxable income accurately.",
+   rule "Prescribe rules for transfers of qualified replacement mortgages to a REMIC in which the transferor holds any interest.",
    rule "Require bona fide replacement rather than mortgage swap."]
 
 def mortgageSalePlan (day : Nat) : MortgageLiquidation :=

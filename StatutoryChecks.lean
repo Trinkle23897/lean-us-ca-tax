@@ -38156,6 +38156,118 @@ end «US:911»
 theorem «US:911» : Checked TaxLaw.StatutoryCases.«US:911» Registered.positions9199 :=
   ⟨rfl, rfl, rfl, by decide +kernel, TaxLaw.StatutoryCases.«US:911».rule.agrees⟩
 
+namespace «CA:17017@RTC17017.1961537»
+def site := TaxLaw.StatutoryCases.«CA:17017@RTC17017.1961537»
+theorem version : site.anchor = { key := "CA:17017@RTC17017.1961537", digest := "41715998ce45910d6e53644aa8fc0ddf0151a8c57eb63c79394435bbbd70958d" } := rfl
+def input : site.rule.Facts := by
+  conv => whnf
+  exact TaxLaw.CheckCaliforniaTerms.Usage.geographic (TaxLaw.Conform.Place.possession)
+def expected : TaxLaw.StatutoryCheck.Outcome site.rule.Effect := by
+  conv => arg 1; whnf
+  exact TaxLaw.StatutoryCheck.Outcome.ordinary true
+theorem checked : site.rule.run input = expected ∧ site.rule.law input expected :=
+  site.rule.confirmed input expected (by decide +kernel)
+
+end «CA:17017@RTC17017.1961537»
+theorem «CA:17017@RTC17017.1961537» : Checked TaxLaw.StatutoryCases.«CA:17017@RTC17017.1961537» Registered.positions738 :=
+  ⟨rfl, rfl, rfl, by decide +kernel, TaxLaw.StatutoryCases.«CA:17017@RTC17017.1961537».rule.agrees⟩
+
+namespace «CA:17029@RTC17029.19911179»
+def site := TaxLaw.StatutoryCases.«CA:17029@RTC17029.19911179»
+theorem version : site.anchor = { key := "CA:17029@RTC17029.19911179", digest := "6b7fc39961af986bf2b283a6545a0cb7ed672becffaa2f1d6416c962bdd5f1a9" } := rfl
+def input : site.rule.Facts := by
+  conv => whnf
+  exact { item := TaxLaw.Conform.PriorItem.liability, arose := { year := 2024, month := 12, day := 31 }, repealed := { year := 2025, month := 1, day := 1 }, occurredFirstSameDay := none }
+def expected : TaxLaw.StatutoryCheck.Outcome site.rule.Effect := by
+  conv => arg 1; whnf
+  exact TaxLaw.StatutoryCheck.Outcome.ordinary (TaxLaw.CheckCaliforniaTerms.Protection.enforceLiabilityAsBefore)
+theorem checked : site.rule.run input = expected ∧ site.rule.law input expected :=
+  site.rule.confirmed input expected (by decide +kernel)
+
+end «CA:17029@RTC17029.19911179»
+theorem «CA:17029@RTC17029.19911179» : Checked TaxLaw.StatutoryCases.«CA:17029@RTC17029.19911179» Registered.positions765 :=
+  ⟨rfl, rfl, rfl, by decide +kernel, TaxLaw.StatutoryCases.«CA:17029@RTC17029.19911179».rule.agrees⟩
+
+namespace «CA:17038@RTC17038.198332382.5»
+def site := TaxLaw.StatutoryCases.«CA:17038@RTC17038.198332382.5»
+theorem version : site.anchor = { key := "CA:17038@RTC17038.198332382.5", digest := "747dc0d50fb98dde1907e6a8bec2a23c7524fe426e2bbd65720a8a922166aecd" } := rfl
+def input : site.rule.Facts := by
+  conv => whnf
+  exact { beginsIn := 2025, otherIndexGoverns := false }
+def expected : TaxLaw.StatutoryCheck.Outcome site.rule.Effect := by
+  conv => arg 1; whnf
+  exact TaxLaw.StatutoryCheck.Outcome.ordinary (TaxLaw.ConstructionLaw.Series.allUrbanRentalEquivalent)
+theorem checked : site.rule.run input = expected ∧ site.rule.law input expected :=
+  site.rule.confirmed input expected (by decide +kernel)
+
+end «CA:17038@RTC17038.198332382.5»
+theorem «CA:17038@RTC17038.198332382.5» : Checked TaxLaw.StatutoryCases.«CA:17038@RTC17038.198332382.5» Registered.positions774 :=
+  ⟨rfl, rfl, rfl, by decide +kernel, TaxLaw.StatutoryCases.«CA:17038@RTC17038.198332382.5».rule.agrees⟩
+
+namespace «US:102»
+def site := TaxLaw.StatutoryCases.«US:102»
+theorem version : site.anchor = { key := "US:102", digest := "e5b8b0fab216f59ba408cce48851afeead451e5403814f59ed7604f1efb96a2d" } := rfl
+def input : site.rule.Facts := by
+  conv => whnf
+  exact { acquisition := TaxLaw.CheckFederalReceipts.Acquisition.bequest, byOrForEmployer := false, toOrForEmployee := false, parts := [TaxLaw.CheckFederalReceipts.Part.installments 830000 170000] }
+def expected : TaxLaw.StatutoryCheck.Outcome site.rule.Effect := by
+  conv => arg 1; whnf
+  exact TaxLaw.StatutoryCheck.Outcome.ordinary { excludedBy102 := 830000, notExcludedBy102 := 170000, taxedToGrantorOrAssignor := 0, separateProvisions := [] }
+theorem checked : site.rule.run input = expected ∧ site.rule.law input expected :=
+  site.rule.confirmed input expected (by decide +kernel)
+
+end «US:102»
+theorem «US:102» : Checked TaxLaw.StatutoryCases.«US:102» Registered.positions7395 :=
+  ⟨rfl, rfl, rfl, by decide +kernel, TaxLaw.StatutoryCases.«US:102».rule.agrees⟩
+
+namespace «US:110»
+def site := TaxLaw.StatutoryCases.«US:110»
+theorem version : site.anchor = { key := "US:110", digest := "e0ab8a2860a07f8572119389da075230643d9b2b0e8a078d8e26fe0640dcfb5e" } := rfl
+def input : site.rule.Facts := by
+  conv => whnf
+  exact { wholeMonths := 180, additionalFraction := false, sellsGoodsOrServicesToPublic := true, saleOrSupportingSpace := true, specifiedUseAgreedBeforePayment := true, nonresidentialProjectAtSpace := true, section1245Property := false, returnsToLessor := true, cashCents := 800000, rentReductionCents := 200000, spentDuringYearCents := 400000, spentWithinEightAndHalfMonthsCents := 250000, reimbursedUndepreciatedPriorCostsCents := 50000, writtenNoticeOfActualUse := false }
+def expected : TaxLaw.StatutoryCheck.Outcome site.rule.Effect := by
+  conv => arg 1; whnf
+  exact TaxLaw.StatutoryCheck.Outcome.ordinary { excludedCents := 700000, unexcludedCents := 300000, lessorNonresidentialCents := 1000000, qualifiedAmountToReport := true }
+theorem checked : site.rule.run input = expected ∧ site.rule.law input expected :=
+  site.rule.confirmed input expected (by decide +kernel)
+
+end «US:110»
+theorem «US:110» : Checked TaxLaw.StatutoryCases.«US:110» Registered.positions7431 :=
+  ⟨rfl, rfl, rfl, by decide +kernel, TaxLaw.StatutoryCases.«US:110».rule.agrees⟩
+
+namespace «US:119»
+def site := TaxLaw.StatutoryCases.«US:119»
+theorem version : site.anchor = { key := "US:119", digest := "48c7b84b89d7dfaf235de005e49fec400daae641f1c26675ceb34d421866463b" } := rfl
+def input : site.rule.Facts := by
+  conv => whnf
+  exact TaxLaw.CheckWorkplace.Benefit.meal { toWhom := TaxLaw.CheckWorkplace.Recipient.employee, furnishedInKindByEmployer := true, mayElectCashInstead := false, onPremises := true, independentBusinessReason := false, employeesFed := 10, employeesWithBusinessReason := 6, benefitCents := 700, periodicChargePaidCents := 225, chargeMandatoryEvenIfDeclined := true }
+def expected : TaxLaw.StatutoryCheck.Outcome site.rule.Effect := by
+  conv => arg 1; whnf
+  exact TaxLaw.StatutoryCheck.Outcome.ordinary (TaxLaw.CheckWorkplace.Exclusion.meal 700 225)
+theorem checked : site.rule.run input = expected ∧ site.rule.law input expected :=
+  site.rule.confirmed input expected (by decide +kernel)
+
+end «US:119»
+theorem «US:119» : Checked TaxLaw.StatutoryCases.«US:119» Registered.positions7437 :=
+  ⟨rfl, rfl, rfl, by decide +kernel, TaxLaw.StatutoryCases.«US:119».rule.agrees⟩
+
+namespace «US:280E»
+def site := TaxLaw.StatutoryCases.«US:280E»
+theorem version : site.anchor = { key := "US:280E", digest := "f0a5d68323cba5b73f93e38c4c421cdddfe93d6eb4584063e17f55299d9d28ab" } := rfl
+def input : site.rule.Facts := by
+  conv => whnf
+  exact { paidOrIncurredYear := 2025, inCarryingOnBusiness := true, businessOrItsActivitiesConstituteTrafficking := true, schedule := TaxLaw.CheckFederalReceipts.Schedule.one, federallyProhibited := true, states := [{ businessConductedHere := true, sameTradeProhibited := false }], deductionCents := 1200000, creditCents := 100000 }
+def expected : TaxLaw.StatutoryCheck.Outcome site.rule.Effect := by
+  conv => arg 1; whnf
+  exact TaxLaw.StatutoryCheck.Outcome.special (1200000, 100000)
+theorem checked : site.rule.run input = expected ∧ site.rule.law input expected :=
+  site.rule.confirmed input expected (by decide +kernel)
+
+end «US:280E»
+theorem «US:280E» : Checked TaxLaw.StatutoryCases.«US:280E» Registered.positions7802 :=
+  ⟨rfl, rfl, rfl, by decide +kernel, TaxLaw.StatutoryCases.«US:280E».rule.agrees⟩
+
 private def assessments0 : List Assessment := [
   ⟨TaxLaw.StatutoryCases.«CA:104@RTC104.1939154», Registered.positions24, «CA:104@RTC104.1939154»⟩,
   ⟨TaxLaw.StatutoryCases.«CA:105@RTC105.2020583», Registered.positions25, «CA:105@RTC105.2020583»⟩,
@@ -40637,7 +40749,14 @@ private def assessments49 : List Assessment := [
   ⟨TaxLaw.StatutoryCases.«CA:5782@RTC5782.1972665», Registered.positions5487, «CA:5782@RTC5782.1972665»⟩,
   ⟨TaxLaw.StatutoryCases.«CA:5783@RTC5783.1983128135», Registered.positions5488, «CA:5783@RTC5783.1983128135»⟩,
   ⟨TaxLaw.StatutoryCases.«CA:5790@RTC5790.19802856», Registered.positions5489, «CA:5790@RTC5790.19802856»⟩,
-  ⟨TaxLaw.StatutoryCases.«US:911», Registered.positions9199, «US:911»⟩]
+  ⟨TaxLaw.StatutoryCases.«US:911», Registered.positions9199, «US:911»⟩,
+  ⟨TaxLaw.StatutoryCases.«CA:17017@RTC17017.1961537», Registered.positions738, «CA:17017@RTC17017.1961537»⟩,
+  ⟨TaxLaw.StatutoryCases.«CA:17029@RTC17029.19911179», Registered.positions765, «CA:17029@RTC17029.19911179»⟩,
+  ⟨TaxLaw.StatutoryCases.«CA:17038@RTC17038.198332382.5», Registered.positions774, «CA:17038@RTC17038.198332382.5»⟩,
+  ⟨TaxLaw.StatutoryCases.«US:102», Registered.positions7395, «US:102»⟩,
+  ⟨TaxLaw.StatutoryCases.«US:110», Registered.positions7431, «US:110»⟩,
+  ⟨TaxLaw.StatutoryCases.«US:119», Registered.positions7437, «US:119»⟩,
+  ⟨TaxLaw.StatutoryCases.«US:280E», Registered.positions7802, «US:280E»⟩]
 
 def assessments : List Assessment := [assessments0, assessments1, assessments2, assessments3, assessments4, assessments5, assessments6, assessments7, assessments8, assessments9, assessments10, assessments11, assessments12, assessments13, assessments14, assessments15, assessments16, assessments17, assessments18, assessments19, assessments20, assessments21, assessments22, assessments23, assessments24, assessments25, assessments26, assessments27, assessments28, assessments29, assessments30, assessments31, assessments32, assessments33, assessments34, assessments35, assessments36, assessments37, assessments38, assessments39, assessments40, assessments41, assessments42, assessments43, assessments44, assessments45, assessments46, assessments47, assessments48, assessments49].flatten
 private def literals0 : List (Lean.Json × Lean.Json) := [
@@ -43121,7 +43240,14 @@ private def literals49 : List (Lean.Json × Lean.Json) := [
   readBack «CA:5782@RTC5782.1972665».site «CA:5782@RTC5782.1972665».input «CA:5782@RTC5782.1972665».expected,
   readBack «CA:5783@RTC5783.1983128135».site «CA:5783@RTC5783.1983128135».input «CA:5783@RTC5783.1983128135».expected,
   readBack «CA:5790@RTC5790.19802856».site «CA:5790@RTC5790.19802856».input «CA:5790@RTC5790.19802856».expected,
-  readBack «US:911».site «US:911».input «US:911».expected]
+  readBack «US:911».site «US:911».input «US:911».expected,
+  readBack «CA:17017@RTC17017.1961537».site «CA:17017@RTC17017.1961537».input «CA:17017@RTC17017.1961537».expected,
+  readBack «CA:17029@RTC17029.19911179».site «CA:17029@RTC17029.19911179».input «CA:17029@RTC17029.19911179».expected,
+  readBack «CA:17038@RTC17038.198332382.5».site «CA:17038@RTC17038.198332382.5».input «CA:17038@RTC17038.198332382.5».expected,
+  readBack «US:102».site «US:102».input «US:102».expected,
+  readBack «US:110».site «US:110».input «US:110».expected,
+  readBack «US:119».site «US:119».input «US:119».expected,
+  readBack «US:280E».site «US:280E».input «US:280E».expected]
 
 def literals : List (Lean.Json × Lean.Json) := [literals0, literals1, literals2, literals3, literals4, literals5, literals6, literals7, literals8, literals9, literals10, literals11, literals12, literals13, literals14, literals15, literals16, literals17, literals18, literals19, literals20, literals21, literals22, literals23, literals24, literals25, literals26, literals27, literals28, literals29, literals30, literals31, literals32, literals33, literals34, literals35, literals36, literals37, literals38, literals39, literals40, literals41, literals42, literals43, literals44, literals45, literals46, literals47, literals48, literals49].flatten
 end StatutoryChecks

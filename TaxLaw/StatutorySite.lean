@@ -29,6 +29,7 @@ structure Site where
   lemma : String
   rule : Rule
   worksheet : Option Worksheet := none
+  sourceModule : Lean.Name := `TaxLaw.StatutoryCases
 
 def Rule.equal (r : Rule) (x : r.Facts) (y : Outcome r.Effect) :=
   @decide _ (r.equalResults (r.run x) y)
@@ -46,9 +47,9 @@ def Site.input (s : Site) (x : s.rule.Facts) : Json :=
 /-- Keep the literal result and derive its specification from a kernel proof
     of the computation. The replay is valid for this digest and year. -/
 def Site.witness (s : Site) (x : s.rule.Facts) (y : Outcome s.rule.Effect) : String :=
-  "import TaxLaw.StatutoryCases\nset_option maxRecDepth 100000\n" ++
+  "import " ++ s.sourceModule.toString ++ "\nset_option maxRecDepth 100000\n" ++
   "set_option maxHeartbeats 10000000\nnamespace Assessment\n" ++
-  "def site := TaxLaw.StatutoryCases." ++ s.name ++ "\n" ++
+  "def site := " ++ s.sourceModule.toString ++ "." ++ s.name ++ "\n" ++
   "theorem version : site.anchor = " ++ (repr s.anchor).pretty 100000 ++ " := rfl\n" ++
   "def input : site.rule.Facts := by\n  conv => whnf\n  exact " ++ s.rule.factLiteral x ++ "\n" ++
   "def expected : TaxLaw.StatutoryCheck.Outcome site.rule.Effect := by\n" ++

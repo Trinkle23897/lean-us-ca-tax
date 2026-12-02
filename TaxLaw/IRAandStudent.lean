@@ -72,7 +72,7 @@ def calculate (x : Adjustments) : Except String Effect := do
     iraContributions := deduction, studentLoanInterest := annualInterest x.loans,
     retirementContributions := h.retirementContributions + paid x.head + spPaid}
   let loanBase := magi-deduction
-  let loan := A.studentLoanDeduction post loanBase
+  let loan := LoanRounding.forHousehold post loanBase
   let taxes ← Personal.calculate {b with
     base := {b.base with household := post},
     credits := {b.credits with spouseSavings := b.credits.spouseSavings+spPaid}}

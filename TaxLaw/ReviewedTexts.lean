@@ -1304,16 +1304,16 @@ private def reports2 : List Report := [
     "对任一候选机构，只有 California Department of Tax and Fee Administration 符合本编 Department 的定义。"
     ["https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=41004.", "https://cdtfa.ca.gov/lawguides/vol4/etusl/etusl-41004.html", "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=201920200SB96"],
   report ca41005 ``ca41005
-    "第 443 章增订的州界定义在 2025 年有效，18 CCR §2436(a)(10) 同文。"
+    "原始版本键含 1974。州议会沿革表第 1364 页记载本条由 1976 年第 443 章增订。2025 年州界定义全年有效，10 月 1 日起 18 CCR §2436(a)(10) 同文。"
     "核对全部疆界、联邦所有、向联邦割让的事实组合。州界内的联邦土地计入。"
-    ["https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=41005.", "https://cdtfa.ca.gov/lawguides/vol4/etusl/etusl-41005.html", "https://cdtfa.ca.gov/lawguides/vol4/etusr/etusr-reg2436.html"],
+    ["https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=41005.", "https://cdtfa.ca.gov/lawguides/vol4/etusl/etusl-41005.html", "https://clerk.assembly.ca.gov/sites/clerk.assembly.ca.gov/files/archive/Statutes/1978/78Vol4_StatRecord.pdf#page=920", "https://cdtfa.ca.gov/lawguides/vol4/etusr/etusr-reg2436.html"],
   report ca41006 ``ca41006
     "第 443 章增订，2025-10-01 起 18 CCR §§2436(a)(18)、2438(f) 同列本州和符合要件的地方机构。"
     "输入机构种类、州内位置和已提供或有权提供的任一紧急服务，判定本编公共机构身份。没有任何此类服务时相应项填 none。"
     ["https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=41006.", "https://cdtfa.ca.gov/lawguides/vol4/etusl/etusl-41006.html", "https://cdtfa.ca.gov/lawguides/vol4/etusr/etusr-reg2436.html", "https://cdtfa.ca.gov/lawguides/vol4/etusr/etusr-reg2438.html"],
   report ca41007_2 ``ca41007_2
     "SB 889 第 19 节于 2024-01-01 生效，(d) 已更正为固定线路，2023 年起的 988 纳入条款适用于 2025 全年。"
-    "限定本编，逐项判定固定服务、征税章节的线路和外拨紧急系统的并发上限。并发数按该地点可拨 911 的通话计算。该项按本条 911 或 988 的原文判定。是否征款另核 10 月起 §2436(a)(28) 合并用 and 的分歧及第 2 章豁免。"
+    "限定本编，逐项判定固定服务、征税章节的线路和外拨紧急系统的并发上限。并发数按该地点可拨 911 的通话计算。本入口限所问分机的 911 能力与现场一致。该项按本条 911 或 988 的原文判定。是否征款另核 10 月起 §2436(a)(28) 合并用 and 的分歧及第 3 章的豁免。"
     ["https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=41007.2.", "https://cdtfa.ca.gov/lawguides/vol4/etusl/etusl-41007-2.html", "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202320240SB889", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=53123.1.", "https://cdtfa.ca.gov/lawguides/vol4/etusl/etusl-41020.html", "https://cdtfa.ca.gov/lawguides/vol4/etusr/etusr-reg2437.html", "https://cdtfa.ca.gov/lawguides/vol4/etusr/etusr-reg2436.html"],
   report ca41007_4 ``ca41007_4
     "SB 96 第 8 节于 2019-07-01 生效。2025 年本条购买定义适用全年。10 月起 18 CCR §2436(a)(21) 另规定预付移动零售交易的对价条件。"

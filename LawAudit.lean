@@ -9,7 +9,7 @@ import ReplayAll
 import BookChecks
 import ReviewChecks
 import StatutoryChecks
-import TaxLaw.ReviewedTexts
+import TaxLaw.SectionReviews
 import TaxLaw.StatutorySources
 import TaxLaw.StatutoryExperiment
 import Lean
@@ -197,7 +197,8 @@ run_cmd do
   let fragments := Registered.fragments ++ ReviewChecks.fragments
   for item in fragments do
     for w in item.facts do wanted := wanted.insert w.label
-  let names := TaxLaw.StatutoryCases.theorems ++ TaxLaw.ReviewedTexts.theorems
+  let names := TaxLaw.StatutoryCases.theorems ++ TaxLaw.ReviewedTexts.theorems ++
+    TaxLaw.SectionReviews.theorems
   for label in names do
     if wanted.contains label then throwError "Duplicate statutory theorem {label}"
     wanted := wanted.insert label
@@ -313,9 +314,27 @@ run_cmd do
             | .excludedHere => "excludedHere"
             | .noInference => "noInference"
             | .unresolved => "unresolved"
-  -- A closed record would need a complete semantic certificate. There
-  -- are no externally attested readings; Required.status is parametric.
-  let signed := TaxLaw.Whole.signed (fun _ _ _ => False)
+  let sectionReviews := TaxLaw.SectionReviews.entries
+  let mut reviewed : Std.HashSet String := {}
+  for r in sectionReviews do
+    unless roster.contains r.id && !reviewed.contains r.id.key do
+      throwError "Unknown or duplicated independent review at {r.id.key}"
+    reviewed := reviewed.insert r.id.key
+    unless r.digest.length == 64 && !r.opinion.reading.trimAscii.isEmpty &&
+        !r.opinion.analyst.trimAscii.isEmpty && !r.opinion.comparison.trimAscii.isEmpty &&
+        !r.opinion.lemmas.isEmpty && r.site.documented do
+      throwError "Incomplete independent review at {r.id.key}"
+    for lemma in r.site.lemma :: r.opinion.lemmas do
+      unless wanted.contains lemma do throwError "Missing reviewed theorem {lemma}"
+    let request := r.site.input r.site.rule.sample
+    let .ok result := TaxLaw.SectionReviews.evaluate request false
+      | throwError "Invalid facts in independent review at {r.id.key}"
+    unless result == r.site.calculate r.site.rule.sample false do
+      throwError "Different public result at {r.id.key}"
+  for e in TaxLaw.SectionReviews.endorsements do
+    unless sectionReviews.any (e.matches ·) do
+      throwError "Stale endorsement for {e.version.key}"
+  let signed := TaxLaw.SectionReviews.certificates
   let closed := Required.records.filter (fun k => TaxLaw.Whole.approved signed k 2025)
   let teacherStudy := Json.mkObj <| [899,900].map fun h =>
     (toString h, toJson ((List.range 601).map (TaxLaw.TeacherSplit.actual h)))
@@ -383,6 +402,7 @@ run_cmd do
     ("scopedRegister", toJson (TaxLaw.StatutoryCheck.register statutory 2025)),
     ("assessmentTheorems", toJson names),
     ("textComparisons", toJson TaxLaw.ReviewedTexts.reports),
+    ("sectionReviews", toJson (sectionReviews.map (·.describe))),
     ("worksheets", toJson (TaxLaw.StatutoryCases.sites.filterMap
       (fun s => s.worksheet.map (s.anchor.key, ·)))),
     ("records", toJson Required.records), ("closed", toJson closed),

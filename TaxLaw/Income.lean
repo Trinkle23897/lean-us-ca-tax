@@ -264,7 +264,7 @@ def federalWithLine16 (extra : Option Nat) (care : Option (Filing × California.
   let payroll := e.selfEmployment?
   let se := (payroll.map SE.tax).getD (A.seTax h)
   let half := (payroll.map SE.adjustment).getD (A.halfSeTax h)
-  let fica := (x.wageBases.map Wages.estimatedFICA).getD (ficaEmployee x.base.household) + half
+  let fica := Wages.forReturn x.base.household x.wageBases + half
   let (inputs, edu) := creditInputs x h agi magi fica ftc health.netCredit e.kin
   -- A service-by-service Form 2441 may include a disabled spouse,
   -- deemed student earnings, or a birthday during the year. Use

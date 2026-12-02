@@ -4,48 +4,34 @@ import TaxLaw.HousingAndEducationInterest
 namespace TaxLaw.CheckWorksheetEducation
 open Lean StatutoryCheck IncomeDeductionsLaw TaxCode.Individual
 
-/-! 2025 Schedule 1, line 21. Describe the fraction of interest retained
-    independently of the tax program's reduction. In a whole-dollar return
-    that rounds the reduction at line 8, half-dollar ties in the remainder
-    round down. Line 7 here uses the full ratio. -/
+/-! In an ordinary whole-dollar return keep the exact §221(b) ratio
+    until Schedule 1, line 21. The lower half-dollar tie is included. -/
 
 def width (joint : Bool) : Int := if joint then 30000 else 15000
 def upper (joint : Bool) : Int := if joint then 200000 else 100000
 
+def retainedNumerator (j : Bool) (interest : Nat) (income : Int) : Int :=
+  min (interest : Int) 2500 * min (width j) (max 0 (upper j - income))
+
 def Retained (joint : Bool) (interest : Nat) (magi : Int) (d : Nat) :=
   let w := width joint
-  let cap : Int := min interest 2500
-  let remaining := cap * min w (max 0 (upper joint - magi))
-  (2 * (d : Int) - 1) * w < 2 * remaining ∧ 2 * remaining ≤ (2 * (d : Int) + 1) * w
+  let remaining := retainedNumerator joint interest magi
+  (2 * (d : Int) - 1) * w ≤ 2 * remaining ∧ 2 * remaining < (2 * (d : Int) + 1) * w
 
 theorem schedule1 (j : Bool) (interest : Nat) (m : Int) (d : Nat) :
-    (A.studentLoanCore interest (upper j - width j) (width j) m).toNat = d ↔
+    (LoanRounding.amount interest (upper j - width j) (width j) m).toNat = d ↔
       Retained j interest m d := by
-  have bounds := A.studentLoanCore_bounds (interest : Int) (upper j - width j) (width j) m
-    (by cases j <;> decide)
-  unfold Retained A.studentLoanCore A.studentLoanCap at *
-  dsimp only at *
-  have nonneg : max 0 (min (interest : Int) 2500) = min (interest : Int) 2500 := by omega
-  generalize hcap : min (interest : Int) 2500 = cap at *
-  simp only [nonneg] at bounds ⊢
-  by_cases low : m ≤ upper j - width j
-  · have h : min (width j) (max 0 (upper j - m)) = width j := by omega
-    simp only [ite_eq_left (show m - (upper j - width j) ≤ 0 by omega), h] at *
-    cases j <;> simp only [width, Bool.false_eq_true, ↓reduceIte] at * <;> omega
-  · have pos : ¬ (m - (upper j - width j) ≤ 0) := by omega
-    simp only [ite_eq_right pos] at *
-    by_cases high : upper j ≤ m
-    · have h : min (width j) (max 0 (upper j - m)) = 0 := by cases j <;> simp [width] <;> omega
-      simp only [ite_eq_left (show width j ≤ m - (upper j - width j) by omega), h] at *
-      cases j <;> simp only [width, Bool.false_eq_true, ↓reduceIte] at * <;> omega
-    · have h : min (width j) (max 0 (upper j - m)) = upper j - m := by omega
-      have rest : cap * (upper j - m) = cap * width j - cap * (m - (upper j - width j)) := by
-        rw [← Int.mul_sub]
-        congr 1
-        omega
-      simp only [ite_eq_right (show ¬(width j ≤ m - (upper j - width j)) by omega),
-        h, rest, roundDollar] at *
-      cases j <;> simp only [width, Bool.false_eq_true, ↓reduceIte] at * <;> omega
+  have w : 0 ≤ width j := by cases j <;> decide
+  have cap : max 0 (min (interest : Int) 2500) = min (interest : Int) 2500 := by omega
+  have rest : width j - min (width j) (max 0 (m - (upper j - width j))) =
+      min (width j) (max 0 (upper j - m)) := by omega
+  have hn : 0 ≤ retainedNumerator j interest m := Int.mul_nonneg (by omega) (by omega)
+  dsimp only [LoanRounding.amount, A.studentLoanCap]
+  rw [cap, rest]
+  change (roundDollar (retainedNumerator j interest m) (width j)).toNat = d ↔ _
+  unfold Retained roundDollar
+  generalize retainedNumerator j interest m = r at *
+  cases j <;> simp only [width, Bool.false_eq_true, ↓reduceIte] at * <;> omega
 
 /-- One distinct original education expense. Day 0 is the start of the
     academic period. Outside the safe harbors use the relevant facts and
@@ -344,7 +330,7 @@ def joint (magi : Int) : Borrower :=
   ⟨family true,.mfj,false,magi,[],[account]⟩
 
 theorem form21_edges :
-    run (joint 170000) = .ordinary 2500 ∧ run (joint 170006) = .ordinary 2499 ∧
+    run (joint 170000) = .ordinary 2500 ∧ run (joint 170006) = .ordinary 2500 ∧
     run (joint 185000) = .ordinary 1250 ∧ run (joint 200000) = .ordinary 0 ∧
     run {joint 0 with filing := .mfs, household := {family true with separateReturn := true}} = .special 0 ∧
     run {employee 85000 with claimedByAnother := true} = .special 0 :=

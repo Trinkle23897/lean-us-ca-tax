@@ -1,3 +1,6 @@
+import TaxLaw.CheckWorkplace
+import TaxLaw.CheckCaliforniaTerms
+import TaxLaw.CheckFederalReceipts
 import TaxLaw.StatutorySite
 import TaxLaw.CheckAdvocate
 import TaxLaw.CheckAlternatives
@@ -25179,7 +25182,7 @@ def «CA:6005@RTC6005.1994120046» : Site where
   paragraphs := [
     ⟨"CA:6005@RTC6005.1994120046/0", "“Person” includes any individual, firm, partnership, joint venture, limited liability company, association, social club, fraternal organization, corporation, estate, trust, business trust, receiver, assignee for the benefit of creditors, trustee, trustee in bankruptcy, syndicate, the United States, this state, any county, city and county, municipality, district, or other political subdivision of the state, or any other group or combination acting as a unit.", "列举的个人、实体、政府、受托人及其他作为整体行事的组合属于本编的主体。"⟩]
   sources := ["https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=6005.&lawCode=RTC", "https://cdtfa.ca.gov/lawguides/vol1/sutl/6005.html"]
-  assumptions := []
+  assumptions := ["本条明示纳入特定身份，兜底选项为否仍须核对 §19 等其他身份规则。销售是否免税须另行判断。"]
   omissions := []
   lemma := "TaxLaw.CheckCorporate.record_finding"
   rule := TaxLaw.CheckCorporate.retailPerson
@@ -25372,7 +25375,7 @@ def «CA:6009.5@RTC6009.5.2026234» : Site where
 
 def «CA:6009@RTC6009.19652» : Site where
   anchor := ⟨"CA:6009@RTC6009.19652", "0c4461e5889e35e983449f7c555886ee00a9a75433d11cdebeb56470a16d4e2c"⟩
-  yearBasis := "2026 年第 23 章。2025 年本版本适用。SB 122 的新版本自 2027 年 1 月 1 日起执行。"
+  yearBasis := "1965 年第一次特别会期第 2 章，1965 年 8 月 1 日起施行，适用于 2025 年。2026 年第 23 章（SB 122）第 3 节的修订自 2027 年 1 月 1 日起执行。"
   paragraphs := [
     ⟨"CA:6009@RTC6009.19652/0", "“Use” includes the exercise of any right or power over tangible personal property incident to the ownership of that property, and also includes the possession of, or the exercise of any right or power over, tangible personal property by a lessee under a lease, except that it does not include the sale of that property in the regular course of business.", "所有权附带权能的行使，以及承租人占有或行使权能，构成使用。排除正常经营中的出售，兼核 §§6009.1、6009.2。"⟩]
   sources := ["https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=6009.&lawCode=RTC", "https://cdtfa.ca.gov/lawguides/vol1/sutl/6009.html"]
@@ -25960,7 +25963,7 @@ def «CA:6016@RTC6016.194136» : Site where
   paragraphs := [
     ⟨"CA:6016@RTC6016.194136/0", "“Tangible personal property” means personal property which may be seen, weighed, measured, felt, or touched, or which is in any other manner perceptible to the senses.", "动产且能看见、称重、计量、感觉、触摸或通过其他感官感知，在本编基础定义中属有形动产。"⟩]
   sources := ["https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=6016.&lawCode=RTC", "https://cdtfa.ca.gov/lawguides/vol1/sutl/6016.html"]
-  assumptions := []
+  assumptions := ["这是 2025 年的一般定义。对已安装的线路及特定固定装置还须核对 §§6016.3、6016.5 等特别规定。"]
   omissions := []
   lemma := "TaxLaw.CheckCorporate.record_finding"
   rule := TaxLaw.CheckCorporate.tangibleGoods
@@ -32695,7 +32698,7 @@ def «US:1012» : Site where
     ⟨"US:1012/d/4/B", "Stock shall be treated as acquired in connection with a dividend reinvestment plan if such stock is acquired pursuant to such plan or if the dividends paid on such stock are subject to such plan.", "在计划中取得或分红受其约束，包括后来转入、定期购买和再投资"⟩]
   sources := ["https://uscode.house.gov/us/usc/t26/s1012/", "https://uscode.house.gov/us/usc/t26/s164/", "https://uscode.house.gov/us/usc/t26/s1001/", "https://uscode.house.gov/us/usc/t26/s1011/", "https://uscode.house.gov/us/usc/t26/s1016/", "https://uscode.house.gov/us/usc/t26/s6045/", "https://www.ecfr.gov/current/title-26/section-1.1001-1", "https://www.ecfr.gov/current/title-26/section-1.1001-7", "https://www.ecfr.gov/current/title-26/section-1.1012-1", "https://www.ecfr.gov/current/title-26/section-1.1012-2", "https://www.ecfr.gov/current/title-26/section-1.6045-1", "https://www.irs.gov/pub/irs-prior/p550--2025.pdf", "https://www.irs.gov/pub/irs-drop/n-25-07.pdf", "https://www.irs.gov/pub/irs-drop/rp-24-28.pdf"]
   assumptions := ["初始成本按实际交易支付额列，含依法资本化的购入费用、公允市价和有关债务的发行价或现值。法定例外依 O、C、K、P 分章先独立核定双基础，如金额缺失则待核。房产税按 §164(d) 每个税期分别申报，另付或承担的税金须已从卖方收款剔除。", "一次计算一个证券、一个有效成本账户和一种成交价格。匿名整数标识对应持有人、托管人、账户、CUSIP 或等价识别号，数量用统一份额刻度。各批次填处置前已应用 §1016、§1091 和之前交易调整的双基础，包括方法更改前应保留的历史平均额。交易盈亏为 §1001 的实现额。", "股票分类、§851(b) 及基金登记、§6045(g) 的实际 covered 身份、指定证券适用日、§316 股息、再投资计划、持有与书面选择和按期撤回均需有记录。aggregateTrade 只适用于一个指令同日分次成交、出一张总价或均价确认书且未及时书面选择逐笔价。亏损赠与股市价选择须符合书面期限和持续性。", "托管方式、证券交付、经纪商书面确认、联储记账建议、Rule 15c6-1 时限和交易时间顺序按实际凭证。退回一般法之后的基础在 leaveAverage 给出。数字资产按个别钱包或账户提供全库存，余额须先按可用的 Rev. Proc. 2024-28 等确定归属。2025 临时识别只针对纳税人的成本及持有期，券商申报的口径另按 §6045。"]
-  omissions := []
+  omissions := ["股息再投资计划的旧入口按 2010 年底分界，§1012(d) 修法和现行申报指引涉及 2011 年底。先在计划外购入、后来转入计划的批次及单一账户选择，须按有效日期和适用规则另核分组与税基。"]
   lemma := "TaxLaw.CheckFederalCostBasis.agrees"
   rule := TaxLaw.CheckFederalCostBasis.basis
 
@@ -33094,7 +33097,7 @@ def «US:11» : Site where
     ⟨"US:11/c/3", "subchapter M (sec. 851 and following, relating to regulated investment companies and real estate investment trusts).", "chapterM 为当年实际受 M 征税的基金或信托身份"⟩,
     ⟨"US:11/d", "In the case of a foreign corporation, the taxes imposed by subsection (a) and section 55 shall apply only as provided by section 882.", "境外公司限于 §882，核实际及拟制经营、房地产持续选择和属地银行利息。保留 §55 的相同限制"⟩]
   sources := ["https://uscode.house.gov/us/usc/t26/s11/", "https://uscode.house.gov/us/usc/t26/s594/", "https://uscode.house.gov/us/usc/t26/s882/", "https://uscode.house.gov/us/usc/t26/s55/", "https://www.irs.gov/instructions/i1120", "https://www.irs.gov/instructions/i1120f"]
-  assumptions := ["公司身份及国内或外国归类含 §7701 和法定拟制，其他法条下的特种税身份或豁免来源须已确认。", "年度应税收入和有效联系应税收入由所得、扣除和申报规则另算，单位美分。房地产和属地利息输入限于其余未被认定为有效联系的款项。", "美国经营、§897 等拟制经营、条约地位及银行保险部的 §816 法律身份取自相应规则。输出为 §11 直接税额及转用的制度，抵免和最低税在各自条款结算。"]
+  assumptions := ["公司身份及国内或外国归类含 §7701 和法定拟制，其他法条下的特种税身份或豁免来源须已确认。", "年度应税收入和有效联系应税收入由所得、扣除和申报规则另算，单位美分。房地产和属地利息输入限于其余未被认定为有效联系的款项。", "美国经营、§897 等拟制经营、条约地位及银行保险部的 §816 法律身份取自相应规则。输出为 §11 直接税额及转用的制度，抵免和最低税在各自条款结算。", "房地产所得选择历史须按 26 CFR §1.871-10(d) 反映初选的及时追溯撤回和重新申报。§882 应税有效关联所得依当年最终有效的选择重算。"]
   omissions := []
   lemma := "TaxLaw.CheckCorporate.taxes11"
   rule := TaxLaw.CheckCorporate.corporation11
@@ -37305,7 +37308,7 @@ def «US:2002» : Site where
   paragraphs := [
     ⟨"US:2002", "The tax imposed by this chapter shall be paid by the executor.", "遗产执行人承担第 11 章全部应缴遗产税。按 26 CFR §20.2002-1，正式任职者承担整体缴付职责，补位的占有人以所占有的死者财产价值为限。"⟩]
   sources := ["https://uscode.house.gov/us/usc/t26/s2002/", "https://uscode.house.gov/us/usc/t26/s2203/", "https://www.ecfr.gov/current/title-26/section-20.2002-1", "https://www.irs.gov/pub/irs-prior/i706--2025.pdf"]
-  assumptions := ["逐人记录遗嘱执行人或遗产管理人是否获任、已具资格和实际履职地，以及其余所有获任人。依法认定占有的类型和地域范围，实际与推定占有按不重复的死者财产列明。", "输入已核实的第 11 章遗产税额、已清偿额和当前持有财产价值。结果指当事人的缴付职责，个人暴露额、追缴期限和其他人独立责任另依相关条文。"]
+  assumptions := ["逐人记录遗嘱执行人或遗产管理人是否获任、已具资格和实际履职地，以及其余所有获任人。依法认定占有的类型和地域范围，实际与推定占有按不重复的死者财产列明。", "输入已核实的第 11 章遗产税额、已清偿额和当前持有财产价值。结果指当事人的缴付职责，个人暴露额、追缴期限和其他人独立责任另依相关条文。", "estateTaxAssessedCents 指依法核定的第 11 章应缴税。依 §6151(a)，通常在收到 IRS 评税通知前就须按期缴款。payableByThisPersonNowCents 指尚欠税款中该人负责缴付的部分。缴款是否到期还要核对 §§6161、6166 的延期或分期。"]
   omissions := []
   lemma := "TaxLaw.CheckCorporate.record_finding"
   rule := TaxLaw.CheckCorporate.EstateOfficers.representative true
@@ -37516,7 +37519,7 @@ def «US:2203» : Site where
   paragraphs := [
     ⟨"US:2203", "The term “executor” wherever it is used in this title in connection with the estate tax imposed by this chapter means the executor or administrator of the decedent, or, if there is no executor or administrator appointed, qualified, and acting within the United States, then any person in actual or constructive possession of any property of the decedent.", "全篇第 11 章遗产税语境下，在美国境内有获任、合资格且履职的遗产执行人或管理人，先按职位认定。无人符合时，任何实际或推定占有死者任一财产的人补位。"⟩]
   sources := ["https://uscode.house.gov/us/usc/t26/s2203/", "https://uscode.house.gov/us/usc/t26/s2002/", "https://www.ecfr.gov/current/title-26/section-20.2002-1", "https://www.irs.gov/pub/irs-prior/i706--2025.pdf"]
-  assumptions := ["逐人记录遗嘱执行人或遗产管理人是否获任、已具资格和实际履职地，以及其余所有获任人。依法认定占有的类型和地域范围，实际与推定占有按不重复的死者财产列明。", "输入已核实的第 11 章遗产税额、已清偿额和当前持有财产价值。结果指当事人的缴付职责，个人暴露额、追缴期限和其他人独立责任另依相关条文。"]
+  assumptions := ["逐人记录遗嘱执行人或遗产管理人是否获任、已具资格和实际履职地，以及其余所有获任人。依法认定占有的类型和地域范围，实际与推定占有按不重复的死者财产列明。", "输入已核实的第 11 章遗产税额、已清偿额和当前持有财产价值。结果指当事人的缴付职责，个人暴露额、追缴期限和其他人独立责任另依相关条文。", "estateTaxAssessedCents 指依法核定的第 11 章应缴税。依 §6151(a)，通常在收到 IRS 评税通知前就须按期缴款。payableByThisPersonNowCents 指尚欠税款中该人负责缴付的部分。缴款是否到期还要核对 §§6161、6166 的延期或分期。"]
   omissions := []
   lemma := "TaxLaw.CheckCorporate.record_finding"
   rule := TaxLaw.CheckCorporate.EstateOfficers.representative true
@@ -37528,7 +37531,7 @@ def «US:221» : Site where
     ⟨"US:221/a", "In the case of an individual, there shall be allowed as a deduction for the taxable year an amount equal to the interest paid by the taxpayer during the taxable year on any qualified education loan.", "申报人须是负有付息义务的个人。逐笔计入当年实际支付或由他人代付而视同本人支付的合格贷款利息。"⟩,
     ⟨"US:221/b/1", "Except as provided in paragraph (2), the deduction allowed by subsection (a) for the taxable year shall not exceed $2,500.", "先计算本年合格净利息，再按每张申报表最多 2,500 美元封顶。"⟩,
     ⟨"US:221/b/2/A", "The amount which would (but for this paragraph) be allowable as a deduction under this section shall be reduced (but not below zero) by the amount determined under subparagraph (B).", "超过收入门槛才削减，扣除额最低为零。"⟩,
-    ⟨"US:221/b/2/B", "The amount determined under this subparagraph is the amount which bears the same ratio to the amount which would be so taken into account as—", "用收入距递减终点的差额计算应保留的比例。schedule1 证明它和原程序先算削减额的算法在相同舍入口径下对所有金额一致。"⟩,
+    ⟨"US:221/b/2/B", "The amount determined under this subparagraph is the amount which bears the same ratio to the amount which would be so taken into account as—", "用收入距递减终点的差额计算应保留的比例。schedule1 证明任何扣除额都按半美元向上的规则落在唯一的整美元区间。"⟩,
     ⟨"US:221/b/2/B/i", "the excess of—", "计算超过门槛的部分，低于门槛时削减额为零。"⟩,
     ⟨"US:221/b/2/B/i/I", "the taxpayer’s modified adjusted gross income for such taxable year, over", "采用先扣传统 IRA 等项目后得到的修正后调整总收入（MAGI）。"⟩,
     ⟨"US:221/b/2/B/i/II", "$50,000 ($100,000 in the case of a joint return), bears to", "基础金额单人 50,000、合报 100,000 美元。2025 年调整后分别为 85,000 和 170,000 美元。"⟩,
@@ -37557,7 +37560,7 @@ def «US:221» : Site where
     ⟨"US:221/f/1/B", "the cost-of-living adjustment determined under section 1(f)(3) for the calendar year in which the taxable year begins, determined by substituting “calendar year 2001” for “calendar year 2016” in subparagraph (A)(ii) thereof.", "§1(f)(3) 的基年替换为 2001 年，本例使用 2025 年的官方调整结果。"⟩,
     ⟨"US:221/f/2", "If any amount as adjusted under paragraph (1) is not a multiple of $5,000, such amount shall be rounded to the next lowest multiple of $5,000.", "每项调整后的门槛向下取到 5,000 美元的倍数。2025 年分别采用 85,000、170,000。"⟩]
   sources := ["https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapB-partVII-sec221.htm", "https://www.govinfo.gov/content/pkg/CFR-2025-title26-vol4/xhtml/CFR-2025-title26-vol4-sec1-221-1.html", "https://www.govinfo.gov/content/pkg/PLAW-112publ240/html/PLAW-112publ240.htm", "https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleF-chap79-sec7703.htm", "https://www.irs.gov/pub/irs-prior/p970--2025.pdf#page=30", "https://www.irs.gov/pub/irs-prior/i1040gi--2025.pdf#page=99", "https://www.irs.gov/pub/irs-drop/rp-24-40.pdf#page=16", "https://www.irs.gov/pub/irs-prior/p590a--2025.pdf#page=14"]
-  assumptions := ["按 2025 年个人申报。依 §7703 的认定日录婚姻，按 §6013 和其他身份规则先核定 filing。claimedByAnother 指本人或联报配偶被他人实际合法申报。若被申报资格或分居身份有争议，须先核实。", "每一贷款列全借款时的用途及再融资来源，原费用在不同贷款之间分配且只记一次。先按法律和院校材料核实 §25A、§152、§267(b)、§707(b)(1)、§72(p) 的身份和类别，按 1997 年适用版本认定就学成本。用同一单位填修读量与全日制量。", "代付、发行折价、资本化利息、债务本金及利息的付款分摊先依适用规则核定。金额为美元。§529 只填依法获排除的还款收益，核对每人累计还贷分配限额。逐账户核对 §127、其他扣除及资助，重合金额去重。", "beforeIRAAndForeignExclusions 填已适用 §§86、135、137、469，但尚未扣除 §§219、221 或实施有关境外排除的数额。各人的传统 IRA 供款和限额计算所需事实须同年、同身份并彼此一致。", "采用 IRS 公布的指数化门槛。第 7 行使用全精度比例，第 8 行的削减额四舍五入至整美元后相减。若工作表另选精度或舍入时点，须核对边界。"]
+  assumptions := ["按 2025 年个人申报。依 §7703 的认定日录婚姻，按 §6013 和其他身份规则先核定 filing。claimedByAnother 指本人或联报配偶被他人实际合法申报。若被申报资格或分居身份有争议，须先核实。", "每一贷款列全借款时的用途及再融资来源，原费用在不同贷款之间分配且只记一次。先按法律和院校材料核实 §25A、§152、§267(b)、§707(b)(1)、§72(p) 的身份和类别，按 1997 年适用版本认定就学成本。用同一单位填修读量与全日制量。", "代付、发行折价、资本化利息、债务本金及利息的付款分摊先依适用规则核定。金额为美元。§529 只填依法获排除的还款收益，核对每人累计还贷分配限额。逐账户核对 §127、其他扣除及资助，重合金额去重。", "beforeIRAAndForeignExclusions 填已适用 §§86、135、137、469，但尚未扣除 §§219、221 或实施有关境外排除的数额。各人的传统 IRA 供款和限额计算所需事实须同年、同身份并彼此一致。", "采用 IRS 公布的指数化门槛，输入整美元。按全精度比例计算，保留不足一美分的部分，扣除额转列 Schedule 1 第 21 行时取最近整美元，恰好半美元向上。工作表选择三位小数比例时应另核边界。", "dependentUnder221d3 表示现行 §221(d)(4) 所指资格。计入本人全部合格债务及 §529(c)(9) 偿还本金或利息而免税的收益，含全程免息债务。早期规则只计有付息义务的账户。新计算器按同一输入另查无付息义务的账户。"]
   omissions := []
   lemma := "TaxLaw.CheckWorksheetEducation.annual_deduction"
   rule := TaxLaw.CheckWorksheetEducation.studentInterest
@@ -48789,7 +48792,7 @@ def «US:7503» : Site where
   paragraphs := [
     ⟨"US:7503", "When the last day prescribed under authority of the internal revenue laws for performing any act falls on Saturday, Sunday, or a legal holiday, the performance of such act shall be considered timely if it is performed on the next succeeding day which is not a Saturday, Sunday, or a legal holiday. For purposes of this section, the last day for the performance of any act shall be determined by including any authorized extension of time; the term “legal holiday” means a legal holiday in the District of Columbia; and in the case of any return, statement, or other document required to be filed, or any other act required under authority of the internal revenue laws to be performed, at any office of the Secretary or at any other office of the United States or any agency thereof, located outside the District of Columbia but within an internal revenue district, the term “legal holiday” also means a Statewide legal holiday in the State where such office is located.", "先纳入已授权延期。周末或华盛顿特区法定假日顺延。法律要求在特区外、税区内指定联邦机构办事时，还计机构所在地的全州法定假日。返回首个工作日和是否及时。"⟩]
   sources := ["https://uscode.house.gov/us/usc/119-138/t26/s7503/", "https://www.ecfr.gov/current/title-26/section-301.7503-1"]
-  assumptions := ["应履行行为、法定届期、延期是否合法及两份完整的节假日清单已核实。灾害推迟和其他决定须先计算。顺延超出 31 天则报告日历不足。"]
+  assumptions := ["应履行行为、法定届期、延期是否合法及两份完整的节假日清单已核实。灾害推迟和其他决定须先计算。顺延超出 31 天则报告日历不足。", "如依法可向本地联邦机关递交，须核查当地州、领地或属地全境法定假日。单个城市放假或单位停工另核适用依据。依法确定实际或视同提交日。"]
   omissions := []
   lemma := "TaxLaw.CheckLastDay.timely"
   rule := TaxLaw.CheckLastDay.deadline
@@ -51733,10 +51736,10 @@ def «CA:41004@RTC41004.2019542» : Site where
 
 def «CA:41005@RTC41005.1974443» : Site where
   anchor := ⟨"CA:41005@RTC41005.1974443", "1f2654e3a547e77d4076d615b2e1f15b2189d1fec0f0bd1810e57275a289dfd3"⟩
-  yearBasis := "第 443 章增订的州界定义在 2025 年有效，18 CCR §2436(a)(10) 同文。"
+  yearBasis := "原始版本键含 1974。州议会沿革表第 1364 页记载本条由 1976 年第 443 章增订。2025 年州界定义全年有效，10 月 1 日起 18 CCR §2436(a)(10) 同文。"
   paragraphs := [
     ⟨"CA:41005@RTC41005.1974443/0", "“In this state” means within the exterior limits of the State of California and includes all territory within those limits owned by or ceded to the United States of America.", "Territory 取加州外部疆界，界内联邦拥有或受让土地仍计入。"⟩]
-  sources := ["https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=41005.", "https://cdtfa.ca.gov/lawguides/vol4/etusl/etusl-41005.html", "https://cdtfa.ca.gov/lawguides/vol4/etusr/etusr-reg2436.html"]
+  sources := ["https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=41005.", "https://cdtfa.ca.gov/lawguides/vol4/etusl/etusl-41005.html", "https://clerk.assembly.ca.gov/sites/clerk.assembly.ca.gov/files/archive/Statutes/1978/78Vol4_StatRecord.pdf#page=920", "https://cdtfa.ca.gov/lawguides/vol4/etusr/etusr-reg2436.html"]
   assumptions := []
   omissions := []
   lemma := "TaxLaw.CheckEmergencyServices.territory_agrees"
@@ -51778,7 +51781,7 @@ def «CA:41007.2@RTC41007.2.202351119» : Site where
     ⟨"CA:41007.2@RTC41007.2.202351119/4", "(c) This definition shall apply only to this part.", "定义仅供 RTC 第 2 部第 20 编使用。"⟩,
     ⟨"CA:41007.2@RTC41007.2.202351119/5", "(d) Commencing January 1, 2023, a “wireline communications service” shall include a local exchange service provided at a physical location in this state that allows the user to make an outbound communication to the 988 Suicide and Crisis Lifeline, as defined in the Miles Hall Lifeline and Suicide Prevention Act (Article 6.3 (commencing with Section 53123.1) of Chapter 1 of Part 1 of Division 2 of Title 5 of the Government Code).", "2023 年起，同地点本地交换可外拨法定 988 热线也属于该服务。"⟩]
   sources := ["https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=41007.2.", "https://cdtfa.ca.gov/lawguides/vol4/etusl/etusl-41007-2.html", "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202320240SB889", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=53123.1.", "https://cdtfa.ca.gov/lawguides/vol4/etusl/etusl-41020.html", "https://cdtfa.ca.gov/lawguides/vol4/etusr/etusr-reg2437.html", "https://cdtfa.ca.gov/lawguides/vol4/etusr/etusr-reg2436.html"]
-  assumptions := []
+  assumptions := ["简式输入中的并发量同时反映该地点的 911 通话容量和被询问号码的外拨能力。只在二者一致时采用本结果。单位有多部分机时用独立复核中的详细输入。"]
   omissions := []
   lemma := "TaxLaw.CheckEmergencyServices.wire_agrees"
   rule := TaxLaw.CheckEmergencyServices.wire
@@ -52109,7 +52112,7 @@ def «CA:5720.6@RTC5720.6.1972665» : Site where
     ⟨"CA:5720.6@RTC5720.6.1972665/1", "(a) The home ranch on January 1 of the current calendar year of the owner of a racehorse or other place where the horse is quartered when not racing or in training to race.", "取 1 月 1 日马主的主牧场或马在非比赛、非训练期间的其他圈养处。"⟩,
     ⟨"CA:5720.6@RTC5720.6.1972665/2", "(b) The residence on January 1 of the current calendar year of the owner of any racehorse that is not quartered at a home ranch or other location when not racing or in training to race.", "无该处时取当日马主住所。"⟩]
   sources := ["https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=5720.6.", "https://clerk.assembly.ca.gov/sites/clerk.assembly.ca.gov/files/archive/Statutes/1972/72Vol1_Chapters.pdf#page=1226"]
-  assumptions := []
+  assumptions := ["按州外或加州所属县归类。常驻地为空表示查明确实不存在。地址、地块和仍待核的常驻地用独立复核中的详细输入。"]
   omissions := []
   lemma := "TaxLaw.CheckRacehorseTaxes.home_answer"
   rule := TaxLaw.CheckRacehorseTaxes.homeRule
@@ -52165,7 +52168,7 @@ def «CA:5761@RTC5761.1972665» : Site where
   paragraphs := [
     ⟨"CA:5761@RTC5761.1972665/0", "The tax imposed pursuant to this part shall be determined as of 12:01 a. m. January 1 of the calendar year for which it is imposed and shall be immediately due and payable to the tax collector of the county in which the racehorse is domiciled.", "年税按 1 月 1 日 00:01 核定并立即向法定所在县收税员缴付。"⟩]
   sources := ["https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=5761.", "https://clerk.assembly.ca.gov/sites/clerk.assembly.ca.gov/files/archive/Statutes/1972/72Vol1_Chapters.pdf#page=1227", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=5720.6."]
-  assumptions := []
+  assumptions := ["地点输入只回答已经确定应征的 2025 赛马税何时到期及向哪一县缴纳。赛马资格、持有时点和免税情况可用独立复核中的详细输入核对。"]
   omissions := []
   lemma := "TaxLaw.CheckRacehorseTaxes.due_answer"
   rule := TaxLaw.CheckRacehorseTaxes.dueRule
@@ -52243,7 +52246,7 @@ def «CA:5768@RTC5768.1972665» : Site where
   paragraphs := [
     ⟨"CA:5768@RTC5768.1972665/0", "Upon request of the assessor, an owner of racehorses of a type subject to the tax imposed by this part shall make available at his principal place of business, principal location or principal address in California or at any place mutually agreeable to the assessor and the owner, a true copy of business records relevant to the number and type of racehorses located in any county of the state during any taxable period and the number of days spent in each county during that period. Records referred to in this section shall be retained by the owner for a period of five years from the date any tax to which they relate becomes due.", "马主留存有关营业记录五年。估税员要求时，在加州主要营业处、所在处、地址或双方同意处提供各县匹数、类别和停留日数的真实副本。"⟩]
   sources := ["https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=5768.", "https://clerk.assembly.ca.gov/sites/clerk.assembly.ca.gov/files/archive/Statutes/1972/72Vol1_Chapters.pdf#page=1229", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=5761."]
-  assumptions := []
+  assumptions := ["简式输入假定已查明马主身份和应税种类，记录关联 2025 年税。判定身份与年度税额的关联可用独立复核中的详细输入。涉及其他税期的保存期分别核算。"]
   omissions := []
   lemma := "TaxLaw.CheckRacehorseTaxes.records_answer"
   rule := TaxLaw.CheckRacehorseTaxes.recordsRule
@@ -52402,6 +52405,137 @@ def «US:911» : Site where
   lemma := "TaxLaw.CheckForeignResidence.agrees"
   rule := TaxLaw.CheckForeignResidence.residence
   worksheet := some ⟨"境外纯劳务收入 $150,000 的合报例，第 43、44、45、50 行为 $130,000、$49,456、$80,544、$5,000。另有应税利息 $92,065。学贷可扣 $1,250，Schedule 1-A 的 MAGI 为 $183,750，NIIT 的 MAGI 为 $178,750。按 1040 工作表第 16 行税 $13,537。另有工资单报者的联邦 AGI 为 $91,800，加州为 $240,000。住房结转与上年补发出现表格简写时列出各自后果。", ["TaxLaw.CheckForeignResidence.ordinary_duration", "TaxLaw.CheckForeignResidence.form_capacity", "TaxLaw.CheckForeignResidence.preferential_split", "TaxLaw.CheckForeignResidence.allowance_after_limit", "TaxLaw.CheckForeignResidence.amt_bands", "TaxLaw.CheckForeignResidence.tax_worksheets", "TaxLaw.CheckForeignResidence.magi_on_same_return", "TaxLaw.CheckForeignResidence.worksheet_to_schedule1A", "TaxLaw.CheckForeignResidence.duration_and_departure", "TaxLaw.CheckForeignResidence.separate_elections_and_late_filing", "TaxLaw.CheckForeignResidence.locality_and_adverse_placement", "TaxLaw.CheckForeignResidence.two_ceilings_one_home", "TaxLaw.CheckForeignResidence.salaried_full_year_california", "TaxLaw.CheckForeignResidence.earned_service_and_housing", "TaxLaw.CheckForeignResidence.carry_without_current_deduction", "TaxLaw.CheckForeignResidence.late_wages_use_prior_ceiling", "TaxLaw.CheckForeignResidence.investment_with_delayed_wages", "TaxLaw.CheckForeignResidence.published_daily_rates", "TaxLaw.CheckForeignResidence.alternate_tests_and_unknown_payment", "TaxLaw.CheckForeignResidence.prohibited_days_pay_and_cost", "TaxLaw.CheckForeignResidence.combine_before_rounding"]⟩
+
+def «US:102» : Site where
+  anchor := ⟨"US:102", "e5b8b0fab216f59ba408cce48851afeead451e5403814f59ed7604f1efb96a2d"⟩
+  yearBasis := "PL 99-514 §122(b) 加入 (c)。1986 年末以后发放的奖品和奖励适用修法。2025 年仍依 (a)–(c)、26 CFR §1.102-1 核算。"
+  paragraphs := [
+    ⟨"US:102/a", "Gross income does not include the value of property acquired by gift, bequest, devise, or inheritance.", "acquisition 分别列出赠与、遗赠、遗嘱处分和继承。其他取得方式在范围外，定性未明返回待核。"⟩,
+    ⟨"US:102/b", "Subsection (a) shall not exclude from gross income—", "incomePart 汇总不得用 (a) 排除的财产收入，split_receipts 证明本金和收入的分解。"⟩,
+    ⟨"US:102/b/1", "the income from any property referred to in subsection (a); or", "subsequentIncome 是原财产后生收益。"⟩,
+    ⟨"US:102/b/2", "where the gift, bequest, devise, or inheritance is of income from property, the amount of such income.", "incomeRight 是直接受赠或继承财产收益。"⟩,
+    ⟨"US:102/b", "Where, under the terms of the gift, bequest, devise, or inheritance, the payment, crediting, or distribution thereof is to be made at intervals, then, to the extent that it is paid or credited or to be distributed out of income from property, it shall be treated for purposes of paragraph (2) as a gift, bequest, devise, or inheritance of income from property. Any amount included in the gross income of a beneficiary under subchapter J shall be treated for purposes of paragraph (2) as a gift, bequest, devise, or inheritance of income from property.", "installments 分列定期支付、贷记或应分配的本金和收益，beneficiaryIncomeJ 优先计入受益人应列总收入。specifiedOtherwiseIncome 对依法指定遗赠核期数和收益限定。taxedToGrantorOrAssignor 防止重复归属。"⟩,
+    ⟨"US:102/c/1", "Subsection (a) shall not exclude from gross income any amount transferred by or for an employer to, or for the benefit of, an employee.", "byOrForEmployer 与 toOrForEmployee 同时成立时，§102 的排除为零。"⟩,
+    ⟨"US:102/c/2", "For provisions excluding certain employee achievement awards from gross income, see section 74(c). For provisions excluding certain de minimis fringes from gross income, see section 132(e).", "员工分支给出 §§74(c)、132(e) 两条独立规则的地址。"⟩]
+  sources := ["https://uscode.house.gov/us/usc/t26/s102/", "https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapB-partIII-sec102.htm", "https://www.govinfo.gov/content/pkg/CFR-2025-title26-vol2/xhtml/CFR-2025-title26-vol2-sec1-102-1.html", "https://uscode.house.gov/us/usc/t26/s663/", "https://www.govinfo.gov/content/pkg/CFR-2025-title26-vol10/xhtml/CFR-2025-title26-vol10-sec1-663a-1.html", "https://uscode.house.gov/us/usc/t26/s74/", "https://uscode.house.gov/us/usc/t26/s132/", "https://www.govinfo.gov/content/pkg/USREPORTS-363/pdf/USREPORTS-363-278.pdf", "https://www.govinfo.gov/content/pkg/USREPORTS-305/pdf/USREPORTS-305-188.pdf"]
+  assumptions := ["金额用美分。每笔按实际取得方式、转让动机和双方身份归类。Lyeth 和解取得遗产可按继承判断。报酬、奖品、奖学金及离婚有关款项须先核专门规则。两个员工身份字段指同一雇主与员工。雇主兼有亲属身份时，须先查明该笔转让是否因雇佣关系而发生。争议未决时不能仅凭亲属身份勾选或清除这两个字段。", "各金额互不重叠。其他规则对所得归属、Subchapter J 和 §§61、671–677 的金额须先定。指定遗赠的金额或财产须在死亡或信托设立时可确定，已依法支付或贷记，且已剔除年金、剩余遗产等 §1.663(a)-1(b) 排除类别。期数按文书及 §1.663(a)-1(c) 对该受益人核定。specifiedOtherwiseIncome 仅容纳失去 §663(a)(1) 排除时本应按收益处理的数额，其他本金用 property。", "notExcludedBy102 仅列本条未排除的金额。员工奖励、微小福利和其他排除的资格、金额各按所引条文核算。"]
+  omissions := []
+  lemma := "TaxLaw.CheckFederalReceipts.gift_agrees"
+  rule := TaxLaw.CheckFederalReceipts.gift
+
+def «US:280E» : Site where
+  anchor := ⟨"US:280E", "f0a5d68323cba5b73f93e38c4c421cdddfe93d6eb4584063e17f55299d9d28ab"⟩
+  yearBasis := "PL 97-248 §351(c) 适用于 1982-09-03 后结束的税年于该日后支付或发生的金额。2025 完整历年在其中。2026-04-28 的分类变更及其过渡公告另核跨期税年。"
+  paragraphs := [
+    ⟨"US:280E", "No deduction or credit shall be allowed for any amount paid or incurred during the taxable year in carrying on any trade or business if such trade or business (or the activities which comprise such trade or business) consists of trafficking in controlled substances (within the meaning of schedule I and II of the Controlled Substances Act) which is prohibited by Federal law or the law of any State in which such trade or business is conducted.", "paidOrIncurredYear 和 inCarryingOnBusiness 确认本年营业款项。只有该营业或构成它的活动属于交易，表为 I 或 II，且联邦或同一经营所在州禁止该交易时，所列扣除、抵免才一并被拒。"⟩]
+  sources := ["https://uscode.house.gov/us/usc/t26/s280E/", "https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapB-partIX-sec280E.htm", "https://uscode.house.gov/us/usc/t21/s812/", "https://www.govinfo.gov/content/pkg/CFR-2025-title26-vol2/xhtml/CFR-2025-title26-vol2-sec1-61-3.html", "https://cdn.ca9.uscourts.gov/datastore/opinions/2015/07/09/13-70510.pdf", "https://cdn.ca9.uscourts.gov/datastore/opinions/2021/04/22/19-73078.pdf", "https://www.govinfo.gov/content/pkg/FR-2026-04-28/html/2026-08176.htm", "https://home.treasury.gov/news/press-releases/sb0471"]
+  assumptions := ["2025 完整历年，以适用会计方法的支付或发生年确定期间。按一项已划定的营业输入对应扣除与抵免的美分数。销货成本已用于计算毛利，不得再列作待扣支出。独立营业、共享费用及额度分摊须有依据。", "交易性质、当年《受控物质法》分类、联邦及各经营所在州的禁止状态按同一行为确定。州记录须足以核清全部有关经营地。州许可证并不能独自消除联邦禁令。", "结果二元组依次为因 §280E 被拒的扣除及抵免。两者为零时，实际可申领额仍依各自法律确定。"]
+  omissions := []
+  lemma := "TaxLaw.CheckFederalReceipts.claim_agrees"
+  rule := TaxLaw.CheckFederalReceipts.expenditure
+
+def «CA:17017@RTC17017.1961537» : Site where
+  anchor := ⟨"CA:17017@RTC17017.1961537", "41715998ce45910d6e53644aa8fc0ddf0151a8c57eb63c79394435bbbd70958d"⟩
+  yearBasis := "1961 年第 537 章修订。2023–24、2025–26 两次会期的同版正文一致，2025 年适用。"
+  paragraphs := [
+    ⟨"CA:17017@RTC17017.1961537/0", "“United States,” when used in a geographical sense, includes the states, the District of Columbia, and the possessions of the United States.", "在个人所得税法中以地理意义使用美国一词时，各州、哥伦比亚特区和美国属地均在明列范围内。其他意义的用法另查。"⟩]
+  sources := ["https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17017.", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17001.", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17018.", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17019."]
+  assumptions := ["词义、地方属于哪个主权或属地、是否另有特则须先核实。false 表示未落入本句明列范围。§§17018、17019 对州和外国另有定义。"]
+  omissions := []
+  lemma := "TaxLaw.CheckCaliforniaTerms.places"
+  rule := TaxLaw.CheckCaliforniaTerms.unitedStates
+
+def «CA:17029@RTC17029.19911179» : Site where
+  anchor := ⟨"CA:17029@RTC17029.19911179", "6b7fc39961af986bf2b283a6545a0cb7ed672becffaa2f1d6416c962bdd5f1a9"⟩
+  yearBasis := "依 1991 年第 117 章 §9 修订，1991-07-16 生效。2023–24 与 2025–26 会期的存续条款相同。"
+  paragraphs := [
+    ⟨"CA:17029@RTC17029.19911179/0", "The repeal of any provision of the Personal Income Tax Law shall not affect any act done or any right accruing or accrued, or any suit or proceeding had or commenced in any civil cause, before such repeal; but all rights and liabilities under such law shall continue, and may be enforced in the same manner, as if such repeal had not been made.", "逐项核对废止前已完成的行为、正在产生或已经取得的权利、已进行或已开始的民事诉讼或程序。个人所得税法下原有权利与义务继续存在，仍可按废止前的方式执行。"⟩]
+  sources := ["https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17029.", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17001.", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17029.5.", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17034."]
+  assumptions := ["先确定确有加州个人所得税法条款被废止，所列各项适用该旧法。每一行为、权利、民事诉讼、民事程序及责任各算一次。权利从开始产生时算，诉讼或程序从已经开始或进行时算，义务按发生时点核定。", "填法律上的发生日和废止生效日。两件事同日时还须确定是否先于废止。noPriorItemShown 只表示当前这项没有证明在废止前已存在。其他足以保全的事项及特别过渡条款逐一另核。"]
+  omissions := []
+  lemma := "TaxLaw.CheckCaliforniaTerms.enforce"
+  rule := TaxLaw.CheckCaliforniaTerms.preserve
+
+def «CA:17038@RTC17038.198332382.5» : Site where
+  anchor := ⟨"CA:17038@RTC17038.198332382.5", "747dc0d50fb98dde1907e6a8bec2a23c7524fe426e2bbd65720a8a922166aecd"⟩
+  yearBasis := "1983 年第 323 章 §82.5，自 1983-07-01 生效。1984 年起以租金等值调整自住房口径。两次会期相同。"
+  paragraphs := [
+    ⟨"CA:17038@RTC17038.198332382.5/0", "(a) For purposes of this part, unless expressly otherwise provided, for taxable years beginning before January 1, 1984, references to the California Consumer Price Index shall mean the California Consumer Price Index for All Urban Consumers (old series).", "(a) 本部以加州居民消费价格指数作参照时，如无明文另定，对 1984 年以前开始的税年取旧的全体城市消费者指数。"⟩,
+    ⟨"CA:17038@RTC17038.198332382.5/1", "(b) For taxable years beginning on or after January 1, 1984, references to the California Consumer Price Index shall mean the California Consumer Price Index for All Urban Consumers as modified for rental equivalence homeownership (new series).", "(b) 1984-01-01 起开始的税年，包括 2025 年，采用以租金等值调整自住房的全体城市消费者指数。"⟩]
+  sources := ["https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17038.", "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17041."]
+  assumptions := ["beginsIn 是所引税年起日的公历年份。otherIndexGoverns 只用于已核有明文特则适用其他指数的情形。实际指数值、起讫月份、取整和调档按征税条款另算。"]
+  omissions := []
+  lemma := "TaxLaw.CheckCaliforniaTerms.prices"
+  rule := TaxLaw.CheckCaliforniaTerms.series
+
+def «US:110» : Site where
+  anchor := ⟨"US:110", "e0ab8a2860a07f8572119389da075230643d9b2b0e8a078d8e26fe0640dcfb5e"⟩
+  yearBasis := "P.L. 105-34 §1213(e) 规定新 §110 适用于 1997 年 8 月 5 日以后签订的租约。现行 26 CFR §1.110-1(d) 适用于 2000 年 10 月 5 日起订立的租约。按适用该规章的 2025 年租赁计算。"
+  paragraphs := [
+    ⟨"US:110/a", "Gross income of a lessee does not include any amount received in cash (or treated as a rent reduction) by a lessee from a lessor—", "就出租人以现金或减租给予的补贴，核定承租人可从总所得排除的金额。"⟩,
+    ⟨"US:110/a/1", "under a short-term lease of retail space, and", "租约或其他使用安排须属短期零售租赁。"⟩,
+    ⟨"US:110/a/2", "for the purpose of such lessee’s constructing or improving qualified long-term real property for use in such lessee’s trade or business at such retail space,", "款项须按约用于此处经营用合格长期不动产的建造或改良。用途符合部分和其他款项分开。"⟩,
+    ⟨"US:110/a", "but only to the extent that such amount does not exceed the amount expended by the lessee for such construction or improvement.", "排除额取合格实支与补贴孰低。三类及时支出均核算，另列未获排除的余额。"⟩,
+    ⟨"US:110/b", "Qualified long-term real property constructed or improved in connection with any amount excluded from a lessee’s income by reason of subsection (a) shall be treated as nonresidential real property of the lessor (including for purposes of section 168(i)(8)(B)).", "出租人将有关部分按自有非住宅不动产处理，包括 §168(i)(8)(B)。无相反书面通知时视为全额用于合格开支。所得排除独立于出租人的实际处理。"⟩,
+    ⟨"US:110/c", "For purposes of this section—", "下列三个定义共同限制排除。"⟩,
+    ⟨"US:110/c/1", "The term “qualified long-term real property” means nonresidential real property which is part of, or otherwise present at, the retail space referred to in subsection (a) and which reverts to the lessor at the termination of the lease.", "须位于该零售场所或为其组成部分、属于非住宅不动产且租约终止时归出租人。剔除 §1245 财产。"⟩,
+    ⟨"US:110/c/2", "The term “short-term lease” means a lease (or other agreement for occupancy or use) of retail space for 15 years or less (as determined under the rules of section 168(i)(3)).", "依 §168(i)(3) 计入应合并期间后，最长十五年。恰满 180 个月合格，再多零头不符。"⟩,
+    ⟨"US:110/c/3", "The term “retail space” means real property leased, occupied, or otherwise used by a lessee in its trade or business of selling tangible personal property or services to the general public.", "承租人用来向社会公众销售有形动产或服务。包括相应的后勤和管理空间。"⟩,
+    ⟨"US:110/d", "Under regulations, the lessee and lessor described in subsection (a) shall, at such times and in such manner as may be provided in such regulations, furnish to the Secretary—", "有合格金额时，双方分别在支付年度、收到年度按期申报所得税时附声明，含有效延期。可合并多项声明，漏报按租约分别处理。"⟩,
+    ⟨"US:110/d/1", "information concerning the amounts received (or treated as a rent reduction) and expended as described in subsection (a), and", "依规章列双方身份、有关母公司、对方地址及税号、税年、店址和补贴。出租人列按自有非住宅不动产处理的金额，承租人列合格金额。"⟩,
+    ⟨"US:110/d/2", "any other information which the Secretary deems necessary to carry out the provisions of this section.", "按财政部长要求补齐其他资料。申报罚则及免责要件另按 §§6721、6724 判断。"⟩]
+  sources := ["https://uscode.house.gov/us/usc/t26/s110/", "https://www.govinfo.gov/content/pkg/CFR-2025-title26-vol2/pdf/CFR-2025-title26-vol2-sec1-110-1.pdf", "https://uscode.house.gov/us/usc/t26/s168/", "https://uscode.house.gov/us/usc/t26/s1245/", "https://uscode.house.gov/us/usc/t26/s6721/"]
+  assumptions := ["一项对应的零售场地租约、补贴和用途，金额为美分。若补贴只部分约定作合格用途，先分开录入。款项由出租人以现金或减租交付，依本规在本次税年核算。其他来源和不合格用途另核。", "依 §168(i)(3) 核定租用期限并计满月及零头。查续期权及续约时公允租金例外、同物或实质相似物的有关服务合同、同物连续租约及关联当事人。零售含对公众销售有形动产或服务及支持该业务的场所。saleOrSupportingSpace 须核实所租场所本身属于非住宅不动产，供该承租人在此经营。", "逐笔核实没有重复的合格工程支出，分别填收款税年内、税年结束后八个半月内、往年未提过折旧而本次获报销三项。用途由租约明定或在租期内付款前以合格附加协议约定。无须追踪款项流向，但须保存支出证据。", "writtenNoticeOfActualUse 表示出租人收到承租人的准确书面通知。确有合格补贴时双方按各自年度申报。全额未使用、通知内容有争议、超出补贴的改良成本和一般税法后果另核。qualifiedAmountToReport 只表示承租人有实际合格金额。为 false 时，出租人的附声明义务须结合已付补贴、书面通知及支出推定另核。"]
+  omissions := ["合格支出为零又无相反书面通知时，出租人按全额使用推定处理。该方是否须附书面说明，不能仅由承租人无合格金额的标志推定。"]
+  lemma := "TaxLaw.CheckWorkplace.lease_agrees"
+  rule := CheckWorkplace.construction
+
+def «US:119» : Site where
+  anchor := ⟨"US:119", "48c7b84b89d7dfaf235de005e49fec400daae641f1c26675ceb34d421866463b"⟩
+  yearBasis := "以 2025 年有效 §119(a)–(d) 为准。P.L. 95-427 §4 规定餐费、是否接受及家庭成员，P.L. 95-615 §205 加入外国营地。校园和医疗中心规定已施行，P.L. 105-206 §5002 对雇员供餐规定严格过半。"
+  paragraphs := [
+    ⟨"US:119/a", "There shall be excluded from gross income of an employee the value of any meals or lodging furnished to him, his spouse, or any of his dependents by or on behalf of his employer for the convenience of the employer, but only if—", "雇主或代其为雇主便利向雇员、其配偶或受扶养人提供的实物食宿，按以下条件从雇员总所得排除。"⟩,
+    ⟨"US:119/a/1", "in the case of meals, the meals are furnished on the business premises of the employer, or", "餐食须由雇主在营业场所供给。允许改领额外现金报酬时另按 IRS 规则处理。"⟩,
+    ⟨"US:119/a/2", "in the case of lodging, the employee is required to accept such lodging on the business premises of his employer as a condition of his employment.", "住宿须在雇主营运场所，接受住宿为履行职务所必需。"⟩,
+    ⟨"US:119/b", "For purposes of subsection (a)—", "对 (a) 同时依下列特别规定核实。"⟩,
+    ⟨"US:119/b/1", "In determining whether meals or lodging are furnished for the convenience of the employer, the provisions of an employment contract or of a State statute fixing terms of employment shall not be determinative of whether the meals or lodging are intended as compensation.", "合同或州法是否将其称为报酬，不能单凭此点认定便利。"⟩,
+    ⟨"US:119/b/2", "In determining whether meals are furnished for the convenience of the employer, the fact that a charge is made for such meals, and the fact that the employee may accept or decline such meals, shall not be taken into account.", "判断用餐便利时，收费与否和可否拒餐均不决定结论。额外现金选择另核。"⟩,
+    ⟨"US:119/b/3/A", "If—", "雇员支付固定餐费时查两项条件。"⟩,
+    ⟨"US:119/b/3/A/i", "an employee is required to pay on a periodic basis a fixed charge for his meals, and", "须定期强制缴纳固定餐费。"⟩,
+    ⟨"US:119/b/3/A/ii", "such meals are furnished by the employer for the convenience of the employer,", "雇主供餐须满足便利条件。"⟩,
+    ⟨"US:119/b/3/A", "there shall be excluded from the employee’s gross income an amount equal to such fixed charge.", "符合条件的固定缴款从雇员收入排除，单列金额。"⟩,
+    ⟨"US:119/b/3/B", "Subparagraph (A) shall apply—", "还须依下列两项判断。"⟩,
+    ⟨"US:119/b/3/B/i", "whether the employee pays the fixed charge out of his stated compensation or out of his own funds, and", "以约定薪酬扣付或从自有资金交付，都可符合。"⟩,
+    ⟨"US:119/b/3/B/ii", "only if the employee is required to make the payment whether he accepts or declines the meals.", "接受和拒绝用餐均须缴款。"⟩,
+    ⟨"US:119/b/4", "All meals furnished on the business premises of an employer to such employer’s employees shall be treated as furnished for the convenience of the employer if, without regard to this paragraph, more than half of the employees to whom such meals are furnished on such premises are furnished such meals for the convenience of the employer.", "先逐人核定便利。该场所受餐雇员中符合者严格过半，即该场所给本雇员的所有餐食视为便利。恰半不足。"⟩,
+    ⟨"US:119/c/1", "In the case of an individual who is furnished lodging in a camp located in a foreign country by or on behalf of his employer, such camp shall be considered to be part of the business premises of the employer.", "在外国为有关雇员提供合格营地时，视作营业场所。便利及就业要求仍须核实。"⟩,
+    ⟨"US:119/c/2", "For purposes of this section, a camp constitutes lodging which is—", "营地同时具备以下三项。"⟩,
+    ⟨"US:119/c/2/A", "provided by or on behalf of the employer for the convenience of the employer because the place at which such individual renders services is in a remote area where satisfactory housing is not available on the open market,", "工作地偏远，无适宜的公开市场住房，雇主为经营需要提供。"⟩,
+    ⟨"US:119/c/2/B", "located, as near as practicable, in the vicinity of the place at which such individual renders services, and", "在现实可行范围内尽量接近工作地点。"⟩,
+    ⟨"US:119/c/2/C", "furnished in a common area (or enclave) which is not available to the public and which normally accommodates 10 or more employees.", "地处公众不得进入的集中区域，通常可容纳至少十名雇员。"⟩,
+    ⟨"US:119/d/1", "In the case of an employee of an educational institution, gross income shall not include the value of qualified campus lodging furnished to such employee during the taxable year.", "教育机构向其雇员提供的合格校园住所，按本款排除价值。"⟩,
+    ⟨"US:119/d/2", "Paragraph (1) shall not apply to the extent of the excess of—", "租金不足额内的利益不能凭本款排除。"⟩,
+    ⟨"US:119/d/2/A", "the lesser of—", "先取下列两项较小值。"⟩,
+    ⟨"US:119/d/2/A/i", "5 percent of the appraised value of the qualified campus lodging, or", "合格住所估价的 5%。"⟩,
+    ⟨"US:119/d/2/A/ii", "the average of the rentals paid by individuals (other than employees or students of the educational institution) during such calendar year for lodging provided by the educational institution which is comparable to the qualified campus lodging provided to the employee, over", "机构提供的可比住房当年由非雇员、非学生居民支付的平均租金。以合计和人数精算。"⟩,
+    ⟨"US:119/d/2/B", "the rent paid by the employee for the qualified campus lodging during such calendar year.", "减去雇员当年实付租金，差额最低为零。"⟩,
+    ⟨"US:119/d/2", "The appraised value under subparagraph (A)(i) shall be determined as of the close of the calendar year in which the taxable year begins, or, in the case of a rental period not greater than 1 year, at any time during the calendar year in which such period begins.", "原则上按本税年起始历年的年末估价。租期不超过一年时，可用起租历年内任一估价日。"⟩,
+    ⟨"US:119/d/3", "For purposes of this subsection, the term “qualified campus lodging” means lodging to which subsection (a) does not apply and which is—", "先判断 (a)。已经符合普通住宿排除的住所直接依 (a) 处理。"⟩,
+    ⟨"US:119/d/3/A", "located on, or in the proximity of, a campus of the educational institution, and", "须在机构校园内或附近。"⟩,
+    ⟨"US:119/d/3/B", "furnished to the employee, his spouse, and any of his dependents by or on behalf of such institution for use as a residence.", "由机构或代表机构提供给雇员及合格家庭成员用作住宅。"⟩,
+    ⟨"US:119/d/4", "For purposes of this subsection—", "依本款定义辨认供给机构。"⟩,
+    ⟨"US:119/d/4/A", "The term “educational institution” means—", "合格机构包括以下两类。"⟩,
+    ⟨"US:119/d/4/A/i", "an institution described in section 170(b)(1)(A)(ii) (or an entity organized under State law and composed of public institutions so described), or", "符合 §170(b)(1)(A)(ii) 的学校或按州法由该类公立机构组成的实体。"⟩,
+    ⟨"US:119/d/4/A/ii", "an academic health center.", "包括学术医疗中心。"⟩,
+    ⟨"US:119/d/4/B", "For purposes of subparagraph (A), the term “academic health center” means an entity—", "学术医疗中心同时满足以下三项。"⟩,
+    ⟨"US:119/d/4/B/i", "which is described in section 170(b)(1)(A)(iii),", "实体符合 §170(b)(1)(A)(iii)。"⟩,
+    ⟨"US:119/d/4/B/ii", "which receives (during the calendar year in which the taxable year of the taxpayer begins) payments under subsection (d)(5)(B) or (h) of section 1886 of the Social Security Act (relating to graduate medical education), and", "税年开始的历年内收到《社会保障法》§1886(d)(5)(B) 或 (h) 医学教育付款。"⟩,
+    ⟨"US:119/d/4/B/iii", "which has as one of its principal purposes or functions the providing and teaching of basic and clinical medical science and research with the entity’s own faculty.", "以自有师资提供和教授基础及临床医学科学及研究，属于其主要职能之一。"⟩]
+  sources := ["https://uscode.house.gov/us/usc/t26/s119/", "https://www.govinfo.gov/content/pkg/CFR-2025-title26-vol2/pdf/CFR-2025-title26-vol2-sec1-119-1.pdf", "https://www.irs.gov/pub/irs-prior/p15b--2025.pdf#page=19", "https://www.irs.gov/pub/irs-prior/p525--2025.pdf", "https://uscode.house.gov/us/usc/t26/s1372/", "https://uscode.house.gov/us/usc/t26/s170/", "https://uscode.house.gov/us/usc/t42/s1395ww/"]
+  assumptions := ["先核定雇员关系、依法归属的配偶或受扶养人、§1372 超过 2% 的 S 公司股东等排除情形。实物由雇主或代其提供。额外现金选择单列。可改领现金的住宿不具备就业所必需的条件。", "雇主的实质非报酬性业务理由须据实际工作独立核实。雇佣条款和州法的薪酬分类不决定结论。判断便利时忽略收费和是否可拒餐。人数按同一雇主场所获供餐的雇员计算，逐人先查理由，勿计家属。", "benefitCents 为按估价及个人已付费用核实的实物利益额。periodicChargePaidCents 只填雇员本人已付、定期固定且未计入实物利益的餐费。拒餐时实物利益填零，不得重复排除。", "营地仅填写雇主因该雇员在偏远地工作而提供的住所。校园由任职机构提供作住宅，须核实学校或医疗中心法定资格、估价日期及本年非雇员非学生可比租金。租金和补贴估值均用美分，校园计算按 partsPerCent 还原。"]
+  omissions := ["定额餐费依据 (b) 引句采用 (a) 营运场所条件。若在场所以外供餐而主张 (b)(3) 独立排除强制费用，仍需另核适用依据。"]
+  lemma := "TaxLaw.CheckWorkplace.benefits_agree"
+  rule := CheckWorkplace.furnished
 
 private def sites0 : List Site := [
   «CA:104@RTC104.1939154»,
@@ -54860,7 +54994,14 @@ private def sites37 : List Site := [
   «CA:5782@RTC5782.1972665»,
   «CA:5783@RTC5783.1983128135»,
   «CA:5790@RTC5790.19802856»,
-  «US:911»]
+  «US:911»,
+  «CA:17017@RTC17017.1961537»,
+  «CA:17029@RTC17029.19911179»,
+  «CA:17038@RTC17038.198332382.5»,
+  «US:102»,
+  «US:110»,
+  «US:119»,
+  «US:280E»]
 
 def sites : List Site := [sites0, sites1, sites2, sites3, sites4, sites5, sites6, sites7, sites8, sites9, sites10, sites11, sites12, sites13, sites14, sites15, sites16, sites17, sites18, sites19, sites20, sites21, sites22, sites23, sites24, sites25, sites26, sites27, sites28, sites29, sites30, sites31, sites32, sites33, sites34, sites35, sites36, sites37].flatten
 
@@ -57630,7 +57771,23 @@ private def theorems42 : List String := [
   "TaxLaw.CheckRacehorseTaxes.total_agrees",
   "TaxLaw.CheckRacehorseTaxes.transfer_answer",
   "TaxLaw.CheckRacehorseTaxes.unpaid_at_five_vs_accepted_at_five",
-  "TaxLaw.CheckRacehorseTaxes.year_answer"]
+  "TaxLaw.CheckRacehorseTaxes.year_answer",
+  "TaxLaw.CheckFederalReceipts.claim_agrees",
+  "TaxLaw.CheckFederalReceipts.claim_exact",
+  "TaxLaw.CheckFederalReceipts.employer_and_assignment",
+  "TaxLaw.CheckFederalReceipts.gift_agrees",
+  "TaxLaw.CheckFederalReceipts.gift_exact",
+  "TaxLaw.CheckFederalReceipts.installment_boundary",
+  "TaxLaw.CheckFederalReceipts.local_prohibition",
+  "TaxLaw.CheckFederalReceipts.matched_state_required",
+  "TaxLaw.CheckFederalReceipts.split_receipts",
+  "TaxLaw.CheckCaliforniaTerms.enforce",
+  "TaxLaw.CheckCaliforniaTerms.places",
+  "TaxLaw.CheckCaliforniaTerms.prices",
+  "TaxLaw.CheckWorkplace.benefits_agree",
+  "TaxLaw.CheckWorkplace.information_to_lessor",
+  "TaxLaw.CheckWorkplace.lease_agrees",
+  "TaxLaw.CheckWorkplace.strict_majority"]
 
 def theorems : List String := [theorems0, theorems1, theorems2, theorems3, theorems4, theorems5, theorems6, theorems7, theorems8, theorems9, theorems10, theorems11, theorems12, theorems13, theorems14, theorems15, theorems16, theorems17, theorems18, theorems19, theorems20, theorems21, theorems22, theorems23, theorems24, theorems25, theorems26, theorems27, theorems28, theorems29, theorems30, theorems31, theorems32, theorems33, theorems34, theorems35, theorems36, theorems37, theorems38, theorems39, theorems40, theorems41, theorems42].flatten
 

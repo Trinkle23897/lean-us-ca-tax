@@ -266,6 +266,9 @@ def exemptionAnalysisRows (x : OrganizationalFacts) : TradeRows :=
   let utility := x.special.bind fun t => match t with | .mutualForm a => some a | _ => none
   let coal := x.special.bind fun t => match t with | .coalLiability a => some a | _ => none
   let prem := x.special.bind fun t => match t with | .insurer _ a b c d => some (a,b,c,d) | _ => none
+  let designation := x.designation.filter (·.within501p2)
+  let amountDueToError := (designation.map (·.incomeTaxOverpaymentDueToError)).getD 0
+  let authority := (v.sanctions.map (·.creditOrRefund)).getD .none
   let qual (f : Bool × Bool × Nat × Nat → Bool) := ok (prem.any f)
   let flow (t : PowerPayment) := cashProjection utility (fun q => utilityReceipt q t)
   let branch (k : EntityIncomeLaw.PublicClass) := ok (x.elect.any (fun t => t.organizationClass == k))
@@ -436,12 +439,19 @@ def exemptionAnalysisRows (x : OrganizationalFacts) : TradeRows :=
       [ok (v.sanctions.any (fun z => z.exemptionAndApplicationSuspended))]],
      List.replicate 6 [ok (x.designation.any (fun z => z.within501p2))],
      [[ok (v.sanctions.any (fun z => z.exemptionAndApplicationSuspended))]],
-     List.replicate 3 [num (x.designation.map (fun z => z.firstPublicationStamp))],
-     [[num (x.designation.bind EntityIncomeLaw.Designations.allRescindedStamp)],
+     [[num (designation.map (fun z => max 20031111 z.firstPublicationStamp))],
+      [num (designation.map (·.firstPublicationStamp))],
+      [countIf designation.isSome 20031111],
+      [num (designation.bind EntityIncomeLaw.Designations.allRescindedStamp)],
       [ok (v.sanctions.any (fun z => z.cannotDeductContributionsUnderFederalTitle))],
-      [ok (v.sanctions.any (fun z => z.challengeOfDesignationPeriodDenialOrSuspensionBarredHere))]],
-     List.replicate 6 [val (v.sanctions.any fun z => z.creditOrRefund != .none) ((x.designation.map EntityIncomeLaw.Designations.incomeTaxOverpaymentDueToError).getD 0)],
-     [[ok (v.sanctions.any (fun z => z.irsMustUpdateListAndPublishNotice))],
+      [ok (v.sanctions.any (fun z => z.challengeOfDesignationPeriodDenialOrSuspensionBarredHere))],
+      [ok (designation.any EntityIncomeLaw.overpaid)],
+      [ok (designation.any (·.exemptionSuspendedForOneOrMorePeriods))],
+      [ok (designation.any (·.everyDesignationFoundErroneousByAuthority))],
+      [val (amountDueToError > 0) amountDueToError],
+      [val (authority == .mandatoryWithInterest amountDueToError) amountDueToError],
+      [val (authority == .permittedDespiteBarWithInterest amountDueToError) amountDueToError],
+      [ok (v.sanctions.any (fun z => z.irsMustUpdateListAndPublishNotice))],
       [ok (v.counselDenied.any (fun z => z))],
       [advise EntityIncomeLaw.practicesAllowed],
       [advise EntityIncomeLaw.CreditPractice.tailored],

@@ -100,14 +100,14 @@ def amount (v : Interest) :=
   if qualifying v then v.interestPaid-v.otherDeductibleOrExcluded127-v.earningsFrom529LoanRepayment else 0
 
 def student (h : Household) (v : Interest) (magi : Int) : Int :=
-  A.studentLoanDeduction {h with studentLoanInterest := amount v} magi
+  LoanRounding.forHousehold {h with studentLoanInterest := amount v} magi
 
 theorem no_double_spending (v : Interest) :
     amount v ≤ v.interestPaid-v.otherDeductibleOrExcluded127-v.earningsFrom529LoanRepayment := by
   unfold amount; split <;> omega
 
 theorem declining_interest (h : Household) (v : Interest) (a b : Int) (l : a ≤ b) :
-    student h v b ≤ student h v a := A.studentLoanDeduction_antitone _ l
+    student h v b ≤ student h v a := LoanRounding.household_decreasing _ l
 
 def studentInterest : Article "US:221" := ⟨direct
   (fun x : Household × Interest × Int => qualifying x.2.1)

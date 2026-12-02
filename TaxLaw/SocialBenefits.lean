@@ -1,5 +1,6 @@
 import California.SpecialIncome
 import TaxCode.Individual.A.AGI
+import TaxLaw.LoanRounding
 
 namespace TaxLaw.Benefits
 open TaxCode.Individual Lean
@@ -58,12 +59,15 @@ def taxable (e : Election) (h : Household) (apart : Bool) (base : Int) :=
       (roundDollar (alternate40 e h apart base) 40)
 
 def steps (h : Household) (apart : Bool) : Option Election → A.AgiSteps
-  | none => A.agiSteps h apart
+  | none =>
+    let s := A.agiSteps h apart
+    let sli := LoanRounding.forHousehold h s.magi221
+    {s with sli, agi := s.magi221 - sli}
   | some e =>
     let base := A.agiBase h
     let ss := taxable e h apart base
     let m := base + ss
-    let sli := A.studentLoanDeduction h m
+    let sli := LoanRounding.forHousehold h m
     {base, ss, ss0 := ss, magi219 := m, ira := 0, magi221 := m, sli, agi := m - sli}
 
 end TaxLaw.Benefits
