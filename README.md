@@ -10,6 +10,8 @@
 
 对照项目包括 [CraneQ](https://github.com/craneq-io/engine)、[us-tax-code-lean](https://github.com/kavanaghpatrick/us-tax-code-lean)、[us-tax-model](https://github.com/emmilco/us-tax-model)、[PolicyEngine US](https://github.com/PolicyEngine/policyengine-us) 和 [RuleSpec US](https://github.com/TheAxiomFoundation/rulespec-us)。
 
+**对照结果持续更新。** 首批已核完 2025 年五种申报身份的联邦普通所得税、加州普通所得税和加州 1% 附加税。按 IRS 与 FTB 的税表和计算步骤复算，1,529,670 个金额与本项目相同。和 PolicyEngine 算得不一样的每一项都可以导出。[查看差异、依据和复跑方法](CROSS_VALIDATION.md)
+
 **整条法律解释经外部人工审定的有 0 / 9,284 个。** 下表按有正文的条文版本计数。同号的不同版本分别计数。
 
 | 范围 | 已逐段建模 | 有条文复算入口 | 已核对所列范围 | 仍有缺项 | 待补复算入口 | 外部人工审定 |
