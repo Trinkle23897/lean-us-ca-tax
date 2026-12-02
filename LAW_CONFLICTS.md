@@ -1,6 +1,28 @@
 # 2025 年联邦与加州税法冲突记录
 
-更新于 2026 年 12 月 1 日。主清单采用联邦 Title 26 的第 119-138 发布版和加州《税收与税务法典》（RTC）2025–26 会期正文，计算年度为 2025 年。历史交易、追溯修法和将来才开始适用的规定分别注明日期。
+更新于 2026 年 12 月 2 日。主清单采用联邦 Title 26 的第 119-138 发布版和加州《税收与税务法典》（RTC）2025–26 会期正文，计算年度为 2025 年。历史交易、追溯修法和将来才开始适用的规定分别注明日期。
+
+<a id="review-13"></a>
+
+## 13 个疑点的复核结论
+
+按 2025 税年和所列事实复算。下表每个条号链接到判断、算例和原始法源。两项已能在限定前提下给出直接结论。其余 11 项中，有些差异能定位到某一行，完整适用范围仍需补证。另有 [16 份申报的总税差额](CROSS_VALIDATION.md#totals-16) 来自允许的填报精度和取整顺序，在对照表中另列。
+
+| 条文 | 对照结果 | 模型处理或仍需核实的事项 |
+|---|---|---|
+| [IRC §221](SECTION_REVIEWS.md#us-221) | **已核清。** §529(c)(9) 同时列还本和付息。用 $200 免税收益还本，其他合格利息为 $2,000，法定扣除降至 $1,800。 | 只扣付息收益会得到 $2,000。按 §221(e)(1) 计入两种免税收益，先核实债务归属和分配。 |
+| [RTC §17016](SECTION_REVIEWS.md#ca-17016) | **已核清。** 州沿用合法的 53 周联邦税年时，按实际期间判断是否超过九个月。 | 371 天全年在州内者触发可反驳推定。依据州法与计期条例推得，未找到 FTB 专门就此例的裁示。 |
+| [IRC §63](SECTION_REVIEWS.md#us-63) | 户主申报身份与 §7703 婚姻状态可能不同。分报配偶另报零收入表、印度税约学生也有差额。 | 三类事实分别输出法条数和工作表数。另核身份、被申领资格及申报口径。 |
+| [IRC §110](SECTION_REVIEWS.md#us-110) | 付款 $10,000，实际合格支出 $7,000，无相反书面通知时，承租人和出租人可分别报 $7,000 与 $10,000。 | 若实际支出为零，出租人是否须附说明单独待核。 |
+| [IRC §119](SECTION_REVIEWS.md#us-119) | 场外餐值不满足 (a) 的场所条件。 | 强制固定餐费能否单独排除仍缺直接依据。 |
+| [IRC §151](SECTION_REVIEWS.md#us-151) | 加回 §911 毛排除额与照 Schedule 1-A 第 2b、2c 行填报，示例得 $6,000 和 $5,400。 | 按 Form 2555 第 43、44、50 行定位差额。另已核清双人第 34 行的取整。 |
+| [IRC §1012](SECTION_REVIEWS.md#us-1012) | 同年 1099-B 说明以 2010 年末为界，修订后法条及 Pub. 550 用 2011 年末。 | 纳税人一般规则依修法。核实账户选择、转入日和先前税基。 |
+| [IRC §1091](SECTION_REVIEWS.md#us-1091) | §860F(d) 的 REMIC 剩余权益适用前后各六个月。示例中不得扣除 $40。 | 单批直接买入可算。多笔竞争、关联人及持期重叠另核。 |
+| [IRC §1202](SECTION_REVIEWS.md#us-1202) | Schedule D 说明 D-8 指向 6251 第 13 行有误。专表和说明均指向 **2h**。 | 采用 2h。第 13 行独立计算。另核发行资格、回购与多档共用额度。 |
+| [IRC §1212](SECTION_REVIEWS.md#us-1212) | S 年仍消耗结转期。内含利得税例中可用旧损 $2,400，$2,600 到期。 | 分开跟踪第 19 行的已用损失与内含利得结转。多组或混合损失另核。 |
+| [IRC §1411](SECTION_REVIEWS.md#us-1411) | 按 2025 门槛重算规章的 ESBT 算例，税额 $925.30。K-1 的 H 码正负处理有别。 | 8960 第 5c 行参考拟议规章。境外选择、处置方法、扣除分配和递延须另核。 |
+| [RTC §5768](SECTION_REVIEWS.md#ca-5768) | 跨 2023–25 年的普通税记录分别计满五年，最晚到 2030 年 1 月 1 日。 | 先前义务继续列出。应税类型、法定所在地和特殊到期日另核。 |
+| [RTC §41007.2](SECTION_REVIEWS.md#ca-41007-2) | 10 月起，一路固定电话两号均通为 49 美分，仅通 988 时按 911 并发量计零。 | 仅通 911 时按两种定义分别得 49 美分与零，保留待核。 |
 
 ## 阅读与复算
 
@@ -8,7 +30,7 @@
 
 这里收录逐条审读和复算中已发现的分歧，包括条文互相抵触、条文与办税说明给出不同结果、疑似错引和已查明的改号。判断是否冲突，要先对齐税种、纳税人、事件和日期。核实了一项差异由例外、授权或生效日期解释的，保留原疑点和解决依据。
 
-联邦 1,900 个版本、加州 7,384 个版本均有原文、条号核对和机器审读记录。对 33,336 处带条号引用和 28,277 处相对引用核对过所在原句。条文复算规则涉及 2,390 个版本，其中 1,989 个在列明的前提下逐段有解释，401 个仍有缺项，另有 6,894 个待补复算入口。已由其他 AI 审读者逐条查法源、再对照计算的有 55 个版本。其中 42 个在所列前提下核清直接效果，13 个仍有具体问题。整条法律解释的外部独立审定数为 0。尚未发现的冲突仍可能影响结论。[本轮交叉验证](CROSS_VALIDATION.md) · [实际复核记录](SECTION_REVIEWS.md) · [逐条复核范围](README.md) · [审定条件](TaxLaw/Whole.lean)
+联邦 1,900 个版本、加州 7,384 个版本均有原文、条号核对和机器审读记录。对 33,336 处带条号引用和 28,277 处相对引用核对过所在原句。条文复算规则涉及 2,390 个版本，其中 1,989 个在列明的前提下逐段有解释，401 个仍有缺项，另有 6,894 个待补复算入口。已由其他 AI 审读者逐条查法源、再对照计算的有 55 个版本。其中 44 个在所列前提下核清直接效果，11 个仍有具体问题。整条法律解释的外部独立审定数为 0。尚未发现的冲突仍可能影响结论。[本轮交叉验证](CROSS_VALIDATION.md) · [实际复核记录](SECTION_REVIEWS.md) · [逐条复核范围](README.md) · [审定条件](TaxLaw/Whole.lean)
 
 后文标明哪一种解释有法规、判决或办税机关的具体支持。不同解释会改变结果而依据未定时，算例列出两个金额或返回待核。模型漏算、事实输入矛盾和联邦与加州有意采用不同税制，分别说明原因。涉及实际申报的未决解释，应由熟悉相应税种的专业人士结合交易资料核实。
 
@@ -652,7 +674,7 @@ Lean 证明　[section529_principal](TaxLaw/IndependentLoan.lean#L214) · [unkno
 单身、净合格利息 2,500 美元、修改后收入 85,003 美元，削减 0.50 美元，保留 2,499.50 美元，整美元申报 2,500 美元。相同家庭收入改为 99,997 美元，利息 2,499 与 2,500 分别保留 0.4998 与 0.5000 美元，应报 0 与 1 美元。`half_dollar_boundaries` 和 `preserve_fractional_cents` 验证了半美元、合报和分以下精度。
 
 
-在工资 85,003 美元、实付州税 15,754 美元的合成申报中，过早取整使扣除少 1 美元，又碰到换税表档，联邦总税多了 11 美元。该处已修正。工资 85,005 美元、州税 15,756 美元时，工作表允许的两种比率精度却仍会产生 11 美元差额。[§6102(c)](https://uscode.house.gov/us/usc/t26/s6102/) · [1040 说明第 99 页](https://www.irs.gov/pub/irs-prior/i1040gi--2025.pdf#page=99) · [按行对照](CROSS_VALIDATION.md#emmilco)
+在工资 85,003 美元、实付州税 15,754 美元的合成申报中，过早取整使扣除少 1 美元，又碰到换税表档，联邦总税多了 11 美元。该处已修正。工资 85,005 美元、州税 15,756 美元时，只有全精度比率结合整美元申报才会多出 11 美元。保留美分或把比率取到三位小数，都会落回较低的查表区间。[§6102(c)](https://uscode.house.gov/us/usc/t26/s6102/) · [1040 说明第 99 页](https://www.irs.gov/pub/irs-prior/i1040gi--2025.pdf#page=99) · [按行对照](CROSS_VALIDATION.md#emmilco)
 
 Lean 证明　[exact_half_only](TaxLaw/IndependentLoan.lean#L104) · [preserve_fractional_cents](TaxLaw/IndependentLoan.lean#L240) · [borrower_half_dollar](TaxLaw/ReturnRounding.lean#L21) · [borrower_exact_ratio](TaxLaw/ReturnRounding.lean#L26)
 
@@ -680,7 +702,7 @@ Lean 证明　[lease_result](TaxLaw/IndependentWorkplace.lean#L25) · [partial_m
 
 现行规章汇编仍载 §1.119-1(a)(3)(i) 对员工自选付费餐食的否定及 (a)(2)(ii)(e) 的“几乎全体”标准。对 2025 年采较后制定的 §119(b)(2)、(4)。可以拒餐与可以换取额外现金是两项不同事实。[规章旧表述](https://www.govinfo.gov/content/pkg/CFR-2025-title26-vol2/pdf/CFR-2025-title26-vol2-sec1-119-1.pdf#page=2) · [雇主指南](https://www.irs.gov/pub/irs-prior/p15b--2025.pdf#page=18)
 
-- 雇主为自身便利在其营运场所以外供餐，员工拒餐仍须定期付 $225。旧逐段的 `provided` 返回餐值排除 $0、费用排除 $225。新入口判场外不适用。§119(b) 起句限定本款服务于 (a)，(a)(1) 要求在营运场所供餐。(b)(3) 本身只另列固定收费和雇主便利。新入口采前一限制。我未找到直接裁决场外单独请求排除该定额的依据。[§119](https://www.govinfo.gov/content/pkg/USCODE-2024-title26/pdf/USCODE-2024-title26-subtitleA-chap1-subchapB-partIII-sec119.pdf#page=1) · [IRS Publication 5137](https://www.irs.gov/pub/irs-pdf/p5137.pdf#page=32)
+- 雇主为自身便利在其营运场所以外供餐，员工拒餐仍须定期付 $225。旧逐段的 `provided` 返回餐值排除 $0、费用排除 $225。一般入口按场外不适用处理。§119(b) 起句限定本款服务于 (a)，(a)(1) 要求在营运场所供餐。(b)(3) 本身只另列固定收费和雇主便利。未找到直接裁决场外单独请求排除该定额的依据。[专项入口](SECTION_REVIEWS.md#us-119) 遇到这一组合会要求补核。[§119](https://www.govinfo.gov/content/pkg/USCODE-2024-title26/pdf/USCODE-2024-title26-subtitleA-chap1-subchapB-partIII-sec119.pdf#page=1) · [IRS Publication 5137](https://www.irs.gov/pub/irs-pdf/p5137.pdf#page=32)
 - 校园住房估值 $200,010、同类年租 $14,000、实付 $8,000、净福利 $6,000。旧整美元入口先将估值的 5% 取整，给出排除 $3,999。新入口算出缺口 $2,000.50、排除 $3,999.50。旧逐段也保留分数。独立定理 `campus_rent` 分别算两项租金基准相对实付租金的正差，再取较小者，证明与新入口先选基准再计算正差的结果恒等。另核过 IRS 例 4 的 $2,000 与零缺口。缺少可比租金时，模型要求补资料。[2025 年 Publication 525](https://www.irs.gov/pub/irs-prior/p525--2025.pdf#page=7)
 
 Lean 证明　[benefit_result](TaxLaw/IndependentWorkplace.lean#L96) · [employees_and_family](TaxLaw/IndependentWorkplace.lean#L121) · [campus_rent](TaxLaw/IndependentWorkplace.lean#L84) · [campus_housing_example](TaxLaw/IndependentWorkplace.lean#L136)
@@ -731,6 +753,8 @@ Lean 证明　[different_home_periods](TaxLaw/FilingDisputes.lean#L101) · [join
 
 ### 股息再投资计划的两个日期
 
+同为 2025 年资料，[Form 1099-B 说明第 10 页](https://www.irs.gov/pub/irs-prior/i1099b--2025.pdf#page=10) 的平均计价段沿用规章的 2010 年末分界。[Pub. 550 第 67 页](https://www.irs.gov/pub/irs-prior/p550--2025.pdf#page=67) 对纳税人采用追溯修正后的 2011 年末。这里核的是计价方法，券商是否必须报送税基另依 [§6045(g)](https://uscode.house.gov/us/usc/t26/s6045/) 查。
+
 §1012(d)(1) 在 PL 113-295 §210(f)(2)、(h) 经追溯修正。计划内股票的一般适用期改为 2011 年结束以后取得，2025 年 Publication 550 也是这一日期。基金股份和依 (d)(3)(B) 有效作出单一账户选择的股份另核。26 CFR §1.1012-1(e)(1)、(6) 还保留 2010 年结束以后的日期，原定基入口沿用这段规章。该年界会影响仍持有 2011 年计划股票、在 2025 年新选择平均法的个人。[§1012 及追溯修正注](https://uscode.house.gov/us/usc/t26/s1012/) · [规章及例 6–8](https://www.govinfo.gov/content/pkg/CFR-2025-title26-vol13/xhtml/CFR-2025-title26-vol13-sec1-1012-1.html) · [2025 Publication 550 第 4 章 Average Basis](https://www.irs.gov/publications/p550)
 
 同一所有人、经纪人、账户，非基金的相同股票，满足书面计划及再投比例，第一批 10 股成本 $100，第二批 10 股 $300。2025 卖 5 股收 $150。没有有效单一账户选择和个别指定。纳税人已在准用平均法的范围作及时选择。
@@ -761,6 +785,10 @@ Lean 证明　[foreign_loss_and_fund](TaxLaw/IndependentCarry.lean#L115)
 §151(d)(5)(C)(iii)(II) 规定加回 §911 从毛收入排除的金额。原入口取 Form 2555 第 43 行。Schedule 1-A 第 2b、2c 行取第 45 行的净额加第 50 行的住房扣除。两种 MAGI 相差第 50 行减第 44 行。假设单身合格长者 AGI $75,000，仅有 $10,000 的自雇住房扣除，没有排除额或归属费用。长者扣除在法条字面下为 $6,000，在税表下为 $5,400。`IndependentSenior.identical_amounts` 证明取整前金额相同恰在以下任一情形成立时出现。合格人数为零，两种 MAGI 相同，两数都不超过递减起点，或两数都达到归零点。起点与归零点分别为单人 $75,000、$175,000，夫妻联报 $150,000、$250,000。§1212(b)(2) 的转出额取实际获准的 §151 扣除。[§151](https://uscode.house.gov/us/usc/t26/s151/) · [§911(c)(4)、(d)(6)](https://uscode.house.gov/us/usc/t26/s911/) · [2025 Form 2555](https://www.irs.gov/pub/irs-prior/f2555--2025.pdf#page=3) · [2025 Schedule 1-A](https://www.irs.gov/pub/irs-prior/f1040s1a--2025.pdf)
 
 Lean 证明　[identical_amounts](TaxLaw/IndependentSenior.lean#L63) · [housing_only](TaxLaw/IndependentSenior.lean#L84)
+
+### §1202　AMT 偏好项目的行号
+
+2025 年 [Schedule D 说明 D-8](https://www.irs.gov/pub/irs-prior/i1040sd--2025.pdf#page=8) 把合格小企业股票偏好指向 Form 6251 第 13 行，并让 100% 排除档留空。[6251 原表](https://www.irs.gov/pub/irs-prior/f6251--2025.pdf)及[专表说明第 4 页](https://www.irs.gov/pub/irs-prior/i6251--2025.pdf#page=4) 将该项列在 **2h**。第 13 行另有优惠税率计算用途。按 [§57(a)(7)](https://uscode.house.gov/us/usc/t26/s57/)，2010 年 9 月 27 日取得的合格股排除 $750 万，2h 填 $52.5 万。改为 9 月 28 日取得且全额排除时该偏好为零。两例均须按第 13 行本身的填表条件另算。[算例和资格前提](SECTION_REVIEWS.md#us-1202)
 
 ### §1202 的回购例外、旧资格限制及两个 (b)(4)
 
@@ -1647,9 +1675,11 @@ Lean 证明　[home_access_first_day](LawConflictExamples.lean#L1756) · [access
 
 即使一年内停留超过九个月，拍片工作、临时住旅馆、疾病及罢工延迟离开的整体证据也曾支持临时停留。1951 年前身法的该案获 FTB 技术手册 §2400 采用。手册另引 18 CCR §17016 解释州内停留较短的效果。2026 年版 FTB 志愿人员手册第 22 页简写为历年九个月及以上，碰到九个月整或非历年会有口径差异。2025 年判断采用法条、法规和当年 1031 的严格大于。[51-SBE-005 第 4 页](https://ota.ca.gov/wp-content/uploads/sites/54/2022/01/51-sbe-005.pdf#page=4) · [FTB 技术手册 §2400](https://www.ftb.ca.gov/tax-pros/procedures/residency-and-sourcing-technical-manual-disclosure.pdf#page=10) · [2026 志愿人员手册第 22 页](https://www.ftb.ca.gov/help/free-tax-help/5130.pdf#page=22)
 
-`residence` 对累计超过十二个月的输入要求补核。这是程序数据检查。§17011 对一般财政年规定十二个月，§17551(a) 参照联邦会计期间规则并保留另有规定的情形。若有依 IRC §441(f) 采用五十三周年度的纳税人，应先核适用的州法和期间，特别是全年在州内时多出的几天。[§17011](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17011.) · [§17551](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17551.) · [IRC §441](https://uscode.house.gov/us/usc/t26/s441/)
+`residence` 的普通年度输入对累计超过十二个月的情形要求补核。这是程序数据检查。§17011 对一般财政年规定十二个月，§17551(a) 参照联邦会计期间规则并保留另有规定的情形。若有依 IRC §441(f) 采用五十三周年度的纳税人，应先核适用的州法和期间，特别是全年在州内时多出的几天。[§17011](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17011.) · [§17551](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17551.) · [IRC §441](https://uscode.house.gov/us/usc/t26/s441/)
 
 Lean 证明　[nine_months_exactly](TaxLaw/IndependentCaliforniaTerms.lean#L24)
+
+[RTC §17565(a)](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17565.) 要求州税年与联邦一致，保留 FTB 发起或批准的例外。[财政部条例 §1.441-2(c)(2) 第 3 例](https://www.govinfo.gov/content/pkg/CFR-2025-title26-vol8/pdf/CFR-2025-title26-vol8-sec1-441-2.pdf#page=3) 区分指定月首尾的适用日和按实际天数发生的事项。由此推得，有效的常规周税年按实际期间判断。2025 年 2 月 23 日至 2026 年 2 月 28 日共 371 天。全年在州内产生推定，反证获采则推翻。[补充事实和证明](SECTION_REVIEWS.md#ca-17016)
 
 ### RTC §17048(b)(1)　一次性分配对其他收入查表的影响
 

@@ -10,9 +10,9 @@
 
 对照项目包括 [CraneQ](https://github.com/craneq-io/engine)、[us-tax-code-lean](https://github.com/kavanaghpatrick/us-tax-code-lean)、[us-tax-model](https://github.com/emmilco/us-tax-model)、[PolicyEngine US](https://github.com/PolicyEngine/policyengine-us) 和 [RuleSpec US](https://github.com/TheAxiomFoundation/rulespec-us)。
 
-**五个项目都已跑过对照。** 用 557 份合成申报逐行复算，修正了学生贷款利息扣除和可退子女抵免的取整顺序。修正后，所有申报的可退抵免合计一致。联邦总税额仍有 16 份不同，逐笔查到的原因是工作表精度和报表取整。按 IRS 和 FTB 原表另核对了 1,529,670 个税额，全部与本项目相符。[查看差异、依据和复跑方法](CROSS_VALIDATION.md)
+**557 份申报中，16 份联邦总税额不同，均已逐行复算。** 上一次对照修正了学贷利息扣除和可退子女抵免的取整。修正后，可退抵免合计全部一致。剩余 16 份按各自的申报精度核对，双方共 512 个行金额都与按 IRS 表格独立计算的结果相符。14 份相差 1 美元，长者扣除和学贷利息各有一份因跨越查表分界相差 5 和 11 美元。另用 IRS 和 FTB 原表核对了 1,529,670 个税额，均与本项目相符。[16 份逐笔明细](CROSS_VALIDATION.md#totals-16) · [五个项目及复跑方法](CROSS_VALIDATION.md)
 
-**55 个条文版本已由 AI 逐条复核法律解释。** 其中 42 个在列明的前提下核清了直接效果，13 个有待核问题。每条都列出适用年度、关键事实、例外、法源和可复验的证明。比如，§1012 平均成本法的取得日界限在法条和规章中相差一年，可能改变出售股票的税基。[逐条复核清单](SECTION_REVIEWS.md) · [法律冲突笔记](LAW_CONFLICTS.md)
+**55 个条文版本经 AI 逐条复核，44 个已核清所列前提下的直接效果，11 个仍有待核问题。** 对原有 13 个疑点重新查法条、规章和当年税表后，核清了 §221 的 529 还贷收益范围和加州 §17016 有效周税年的计期。另查出 2025 年 Schedule D 说明把合格小企业股票的 AMT 偏好指向了错误行号。应依 Form 6251 第 2h 行处理。[13 项结论及剩余问题](LAW_CONFLICTS.md#review-13) · [逐条复核清单](SECTION_REVIEWS.md)
 
 **整条法律解释经外部人工审定的有 0 / 9,284 个。** 下表按有正文的条文版本计数。同号的不同版本分别计数。
 
@@ -77,7 +77,7 @@ lake exe taxlaw example salt-january
 
 ## 核验范围
 
-Linux devbox 已复算 22,230 个基础算例、696 个补充算例和 2,390 个条文复核算例。55 条法律解释的复核记录另附模板、结果和证明，部分与前述算例重合。本次更新也已通过 `LawAudit` 和 `leanchecker --fresh` 整库复验。
+Linux devbox 已复算 22,230 个基础算例、696 个补充算例和 2,390 个条文复核算例。55 条法律解释的复核记录另附模板、结果和证明，部分与前述算例重合。本轮在 devbox 上通过了 `LawAudit`，用 `leanchecker` 复验了涉及的 10 个模块，并核对了 43 项新增定理所依赖的公理。55 个原有模板和 9 个补充模板的计算及证明全部通过，36 组错误输入均被拒绝。最近一次 `leanchecker --fresh LawAudit` 整库复验对应上一版 `b2d86d7`。
 
 | 法典 | 有正文的版本 | 已有逐段证明 | 正文位置 | 默认算例含 `review` 的版本 | 补充算例 |
 |---|---:|---:|---:|---:|---:|
@@ -113,7 +113,7 @@ Lean 核对登记的规范正文和顺序，证明每段至少有一个判断。
 
 ### 从原文到完整计算结果
 
-按整条查法源的记录可用 `section-reviews` 导出。用 `assess KEY` 查一条时，`sectionReview` 同时给出这次复核用的事实模板、输出、原文摘要和结论。复核需要更多事实时，用这里的模板。已保存的原有输入仍可继续用 `calc` 和 `witness` 复算。
+按整条查法源的记录可用 `section-reviews` 导出。用 `assess KEY` 查一条时，`sectionReview` 同时给出这次复核用的事实模板、输出、原文摘要和结论。9 条记录另有 `sectionReview.followUp`，可据附列前提补充事实，专门复算争点。[以 REMIC 洗售为例](SECTION_REVIEWS.md#复算一个结论)。已保存的原有输入仍可继续用 `calc` 和 `witness` 复算。
 
 例如，券商将卖出期权平仓后的净处置收入列作负数时，Form 8949 的 (d) 栏须照录。本项目可直接录入负数。10 美元的短期损失和 20 美元长期利得相抵后，净资本利得为 10 美元。[§1211 的判断和证明](SECTION_REVIEWS.md#us-1211) · [规章算例与复算](CROSS_VALIDATION.md#craneq)
 
@@ -121,7 +121,7 @@ Lean 核对登记的规范正文和顺序，证明每段至少有一个判断。
 lake build taxlaw
 taxlaw=.lake/build/bin/taxlaw
 "$taxlaw" section-reviews | jq 'map(select(.directEffectsReviewed)) | length'
-"$taxlaw" assess US:1211 | jq '.sectionReview.template' > capital.json
+"$taxlaw" assess US:1211 | jq -c '.sectionReview.template' > capital.json
 "$taxlaw" calc < capital.json
 "$taxlaw" witness < capital.json | jq -r .source | lake env lean --trust=0 --stdin
 ```

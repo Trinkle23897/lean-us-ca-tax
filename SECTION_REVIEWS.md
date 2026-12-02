@@ -1,6 +1,8 @@
 # 2025 年联邦和加州税法逐条复核
 
-我们对 **55 个条文版本** 做了整条复核。每条由另一位 AI 审读者先查官方法源，再逐项核对本项目的 Lean 模型。联邦 24 个，加州 31 个。**42 个**在列明的事实和前提下核清了本条的直接效果。**13 个**仍有会影响适用或金额的具体问题。各节列明审读者此前接触过的相关工作、法源、前提、判断和可复验证明。[全部条文进度](README.md) · [跨项目实算](CROSS_VALIDATION.md) · [冲突笔记](LAW_CONFLICTS.md)
+我们对 **55 个条文版本** 做了整条复核。每条由另一位 AI 审读者先查官方法源，再逐项核对本项目的 Lean 模型。联邦 24 个，加州 31 个。**44 个**在列明的事实和前提下核清了本条的直接效果。**11 个**仍有会影响适用或金额的具体问题。各节列明审读者此前接触过的相关工作、法源、前提、判断和可复验证明。[全部条文进度](README.md) · [跨项目实算](CROSS_VALIDATION.md) · [冲突笔记](LAW_CONFLICTS.md)
+
+本轮由三名 AI 审读者并行对照 2025 年法条、规章、税表和说明，复核了上轮留下的 [13 个疑点](LAW_CONFLICTS.md#review-13)。其中两项的直接效果已在列明前提下核清。参与补写计算规则的审读者也核验了自己改动的边界案例。
 
 **外部人工审定为 0 / 9,284。** 对每条，Lean 核对版本、原文序列，并证明每一种允许的输入和输出都符合写明的判断。引用其他条文时，可能仍须先确认资格、日期或金额。模型和审读者也可能作出相同的误读。
 
@@ -14,12 +16,20 @@
 lake build taxlaw
 taxlaw=.lake/build/bin/taxlaw
 "$taxlaw" section-reviews | jq 'map(select(.opinion.outstanding | length > 0) | {key: .anchor.key, questions: .opinion.outstanding})'
-"$taxlaw" assess US:1211 | jq '.sectionReview.template' > case.json
+"$taxlaw" assess US:1211 | jq -c '.sectionReview.template' > case.json
 "$taxlaw" calc < case.json
 "$taxlaw" witness < case.json | jq -r '.source' | lake env lean --trust=0 --stdin
 ```
 
-`assess` 返回的 `sectionReview` 包含本页判断、输入前提、样例、完整结果、证明名和对应摘要。法律问题需要补充事实时使用这里的模板。各条的“直接效果”只涵盖该节写出的范围。同号的其他版本另行核实。
+`assess` 返回的 `sectionReview` 包含本页判断、输入前提、样例、完整结果、证明名和对应摘要。其中 9 条另有 `followUp`，包含核对特定争点所需的前提、模板、算例结果和证明名。输入经 `jq -c` 输出为单行 JSON。各条的“直接效果”只涵盖该节写出的范围。同号的其他版本另行核实。
+
+例如，卖出一批 REMIC 剩余权益后，恰好六个月又购入另一批。普通股票的 30 天期限不适用于这笔交易。专项模板计算出 4 个匹配单位、4,000 美分不得扣除和每单位 3,500 美分的替代税基。[法条和日期边界](#us-1091)
+
+```sh
+"$taxlaw" assess US:1091 | jq -c '.sectionReview.followUp.template' > residual.json
+"$taxlaw" calc < residual.json
+"$taxlaw" witness < residual.json | jq -r .source | lake env lean --trust=0 --stdin
+```
 
 ## 条文索引
 
@@ -33,7 +43,7 @@ taxlaw=.lake/build/bin/taxlaw
 | [IRC §110](#us-110) | 零售场地的建设补贴 | 有待核问题 |
 | [IRC §119](#us-119) | 雇主提供的膳食和住宿 | 有待核问题 |
 | [IRC §151](#us-151) | 个人免税额与长者扣除 | 有待核问题 |
-| [IRC §221](#us-221) | 学生贷款利息扣除 | 有待核问题 |
+| [IRC §221](#us-221) | 学生贷款利息扣除 | 已核清所列范围 |
 | [IRC §280E](#us-280e) | 受管制物质业务的费用 | 已核清所列范围 |
 | [IRC §1001](#us-1001) | 处置财产的实现额和损益 | 已核清所列范围 |
 | [IRC §1011](#us-1011) | 调整后税基与低价慈善转让 | 已核清所列范围 |
@@ -64,7 +74,7 @@ taxlaw=.lake/build/bin/taxlaw
 | [RTC §6016](#ca-6016) | 有形动产的定义 | 已核清所列范围 |
 | [RTC §6017](#ca-6017) | 州内的地理范围 | 已核清所列范围 |
 | [RTC §13303](#ca-13303) | 遗产税的征管立法义务 | 已核清所列范围 |
-| [RTC §17016](#ca-17016) | 在州内停留超过九个月的推定 | 有待核问题 |
+| [RTC §17016](#ca-17016) | 在州内停留超过九个月的推定 | 已核清所列范围 |
 | [RTC §17017](#ca-17017) | 地理意义上的美国 | 已核清所列范围 |
 | [RTC §17029](#ca-17029) | 废止前的权利与责任 | 已核清所列范围 |
 | [RTC §17034](#ca-17034) | 所得税修法的适用期间 | 已核清所列范围 |
@@ -126,7 +136,7 @@ taxlaw=.lake/build/bin/taxlaw
 
 **外部界限。** 死者须是当时依法可合报的配偶，离婚或已按分居扶养判决合法分居的关系应剔除。先法律核定各段婚姻及死亡、居民选择、实际税年、军事或文职认定日、家庭费用、依法视同居住日及 §152 争议。可按多人竞争和暂时离家、出生、死亡、合法安置、被绑架专则修正合法日数。提前填定年度资格时，还要区分父母独立住所和本人同住的费用。`none` 表示没有相应事件或可用日期。关键记录失考应先补证据。申报身份的返回值还假定合报有效或已按其他规定依法分报。居民选择、§§871、877 实际课税范围、§6013 合报手续与申报人自主选择均在本条之外。[§2](https://uscode.house.gov/us/usc/t26/s2/) · [§6013](https://uscode.house.gov/us/usc/t26/s6013/) · [§152](https://uscode.house.gov/us/usc/t26/s152/)
 
-计算和证明见 [CheckFederalStatus.agrees](TaxLaw/CheckFederalStatus.lean#L150) · [SectionReviews.us2](TaxLaw/SectionReviews.lean#L688) · [ReviewedFiling.proved](TaxLaw/ReviewedFiling.lean#L130) · [ReviewedFiling.death_candidates](TaxLaw/ReviewedFiling.lean#L17) · [ReviewedFiling.order_of_statuses](TaxLaw/ReviewedFiling.lean#L121) · [FilingDisputes.different_home_periods](TaxLaw/FilingDisputes.lean#L101) · [FilingDisputes.joint_rates_ordinary_phaseout](TaxLaw/FilingDisputes.lean#L113)
+计算和证明见 [CheckFederalStatus.agrees](TaxLaw/CheckFederalStatus.lean#L150) · [SectionReviews.us2](TaxLaw/SectionReviews.lean#L690) · [ReviewedFiling.proved](TaxLaw/ReviewedFiling.lean#L130) · [ReviewedFiling.death_candidates](TaxLaw/ReviewedFiling.lean#L17) · [ReviewedFiling.order_of_statuses](TaxLaw/ReviewedFiling.lean#L121) · [FilingDisputes.different_home_periods](TaxLaw/FilingDisputes.lean#L101) · [FilingDisputes.joint_rates_ordinary_phaseout](TaxLaw/FilingDisputes.lean#L113)
 
 复核摘要 `c50cb447265051ff7c37272a84ae75b629a7a4386d64da3a4ccd79af53522229`。 [返回条文索引](#条文索引)
 
@@ -162,7 +172,7 @@ taxlaw=.lake/build/bin/taxlaw
 
 原作者另用 `TaxLaw.IndependentTables.Federal.table_result` 证明登记入口对每种输入都返回相同的查表结果、排除结论或补资料请求。此等式共用 §63 计算。
 
-计算和证明见 [CheckFederalOrdinary.agrees](TaxLaw/CheckFederalOrdinary.lean#L69) · [SectionReviews.us3](TaxLaw/SectionReviews.lean#L831) · [IndependentTables.Federal.table_result](TaxLaw/IndependentTables.lean#L37)
+计算和证明见 [CheckFederalOrdinary.agrees](TaxLaw/CheckFederalOrdinary.lean#L69) · [SectionReviews.us3](TaxLaw/SectionReviews.lean#L833) · [IndependentTables.Federal.table_result](TaxLaw/IndependentTables.lean#L37)
 
 复核摘要 `dee8debc9bb8c70bdb950f78936fd74b2af6dad8a55c2bf901cf0b2231053a14`。 [返回条文索引](#条文索引)
 
@@ -203,7 +213,7 @@ taxlaw=.lake/build/bin/taxlaw
 
 例中一家无美国办事处的历年制外国公司在 2026-06-15 报缴 2025 年税，仅因初选而有 20,000 美元应税美国租金。假设没有延长期间、较晚付款、其他有效关联所得或个案批准。以 2029-06-15 为依法确定的初选申索末日，手续相同，当天有效提交可撤回，§11 直接税为零。晚一天有效提交，§11 税为 4,200 美元。撤回后若美国来源租金毛额也是 20,000 美元，无条约减免或其他例外，§881(a) 按毛额另课 6,000 美元。后一个数为按法条另算，`initial_year_window` 证明的是 §11 分支。日期取依法调整后的有效日期，单独核查邮寄、假日与延期。[§6072(c)](https://uscode.house.gov/us/usc/t26/s6072/) · [§6511](https://uscode.house.gov/us/usc/t26/s6511/) · [§881(a)](https://uscode.house.gov/us/usc/t26/s881/)
 
-计算和证明见 [CheckCorporate.taxes11](TaxLaw/CheckCorporateFederal.lean#L142) · [SectionReviews.us11](TaxLaw/SectionReviews.lean#L207) · [IndependentCompanyEstate.company_agrees](TaxLaw/IndependentCompanyEstate.lean#L110) · [IndependentCompanyEstate.connection_agrees](TaxLaw/IndependentCompanyEstate.lean#L81) · [IndependentCompanyEstate.company_bases](TaxLaw/IndependentCompanyEstate.lean#L150) · [IndependentCompanyEstate.timely_first_withdrawal](TaxLaw/IndependentCompanyEstate.lean#L132) · [IndependentCompanyEstate.initial_year_window](TaxLaw/IndependentCompanyEstate.lean#L157)
+计算和证明见 [CheckCorporate.taxes11](TaxLaw/CheckCorporateFederal.lean#L142) · [SectionReviews.us11](TaxLaw/SectionReviews.lean#L209) · [IndependentCompanyEstate.company_agrees](TaxLaw/IndependentCompanyEstate.lean#L110) · [IndependentCompanyEstate.connection_agrees](TaxLaw/IndependentCompanyEstate.lean#L81) · [IndependentCompanyEstate.company_bases](TaxLaw/IndependentCompanyEstate.lean#L150) · [IndependentCompanyEstate.timely_first_withdrawal](TaxLaw/IndependentCompanyEstate.lean#L132) · [IndependentCompanyEstate.initial_year_window](TaxLaw/IndependentCompanyEstate.lean#L157)
 
 复核摘要 `71a0c624b9af985185a5953344a89317b7e31701454525cbf788a0d57fecefe8`。 [返回条文索引](#条文索引)
 
@@ -211,7 +221,7 @@ taxlaw=.lake/build/bin/taxlaw
 
 ### IRC §63　应税所得与标准扣除
 
-**有待核问题。** 分报配偶、与非居民配偶已婚的户主及美印税约学生的附加扣除或基本额，须核定 IRS 填表说明与法条的适用关系。
+**有待核问题。** 分报配偶自报、非居民配偶户主及符合印度税约的可被申领者仍有填表差额。已按各项身份和收入定位，申报处理需核实。
 
 版本 `US:63`。P.L.119-21 §§70102、70103、70201–03 给出 2025 年基本额和新扣除。§70424 的 §170(p) 新额自 2026 年适用，早期规则仅 2021 年。P.L.119-108 §2(c)、(d) 于 2026-09-11 制定，追溯到 2024 年后开始的年度，按新增 §63(b)(8) 单列 §165(h)(6)(B)，停止旧制标准扣除加成。
 
@@ -248,9 +258,13 @@ taxlaw=.lake/build/bin/taxlaw
 
 **版本与外部界限。** 编到 P.L.119-73 的文本缺 (b)(8)。编到 P.L.119-138 的文本含 P.L.119-108 §2(c) 所加灾损及对应连接词。后者明确追溯 2025，现有 `yearBasis`、年度公式及 §165 模型均采用该调整。美印税约资格、本人及配偶申报选择、医疗证明、劳动所得、各项扣除资格、对应年度及和解事实须另核。模型接收已算好的净额，使用者须把灾损与其余逐项额拆开，防止在两处填入同一笔。§151(b) 分报配偶资料与 1040 填写要求有出入时会提示复核。仅因非居民配偶而符合户主时，申报用附加额与 §63(g) 转引之间的差异见争议笔记。[§63](https://uscode.house.gov/us/usc/t26/s63/) · [P.L.119-108 §2](https://www.govinfo.gov/content/pkg/PLAW-119publ108/html/PLAW-119publ108.htm) · [§165](https://uscode.house.gov/us/usc/t26/s165/)
 
-计算和证明见 [CheckFederalStandard.agrees](TaxLaw/CheckFederalStandard.lean#L253) · [SectionReviews.us63](TaxLaw/SectionReviews.lean#L724) · [ReviewedStandard.proved](TaxLaw/ReviewedStandard.lean#L143) · [ReviewedStandard.floor_plus_excess](TaxLaw/ReviewedStandard.lean#L52) · [ReviewedStandard.corrected_eye_and_field](TaxLaw/ReviewedStandard.lean#L65) · [FilingDisputes.treaty_dependent_interval](TaxLaw/FilingDisputes.lean#L44) · [FilingDisputes.special_head_still_married_under_7703](TaxLaw/FilingDisputes.lean#L70) · [FilingDisputes.separate_aged_spouse_checkbox](TaxLaw/FilingDisputes.lean#L85) · [FilingDisputes.late_2025_storm_reaches_taxable_income](TaxLaw/FilingDisputes.lean#L132)
+**报表复算。** §63(g) 依 §7703 判断婚姻。先核定配偶识别号、申报与逐项扣除事实。本人未满 65 岁，分报配偶满 65 岁、无毛收入、不能被他人申领，仅为退回预缴而另报。按 §151(b) 读得标准扣除 $17,350，1040 第 12d 行不能勾配偶，得 $15,750。配偶无收入且不另报，两边都是 $17,350。另例中，年满 65 岁的居民因配偶为非居民且未选择居民待遇而可用 §2(b)(2)(B)，另有合格子女，仍属 §7703 已婚。法条附加 $1,600，合计 $25,225，户主表附加 $2,000，合计 $25,625。§151 的合报限制另使本例长者专项扣除为零。只知道户主身份的简表不足以判断。见 [§7703](https://uscode.house.gov/us/usc/t26/s7703/) · [§2(b)](https://uscode.house.gov/us/usc/t26/s2/) · [1040 第 12d 行](https://www.irs.gov/pub/irs-prior/i1040gi--2025.pdf#page=33) · [2025 Pub. 501 第 23、25 页](https://www.irs.gov/pub/irs-prior/p501--2025.pdf#page=23)。
 
-复核摘要 `2ccff97d0074d37038bde82f23ae3a4dcbd4391035491fedffafba4c505aa062`。 [返回条文索引](#条文索引)
+**印度税约。** 先分别查第 21 条和 §152(b)(3)，一般非居民学生未必能被他人申领。两条件均成立时，Pub. 519 工作表 5-1 第 3 行分界为 $750，一般下限却是 $1,350。劳动所得严格介于 $750 与 $900 时，表格少算 $900 减劳动所得。$800 的例子按 §63 得 $1,350，按表得 $1,250。两端同额。补充入口按美分并列计算，特殊结果不能视作任选金额。[2025 Pub. 519 第 40 页](https://www.irs.gov/pub/irs-prior/p519--2025.pdf#page=40) · [1040 第 35 页](https://www.irs.gov/pub/irs-prior/i1040gi--2025.pdf#page=35) · [Rev. Proc. 2024-40 §2.15](https://www.irs.gov/pub/irs-drop/rp-24-40.pdf#page=12) · [§152](https://uscode.house.gov/us/usc/t26/s152/)
+
+计算和证明见 [CheckFederalStandard.agrees](TaxLaw/CheckFederalStandard.lean#L253) · [SectionReviews.us63](TaxLaw/SectionReviews.lean#L726) · [ReviewedStandard.proved](TaxLaw/ReviewedStandard.lean#L143) · [ReviewedStandard.floor_plus_excess](TaxLaw/ReviewedStandard.lean#L52) · [ReviewedStandard.corrected_eye_and_field](TaxLaw/ReviewedStandard.lean#L65) · [FilingDisputes.treaty_dependent_interval](TaxLaw/FilingDisputes.lean#L44) · [FilingDisputes.special_head_still_married_under_7703](TaxLaw/FilingDisputes.lean#L70) · [FilingDisputes.separate_aged_spouse_checkbox](TaxLaw/FilingDisputes.lean#L85) · [FilingDisputes.late_2025_storm_reaches_taxable_income](TaxLaw/FilingDisputes.lean#L132) · [StandardFilingDifferences.agrees](TaxLaw/StandardFilingDifferences.lean#L83) · [StandardFilingDifferences.amounts_agree](TaxLaw/StandardFilingDifferences.lean#L120) · [StandardFilingDifferences.worksheet_window](TaxLaw/StandardFilingDifferences.lean#L34) · [StandardFilingDifferences.separate_and_head](TaxLaw/StandardFilingDifferences.lean#L122) · [StandardFilingDifferences.limitations](TaxLaw/StandardFilingDifferences.lean#L131) · [StandardFilingDifferences.worksheet_5_1](TaxLaw/StandardFilingDifferences.lean#L145) · [StandardFilingDifferences.printed_examples](TaxLaw/StandardFilingDifferences.lean#L154)
+
+复核摘要 `aabe33933c882d95c5691ab4555ac81d17dd66b4b8a43c6be90f010cdbdcd399`。 [返回条文索引](#条文索引)
 
 <a id="us-102"></a>
 
@@ -288,7 +302,7 @@ taxlaw=.lake/build/bin/taxlaw
 
 同一雇主转移且该员工受益，两个身份标志均真时，(c) 优先排除依据 (a) 免税的可能，即使取得方式为 `unresolved`。员工奖励及小额福利资格须另核。父母恰好雇用子女的特殊赠与，可涉及 1989 年拟议 §1.102-1(f)(2) 所述情形。须先核定转移是否属于雇主向员工或为其利益转移，标志自身容不下尚未确定的雇佣关联。[拟议条例说明](https://www.govinfo.gov/content/pkg/FR-1989-01-09/pdf/FR-1989-01-09.pdf#page=42) · [2025 年成文条例](https://www.govinfo.gov/content/pkg/CFR-2025-title26-vol2/pdf/CFR-2025-title26-vol2-sec1-102-1.pdf)
 
-计算和证明见 [CheckFederalReceipts.gift_agrees](TaxLaw/CheckFederalReceipts.lean#L110) · [SectionReviews.us102](TaxLaw/SectionReviews.lean#L234) · [IndependentGiftExpenses.gift_agrees](TaxLaw/IndependentGiftExpenses.lean#L46) · [IndependentGiftExpenses.property_and_income](TaxLaw/IndependentGiftExpenses.lean#L33) · [IndependentGiftExpenses.prior_exclusion](TaxLaw/IndependentGiftExpenses.lean#L54) · [IndependentGiftExpenses.one_income_one_attribution](TaxLaw/IndependentGiftExpenses.lean#L68)
+计算和证明见 [CheckFederalReceipts.gift_agrees](TaxLaw/CheckFederalReceipts.lean#L110) · [SectionReviews.us102](TaxLaw/SectionReviews.lean#L236) · [IndependentGiftExpenses.gift_agrees](TaxLaw/IndependentGiftExpenses.lean#L46) · [IndependentGiftExpenses.property_and_income](TaxLaw/IndependentGiftExpenses.lean#L33) · [IndependentGiftExpenses.prior_exclusion](TaxLaw/IndependentGiftExpenses.lean#L54) · [IndependentGiftExpenses.one_income_one_attribution](TaxLaw/IndependentGiftExpenses.lean#L68)
 
 复核摘要 `fa36bb8999d4fa4c112226a87fda880d232967ced17abbdf1166c98b071af5ae`。 [返回条文索引](#条文索引)
 
@@ -296,7 +310,7 @@ taxlaw=.lake/build/bin/taxlaw
 
 ### IRC §110　零售场地的建设补贴
 
-**有待核问题。** 合格支出为零又无相反书面通知时，出租人按全额使用推定处理。该方是否须附书面说明，不能仅由承租人无合格金额的标志推定。
+**有待核问题。** 实际合格支出为零、出租人未获相反书面通知时，仍缺对该方附说明义务的明确裁示。
 
 版本 `US:110`。P.L. 105-34 §1213(e) 规定新 §110 适用于 1997 年 8 月 5 日以后签订的租约。现行 26 CFR §1.110-1(d) 适用于 2000 年 10 月 5 日起订立的租约。按适用该规章的 2025 年租赁计算。
 
@@ -327,15 +341,17 @@ taxlaw=.lake/build/bin/taxlaw
 
 `TaxLaw.IndependentWorkplace.lease_result` 逐输入核定承租人排除额、未获本条排除的余额、出租人按非住宅不动产处理的金额、承租人实际有合格金额的标志。把不足一个月的租期计入已开始月份，179 个月加零头和 180 个整月均可，180 个月再加零头即超限。补贴 50,000 美元、合格支出 40,000 美元时，即使出租人依推定按全额处理，承租人仍仅排除 40,000。书面告知后，出租人按 40,000 处理。税年、合并租期、产权、资产分类、约定用途和支出时点都须据原始事实核定。双方在及时申报时须列哪些资料，见各款的文字解释。[规章 (b)、(c)](https://www.govinfo.gov/content/pkg/CFR-2025-title26-vol2/pdf/CFR-2025-title26-vol2-sec1-110-1.pdf#page=2)
 
-计算和证明见 [CheckWorkplace.lease_agrees](TaxLaw/CheckWorkplace.lean#L56) · [SectionReviews.us110](TaxLaw/SectionReviews.lean#L872) · [IndependentWorkplace.lease_result](TaxLaw/IndependentWorkplace.lean#L25) · [IndependentWorkplace.partial_month_and_notice](TaxLaw/IndependentWorkplace.lean#L112)
+**附说明的两方。** (b)(5) 的全额推定限于出租人按自有非住宅不动产处理的前句。(c)(1) 另要求支付和收到合格补贴的双方分别附说明。补充入口区分第 (c)(3) 款的两项金额。补贴 $10,000，合格支出 $7,000，未通知时，承租人列 $7,000，出租人列 $10,000。合格支出降为零时，出租人仍按 $10,000 处理，附说明问题单列为 `needs`。收到准确书面通知后，本例两侧均无合格金额。另查规章前言提及与付款同时签约，最终正文 (b)(3) 要求附加协议早于付款。程序以正文为准，须查实际先后。[§1.110-1(b)–(d)](https://www.govinfo.gov/content/pkg/CFR-2025-title26-vol2/pdf/CFR-2025-title26-vol2-sec1-110-1.pdf#page=2) · [T.D. 8901 第 6、9–10 页](https://www.irs.gov/pub/irs-regs/td8901.pdf#page=6)
 
-复核摘要 `bc3fe9426eaa3c84977e7c955fe2197fc1343824d50b5ed5116797fa1676f5e9`。 [返回条文索引](#条文索引)
+计算和证明见 [CheckWorkplace.lease_agrees](TaxLaw/CheckWorkplace.lean#L56) · [SectionReviews.us110](TaxLaw/SectionReviews.lean#L874) · [IndependentWorkplace.lease_result](TaxLaw/IndependentWorkplace.lean#L25) · [IndependentWorkplace.partial_month_and_notice](TaxLaw/IndependentWorkplace.lean#L112) · [WorkplaceReports.attachments_agree](TaxLaw/WorkplaceReports.lean#L44) · [WorkplaceReports.lessor_has_separate_facts](TaxLaw/WorkplaceReports.lean#L57)
+
+复核摘要 `efcb783d0d3c21662132fd0ffbac6a5acbd5560f1b8887078803fa563d606f1b`。 [返回条文索引](#条文索引)
 
 <a id="us-119"></a>
 
 ### IRC §119　雇主提供的膳食和住宿
 
-**有待核问题。** 定额餐费依据 (b) 引句采用 (a) 营运场所条件。若在场所以外供餐而主张 (b)(3) 独立排除强制费用，仍需另核适用依据。
+**有待核问题。** 场外实物餐值按 §119(a) 不排除。雇员另主张场外强制定额餐费排除时，仍缺直接处理该边界的依据。
 
 版本 `US:119`。以 2025 年有效 §119(a)–(d) 为准。P.L. 95-427 §4 规定餐费、是否接受及家庭成员，P.L. 95-615 §205 加入外国营地。校园和医疗中心规定已施行，P.L. 105-206 §5002 对雇员供餐规定严格过半。
 
@@ -369,15 +385,17 @@ taxlaw=.lake/build/bin/taxlaw
 
 `TaxLaw.IndependentWorkplace.benefit_result` 核对所有膳宿输入的完整结果。按雇主营运场所备供餐食，雇员拒餐仍须缴付合格定额时，可以只填固定款额，餐食价值为零。家庭成员必须独立符合条件。外国营地通常可容纳 9 人不足，10 人并符合条件时只解决地点问题。一般住宿须接受并符合便利，先于校园特别规则。校园计算按估价的 5% 与可比平均租金的较低金额，再扣实付租金，保留精确分数。`partsPerCent` 为每美分的份数。复算 IRS 的例 4，实付租金 8,000 美元时，6,000 美元的净利益中有 2,000 计入所得。可比租金缺资料时请求补证。雇员及机构资格、便利、估价日和费用事实需先核实。[Pub. 525 例 4](https://www.irs.gov/pub/irs-prior/p525--2025.pdf#page=7) · [IRS 定额餐费说明](https://www.irs.gov/pub/irs-pdf/p5137.pdf#page=34)
 
-计算和证明见 [CheckWorkplace.benefits_agree](TaxLaw/CheckWorkplace.lean#L217) · [SectionReviews.us119](TaxLaw/SectionReviews.lean#L890) · [IndependentWorkplace.benefit_result](TaxLaw/IndependentWorkplace.lean#L96) · [IndependentWorkplace.campus_rent](TaxLaw/IndependentWorkplace.lean#L84) · [IndependentWorkplace.employees_and_family](TaxLaw/IndependentWorkplace.lean#L121) · [IndependentWorkplace.camp_is_a_location_rule](TaxLaw/IndependentWorkplace.lean#L127) · [IndependentWorkplace.campus_housing_example](TaxLaw/IndependentWorkplace.lean#L136)
+**单独核定固定费用。** §119(b) 的引句将后续规则置于 (a) 下。IRS 的膳食说明也要求营运场所。规章谈到统一扣款和膳食价值的不同处理，未直接给出场外强制定额的申报样例。以雇主确有业务需要、提供实物且不能换现金为例，员工餐值净利益 $7、拒餐仍收固定 $2.25，场内分列两笔。换成场外，补充入口对强制定额给 `needs`，没有固定费用或可自由拒付则仍在排除范围外。不得把费用和餐值重复冲减工资。[§119(a)–(b)](https://uscode.house.gov/us/usc/t26/s119/) · [26 CFR §1.119-1(a)(3)(ii)](https://www.govinfo.gov/content/pkg/CFR-2025-title26-vol2/pdf/CFR-2025-title26-vol2-sec1-119-1.pdf#page=2) · [Pub. 15-B 第 18–19 页](https://www.irs.gov/pub/irs-prior/p15b--2025.pdf#page=18)
 
-复核摘要 `19fb2a8b336d72c891b29fac59192b4a1a8c387a2fb6958ac5cc469aca820331`。 [返回条文索引](#条文索引)
+计算和证明见 [CheckWorkplace.benefits_agree](TaxLaw/CheckWorkplace.lean#L217) · [SectionReviews.us119](TaxLaw/SectionReviews.lean#L892) · [IndependentWorkplace.benefit_result](TaxLaw/IndependentWorkplace.lean#L96) · [IndependentWorkplace.campus_rent](TaxLaw/IndependentWorkplace.lean#L84) · [IndependentWorkplace.employees_and_family](TaxLaw/IndependentWorkplace.lean#L121) · [IndependentWorkplace.camp_is_a_location_rule](TaxLaw/IndependentWorkplace.lean#L127) · [IndependentWorkplace.campus_housing_example](TaxLaw/IndependentWorkplace.lean#L136) · [WorkplaceReports.charges_agree](TaxLaw/WorkplaceReports.lean#L83) · [WorkplaceReports.periodic_meals](TaxLaw/WorkplaceReports.lean#L93)
+
+复核摘要 `2d9561121331a39490ed4f53d6104fe740843d6cb0691d04250ad1b6bae4ac35`。 [返回条文索引](#条文索引)
 
 <a id="us-151"></a>
 
 ### IRC §151　个人免税额与长者扣除
 
-**有待核问题。** §911 境外住房扣除如何计入长者扣除的递减基数，法条与 Schedule 1-A 的计算口径仍需核定。
+**有待核问题。** §911 的毛收入排除额与 Schedule 1-A 加回口径仍有冲突，已分别计算。没有境外项目的两人取整次序已核清。
 
 版本 `US:151`。P.L.119-21 §70103(a)、(c) 适用 2024 年后开始的年度，保留普通豁免为零，2025 至 2028 年另给合格老年人扣除。与 2025 Schedule 1-A 第 31–37 行和 1040 说明对照。§68 改写从下一年度起生效。
 
@@ -394,7 +412,7 @@ taxlaw=.lake/build/bin/taxlaw
 
 审读时已知长者扣除影响 §1212 的跨年余额，并在个人税材料中见过年龄与申报身份的输入。本稿以 2025 年度法条及税表为依据，先于本轮该条程序比对封定。
 
-**普通免税额。** (a)–(c)、(e) 针对个人。本人、符合条件的配偶、每名 §152 被抚养人各核资格及报税表上的识别号。未联报时，额外配偶免税额要求配偶在本税年开始的日历年没有毛收入且不能作为另一纳税人的被抚养人。联报两个人各按本人处理。(d)(1)–(4) 原有 $2,000、通胀调整、本人可被他人申领及随收入逐级缩减的规则。(d)(5)(A) 对 2017 年后开始的税年直接取 $0。PL 119-21 §70103 删除终期，并从 2024 年后开始的税年另增 (C) 长者扣除。(d)(3) 所引旧 §68(b) 的门槛不参与 2025 年金额。(d)(3)(C)、(5)(B) 保留其他条文判定可否申领时需要的资格。比如 2025 年一般合格亲属的毛收入须低于 $5,200。不能用 $0 替代这项门槛。[§151 及生效注](https://uscode.house.gov/us/usc/t26/s151/) · [§152](https://uscode.house.gov/us/usc/t26/s152/) · [Rev. Proc. 2024-40 §3.24](https://www.irs.gov/pub/irs-drop/rp-24-40.pdf)
+**普通免税额。** (a)–(c)、(e) 针对个人。本人、符合条件的配偶、每名 §152 被抚养人各核资格及报税表上的识别号。未联报时，额外配偶免税额要求配偶在本税年开始的日历年没有毛收入且不能作为另一纳税人的被抚养人。联报两个人各按本人处理。(d)(1)–(4) 原有 $2,000、通胀调整、本人可被他人申领及随收入逐级缩减的规则。(d)(5)(A) 对 2017 年后开始的税年直接取 $0。PL 119-21 §70103 删除终期，并从 2024 年后开始的税年另增 (C) 长者扣除。(d)(3) 所引旧 §68(b) 的门槛不参与 2025 年金额。(d)(3)(C)、(5)(B) 保留其他条文判定可否申领时需要的资格。比如 2025 年一般合格亲属的毛收入须低于 $5,200。不能用 $0 替代这项门槛。[§151 及生效注](https://uscode.house.gov/us/usc/t26/s151/) · [§152](https://uscode.house.gov/us/usc/t26/s152/) · [Rev. Proc. 2024-40 §2.24](https://www.irs.gov/pub/irs-drop/rp-24-40.pdf#page=14)
 
 **长者。** (d)(5)(C) 适用于 2025–2028 年开始的税年。对纳税人本人、在联报时对其配偶分别核对年龄和社会保障号码。税年结束前须满 65 岁，完整 2025 历年对应 1961 年 1 月 2 日前出生。年中死亡等短年须另核截止日。每位申领人须在该年税表填其符合 §24(h)(7)(B) 的 SSN，包括身份或就业授权及申报期限前签发等条件。一方号码合格不能代替另一方。依 §7703 被视为已婚者须联报。法院判令离婚、依法分居、配偶当年死亡及 (b) 抚养子女分开居住等情形分别核身份。适用 (b) 须分报，合格子女主要居所超过半年，承担家庭维持成本过半，配偶最后六个月不属该家庭。长者扣除可与标准扣除或分项扣除并用，有资格主张受抚养人免税额不使受抚养长者在扶养人税表上取得此项扣除。[§24(h)(7)](https://uscode.house.gov/us/usc/t26/s24/) · [§7703](https://uscode.house.gov/us/usc/t26/s7703/) · [2025 Form 1040 说明](https://www.irs.gov/pub/irs-prior/i1040gi--2025.pdf) · [IRS Publication 554](https://www.irs.gov/publications/p554)
 
@@ -408,15 +426,19 @@ taxlaw=.lake/build/bin/taxlaw
 
 **条件和缺项。** 有效联报、婚姻与居住、非居民的适用约定、依 §152 已判资格、死亡日、证件和收入分类仍为外部事实。登记入口按 §911 毛排除额计算，并注明 Schedule 1-A 的差异。`IndependentSenior.identical_amounts` 核定两口径同额的完整条件。举例同一人可得 $6,000 或 $5,400，具体见 冲突笔记。此处金额为取整前值，申报舍入后较小差额可能消失。[2025 Schedule 1-A](https://www.irs.gov/pub/irs-prior/f1040s1a--2025.pdf)
 
-计算和证明见 [CheckFederalSenior.agrees](TaxLaw/CheckFederalSenior.lean#L212) · [SectionReviews.us151](TaxLaw/SectionReviews.lean#L594) · [IndependentSenior.all_people](TaxLaw/IndependentSenior.lean#L52) · [IndependentSenior.identical_amounts](TaxLaw/IndependentSenior.lean#L63) · [IndependentSenior.housing_only](TaxLaw/IndependentSenior.lean#L84)
+**按 2025 原表复算。** 第 2b、2c 行分别取 Form 2555 第 45、50 行，第 2d 行取 Form 4563 第 15 行。第 45 行等于 43 减 44，因此工作表 MAGI 减按 §911 毛排除额直读的 MAGI 恰为第 50 行减第 44 行。例取单身长者，1040 第 11b 行为 $75,000，仅第 50 行有已核实的 $10,000 住房扣除。法条直读为 $6,000，照表为 $5,400。此差额不能视作选项。第 44 行大于第 43 行时补核原表。[§911(a)、(c)(4)](https://uscode.house.gov/us/usc/t26/s911/) · [Form 2555 第 3 页](https://www.irs.gov/pub/irs-prior/f2555--2025.pdf#page=3) · [Schedule 1-A 第 1 页](https://www.irs.gov/pub/irs-prior/f1040s1a--2025.pdf)
 
-复核摘要 `c16f10cec51582d657e77e2c4be428bf6125fde70eb1c10fb6eb25b402dbc9f7`。 [返回条文索引](#条文索引)
+采用整美元申报，先取整第 34 行 6% 减额，再算第 35 行每人余额。两位合资格长者合报，MAGI $150,009 时第 34、35、37 行分别为 $1、$5,999、$11,998。$150,025 时依次为 $2、$5,998、$11,996。未取整的家庭合计分别为 $11,998.92、$11,997。[第 31–37 行](https://www.irs.gov/pub/irs-prior/f1040s1a--2025.pdf#page=2) · [1040 取整说明](https://www.irs.gov/pub/irs-prior/i1040gi--2025.pdf#page=23)
+
+计算和证明见 [CheckFederalSenior.agrees](TaxLaw/CheckFederalSenior.lean#L212) · [SectionReviews.us151](TaxLaw/SectionReviews.lean#L596) · [IndependentSenior.all_people](TaxLaw/IndependentSenior.lean#L52) · [IndependentSenior.identical_amounts](TaxLaw/IndependentSenior.lean#L63) · [IndependentSenior.housing_only](TaxLaw/IndependentSenior.lean#L84) · [IndependentFederalAlternatives.agreeSenior](TaxLaw/IndependentFederalAlternatives.lean#L149) · [IndependentFederalAlternatives.senior_agrees](TaxLaw/IndependentFederalAlternatives.lean#L160) · [IndependentFederalAlternatives.reconciliation](TaxLaw/IndependentFederalAlternatives.lean#L113) · [IndependentFederalAlternatives.cut_by_remainder](TaxLaw/IndependentFederalAlternatives.lean#L123) · [IndependentFederalAlternatives.housing_and_rounding](TaxLaw/IndependentFederalAlternatives.lean#L163)
+
+复核摘要 `21ce2807ba27e3f3fd5acd84a0cfd983d568e4c4af74db9f974e90cbcb2faaa9`。 [返回条文索引](#条文索引)
 
 <a id="us-221"></a>
 
 ### IRC §221　学生贷款利息扣除
 
-**有待核问题。** 模型按 §221(e)(1) 的措辞纳入合格本金还款的免税收益。IRS 说明仅明列利息，涉及本金的申报口径待核。
+**已核清所列范围。**
 
 版本 `US:221`。2025 年起算税年。对照 2024 年版 §221 和第 119 届国会修法表。两版在第 18 段的 20 USC §1087ll 只差条号排版。2001 年修法原有的到期规定经延长后，由 P.L. 112-240 §101(a)(1) 删除。适用 IRS 2025 年 Pub. 970 第 4 章、Rev. Proc. 2024-40 §2.30 公布的收入门槛，以及 Schedule 1 第 21 行的计算顺序。
 
@@ -460,9 +482,13 @@ taxlaw=.lake/build/bin/taxlaw
 
 单身、净合格利息 2,500 美元、修改后收入 85,003 美元，削减 0.50 美元，保留 2,499.50 美元，整美元申报 2,500 美元。相同家庭收入改为 99,997 美元，利息 2,499 与 2,500 分别保留 0.4998 与 0.5000 美元，应报 0 与 1 美元。`half_dollar_boundaries` 和 `preserve_fractional_cents` 验证了半美元、合报和分以下精度。
 
-计算和证明见 [IndependentLoan.interest_agrees](TaxLaw/IndependentLoan.lean#L174) · [SectionReviews.us221](TaxLaw/SectionReviews.lean#L636) · [IndependentLoan.new_rule_agrees](TaxLaw/IndependentLoan.lean#L180) · [IndependentLoan.prior_rule_agrees](TaxLaw/IndependentLoan.lean#L141) · [IndependentLoan.preserves_prior_run](TaxLaw/IndependentLoan.lean#L198) · [IndependentLoan.section529_principal](TaxLaw/IndependentLoan.lean#L214) · [IndependentLoan.unknown_principal_status](TaxLaw/IndependentLoan.lean#L221) · [IndependentLoan.earlier_rounding](TaxLaw/IndependentLoan.lean#L75) · [IndependentLoan.exact_half_only](TaxLaw/IndependentLoan.lean#L104) · [IndependentLoan.household_amount](TaxLaw/IndependentLoan.lean#L114) · [IndependentLoan.preserve_fractional_cents](TaxLaw/IndependentLoan.lean#L240) · [IndependentLoan.half_dollar_boundaries](TaxLaw/IndependentLoan.lean#L229) · [ReturnRounding.borrower_half_dollar](TaxLaw/ReturnRounding.lean#L21) · [ReturnRounding.borrower_exact_ratio](TaxLaw/ReturnRounding.lean#L26)
+**还款范围的结论。** §221(e)(1) 直接引用整项 §529(c)(9)，后者同时列还本和付息。先按每位借款人核实 $10,000 累计限额以及实际享受免税的收益，不能把整笔还款从利息扣除中减掉。IRS 说明只列付息，未授权忽略归还本金的免税收益。本项目按法条计算。本人有合格利息 $2,000，另一笔合格债务只还本金、其中有 $200 免税收益，低于递减起点时扣 $1,800。只冲减付息收益会得到 $2,000，这是用来量化指引遗漏的数值。若 $200 收益中 $120 还本、$80 付息，两列分别为 $1,800 和 $1,920。无法拆分时补充入口要求补证。该结论限于已核定债务归属和免税收益后的直接效果，实际申报须留存分配明细。[§221(e)](https://uscode.house.gov/us/usc/t26/s221/) · [§529(c)(9)](https://uscode.house.gov/us/usc/t26/s529/) · [1040 说明第 98 页](https://www.irs.gov/pub/irs-prior/i1040gi--2025.pdf#page=98) · [Pub. 970 第 33、50 页](https://www.irs.gov/pub/irs-prior/p970--2025.pdf#page=33)
 
-复核摘要 `5616f9aaec9b98aa64672110854bb72bca51709c0c69f56bc001c488cadfdd10`。 [返回条文索引](#条文索引)
+工资 $85,005 的查表差额不涉及 §529。第 7 行可保留三位或更多小数。按精确比例，保留美分与整美元的应税所得分别为 $66,749.83 与 $66,750，查表税额为 $9,594 与 $9,605。三位小数时两者同为 $9,594。[2025 工作表](https://www.irs.gov/pub/irs-prior/i1040gi--2025.pdf#page=99) · [税表](https://www.irs.gov/pub/irs-prior/i1040gi--2025.pdf#page=76)
+
+计算和证明见 [IndependentLoan.interest_agrees](TaxLaw/IndependentLoan.lean#L174) · [SectionReviews.us221](TaxLaw/SectionReviews.lean#L638) · [IndependentLoan.new_rule_agrees](TaxLaw/IndependentLoan.lean#L180) · [IndependentLoan.prior_rule_agrees](TaxLaw/IndependentLoan.lean#L141) · [IndependentLoan.preserves_prior_run](TaxLaw/IndependentLoan.lean#L198) · [IndependentLoan.section529_principal](TaxLaw/IndependentLoan.lean#L214) · [IndependentLoan.unknown_principal_status](TaxLaw/IndependentLoan.lean#L221) · [IndependentLoan.earlier_rounding](TaxLaw/IndependentLoan.lean#L75) · [IndependentLoan.exact_half_only](TaxLaw/IndependentLoan.lean#L104) · [IndependentLoan.household_amount](TaxLaw/IndependentLoan.lean#L114) · [IndependentLoan.preserve_fractional_cents](TaxLaw/IndependentLoan.lean#L240) · [IndependentLoan.half_dollar_boundaries](TaxLaw/IndependentLoan.lean#L229) · [ReturnRounding.borrower_half_dollar](TaxLaw/ReturnRounding.lean#L21) · [ReturnRounding.borrower_exact_ratio](TaxLaw/ReturnRounding.lean#L26) · [IndependentFederalAlternatives.agreeLoan](TaxLaw/IndependentFederalAlternatives.lean#L54) · [IndependentFederalAlternatives.loan_agrees](TaxLaw/IndependentFederalAlternatives.lean#L68) · [IndependentFederalAlternatives.split_exact](TaxLaw/IndependentFederalAlternatives.lean#L28) · [IndependentFederalAlternatives.principal_and_interest](TaxLaw/IndependentFederalAlternatives.lean#L71)
+
+复核摘要 `fdae36f0e1fa9d5993935a48ee2c7ac0d49da383034eb977cb045b497bfabe90`。 [返回条文索引](#条文索引)
 
 <a id="us-280e"></a>
 
@@ -494,7 +520,7 @@ P.L. 97-248 §351 自 1982-09-03 以后支付或发生、且相应税年在该�
 
 州名册、交易和受管制状态须事先确认且互相对应。含多种物质的同一营业，只要其中的交易依法触发本条，须按该受限营业核算，不能仅凭一个未受限制品项使整项营业恢复扣除。须先区分独立业务并依法分配成本。`separate_business` 验证 5,000 美元费用归受限业务时全数拒绝，归独立无此交易业务时本条禁扣零。销货成本已从销售收入中减去。2026-04-28 起部分重新列级，2025 跨期财政年度须另核后续措施。[Olive](https://cdn.ca9.uscourts.gov/datastore/opinions/2015/07/09/13-70510.pdf#page=6) · [财政部及 IRS](https://home.treasury.gov/news/press-releases/sb0471)
 
-计算和证明见 [CheckFederalReceipts.claim_agrees](TaxLaw/CheckFederalReceipts.lean#L196) · [SectionReviews.us280e](TaxLaw/SectionReviews.lean#L247) · [IndependentGiftExpenses.expense_agrees](TaxLaw/IndependentGiftExpenses.lean#L94) · [IndependentGiftExpenses.no_state_ban](TaxLaw/IndependentGiftExpenses.lean#L87) · [IndependentGiftExpenses.prior_refusal](TaxLaw/IndependentGiftExpenses.lean#L101) · [IndependentGiftExpenses.separate_business](TaxLaw/IndependentGiftExpenses.lean#L116)
+计算和证明见 [CheckFederalReceipts.claim_agrees](TaxLaw/CheckFederalReceipts.lean#L196) · [SectionReviews.us280e](TaxLaw/SectionReviews.lean#L249) · [IndependentGiftExpenses.expense_agrees](TaxLaw/IndependentGiftExpenses.lean#L94) · [IndependentGiftExpenses.no_state_ban](TaxLaw/IndependentGiftExpenses.lean#L87) · [IndependentGiftExpenses.prior_refusal](TaxLaw/IndependentGiftExpenses.lean#L101) · [IndependentGiftExpenses.separate_business](TaxLaw/IndependentGiftExpenses.lean#L116)
 
 复核摘要 `a4fe6164a092518ffb788dafa1f774d6e4fcdbcd89300b42e1c7628f30c77acb`。 [返回条文索引](#条文索引)
 
@@ -539,7 +565,7 @@ P.L. 97-248 §351 自 1982-09-03 以后支付或发生、且相应税年在该�
 - (c)–(d) 原模型分为全额确认、按指定金额暂不确认、当期分期款加即时追缴及其他处置。其他处置的确认额保持未知。股权是否出售、合同应收对价、税批、交易费用、特别确认制度与分期资格均须另核。继续持有证券时，超出税基的分配仍可另依 §301(c) 等规定产生利得。初始估值、债务解除所得、洗售、特殊证券、数字资产和或有价款也需要各自规则。
 - (e) 同一交易转移全部权益的例外以及 §§1014、1015、1041 的调整后统一税基份额已入原模型。核定权益是否属于定期权益时，也要考虑转入公司的权益、替代财产税基沿用和按权利期限分配的税基。规章另列 §1022。补充规则 `TaxLaw.CheckFederalUniformBasis.estateSale` 可同时接收历史份额与市场证券事实，覆盖原字段不能单独表达的 §1022 份额及 §453(k)(2)(A) 的约定分期价款。本条在明示前提下可核定其直接计算效果。[§1001](https://uscode.house.gov/us/usc/t26/s1001/) · [§453](https://uscode.house.gov/us/usc/t26/s453/) · [§1.1001-1](https://www.ecfr.gov/current/title-26/section-1.1001-1) · [§1.1014-5](https://www.ecfr.gov/current/title-26/section-1.1014-5)
 
-计算和证明见 [CheckFederalUniformBasis.agrees](TaxLaw/CheckFederalUniformBasis.lean#L107) · [SectionReviews.us1001](TaxLaw/SectionReviews.lean#L460) · [ReviewedAssetsFamily.Sale.proved](TaxLaw/ReviewedAssetsFamily.lean#L172) · [ReviewedAssetsFamily.Sale.receipt_components](TaxLaw/ReviewedAssetsFamily.lean#L131) · [ReviewedAssetsFamily.Sale.origin_components](TaxLaw/ReviewedAssetsFamily.lean#L136) · [ReviewedAssetsFamily.Sale.gain_and_loss_accounts](TaxLaw/ReviewedAssetsFamily.lean#L140) · [ReviewedAssetsFamily.Sale.immediate_or_later_gift](TaxLaw/ReviewedAssetsFamily.lean#L146) · [ReviewedAssetsFamily.Sale.deferred_balance](TaxLaw/ReviewedAssetsFamily.lean#L152) · [ReviewedAssetsFamily.Sale.independent_worksheet](TaxLaw/ReviewedAssetsFamily.lean#L159) · [CheckFederalUniformBasis.supplemental_agrees](TaxLaw/CheckFederalUniformBasis.lean#L128) · [CheckFederalUniformBasis.both_uniform_sources](TaxLaw/CheckFederalUniformBasis.lean#L69) · [CheckFederalUniformBasis.election_requires_2010](TaxLaw/CheckFederalUniformBasis.lean#L141) · [CheckFederalUniformBasis.transferred_whole](TaxLaw/CheckFederalUniformBasis.lean#L148) · [CheckFederalUniformBasis.direct_term_or_entire_property](TaxLaw/CheckFederalUniformBasis.lean#L152) · [CheckFederalUniformBasis.listed_obligation](TaxLaw/CheckFederalUniformBasis.lean#L79) · [CheckFederalUniformBasis.traded_stock_and_deferred_payment](TaxLaw/CheckFederalUniformBasis.lean#L167)
+计算和证明见 [CheckFederalUniformBasis.agrees](TaxLaw/CheckFederalUniformBasis.lean#L107) · [SectionReviews.us1001](TaxLaw/SectionReviews.lean#L462) · [ReviewedAssetsFamily.Sale.proved](TaxLaw/ReviewedAssetsFamily.lean#L172) · [ReviewedAssetsFamily.Sale.receipt_components](TaxLaw/ReviewedAssetsFamily.lean#L131) · [ReviewedAssetsFamily.Sale.origin_components](TaxLaw/ReviewedAssetsFamily.lean#L136) · [ReviewedAssetsFamily.Sale.gain_and_loss_accounts](TaxLaw/ReviewedAssetsFamily.lean#L140) · [ReviewedAssetsFamily.Sale.immediate_or_later_gift](TaxLaw/ReviewedAssetsFamily.lean#L146) · [ReviewedAssetsFamily.Sale.deferred_balance](TaxLaw/ReviewedAssetsFamily.lean#L152) · [ReviewedAssetsFamily.Sale.independent_worksheet](TaxLaw/ReviewedAssetsFamily.lean#L159) · [CheckFederalUniformBasis.supplemental_agrees](TaxLaw/CheckFederalUniformBasis.lean#L128) · [CheckFederalUniformBasis.both_uniform_sources](TaxLaw/CheckFederalUniformBasis.lean#L69) · [CheckFederalUniformBasis.election_requires_2010](TaxLaw/CheckFederalUniformBasis.lean#L141) · [CheckFederalUniformBasis.transferred_whole](TaxLaw/CheckFederalUniformBasis.lean#L148) · [CheckFederalUniformBasis.direct_term_or_entire_property](TaxLaw/CheckFederalUniformBasis.lean#L152) · [CheckFederalUniformBasis.listed_obligation](TaxLaw/CheckFederalUniformBasis.lean#L79) · [CheckFederalUniformBasis.traded_stock_and_deferred_payment](TaxLaw/CheckFederalUniformBasis.lean#L167)
 
 复核摘要 `8a840e79cecc3245d9fd409e1ccd527821401c1e066de6b7f443744c026ffc84`。 [返回条文索引](#条文索引)
 
@@ -571,7 +597,7 @@ P.L. 97-248 §351 自 1982-09-03 以后支付或发生、且相应税年在该�
 
 (a) 对每项单独指定适用的成本或法定税基、§1016 增减额。(b) 对部分出售、部分捐赠，凭当期可扣、合法结转或递延任一项为正判断是否按实现额与整项公允市价之比分配利得税基。计算保留精确分数，损失税基字段本身以美分计。直接计算效果可核清。初始税基、§170 资格及金额、负债、年金安排和其他法定调整均须从交易及凭证核定。对附债捐赠，受让人未承诺清偿也要按规章计入债务。分期收取慈善年金收益的专则须另算。[§1011](https://uscode.house.gov/us/usc/t26/s1011/) · [§1.1011-2](https://www.ecfr.gov/current/title-26/section-1.1011-2)
 
-计算和证明见 [CheckFederalSale.agrees](TaxLaw/CheckFederalSale.lean#L244) · [SectionReviews.us1011](TaxLaw/SectionReviews.lean#L478) · [ReviewedAssetsFamily.Sale.proved](TaxLaw/ReviewedAssetsFamily.lean#L172) · [ReviewedAssetsFamily.Sale.receipt_components](TaxLaw/ReviewedAssetsFamily.lean#L131) · [ReviewedAssetsFamily.Sale.origin_components](TaxLaw/ReviewedAssetsFamily.lean#L136) · [ReviewedAssetsFamily.Sale.gain_and_loss_accounts](TaxLaw/ReviewedAssetsFamily.lean#L140) · [ReviewedAssetsFamily.Sale.immediate_or_later_gift](TaxLaw/ReviewedAssetsFamily.lean#L146) · [ReviewedAssetsFamily.Sale.deferred_balance](TaxLaw/ReviewedAssetsFamily.lean#L152) · [ReviewedAssetsFamily.Sale.independent_worksheet](TaxLaw/ReviewedAssetsFamily.lean#L159)
+计算和证明见 [CheckFederalSale.agrees](TaxLaw/CheckFederalSale.lean#L244) · [SectionReviews.us1011](TaxLaw/SectionReviews.lean#L480) · [ReviewedAssetsFamily.Sale.proved](TaxLaw/ReviewedAssetsFamily.lean#L172) · [ReviewedAssetsFamily.Sale.receipt_components](TaxLaw/ReviewedAssetsFamily.lean#L131) · [ReviewedAssetsFamily.Sale.origin_components](TaxLaw/ReviewedAssetsFamily.lean#L136) · [ReviewedAssetsFamily.Sale.gain_and_loss_accounts](TaxLaw/ReviewedAssetsFamily.lean#L140) · [ReviewedAssetsFamily.Sale.immediate_or_later_gift](TaxLaw/ReviewedAssetsFamily.lean#L146) · [ReviewedAssetsFamily.Sale.deferred_balance](TaxLaw/ReviewedAssetsFamily.lean#L152) · [ReviewedAssetsFamily.Sale.independent_worksheet](TaxLaw/ReviewedAssetsFamily.lean#L159)
 
 复核摘要 `0d77d7ea80108351da24a4bf31c8bfed32ac949d4198886396079cbc18175d8d`。 [返回条文索引](#条文索引)
 
@@ -579,7 +605,7 @@ P.L. 97-248 §351 自 1982-09-03 以后支付或发生、且相应税年在该�
 
 ### IRC §1012　成本法与计划股票的平均税基
 
-**有待核问题。** 2011 年计划股票和事后入计划股票涉及不同分组日期。历史选择、实际处理方法及特殊资产的识别尚待核定。
+**有待核问题。** 2011 年计划股票按修法后日期处理。实际税基仍须核实转入计划时间、单一账户选择、先前采用的计价方法和特殊资产识别。
 
 版本 `US:1012`。P.L. 110-343 §403(e) 于 2011 年生效。P.L. 113-295 §210(f) 等修整 §1012(c)。按 2025 处置分别核对 §6045(g) 适用日、26 CFR 1.1012-1(e) 的平均法及 T.D. 10000 的数字资产规定。Notice 2025-7 给 2025 年经纪商托管数字资产临时批次识别办法。
 
@@ -611,15 +637,17 @@ P.L. 97-248 §351 自 1982-09-03 以后支付或发生、且相应税年在该�
 
 **两项金额差异。** 另设 `IndependentBasis.methodRule`，以 `reviewBasis` 传入同一份事实，输出 `Reviewed`，附修法后、规章和原程序的完整结果。`all_methods` 对每笔复算，`single_account_protected` 证明既有有效单一账户选择优先。2011 年直接在 DRIP 内取得、2011 年场外买入而 2013 年才转入计划的两例均可产生 $50 的实现收益差额。其中后一例有规章例 7 列明处理。两项详见 冲突笔记。该补算只调整非基金计划股票。既往扣除或平均法已实际使用的金额、转入时 covered 身份、计划生效日期、书面选择与税基变化须先查证。零散成交、赠与亏损股及数字资产具体识别沿用登记入口的规则。这些证明未独立推导税基替代法、初始资产分类、历史选择的效力及所有经纪人申报义务。[§1012](https://uscode.house.gov/us/usc/t26/s1012/) · [26 CFR §1.1012-1](https://www.govinfo.gov/content/pkg/CFR-2025-title26-vol13/xhtml/CFR-2025-title26-vol13-sec1-1012-1.html)
 
-计算和证明见 [IndependentBasis.methods_agree](TaxLaw/IndependentBasis.lean#L243) · [SectionReviews.us1012](TaxLaw/SectionReviews.lean#L510) · [IndependentBasis.all_methods](TaxLaw/IndependentBasis.lean#L249) · [IndependentBasis.all_facts](TaxLaw/IndependentBasis.lean#L79) · [IndependentBasis.single_account_protected](TaxLaw/IndependentBasis.lean#L252) · [IndependentBasis.amended_declared_lots](TaxLaw/IndependentBasis.lean#L260) · [IndependentBasis.plan_2011](TaxLaw/IndependentBasis.lean#L135) · [IndependentBasis.seller_tax](TaxLaw/IndependentBasis.lean#L92) · [IndependentBasis.transfer_charge](TaxLaw/IndependentBasis.lean#L120)
+**同一年度也有不同日期。** 2025 年 1099-B 说明第 10 页的平均税基段沿用规章的 2010 年底。Pub. 550 第 63、67 页与追溯修正的 §1012(d) 一致，写 2011 年底。纳税人一般规则依修法后日期。对 2011 年取得的普通计划股票，不能只因经纪商采用旧日期就自动并入平均池。另核 §1012(d)(3) 选择、适用的账户划分和历史处理。1099-B 第 9 页的 covered 身份是独立问题，两份说明的差异仍应保留。[§1012(d)](https://uscode.house.gov/us/usc/t26/s1012/) · [2025 Form 1099-B 说明第 9–10 页](https://www.irs.gov/pub/irs-prior/i1099b--2025.pdf#page=10) · [2025 Pub. 550 第 67 页](https://www.irs.gov/pub/irs-prior/p550--2025.pdf#page=67)
 
-复核摘要 `6ec374befb92098e398bd88f7dc737d4bc511be07228ba21ad7bc6e8b8423d4f`。 [返回条文索引](#条文索引)
+计算和证明见 [IndependentBasis.methods_agree](TaxLaw/IndependentBasis.lean#L243) · [SectionReviews.us1012](TaxLaw/SectionReviews.lean#L512) · [IndependentBasis.all_methods](TaxLaw/IndependentBasis.lean#L249) · [IndependentBasis.all_facts](TaxLaw/IndependentBasis.lean#L79) · [IndependentBasis.single_account_protected](TaxLaw/IndependentBasis.lean#L252) · [IndependentBasis.amended_declared_lots](TaxLaw/IndependentBasis.lean#L260) · [IndependentBasis.plan_2011](TaxLaw/IndependentBasis.lean#L135) · [IndependentBasis.seller_tax](TaxLaw/IndependentBasis.lean#L92) · [IndependentBasis.transfer_charge](TaxLaw/IndependentBasis.lean#L120)
+
+复核摘要 `7c9929debf36b8ccf54e86f71b4312a12d9211b4741fd0d42d970b897dbc9708`。 [返回条文索引](#条文索引)
 
 <a id="us-1091"></a>
 
 ### IRC §1091　洗售损失与替代税基
 
-**有待核问题。** 关联方交易和后续救济适用另需核实。§860F(d) 指定的六个月窗口、§1223(3) 的持有期及先前批次调整尚待接入。
+**有待核问题。** 单次 REMIC 剩余权益重购已能核算。关联人救济、竞争匹配、重叠持期、既往调整链及特殊空头合约仍须另核。
 
 版本 `US:1091`。P.L.98-369 §106(b)、(c) 使 1984 年后的出售一律限证券交易商的正常经营例外，26 CFR 1.1091-1(a) 保留个体营业者旧措辞。P.L.107-147 §412(d)(2)、(e) 纳入出售证券期货。按 2025 Pub. 550、Rev. Rul. 2008-5 和 Rev. Proc. 2023-35 处理持有 IRA 和货币市场基金。
 
@@ -648,17 +676,23 @@ P.L. 97-248 §351 自 1982-09-03 以后支付或发生、且相应税年在该�
 
 `IndependentWash.all_facts` 逐输入核验 `CheckFederalWashes.wash`。独立算式用有序替代量的累计区间与本次被售量的交集，得各笔禁扣额与替代税基。复用已核的匹配条件、优先级和报表格式，覆盖整本账和单独补算前次损失的两种输入。普通账户、本人安排 IRA、+30 与 +31 日、拥有旧股的卖空交付和经销商例都有内核断言。补核 Rev. Proc. 2023-35 §§3–6 的货币市场基金赎回例外，`redemptionOfMoneyMarketFund` 也已排除。此项限 SEC Rule 2a-7 管理的基金。[Rev. Proc. 2023-35](https://www.irs.gov/pub/irs-drop/rp-23-35.pdf#page=7)
 
-**条件和缺项。** 年份指本次处置税年。账户、所有替代交易、跨年先前用量、证券实质相同、本人安排 IRA、此前被拒亏损已入本次税基均依赖账簿确认。重复交易或部分匹配后再出售须先拆批并更新税基。程序没有自动追溯整段历史，亦未独立计算 §1223(3) 持期、§860F(d) 的六个月 REMIC 替代窗口和 §267(d) 其他人的救济。§475、§1256 已排除的盯市损失必须先去掉。配偶与受控公司买入的匹配按 IRS Publication 550，是否适用关联方禁扣及其后续救济要另判。IRA 的空税基输出仅表示纳税人不能把该损失加进退休账户税基。这些事实仍需另行查证。[§1091](https://uscode.house.gov/us/usc/t26/s1091/) · [2025 Publication 550](https://www.irs.gov/pub/irs-prior/p550--2025.pdf#page=86) · [Rev. Rul. 2008-5](https://www.irs.gov/pub/irs-drop/rr-08-05.pdf#page=4)
+**条件和缺项。** 年份指本次处置税年。账户、所有替代交易、跨年先前用量、证券实质相同、本人安排 IRA、此前被拒亏损已入本次税基均依赖账簿确认。重复交易或部分匹配后再出售须先拆批并更新税基。原通用入口没有自动追溯整段历史，亦未独立计算 §1223(3) 持期、§860F(d) 的六个月 REMIC 替代窗口和 §267(d) 其他人的救济。§475、§1256 已排除的盯市损失必须先去掉。配偶与受控公司买入的匹配按 IRS Publication 550，是否适用关联方禁扣及其后续救济要另判。IRA 的空税基输出仅表示纳税人不能把该损失加进退休账户税基。这些事实仍需另行查证。[§1091](https://uscode.house.gov/us/usc/t26/s1091/) · [2025 Publication 550](https://www.irs.gov/pub/irs-prior/p550--2025.pdf#page=86) · [Rev. Rul. 2008-5](https://www.irs.gov/pub/irs-drop/rr-08-05.pdf#page=4)
 
-计算和证明见 [CheckFederalWashes.agrees](TaxLaw/CheckFederalWashes.lean#L157) · [SectionReviews.us1091](TaxLaw/SectionReviews.lean#L486) · [IndependentWash.all_facts](TaxLaw/IndependentWash.lean#L53) · [IndependentWash.across_accounts](TaxLaw/IndependentWash.lean#L19) · [IndependentWash.retirement_and_overflow](TaxLaw/IndependentWash.lean#L65) · [IndependentWash.short_against_owned_shares](TaxLaw/IndependentWash.lean#L75) · [IndependentWash.trader_and_dealer](TaxLaw/IndependentWash.lean#L87)
+**普通证券。** 复算 Publication 550 第 87 页例 1。2024-09-20 花 $5,000 买 100 股，12-13 与 12-20 先后另买 50 股、25 股，2025-01-03 以 $4,000 卖原批。按购入顺序匹配，$750 不得扣除、$250 尚可进入其他损失限额，两替代批税基为 $3,250、$1,375。若后批由本人安排在 IRA 买入，不得扣除的金额不变，不能把后批对应的 $250 加进本人的 IRA 税基。另核配偶、受控企业的 §267 关系及间接转让，(d)(2) 不给已按 §1091 处理的损失重复救济。[§1091(a)–(f)](https://uscode.house.gov/us/usc/t26/s1091/) · [§1.1091-1(b)–(g)](https://www.govinfo.gov/content/pkg/CFR-2025-title26-vol13/xhtml/CFR-2025-title26-vol13-sec1-1091-1.html) · [§267(d)](https://uscode.house.gov/us/usc/t26/s267/) · [Rev. Rul. 2008-5，第 4 页](https://www.irs.gov/pub/irs-drop/rr-08-05.pdf#page=4) · [Form 8949 说明，第 10 页 W 码](https://www.irs.gov/pub/irs-prior/i8949--2025.pdf#page=10)
 
-复核摘要 `8d87f0dd0aa44ce8b1976a90dda23e188d9ce258731a70adf8d42d823dcf97eb`。 [返回条文索引](#条文索引)
+**REMIC 的专项入口。** §860F(d) 将剩余权益视为证券，把 §1091(a)、(e) 的前后各 30 天换为各 6 个月，并将任何 REMIC 的剩余权益及应税抵押贷款池的可比权益视为实质相同，另有规章例外须先排查。`IndependentResidualWash.wash` 只算单一亏售和本人应税账户内一次直接买入。输入同单位、无竞争匹配、旧批持期连续且未作其他调整。2024-07-15 取得，2025-07-15 以每单位 $20 卖出 10 单位，原税基各 $30。2026-01-15 买另一 REMIC 的 4 单位，各 $25。不得扣除 $40，剩 $60，替代单位税基 $35，接续旧持期 365 天。前界 2025-01-15 也包括，早或晚过界一天均无这项禁扣。期限月缺少同一日时，月末及次月首三日保留待核。旧持期单列。提前买入产生的日期重叠，尚需另核合并方法，未把该字段当作最终总持期。[§860F(d)](https://uscode.house.gov/us/usc/t26/s860F/) · [§1223(3)](https://uscode.house.gov/us/usc/t26/s1223/) · [§1.1223-1(d)](https://www.govinfo.gov/content/pkg/CFR-2025-title26-vol13/xhtml/CFR-2025-title26-vol13-sec1-1223-1.html) · [2025 Pub. 550，第 86–88 页](https://www.irs.gov/pub/irs-prior/p550--2025.pdf#page=87)
+
+该补算须先核 §860G(a)(2) 剩余权益和 §7701(i) 可比性质。多笔竞争、关联人后续救济、既往部分匹配后再卖、特殊空头或合约的六个月适用及持期调整链未接入。普通证券年度账簿仍用 `CheckFederalWashes.wash`，不能拿其 30 日窗口直接代算上述 REMIC 交易。
+
+计算和证明见 [CheckFederalWashes.agrees](TaxLaw/CheckFederalWashes.lean#L157) · [SectionReviews.us1091](TaxLaw/SectionReviews.lean#L488) · [IndependentWash.all_facts](TaxLaw/IndependentWash.lean#L53) · [IndependentWash.across_accounts](TaxLaw/IndependentWash.lean#L19) · [IndependentWash.retirement_and_overflow](TaxLaw/IndependentWash.lean#L65) · [IndependentWash.short_against_owned_shares](TaxLaw/IndependentWash.lean#L75) · [IndependentWash.trader_and_dealer](TaxLaw/IndependentWash.lean#L87) · [IndependentResidualWash.agrees](TaxLaw/IndependentResidualWash.lean#L114) · [IndependentResidualWash.all_pairs](TaxLaw/IndependentResidualWash.lean#L124) · [IndependentResidualWash.six_month_edges](TaxLaw/IndependentResidualWash.lean#L126) · [IndependentResidualWash.dealer_and_calendar](TaxLaw/IndependentResidualWash.lean#L138)
+
+复核摘要 `eb5ef4aaf00f7e5a1a446da36d332ecd007c02aa32e1a3958cf478f9919ce3ce`。 [返回条文索引](#条文索引)
 
 <a id="us-1202"></a>
 
 ### IRC §1202　合格小企业股票收益排除
 
-**有待核问题。** 资格、回购、转让链、不同优惠档之间的额度分配仍需另核。计算依赖已核定的逐批事实，未覆盖 (k) 的制定规章职责及后续税年新旧额度的交互。
+**有待核问题。** 6251 表行号已核清。发行人资格、回购、转让链、混合档次对同一额度的分配和以后年度额度衔接仍须核定。未涵盖 (k) 的规章制定职责。
 
 版本 `US:1202`。P.L.119-21 §§70302、70431。§70431(c)(3) 按发行日，自 2025-07-05 起将发行人资产上限增至 7,500 万美元。§70431(a)(6)、(b)(4) 原则上按 7 月 4 日之后起始的纳税年度调整股东利得规则，2010 年法名订正按追溯规定。新取得日逾 7 月 4 日的最短三年门槛无法在 2025 年起始的任何年度届满。依 §1223 累计后回到旧档者按旧档核。研发分类含 §§174、174A。
 
@@ -719,9 +753,15 @@ P.L. 97-248 §351 自 1982-09-03 以后支付或发生、且相应税年在该�
 
 本入口以 TY2025 为限，涵盖库中接受的 2025 年开始的某些非历年处置。格式要求发行审查日落在 2025 年。发行后回购窗口未届满时，只能确认所给记录的结果。§70431 新股最早 2028 年才可能满三年。2025 年的金额函数仅用旧股的美元余额。后年新旧额度交互、超过后归零、2027 年指数化及其未来排除额没有在这个入口执行。加州不采用两项联邦优惠，实际差额另依州税基核算。[§1202](https://uscode.house.gov/us/usc/t26/s1202/) · [2025 州 Schedule D](https://www.ftb.ca.gov/forms/2025/2025-540-d-instructions.html)
 
-计算和证明见 [CheckFederalStockExclusion.agrees](TaxLaw/CheckFederalStockExclusion.lean#L187) · [SectionReviews.us1202](TaxLaw/SectionReviews.lean#L297) · [IndependentStock.all_facts](TaxLaw/IndependentStock.lean#L65) · [IndependentStock.available_gain](TaxLaw/IndependentStock.lean#L13) · [IndependentStock.line18_and_6251](TaxLaw/IndependentStock.lean#L31) · [IndependentStock.filing](TaxLaw/IndependentStock.lean#L46) · [IndependentStock.september_cutoff](TaxLaw/IndependentStock.lean#L86) · [IndependentStock.small_redemption](TaxLaw/IndependentStock.lean#L114)
+**发行人和股东另看日期。** P.L. 119-21 §70431(c)(3) 自 2025-07-05 发行的股份适用 $7,500 万资产上限。按新旧两天分别核 $5,000 万、$7,500 万整仍合格，多一美分越界。§70431(a)(6)、(b)(4) 的一般修订适用于 2025-07-04 后起始的税年，不能把三年档或 $1,500 万新额度直接套给 2025 历年处置。实际取得日还须核持期接续。四年关联方回购窗内，合计比例已超过 2% 且无其他例外时，支付 $10,000 与 $10,000.01 分处小额例外两侧。对全部股东的两年窗口还另核 5% 市值和相应的小额例外。[P.L. 119-21 §70431，第 170–173 页](https://www.govinfo.gov/content/pkg/PLAW-119publ21/pdf/PLAW-119publ21.pdf#page=170) · [§1202 及生效注](https://uscode.house.gov/us/usc/t26/s1202/) · [§1.1202-2](https://www.govinfo.gov/content/pkg/CFR-2025-title26-vol13/xhtml/CFR-2025-title26-vol13-sec1-1202-2.html)
 
-复核摘要 `9dd7bd2ef09edabd32c8b2311c4c03296de387e2e9d21858ca9de365addd831c`。 [返回条文索引](#条文索引)
+**AMT 行号冲突。** 2025 Schedule D 说明 D-8 的 Alternative Minimum Tax 段仍指向 Form 6251 的第 13 行，并告知 100% 档留空。实际 6251 第 1 页和专属说明第 4 页明确用第 2h 行填合格小企业股票偏好，第 2 页第 13 行另取优惠税率工作表金额。按 §57(a)(7) 和专表采用 2h，不能因为 100% 排除就清空独立的第 13 行。若同一发行人无历史占用，$1,200 万收益受 $1,000 万额度约束，2010-09-27 取得的普通 75% 档排除 $750 万，28% 工作表计 $250 万，AMT 偏好为 $52.5 万。改为 09-28 取得则排除 $1,000 万，后二项均为零。`IndependentStock.line18_and_6251` 的金额吻合。[§57(a)(7)](https://uscode.house.gov/us/usc/t26/s57/) · [Schedule D 说明 D-8](https://www.irs.gov/pub/irs-prior/i1040sd--2025.pdf#page=8) · [Form 8949 说明，第 9 页 Q 码](https://www.irs.gov/pub/irs-prior/i8949--2025.pdf#page=9) · [Form 6251，第 1–2 页](https://www.irs.gov/pub/irs-prior/f6251--2025.pdf) · [6251 说明，第 4 页](https://www.irs.gov/pub/irs-prior/i6251--2025.pdf#page=4)
+
+发行人历史峰值、混合经营期间、回购估值及例外、换股接续与 §1045 递延仍需凭证。多个排除档争同一额度时，未找到允许直接按最高比例优先的通用依据。50% 档 80 单位、100% 档 40 单位共用 100 单位额度，`CheckFederalStockExclusion.allocate none` 确实返回待核，未照单取最高档。
+
+计算和证明见 [CheckFederalStockExclusion.agrees](TaxLaw/CheckFederalStockExclusion.lean#L187) · [SectionReviews.us1202](TaxLaw/SectionReviews.lean#L299) · [IndependentStock.all_facts](TaxLaw/IndependentStock.lean#L65) · [IndependentStock.available_gain](TaxLaw/IndependentStock.lean#L13) · [IndependentStock.line18_and_6251](TaxLaw/IndependentStock.lean#L31) · [IndependentStock.filing](TaxLaw/IndependentStock.lean#L46) · [IndependentStock.september_cutoff](TaxLaw/IndependentStock.lean#L86) · [IndependentStock.small_redemption](TaxLaw/IndependentStock.lean#L114)
+
+复核摘要 `f3596cdde829f0ea3578dc06e10adfe3224575f227b22f10957b65ed55f9c1c4`。 [返回条文索引](#条文索引)
 
 <a id="us-1211"></a>
 
@@ -756,7 +796,7 @@ P.L. 97-248 §351 自 1982-09-03 以后支付或发生、且相应税年在该�
 
 对照 CraneQ 后，补入 Form 8949 有符号的成交收入栏。卖出期权收 $100、花 $110 平仓的例子，券商填收入 −$10、税基 $0，合格签出方的短期亏损为 $10。先核对有符号栏位和持有期，再按本条的年度规则汇总。[26 CFR §1.6045-1(m)](https://www.govinfo.gov/content/pkg/CFR-2025-title26-vol15/pdf/CFR-2025-title26-vol15-sec1-6045-1.pdf#page=65) · [§1234(b)](https://uscode.house.gov/us/usc/t26/s1234/) · [8949 说明](https://www.irs.gov/pub/irs-prior/i8949--2025.pdf#page=6)
 
-计算和证明见 [Signed8949.agrees](TaxLaw/Signed8949.lean#L70) · [SectionReviews.us1211](TaxLaw/SectionReviews.lean#L151) · [IndependentCapital.allowed1211](TaxLaw/IndependentCapital.lean#L18) · [IndependentCapital.all_books](TaxLaw/IndependentCapital.lean#L94) · [IndependentCapital.long_loss_after_1986](TaxLaw/IndependentCapital.lean#L106) · [Signed8949.columns_balance](TaxLaw/Signed8949.lean#L42) · [Signed8949.annual_agrees](TaxLaw/Signed8949.lean#L94) · [Signed8949.only_legacy_entries](TaxLaw/Signed8949.lean#L100) · [Signed8949.nonnegative_matches](TaxLaw/Signed8949.lean#L103) · [Signed8949.broker_example](TaxLaw/Signed8949.lean#L114) · [Signed8949.writer_checks](TaxLaw/Signed8949.lean#L119)
+计算和证明见 [Signed8949.agrees](TaxLaw/Signed8949.lean#L70) · [SectionReviews.us1211](TaxLaw/SectionReviews.lean#L153) · [IndependentCapital.allowed1211](TaxLaw/IndependentCapital.lean#L18) · [IndependentCapital.all_books](TaxLaw/IndependentCapital.lean#L94) · [IndependentCapital.long_loss_after_1986](TaxLaw/IndependentCapital.lean#L106) · [Signed8949.columns_balance](TaxLaw/Signed8949.lean#L42) · [Signed8949.annual_agrees](TaxLaw/Signed8949.lean#L94) · [Signed8949.only_legacy_entries](TaxLaw/Signed8949.lean#L100) · [Signed8949.nonnegative_matches](TaxLaw/Signed8949.lean#L103) · [Signed8949.broker_example](TaxLaw/Signed8949.lean#L114) · [Signed8949.writer_checks](TaxLaw/Signed8949.lean#L119)
 
 复核摘要 `b59abc6ed581e81182e51307049a4d93785494161c981ad7e27eeb7515644a24`。 [返回条文索引](#条文索引)
 
@@ -764,7 +804,7 @@ P.L. 97-248 §351 自 1982-09-03 以后支付或发生、且相应税年在该�
 
 ### IRC §1212　资本亏损的抵回与结转
 
-**有待核问题。** C 公司结转跨 S 公司年度的容量、混合账簿的归属、内含利得税及外国征收等特殊情形尚待核定。
+**有待核问题。** 已能计算单一资产组、单一来源年度的 S 年容量。多组资产或账簿、竞争性损失、外国征收损失资格和递延情形仍须核定。
 
 版本 `US:1212`。P.L. 111-325 §101(c) 及 P.L. 113-295 §205(a)(1) 令 2010-12-22 后年度适用新 RIC 规则。2025 年核对 6781 表 D 框、Pub.550、1040 和 1120 Schedule D。1040 说明内的跨年工作表针对 2024→2025。2025 亏损依 §1212(b)(2)(B)(ii) 加回实准 §151 项目，含本年新增长者扣除。
 
@@ -795,11 +835,19 @@ RIC 的 2025 年亏损适用 PL 111-325 §101 以后制度，短期亏损先抵�
 
 `IndependentCarry.all_books` 对公司和非公司全部返回值核验。按总净亏先分配短期亏损，余额即长期。另用 `D−max(0,−T−E)` 截至最低零计算当期已吸收额。§1256 可回抵额度重新按可带后总数和合约单算亏损比较。公司部分另留外国征收额度，并用已证的逐年使用顺序和期限。保留混合账簿需另核来源的返回值。年龄扣除改变结转、RIC 和外国征收数额均通过算例。
 
-**条件和缺项。** §1256 有效选择和余损来源、收入及税年归属、企业状态、NOL 上限、受让公司可用额仍需先核。输入未单列 S 公司年份。普通 C 公司损失的结转遇 S 公司年份，须依 §1371(b) 另判容量，同时计算经过年数。S 公司内含利得税另有 §1374(b)(2) 对 C 年度结转损失的规则。个人跨年按法定 §151 加回，逐年抵扣的税表舍入另核。2025 版 1040 Schedule D 的表供 2024 转入 2025 使用。[§1212](https://uscode.house.gov/us/usc/t26/s1212/) · [§1371(b)](https://uscode.house.gov/us/usc/t26/s1371/) · [§1374(b)](https://uscode.house.gov/us/usc/t26/s1374/)
+**条件和缺项。** §1256 有效选择和余损来源、收入及税年归属、企业状态、NOL 上限、受让公司可用额仍需先核。原通用输入未单列 S 公司年份。普通 C 公司损失的结转遇 S 公司年份，须依 §1371(b) 另判容量，同时计算经过年数。S 公司内含利得税另有 §1374(b)(2) 对 C 年度结转损失的规则。个人跨年按法定 §151 加回，逐年抵扣的税表舍入另核。2025 版 1040 Schedule D 的表供 2024 转入 2025 使用。[§1212](https://uscode.house.gov/us/usc/t26/s1212/) · [§1371(b)](https://uscode.house.gov/us/usc/t26/s1371/) · [§1374(b)](https://uscode.house.gov/us/usc/t26/s1374/)
 
-计算和证明见 [CheckFederalCarry.agrees](TaxLaw/CheckFederalCarry.lean#L234) · [SectionReviews.us1212](TaxLaw/SectionReviews.lean#L532) · [IndependentCarry.all_books](TaxLaw/IndependentCarry.lean#L87) · [IndependentCarry.corporate_before_after](TaxLaw/IndependentCarry.lean#L28) · [IndependentCarry.eligible_1256](TaxLaw/IndependentCarry.lean#L51) · [IndependentCarry.signed_income](TaxLaw/IndependentCarry.lean#L42) · [IndependentCarry.zero_and_senior](TaxLaw/IndependentCarry.lean#L107) · [IndependentCarry.foreign_loss_and_fund](TaxLaw/IndependentCarry.lean#L115)
+**跨 S 年的 C 年资本损失。** §1371(b) 通常禁止把 C 年损失用于 S 年，也不从 S 年新生公司级结转，但 S 年会耗用期限。§1374(b)(2) 对内含利得税保留例外。按 C 公司损失规则，普通部分先用，回抵 3 年、带后 5 年。外国征收部分后用，不回抵、带后 10 年，须先按 §1212(a)(2) 认定直接损失或 §165(g)(1) 证券无价值等条件。[§1212(a)](https://uscode.house.gov/us/usc/t26/s1212/) · [§1371(b)](https://uscode.house.gov/us/usc/t26/s1371/) · [§1374(b)、(d)](https://uscode.house.gov/us/usc/t26/s1374/) · [2025 公司 Schedule D 说明，第 2、5 页](https://www.irs.gov/pub/irs-prior/i1120sd--2025.pdf#page=2)
 
-复核摘要 `bdf81f37297039d152a94273800a2d08fa82f875140f59c24d2a836a958a5af0`。 [返回条文索引](#条文索引)
+`IndependentSYearCarry.carry` 限同一 C 年的期初可用余额、连续完整历年、一次转成 S、一个资产组，金额为整美元，另无 NOL 和竞争性损失。按 1120-S Schedule D 第 16–18 行和 B 第 8 行三项取低，将第 16 行中的资本净利得同比例缩小，再套旧损及其他限额。§1.1374-2(e) 例的 $20,000 由 $15,000 普通和 $5,000 资本组成，实际认列 $9,600，内含资本只占 $2,400。把年份改为 2025，另加 2020 年尚余普通资本损失 $5,000、2021 年转为 S。第 19 行可用 $2,400，无抵免时税额 $1,512。其余 旧损 $2,600在第五年末到期。若 $20,000 全属普通项，旧损全过期，税额 $2,016。第 16 行超第 17 行形成的 $10,400 属内含利得，和旧损分别追踪，后年还要重新核确认期。[§1.1374-2(a)–(e)](https://www.govinfo.gov/content/pkg/CFR-2025-title26-vol13/xhtml/CFR-2025-title26-vol13-sec1-1374-2.html) · [§1.1374-5](https://www.govinfo.gov/content/pkg/CFR-2025-title26-vol13/xhtml/CFR-2025-title26-vol13-sec1-1374-5.html) · [2025 年 Schedule D (1120-S) 第 2 页](https://www.irs.gov/pub/irs-prior/f1120ssd--2025.pdf#page=2) · [说明第 7 页](https://www.irs.gov/pub/irs-prior/i1120ssd--2025.pdf#page=7)
+
+第 16 或第 18 行为零时容量为零，年数照走。普通部分第 5 年、外国征收部分第 10 年未用额记为到期，已过期仍有余额要求查账。若第 16 行内资本净利得 $5,000、普通净损失 $1,000，第 18 行为 $4,000，旧损余额 $5,000，税额降至零与旧损实际消耗额可能不同，返回待核。若另有确定的 $4,000 限额，则用 $4,000，第五年末另 $1,000 到期。比例分摊产生影响结果的零星金额时亦待核。复用输出 `scheduleD.usedNOL` 在本专项表示第 19 行资本损失。多资产组、受让税基、分期收款、竞争损失、§383 限额来源和抵免资格尚须先核。
+
+**§1256 的另一项实测。** 2025 合约净损失 $2,500，另有短期损失 $10,000，带后空间充足。Form 6781 第 3 页先按单独合约净损失减 $3,000（已婚分报 $1,500），可选回抵上限分别为零、$1,000。是否有效选择、前三年实际容量及混合余损的来源仍需另判。[§1212(c)](https://uscode.house.gov/us/usc/t26/s1212/) · [2025 Form 6781 说明，第 3 页](https://www.irs.gov/pub/irs-prior/f6781--2025.pdf#page=3)
+
+计算和证明见 [CheckFederalCarry.agrees](TaxLaw/CheckFederalCarry.lean#L234) · [SectionReviews.us1212](TaxLaw/SectionReviews.lean#L534) · [IndependentCarry.all_books](TaxLaw/IndependentCarry.lean#L87) · [IndependentCarry.corporate_before_after](TaxLaw/IndependentCarry.lean#L28) · [IndependentCarry.eligible_1256](TaxLaw/IndependentCarry.lean#L51) · [IndependentCarry.signed_income](TaxLaw/IndependentCarry.lean#L42) · [IndependentCarry.zero_and_senior](TaxLaw/IndependentCarry.lean#L107) · [IndependentCarry.foreign_loss_and_fund](TaxLaw/IndependentCarry.lean#L115) · [IndependentSYearCarry.agrees](TaxLaw/IndependentSYearCarry.lean#L135) · [IndependentSYearCarry.all_years](TaxLaw/IndependentSYearCarry.lean#L143) · [IndependentSYearCarry.ratable_limit](TaxLaw/IndependentSYearCarry.lean#L73) · [IndependentSYearCarry.fifth_year_and_proration](TaxLaw/IndependentSYearCarry.lean#L145) · [IndependentSYearCarry.elapsed_years](TaxLaw/IndependentSYearCarry.lean#L154) · [IndependentSYearCarry.zero_capacity](TaxLaw/IndependentSYearCarry.lean#L163) · [IndependentSYearCarry.netting_and_zero](TaxLaw/IndependentSYearCarry.lean#L167)
+
+复核摘要 `3f4b9f0cdd4e3aae4c273c3f1d37182831b4dd8c0f80b117b9f0e127cd37216e`。 [返回条文索引](#条文索引)
 
 <a id="us-1222"></a>
 
@@ -846,7 +894,7 @@ RIC 的 2025 年亏损适用 PL 111-325 §101 以后制度，短期亏损先抵�
 
 对照 CraneQ 后，补入 Form 8949 有符号的成交收入栏。卖出期权收 $100、花 $110 平仓的例子，券商填收入 −$10、税基 $0，合格签出方的短期亏损为 $10。先核对有符号栏位和持有期，再按本条的年度规则汇总。[26 CFR §1.6045-1(m)](https://www.govinfo.gov/content/pkg/CFR-2025-title26-vol15/pdf/CFR-2025-title26-vol15-sec1-6045-1.pdf#page=65) · [§1234(b)](https://uscode.house.gov/us/usc/t26/s1234/) · [8949 说明](https://www.irs.gov/pub/irs-prior/i8949--2025.pdf#page=6)
 
-计算和证明见 [Signed8949.agrees](TaxLaw/Signed8949.lean#L70) · [SectionReviews.us1222](TaxLaw/SectionReviews.lean#L169) · [IndependentCapital.transaction1222](TaxLaw/IndependentCapital.lean#L40) · [IndependentCapital.gross1222](TaxLaw/IndependentCapital.lean#L59) · [IndependentCapital.amounts1222](TaxLaw/IndependentCapital.lean#L80) · [IndependentCapital.all_books](TaxLaw/IndependentCapital.lean#L94) · [IndependentCapital.only_paragraph_a1_is_removed](TaxLaw/IndependentCapital.lean#L111) · [IndependentCapital.calendar_anniversary](TaxLaw/IndependentCapital.lean#L118) · [Signed8949.columns_balance](TaxLaw/Signed8949.lean#L42) · [Signed8949.annual_agrees](TaxLaw/Signed8949.lean#L94) · [Signed8949.only_legacy_entries](TaxLaw/Signed8949.lean#L100) · [Signed8949.nonnegative_matches](TaxLaw/Signed8949.lean#L103) · [Signed8949.broker_example](TaxLaw/Signed8949.lean#L114) · [Signed8949.writer_checks](TaxLaw/Signed8949.lean#L119)
+计算和证明见 [Signed8949.agrees](TaxLaw/Signed8949.lean#L70) · [SectionReviews.us1222](TaxLaw/SectionReviews.lean#L171) · [IndependentCapital.transaction1222](TaxLaw/IndependentCapital.lean#L40) · [IndependentCapital.gross1222](TaxLaw/IndependentCapital.lean#L59) · [IndependentCapital.amounts1222](TaxLaw/IndependentCapital.lean#L80) · [IndependentCapital.all_books](TaxLaw/IndependentCapital.lean#L94) · [IndependentCapital.only_paragraph_a1_is_removed](TaxLaw/IndependentCapital.lean#L111) · [IndependentCapital.calendar_anniversary](TaxLaw/IndependentCapital.lean#L118) · [Signed8949.columns_balance](TaxLaw/Signed8949.lean#L42) · [Signed8949.annual_agrees](TaxLaw/Signed8949.lean#L94) · [Signed8949.only_legacy_entries](TaxLaw/Signed8949.lean#L100) · [Signed8949.nonnegative_matches](TaxLaw/Signed8949.lean#L103) · [Signed8949.broker_example](TaxLaw/Signed8949.lean#L114) · [Signed8949.writer_checks](TaxLaw/Signed8949.lean#L119)
 
 复核摘要 `1c3ebb97446b35eaf80348bc803810cc3ee3b6596c789a1aaa52c3083ab1a19a`。 [返回条文索引](#条文索引)
 
@@ -854,7 +902,7 @@ RIC 的 2025 年亏损适用 PL 111-325 §101 以后制度，短期亏损先抵�
 
 ### IRC §1411　净投资所得税
 
-**有待核问题。** 尚不能从交易记录直接确定被动经营分组、扣除额、未分配收益、境外公司选择及跨年度税基。权益处置的其他方法及递延交易仍依赖给定金额。
+**有待核问题。** 已复算 ESBT 和 K-1 调整。被动经营分组、费用分摊、境外公司选择、跨年税基、权益处置方法及递延金额仍需从交易资料核定。
 
 版本 `US:1411`。P.L. 111-152 §1402(a)(1)、(4) 自 2013 年起适用。核对 TD 9644、26 CFR 1.1411-1 至 -10 和 2025 Form 8960。§1(e) 门槛取 Rev. Proc. 2024-40 的 $15,650。合伙及 S 公司权益按法条并依 8960 说明引用的拟议 §1.1411-7(b) 主要方法。
 
@@ -893,9 +941,13 @@ RIC 的 2025 年亏损适用 PL 111-325 §101 以后制度，短期亏损先抵�
 
 **整条未完成。** `Source`、`taxed1401b` 和各类主体标签接受前置法律定性。被动经营及参与分组、交易者费用、§1211 等亏损限制、可分配扣除、信托可分配所得、境外公司选择与历年税基、CFC/PFIC 两项调整及 K-1 分项仍须先算。§1411(c)(4) 的逐活动方法接收市价处置份额。其他方法和递延交易按已确定金额输入。2025 年版 §1.1411-7 仍为保留条位，实际填报依据含拟议规章。仅有当前定理，尚不能从交易记录独立重建这些金额及适用状态。旧 `Investment.due` 直接使用原 AGI 时遗漏境外 MAGI 调整，详见 H 码算例。[Form 8960 说明](https://www.irs.gov/pub/irs-prior/i8960--2025.pdf#page=5) · [§1.1411-10](https://www.govinfo.gov/content/pkg/CFR-2025-title26-vol14/xhtml/CFR-2025-title26-vol14-sec1-1411-10.html)
 
-计算和证明见 [CheckFederalInvestment.agrees](TaxLaw/CheckFederalInvestment.lean#L275) · [SectionReviews.us1411](TaxLaw/SectionReviews.lean#L254) · [IndependentNIIT.all_years](TaxLaw/IndependentNIIT.lean#L69) · [IndependentNIIT.investment_net](TaxLaw/IndependentNIIT.lean#L16) · [IndependentNIIT.trust_net](TaxLaw/IndependentNIIT.lean#L21) · [IndependentNIIT.line17_or21](TaxLaw/IndependentNIIT.lean#L33) · [IndependentNIIT.line13](TaxLaw/IndependentNIIT.lean#L48) · [IndependentNIIT.line19](TaxLaw/IndependentNIIT.lean#L54) · [IndependentNIIT.trust_rate_at_limit](TaxLaw/IndependentNIIT.lean#L76)
+**信托、遗产和特殊收入。** §1411(e)(2) 明列所有未到期权益都专用于 §170(c)(2)(B) 目的的信托。2025 年 §1.1411-3(b)(1)(i) 同样列入符合该条件的死者遗产，不能只凭已作慈善分配便整项排除。按 (c)(2)–(3) 中选择小企业信托（ESBT）的例子，S 部分未分配净投资收入 $27,600，非 S 部分 $12,400，合计 $40,000，重组后的 AGI 也为 $40,000。换用 2025 最高税档起点 $15,650，应税基数 $24,350，税额 $925.30。以给定的分配额、费用和确认金额运行 `CheckFederalInvestment.run` 得相同结果，改为合格慈善用途全部覆盖即在范围外。[§1411(a)、(e)](https://uscode.house.gov/us/usc/t26/s1411/) · [2025 §1.1411-3(b)、(c)](https://www.govinfo.gov/content/pkg/CFR-2025-title26-vol14/xhtml/CFR-2025-title26-vol14-sec1-1411-3.html) · [Rev. Proc. 2024-40，表 5 第 7 页](https://www.irs.gov/pub/irs-drop/rp-24-40.pdf#page=7) · [2025 Form 8960 第 18–21 行](https://www.irs.gov/pub/irs-prior/f8960--2025.pdf)
 
-复核摘要 `666bacb2e44a25e8491a8f6686c3ef9dbbc133ae1405f09725a731086ff1d7d7`。 [返回条文索引](#条文索引)
+**境外项目和穿透处置。** [§1411(d)](https://uscode.house.gov/us/usc/t26/s1411/) 对 §911(a)(1) 境外劳动所得排除额，仅加回超过相应 §911(d)(6) 禁用扣除及排除额的部分。§911(a)(2) 住房排除单独看。境外公司另依规章核调整。K-1（1041）第 14 格 H 码正数同时加在 8960 第 7 行和收入门槛计算的第 13 或 19a 行。负数入第 7 行，门槛收入只按受托人指出的金额和方向调整。不能将同一调整通过境外公司和信托重复计入。§1411(c)(4) 的实体权益处置有直接法律依据，但 2025 年正式规章 §1.1411-7 仍保留空位。8960 说明第 5 页第 5c 行指向的是拟议规章。主方法以已确认损益和同向的穿透净损益为限，再另计 §1.1411-10 的税基差异。简化法适格性、分期递延归属、附件、被动业务分组、扣除分摊、CFC/PFIC 选择和跨年税基并未从交易记录自动判定。[§1.1411-10(c)–(g)](https://www.govinfo.gov/content/pkg/CFR-2025-title26-vol14/xhtml/CFR-2025-title26-vol14-sec1-1411-10.html) · [8960 说明，第 13 页](https://www.irs.gov/pub/irs-prior/i8960--2025.pdf#page=13) 及 [第 22–23 页](https://www.irs.gov/pub/irs-prior/i8960--2025.pdf#page=22) · [第 5c 行说明](https://www.irs.gov/pub/irs-prior/i8960--2025.pdf#page=5) · [正式保留条位](https://www.govinfo.gov/content/pkg/CFR-2025-title26-vol14/xhtml/CFR-2025-title26-vol14-sec1-1411-7.html) · [IRS 2013-51，REG-130843-13](https://www.irs.gov/irb/2013-51_IRB)
+
+计算和证明见 [CheckFederalInvestment.agrees](TaxLaw/CheckFederalInvestment.lean#L275) · [SectionReviews.us1411](TaxLaw/SectionReviews.lean#L256) · [IndependentNIIT.all_years](TaxLaw/IndependentNIIT.lean#L69) · [IndependentNIIT.investment_net](TaxLaw/IndependentNIIT.lean#L16) · [IndependentNIIT.trust_net](TaxLaw/IndependentNIIT.lean#L21) · [IndependentNIIT.line17_or21](TaxLaw/IndependentNIIT.lean#L33) · [IndependentNIIT.line13](TaxLaw/IndependentNIIT.lean#L48) · [IndependentNIIT.line19](TaxLaw/IndependentNIIT.lean#L54) · [IndependentNIIT.trust_rate_at_limit](TaxLaw/IndependentNIIT.lean#L76)
+
+复核摘要 `4516a3019de922ca20c4b9ce5b4a2d1328bb177a5460bd6679017677ee6012c7`。 [返回条文索引](#条文索引)
 
 <a id="us-2002"></a>
 
@@ -925,7 +977,7 @@ RIC 的 2025 年亏损适用 PL 111-325 §101 以后制度，短期亏损先抵�
 
 `estateTaxAssessedCents` 应填依法核定的整笔第 11 章税。§6151(a) 通常要求在收到评税通知之前按期缴款。`payableByThisPersonNowCents` 表示当前未清税款中该人负责的范围，解作本期已到期金额须先排除延期、分期。加州专用的两个布尔字段在联邦分支固定为假。个人免责、自身财产风险另查 §§2204、6324 和 31 USC §3713。[§6151](https://uscode.house.gov/us/usc/t26/s6151/) · [§6161](https://uscode.house.gov/us/usc/t26/s6161/) · [§6166](https://uscode.house.gov/us/usc/t26/s6166/)
 
-计算和证明见 [CheckCorporate.record_finding](TaxLaw/CheckCorporateRetailFindings.lean#L8) · [SectionReviews.us2002](TaxLaw/SectionReviews.lean#L220) · [IndependentCompanyEstate.estate_agrees](TaxLaw/IndependentCompanyEstate.lean#L24) · [IndependentCompanyEstate.estate_roles](TaxLaw/IndependentCompanyEstate.lean#L43) · [IndependentCompanyEstate.possession_and_individual_qualification](TaxLaw/IndependentCompanyEstate.lean#L52)
+计算和证明见 [CheckCorporate.record_finding](TaxLaw/CheckCorporateRetailFindings.lean#L8) · [SectionReviews.us2002](TaxLaw/SectionReviews.lean#L222) · [IndependentCompanyEstate.estate_agrees](TaxLaw/IndependentCompanyEstate.lean#L24) · [IndependentCompanyEstate.estate_roles](TaxLaw/IndependentCompanyEstate.lean#L43) · [IndependentCompanyEstate.possession_and_individual_qualification](TaxLaw/IndependentCompanyEstate.lean#L52)
 
 复核摘要 `6adbebc2f14aa243236926313bda0d9e7792890c453cabbbb2c57a86999e0fc5`。 [返回条文索引](#条文索引)
 
@@ -955,7 +1007,7 @@ RIC 的 2025 年亏损适用 PL 111-325 §101 以后制度，短期亏损先抵�
 
 `estate_agrees` 检查 `EstateOfficers.representative true` 对第 11 章遗产税的完整身份及付款结果。须核本人任命（包括管理人）、其他全部任职者、每人资格与履职地，以及实际或推定占有的全部死者财产。无任命、空名册、空财产表均按已核实的事实填写。多人分别具备资格和在美履职，仍须检查其中是否有同一人兼具两项。无适格任职者时，占有零价值财产也取得身份。是否计入遗产总额不影响这个定义。§6018 的申报和签署要求另行判断。[§2203](https://uscode.house.gov/us/usc/t26/s2203/) · [条例 §20.2203-1](https://www.govinfo.gov/content/pkg/CFR-2025-title26-vol16/pdf/CFR-2025-title26-vol16-sec20-2203-1.pdf)
 
-计算和证明见 [CheckCorporate.record_finding](TaxLaw/CheckCorporateRetailFindings.lean#L8) · [SectionReviews.us2203](TaxLaw/SectionReviews.lean#L227) · [IndependentCompanyEstate.estate_agrees](TaxLaw/IndependentCompanyEstate.lean#L24) · [IndependentCompanyEstate.estate_roles](TaxLaw/IndependentCompanyEstate.lean#L43) · [IndependentCompanyEstate.possession_and_individual_qualification](TaxLaw/IndependentCompanyEstate.lean#L52)
+计算和证明见 [CheckCorporate.record_finding](TaxLaw/CheckCorporateRetailFindings.lean#L8) · [SectionReviews.us2203](TaxLaw/SectionReviews.lean#L229) · [IndependentCompanyEstate.estate_agrees](TaxLaw/IndependentCompanyEstate.lean#L24) · [IndependentCompanyEstate.estate_roles](TaxLaw/IndependentCompanyEstate.lean#L43) · [IndependentCompanyEstate.possession_and_individual_qualification](TaxLaw/IndependentCompanyEstate.lean#L52)
 
 复核摘要 `406ae1ce564ea6c6b30be19c5b8d268e818ab57f8654b1390845aaf1a4c0d19e`。 [返回条文索引](#条文索引)
 
@@ -986,7 +1038,7 @@ RIC 的 2025 年亏损适用 PL 111-325 §101 以后制度，短期亏损先抵�
 
 `TaxLaw.IndependentDeadlines.deadline_agrees` 核对 `TaxLaw.CheckLastDay.deadline`。适用行为、经合法延期的最后一日和各必要节假日已确定时，按顺序取首个合法平日，核对实际完成是否及时。双方日期或有效假日有误时返回待核。原实现最多向后搜索 31 天，找不到合法平日时仅能返回待核。这个上限属于程序的查询范围。州假日清单须符合办理地点规则，领地或属地联邦机关的全境假日可用 `officeCalendar` 启用。在特定州可选择本地交表的个人即使邮寄亦可能适用本州假日。其他付款、预估税、储税及期间起点须各自确定。已核对 2026 年两项研发费用选择顺延至 7 月 6 日，以及 2016 年麻州居民所得税表与预估税期限分别为 4 月 19 日和 18 日。[条例 §301.7503-1](https://www.ecfr.gov/current/title-26/section-301.7503-1) · [Rev. Rul. 2015-13](https://www.irs.gov/pub/irs-drop/rr-15-13.pdf#page=5) · [Rev. Proc. 2025-28](https://www.irs.gov/irb/2025-38_IRB)
 
-计算和证明见 [CheckLastDay.timely](TaxLaw/CheckLastDay.lean#L83) · [SectionReviews.us7503](TaxLaw/SectionReviews.lean#L673) · [IndependentDeadlines.deadline_agrees](TaxLaw/IndependentDeadlines.lean#L53) · [IndependentDeadlines.july_elections](TaxLaw/IndependentDeadlines.lean#L77) · [IndependentDeadlines.return_and_estimate](TaxLaw/IndependentDeadlines.lean#L84) · [IndependentDeadlines.possession_office](TaxLaw/IndependentDeadlines.lean#L93)
+计算和证明见 [CheckLastDay.timely](TaxLaw/CheckLastDay.lean#L83) · [SectionReviews.us7503](TaxLaw/SectionReviews.lean#L675) · [IndependentDeadlines.deadline_agrees](TaxLaw/IndependentDeadlines.lean#L53) · [IndependentDeadlines.july_elections](TaxLaw/IndependentDeadlines.lean#L77) · [IndependentDeadlines.return_and_estimate](TaxLaw/IndependentDeadlines.lean#L84) · [IndependentDeadlines.possession_office](TaxLaw/IndependentDeadlines.lean#L93)
 
 复核摘要 `a6fbcb299e980b8f238305f619610f83c60e2bb3bdb22eb5cbdf2cebc99a65f7`。 [返回条文索引](#条文索引)
 
@@ -1024,7 +1076,7 @@ RIC 的 2025 年亏损适用 PL 111-325 §101 以后制度，短期亏损先抵�
 
 婚姻及分居判决的法律效力、§151 扣除资格、§152(e) 释放子女申索、暂时离家与同住日数、维持费归属、哪种安置可缩短计日区间均由证据及相关条文核定。原模型提供年内出生或安置及死亡的起讫日。缩短期间前要确认正在适用的法律允许这样计算。特殊失踪或被绑架子女、再婚、合报资格和户主资格还须分别审查。成文法与规章的分居期差异及金额例见 冲突笔记。[§7703](https://uscode.house.gov/us/usc/t26/s7703/) · [§2](https://uscode.house.gov/us/usc/t26/s2/) · [§6013](https://uscode.house.gov/us/usc/t26/s6013/) · [2025 年 Pub. 501](https://www.irs.gov/publications/p501)
 
-计算和证明见 [CheckFederalMarriage.agrees](TaxLaw/CheckFederalMarriage.lean#L123) · [SectionReviews.us7703](TaxLaw/SectionReviews.lean#L438) · [ReviewedAssetsFamily.Marriage.proved](TaxLaw/ReviewedAssetsFamily.lean#L58) · [ReviewedAssetsFamily.Marriage.date_of_measurement](TaxLaw/ReviewedAssetsFamily.lean#L38) · [ReviewedAssetsFamily.Marriage.same_child_for_both_tests](TaxLaw/ReviewedAssetsFamily.lean#L42) · [ReviewedAssetsFamily.Marriage.household_conditions](TaxLaw/ReviewedAssetsFamily.lean#L49) · [MarriageBoundaries.part_year_separation](TaxLaw/ReviewedAssetsFamily.lean#L196) · [MarriageBoundaries.children_evaluated_individually](TaxLaw/ReviewedAssetsFamily.lean#L204) · [MarriageBoundaries.annual_test_changes_income_tax](TaxLaw/ReviewedAssetsFamily.lean#L228)
+计算和证明见 [CheckFederalMarriage.agrees](TaxLaw/CheckFederalMarriage.lean#L123) · [SectionReviews.us7703](TaxLaw/SectionReviews.lean#L440) · [ReviewedAssetsFamily.Marriage.proved](TaxLaw/ReviewedAssetsFamily.lean#L58) · [ReviewedAssetsFamily.Marriage.date_of_measurement](TaxLaw/ReviewedAssetsFamily.lean#L38) · [ReviewedAssetsFamily.Marriage.same_child_for_both_tests](TaxLaw/ReviewedAssetsFamily.lean#L42) · [ReviewedAssetsFamily.Marriage.household_conditions](TaxLaw/ReviewedAssetsFamily.lean#L49) · [MarriageBoundaries.part_year_separation](TaxLaw/ReviewedAssetsFamily.lean#L196) · [MarriageBoundaries.children_evaluated_individually](TaxLaw/ReviewedAssetsFamily.lean#L204) · [MarriageBoundaries.annual_test_changes_income_tax](TaxLaw/ReviewedAssetsFamily.lean#L228)
 
 复核摘要 `e902a6c4f1a66274b3c054b46eea4f260a366870af36e75e2f9cefc0bdb8054b`。 [返回条文索引](#条文索引)
 
@@ -1052,7 +1104,7 @@ RIC 的 2025 年亏损适用 PL 111-325 §101 以后制度，短期亏损先抵�
 
 `TaxLaw.IndependentDeadlines.construction_agrees` 覆盖全部 13 类材料。两类 see 转引仅供查阅。两类编排因素禁止据此推断。七类目录、说明和 1954 年法案制定前印本的旁注及辅助表无法律效力。其他援引与被引法本身交由其他规则解释。该分类表述了完整直接效果。须先识别句中 see 所引的地址和任何独立实质命令。无法仅靠字词出现、章节位置或材料名称代替这一步。[§7806](https://uscode.house.gov/us/usc/t26/s7806/)
 
-计算和证明见 [CheckConstruction.weight_agrees](TaxLaw/CheckConstruction.lean#L29) · [SectionReviews.us7806](TaxLaw/SectionReviews.lean#L680) · [IndependentDeadlines.construction_agrees](TaxLaw/IndependentDeadlines.lean#L15)
+计算和证明见 [CheckConstruction.weight_agrees](TaxLaw/CheckConstruction.lean#L29) · [SectionReviews.us7806](TaxLaw/SectionReviews.lean#L682) · [IndependentDeadlines.construction_agrees](TaxLaw/IndependentDeadlines.lean#L15)
 
 复核摘要 `25350ddcddbeca2db21afb26274d4d63e6b738a795ca9b6240066f5b98593d6c`。 [返回条文索引](#条文索引)
 
@@ -1222,7 +1274,7 @@ RIC 的 2025 年亏损适用 PL 111-325 §101 以后制度，短期亏损先抵�
 
 ### RTC §5768　赛马记录的备查和保存
 
-**有待核问题。** 应税种类可能超出本年度实际计税的马。跨期保存期限及州外暂驻等情况仍待核，不能凭周年日销毁资料。
+**有待核问题。** 历年普通税的期限可分别计算。应税类型、法定所在地、未实际计税的马和特殊到期日仍须另核，周年日不能授权销毁资料。
 
 版本 `CA:5768@RTC5768.1972665`。1972 年第 665 章印页 1231。§5721 自 1973 年逐公历年课税，2025 年适用本条。
 
@@ -1244,9 +1296,17 @@ RIC 的 2025 年亏损适用 PL 111-325 §101 以后制度，短期亏损先抵�
 
 州总检察长第 86-107 号意见把五年保管和应请求提供材料分别列出。其脚注 13 引文末写 §5708，同段前后均指向 §5768。该意见处理种马资格，未裁定年中购入者、年初在州外者虽本年没有到期税款但所持赛马类型可能应税时应如何答复调阅。州审计规则和收税手册也未解决这一点。程序应保留补核，核对马匹类型、受查期间、相关税款实际到期日和请求范围。[州总检察长意见第 12 页](https://oag.ca.gov/system/files/opinions/pdfs/86-107_0.pdf#page=12) · [BOE Rule 1045](https://boe.ca.gov/proptaxes/pdf/rules/Rule1045.pdf#page=2) · [州收税手册](https://www.sco.ca.gov/Files-ARD-Tax-Info/Tax-Collector-Ref-Man/ctcrm_chapter2.pdf#page=66)
 
-计算和证明见 [WholeRacing.owners_records_agree](TaxLaw/WholeRacing.lean#L280) · [ReviewedTexts.ca5768](TaxLaw/ReviewedTexts.lean#L882) · [WholeRacing.copies_and_retention](TaxLaw/WholeRacing.lean#L54) · [WholeRacing.has_levy_iff](TaxLaw/WholeRacing.lean#L237)
+**可判定的情形。** 先确认这些记录属于同一马主或 §5704 的代理人，且涉及哪些普通年度税。§5721 自 1973 年逐公历年征税。§5761 规定每年 1 月 1 日 00:01 核定并立即到期。§5768 的五年从每一笔相关税款到期日起算，保管要求与估税官有无调阅请求分开。§§5762、5782 的逾期及申报日期和规则 1045(e)(3) 的县方留存申报表期限另算。[§5768](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=5768.) · [§5721](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=5721.) · [§5761](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=5761.) · [Rule 1045 第 2 页](https://boe.ca.gov/proptaxes/pdf/rules/Rule1045.pdf#page=2)
 
-复核摘要 `83bc76daf7414fa1e7d5eb2070f111d0f0f7bcd10e78e3f33b0381611eeb2f7c`。 [返回条文索引](#条文索引)
+BOE 2025/001 所列 571-J 为第 07 版（2024 年 5 月），表头同时列示 1 月 1 日 00:01 的所有权与到期日。第 2 页 A 栏依平日所归牧场或饲养地点判定法定所在地，没有这种地点时用马主住所。仅知当天在州外参赛并不能判定法定所在地在州外。对已核实的往年税款，即使本年法定所在地在州外，原有的记录义务仍需单独计算。[BOE 2025/001 第 7 页](https://boe.ca.gov/proptaxes/pdf/lta25001.pdf#page=7) · [BOE-571-J 第 07 版表样及说明，第 61–62 页](https://www.boe.ca.gov/meetings/pdf/2024/202405-pt-forms.pdf#page=61) · [§5720.6](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=5720.6.)
+
+**复算。** 一套记录同时涉及 2023、2024、2025 三笔普通税，五周年分别为 2028、2029、2030 年 1 月 1 日，最晚为 2030 年 1 月 1 日。即使未收调阅要求，仍有保存义务。若只核实 2024 年一笔而 2025 年应税类型未决，先列 2029 年 1 月 1 日及已知调阅义务，整体期限仍待核。需要提供真实副本时，交给估税官的记录应涵盖有关期间各县的数量、类型与停留天数，在加州法定主要地点或双方同意的地点备查。
+
+**保留范围。** 州主计长手册 §2565 简写为受此税规制的马匹，成文法表述涉及应税的**类型**。州总检察长第 86-107 号意见第 12 页列出保存和调阅两项义务，未对年中购入、仅在州内暂驻、本年未实际计税等情形一概作出排除判断。旧年关联、调阅范围、当年完整马匹清册和实际适用的特殊到期日仍须核对。§5764 紧急核定、§5766 追核以及其他法定保留要求另查，周年日本身不能证明可以销毁。[州主计长手册 §§2563.4–2565](https://www.sco.ca.gov/Files-ARD-Tax-Info/Tax-Collector-Ref-Man/ctcrm_chapter2.pdf#page=66) · [总检察长意见脚注 13](https://oag.ca.gov/system/files/opinions/pdfs/86-107_0.pdf#page=12)
+
+计算和证明见 [WholeRacing.owners_records_agree](TaxLaw/WholeRacing.lean#L280) · [ReviewedTexts.ca5768](TaxLaw/ReviewedTexts.lean#L882) · [WholeRacing.copies_and_retention](TaxLaw/WholeRacing.lean#L54) · [WholeRacing.has_levy_iff](TaxLaw/WholeRacing.lean#L237) · [CaliforniaRecordPeriods.records_agree](TaxLaw/CaliforniaRecordPeriods.lean#L192) · [CaliforniaRecordPeriods.covers_each_year](TaxLaw/CaliforniaRecordPeriods.lean#L133) · [CaliforniaRecordPeriods.confirmed_periods](TaxLaw/CaliforniaRecordPeriods.lean#L149) · [CaliforniaRecordPeriods.several_ordinary_levies](TaxLaw/CaliforniaRecordPeriods.lean#L210) · [CaliforniaRecordPeriods.out_of_state_does_not_erase_prior_duties](TaxLaw/CaliforniaRecordPeriods.lean#L221)
+
+复核摘要 `890b2839cf46b1af6482efae1600d286f0f8b8d0d4764e44956820a1c129f5dd`。 [返回条文索引](#条文索引)
 
 <a id="ca-5781"></a>
 
@@ -1420,7 +1480,7 @@ CDTFA 列旧案 Goggin 讨论法院命令的破产清算销售。后来的联邦
 
 ### RTC §17016　在州内停留超过九个月的推定
 
-**有待核问题。** 采用 53 周税年且在加州累计超过 12 个月时，现有输入要求补核。该税年的适用及计期方式尚待核定。
+**已核清所列范围。**
 
 版本 `CA:17016@RTC17016.1955939`。现行文字来自 1955 年加州第 939 章。该版本于 2025 年前生效，适用于 2025 年的程序。 FTB 2025 年出版物 1031 继续采用九个月推定。
 
@@ -1442,9 +1502,15 @@ CDTFA 列旧案 Goggin 讨论法院命令的破产清算销售。后来的联邦
 
 `residence` 对累计超过十二个月的输入要求补核。这是程序数据检查。§17011 对一般财政年规定十二个月，§17551(a) 参照联邦会计期间规则并保留另有规定的情形。若有依 IRC §441(f) 采用五十三周年度的纳税人，应先核适用的州法和期间，特别是全年在州内时多出的几天。[§17011](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17011.) · [§17551](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17551.) · [IRC §441](https://uscode.house.gov/us/usc/t26/s441/)
 
-计算和证明见 [CheckCalifornia.residence_agrees](TaxLaw/CheckCaliforniaDeficiency.lean#L31) · [SectionReviews.ca17016](TaxLaw/SectionReviews.lean#L793) · [IndependentCaliforniaTerms.resident_agrees](TaxLaw/IndependentCaliforniaTerms.lean#L17) · [IndependentCaliforniaTerms.nine_months_exactly](TaxLaw/IndependentCaliforniaTerms.lean#L24)
+**有效选择 53 周年度时。** 依 [RTC §17565(a)](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17565.)，除 FTB 发起或批准例外，州税年与联邦一致。先核定账簿、联邦选择及州内沿用，排除变更年度形成的过渡期。[FTB 1031 第 5 页](https://www.ftb.ca.gov/forms/2025/2025-1031-publication.pdf#page=5) 要求在同一税年累计超过九个月。九个月整不触发，全年在州内者满足时间条件。反证成立可推翻推定，实际居民身份另核。
 
-复核摘要 `ec4b6244b769692e1a9223b5d469a91546cf384cb392314a105cff70f351569c`。 [返回条文索引](#条文索引)
+IRC §441(f)(2)(A) 规定以指定月初、月末为参照的生效和适用日期换算。财政部条例 §1.441-2(c)(2) 第 3 例明确将按年度内实际第几天计算的事项排除在该换算外。(d) 允许若干收入或扣除项目按十二个月一致计量。§17016 未指定某月首尾，也不在计量收入或扣除项目。依此推得实际在州内的期间应按实际年度划分。尚未找到 FTB 专门针对 53 周居民推定的个案裁示。[IRC §441(e)–(g)](https://uscode.house.gov/us/usc/119-124/t26/s441/) · [2025 年 26 CFR §1.441-2，第 2–4 页](https://www.govinfo.gov/content/pkg/CFR-2025-title26-vol8/pdf/CFR-2025-title26-vol8-sec1-441-2.pdf#page=3) · [IRS 538 的周税年说明](https://www.irs.gov/publications/p538)
+
+**复算。** 选每年二月最后一个星期六结账，2025 年 2 月 23 日至 2026 年 2 月 28 日首尾均计共 371 天。全年在州内为十二个月加六天，产生推定，反证获采则推翻。多填到七天、填十四个月、实际只含 52 周却声称超过十二个月、选择未核实或出现州另定期间等均需补核。新入口仅接受名义起始年为 2025 的常规周税年。需核实账簿、联邦初次选择或变更批准、州税年度、各次实际停留的累计整月与零头和证据采信。额外整天数只是已达到十二个月时的期间上限校验，不把零散行程统一按 270 天换算。变更周年度形成的小于七天短期可能并入下一年，另依 IRC §441(f)(2)(B)、RTC §§17552、17565(b) 审查。
+
+计算和证明见 [CheckCalifornia.residence_agrees](TaxLaw/CheckCaliforniaDeficiency.lean#L31) · [SectionReviews.ca17016](TaxLaw/SectionReviews.lean#L795) · [IndependentCaliforniaTerms.resident_agrees](TaxLaw/IndependentCaliforniaTerms.lean#L17) · [IndependentCaliforniaTerms.nine_months_exactly](TaxLaw/IndependentCaliforniaTerms.lean#L24) · [CaliforniaRecordPeriods.weekly_agrees](TaxLaw/CaliforniaRecordPeriods.lean#L55) · [CaliforniaRecordPeriods.ordinary_presence_unchanged](TaxLaw/CaliforniaRecordPeriods.lean#L70) · [CaliforniaRecordPeriods.excess_months_rejected](TaxLaw/CaliforniaRecordPeriods.lean#L80) · [CaliforniaRecordPeriods.excess_requires_full_elected_year](TaxLaw/CaliforniaRecordPeriods.lean#L85) · [CaliforniaRecordPeriods.fifty_three_weeks](TaxLaw/CaliforniaRecordPeriods.lean#L94)
+
+复核摘要 `908cb228d4098d2e9f0d30a59d332048179c614f57821440ecb79aa215f57e2f`。 [返回条文索引](#条文索引)
 
 <a id="ca-17017"></a>
 
@@ -1468,7 +1534,7 @@ CDTFA 列旧案 Goggin 讨论法院命令的破产清算销售。后来的联邦
 
 `place_agrees` 穷尽地理用法下的三个明列类别、已知外国地点以及其他用法。直接效果吻合。`false` 表示不在明列类别。事先核实地点的法律地位、是否属于第 10 部以及上下文有无特别定义。仅在本定义控制该用法时选地理分支。
 
-计算和证明见 [CheckCaliforniaTerms.places](TaxLaw/CheckCaliforniaTerms.lean#L23) · [SectionReviews.ca17017](TaxLaw/SectionReviews.lean#L800) · [IndependentCaliforniaTerms.place_agrees](TaxLaw/IndependentCaliforniaTerms.lean#L36)
+计算和证明见 [CheckCaliforniaTerms.places](TaxLaw/CheckCaliforniaTerms.lean#L23) · [SectionReviews.ca17017](TaxLaw/SectionReviews.lean#L802) · [IndependentCaliforniaTerms.place_agrees](TaxLaw/IndependentCaliforniaTerms.lean#L36)
 
 复核摘要 `27e039bfc1e52d46adb4556b5c180936535f5b1e3f2f9ee8117061181ba9db9a`。 [返回条文索引](#条文索引)
 
@@ -1497,7 +1563,7 @@ FTB 3540 列明已废止但有结转规定的抵免，列示时另查可用余�
 
 `repeal_agrees` 逐项核对行为、产生中的或已形成的权利、民事诉讼、民事程序和责任。无效日期和同日先后未知均要求补核。`suit_after_repeal` 演示废止后的新诉与废止前已生责任分开判断，后者继续可以原方式执行。直接效果吻合。权利按最早开始形成日，责任按发生日输入，是否存在和是否仍可执行要按原法、时效及废止法核实。新诉无先前事项的结果仅针对该项。
 
-计算和证明见 [CheckCaliforniaTerms.enforce](TaxLaw/CheckCaliforniaTerms.lean#L65) · [SectionReviews.ca17029](TaxLaw/SectionReviews.lean#L807) · [IndependentCaliforniaTerms.repeal_agrees](TaxLaw/IndependentCaliforniaTerms.lean#L59) · [IndependentCaliforniaTerms.suit_after_repeal](TaxLaw/IndependentCaliforniaTerms.lean#L76)
+计算和证明见 [CheckCaliforniaTerms.enforce](TaxLaw/CheckCaliforniaTerms.lean#L65) · [SectionReviews.ca17029](TaxLaw/SectionReviews.lean#L809) · [IndependentCaliforniaTerms.repeal_agrees](TaxLaw/IndependentCaliforniaTerms.lean#L59) · [IndependentCaliforniaTerms.suit_after_repeal](TaxLaw/IndependentCaliforniaTerms.lean#L76)
 
 复核摘要 `fae8826411cd982f774a963159957bf54515fa26f6198b6f296dd980ba627df0`。 [返回条文索引](#条文索引)
 
@@ -1527,7 +1593,7 @@ FTB 3540 列明已废止但有结转规定的抵免，列示时另查可用余�
 
 直接效果吻合于依法在 2025 年开始的纳税年度。程序对其他年份、非区间型特别规则和无效日期要求补核。2024 年开始而延续到 2025 年的财政年度应另论。核实事项分类、法案的生效日和特别规定，再输入依法视作的税年起日。五十二或五十三周的专门会计年度尤其要区别实际起日和用于法律生效判断的视同起日。[26 CFR §1.441-2(c)](https://www.govinfo.gov/content/pkg/CFR-2025-title26-vol8/xhtml/CFR-2025-title26-vol8-sec1-441-2.html)
 
-计算和证明见 [CheckEffective.period_agrees](TaxLaw/CheckEffective.lean#L116) · [SectionReviews.ca17034](TaxLaw/SectionReviews.lean#L814) · [IndependentCaliforniaTerms.timing_agrees](TaxLaw/IndependentCaliforniaTerms.lean#L124) · [IndependentCaliforniaTerms.october_retrospective_credit](TaxLaw/IndependentCaliforniaTerms.lean#L140)
+计算和证明见 [CheckEffective.period_agrees](TaxLaw/CheckEffective.lean#L116) · [SectionReviews.ca17034](TaxLaw/SectionReviews.lean#L816) · [IndependentCaliforniaTerms.timing_agrees](TaxLaw/IndependentCaliforniaTerms.lean#L124) · [IndependentCaliforniaTerms.october_retrospective_credit](TaxLaw/IndependentCaliforniaTerms.lean#L140)
 
 复核摘要 `d689610fa5d94a5621840d123e9e224e030f55f68633dab063336f477c163f7e`。 [返回条文索引](#条文索引)
 
@@ -1555,7 +1621,7 @@ FTB 3540 列明已废止但有结转规定的抵免，列示时另查可用余�
 
 `series_agrees` 根据税年开始年份及控制该项的指数复算，`series_cutoff` 验证 1983、1984、2025。直接效果吻合。`otherIndexGoverns` 需有具体依据，例如被审核的条文确实使用另一指标。(b) 的正文没有重复 (a) 的另有明文规定措辞。2025 年凡仍引用本部加州 CPI 的事项，使用新序列，各项调整方法再查具体条文。
 
-计算和证明见 [CheckCaliforniaTerms.prices](TaxLaw/CheckCaliforniaTerms.lean#L91) · [SectionReviews.ca17038](TaxLaw/SectionReviews.lean#L823) · [IndependentCaliforniaTerms.series_agrees](TaxLaw/IndependentCaliforniaTerms.lean#L151) · [IndependentCaliforniaTerms.series_cutoff](TaxLaw/IndependentCaliforniaTerms.lean#L156)
+计算和证明见 [CheckCaliforniaTerms.prices](TaxLaw/CheckCaliforniaTerms.lean#L91) · [SectionReviews.ca17038](TaxLaw/SectionReviews.lean#L825) · [IndependentCaliforniaTerms.series_agrees](TaxLaw/IndependentCaliforniaTerms.lean#L151) · [IndependentCaliforniaTerms.series_cutoff](TaxLaw/IndependentCaliforniaTerms.lean#L156)
 
 复核摘要 `e395e8d5b23be3b7364b94a83a3c53aaa17bc24e5f745ede4ae0169d3bab3094`。 [返回条文索引](#条文索引)
 
@@ -1586,7 +1652,7 @@ FTB 3540 列明已废止但有结转规定的抵免，列示时另查可用余�
 
 FTB 给出了明确的组报办理方式。2025 年 Schedule 1067A 第 I 部 (e) 列将分得的州内收入扣去合格递延报酬扣除额，同一成员单一实体份额超过一百万时，按全部计税份额的 1% 填 (h) 列。见 `group_and_individual`。假设单身成年合伙人全年非居民，仅有可组报州内份额 1,001,000 美元，无递延报酬扣除或其他调整。选择组报应填 **10,010 美元**。若另报个人 540NR 并扣标准额 5,706 美元，第 35 行为 995,294，附加税为 **0**。§18535(a) 的文字引用单报时的资格，同时授权 FTB 规定条件、限制扣除。目前查到的 FTB 指令均要求本例组报填 10,010 美元。若欲以假设单报的 995,294 免去组报附加税，仍需专门法源支持。组报资格、合并成员及扣除数额先由 §§18535–18537 确定。[§18535(a)](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=18535.) · [附表 (h) 列说明](https://www.ftb.ca.gov/forms/2025/2025-1067-publication.pdf#page=14) · [Schedule 1067A](https://www.ftb.ca.gov/forms/2025/2025-1067a.pdf#page=1) · [个人标准扣除及 540NR 第 72 行](https://www.ftb.ca.gov/forms/2025/2025-540nr-booklet.html)
 
-计算和证明见 [CheckCalifornia.health_agrees](TaxLaw/CheckCaliforniaBehavioral.lean#L81) · [SectionReviews.ca17043](TaxLaw/SectionReviews.lean#L860) · [IndependentTables.Health.additional_result](TaxLaw/IndependentTables.lean#L108) · [IndependentTables.group_and_individual](TaxLaw/IndependentTables.lean#L127)
+计算和证明见 [CheckCalifornia.health_agrees](TaxLaw/CheckCaliforniaBehavioral.lean#L81) · [SectionReviews.ca17043](TaxLaw/SectionReviews.lean#L862) · [IndependentTables.Health.additional_result](TaxLaw/IndependentTables.lean#L108) · [IndependentTables.group_and_individual](TaxLaw/IndependentTables.lean#L127)
 
 复核摘要 `bbd62874434640d9a62266fe628efd67d04381fd31c1711bbf7e34fc123e2d44`。 [返回条文索引](#条文索引)
 
@@ -1616,7 +1682,7 @@ FTB 给出了明确的组报办理方式。2025 年 Schedule 1067A 第 I 部 (e)
 
 `separate_lump_sum` 验证普通应税额 50 美元的差别。单身且无例外，按表得 0。确认 §17504(b) 适用，即按 §17048(b)(1) 排除查表，按税率取整为 1。该数只涵盖其他收入。FTB 540 第 31 行一般指引及 Schedule G-1 未明确讨论这一例外对普通税的影响。程序采取法条的按人排除口径。[§17048](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=RTC&sectionNum=17048.) · [Schedule G-1](https://www.ftb.ca.gov/forms/2025/2025-540-g-1-instructions.html)
 
-计算和证明见 [CheckStateSchedule.selected](TaxLaw/CheckStateSchedule.lean#L73) · [SectionReviews.ca17048](TaxLaw/SectionReviews.lean#L849) · [IndependentTables.State.table_result](TaxLaw/IndependentTables.lean#L67) · [IndependentTables.separate_lump_sum](TaxLaw/IndependentTables.lean#L120)
+计算和证明见 [CheckStateSchedule.selected](TaxLaw/CheckStateSchedule.lean#L73) · [SectionReviews.ca17048](TaxLaw/SectionReviews.lean#L851) · [IndependentTables.State.table_result](TaxLaw/IndependentTables.lean#L67) · [IndependentTables.separate_lump_sum](TaxLaw/IndependentTables.lean#L120)
 
 复核摘要 `83153c5de5cdc94a73b45f9aa60c325d66037cdae2ee0f6c9e96101a9e76f50f`。 [返回条文索引](#条文索引)
 
@@ -1694,7 +1760,7 @@ CDTFA 沿革未列本条后续修改。§41003 在 person 中排除公共机构�
 
 ### RTC §41007.2　有线电话服务与 911、988 接入
 
-**有待核问题。** 从 2025 年 10 月 1 日起，单通 911 或 988 的服务受 §2436(a)(28) 与本条措辞差异影响。申报口径待核。
+**有待核问题。** 自 2025 年 10 月起仅通 911 的固定线路，法条与规章直读相差每月每线 49 美分。未找到 CDTFA 的专门解释。
 
 版本 `CA:41007.2@RTC41007.2.202351119`。SB 889 第 19 节于 2024-01-01 生效，(d) 已更正为固定线路，2023 年起的 988 纳入条款适用于 2025 全年。
 
@@ -1725,9 +1791,15 @@ CDTFA 沿革未列本条后续修改。§41003 在 person 中排除公共机构�
 
 联邦规定覆盖的运营商须传送 911 呼叫，并已须自 2022 年 7 月 16 日起完成 988 路由改造。这解释了普通服务为何通常具备两种能力。特殊受限线路须查服务、地点、整套交换系统的能力和容量。已查 CDTFA 立规材料和税务上诉资料，仍缺处理上述 911 单一能力的明确征费实例。[47 CFR §9.4](https://www.govinfo.gov/content/pkg/CFR-2025-title47-vol1/pdf/CFR-2025-title47-vol1-part9.pdf#page=7) · [47 CFR §52.200](https://www.ecfr.gov/current/title-47/chapter-I/subchapter-B/part-52/subpart-E/section-52.200)
 
+**金额可判定的部分。** 以加州实地提供的本地交换服务为例，私营主体按月付费订用一条普通固定线路，州内账单地址，无免征、其他线路类型或额外争点。§41007.2(a)、(d) 分列拨出 911 与 988 的通信能力，2024 年生效的 SB 889 已把 (d) 的对象修正为固定线路。§41007.1(a) 将其列为接入线，§41020(a)(1)(A) 按订用月或不足一月的部分对同一接入线分别征 911 和 988 附加费。2025 年为 41 和 8 美分。[§41007.1](https://cdtfa.ca.gov/lawguides/vol4/etusl/etusl-41007-1.html) · [§41007.2 及沿革](https://cdtfa.ca.gov/lawguides/vol4/etusl/etusl-41007-2.html) · [§41020](https://cdtfa.ca.gov/lawguides/vol4/etusl/etusl-41020.html) · [CDTFA 历年费率](https://cdtfa.ca.gov/taxes-and-fees/special-taxes-and-fees-tax-rates/)
+
+2025 年 10 月 1 日生效的 18 CCR §2436(a)(28) 使用并列的 911 与 988 能力，§2437(a) 仍按同一服务地点向 **911** 可同时拨出的呼叫数量计线。11 月若仅通 988 且 911 并发量为零，法条定义与规章定义可能不同，但两种读法都计零线、零费用。双通且一路时均为 49 美分。仅可拨 911 且一路，按法条分列读法为 49 美分，若把规章的双通理解为必要条件则为零。对这项差异，已查的制定理由和最终说明均未给出单通 911 如何申报的专门裁示，应向 CDTFA 核实。9 月同样的单通 911 事实，另确认实际订用一线时，按当时法条为 49 美分。[§2436(a)(28)](https://cdtfa.ca.gov/lawguides/vol4/etusr/etusr-reg2436.html) · [§2437(a)](https://cdtfa.ca.gov/lawguides/vol4/etusr/etusr-reg2437.html) · [立规说明](https://cdtfa.ca.gov/taxes-and-fees/etus-prepaid-mts-regs-isor.pdf#page=7) · [最终说明](https://cdtfa.ca.gov/taxes-and-fees/etus-mts-fsor.pdf)
+
+`CheckEmergencyServices.subscriptionRun` 复算 9 月仅通 911、11 月仅通 911、11 月双通、11 月仅通 988、11 月两者皆不可通，依次为 49 美分、待核、49 美分、零、零。分机排除按 (b) 和实际可拨能力另核。
+
 计算和证明见 [CheckWirelineService.agrees](TaxLaw/CheckWirelineService.lean#L79) · [ReviewedTexts.ca41007_2](TaxLaw/ReviewedTexts.lean#L817) · [CheckWirelineService.mixed_site_extension](TaxLaw/CheckWirelineService.lean#L98) · [CheckWirelineService.feature_cannot_use_site_capability](TaxLaw/CheckWirelineService.lean#L91) · [CheckWirelineService.single_endpoint_october](TaxLaw/CheckWirelineService.lean#L103)
 
-复核摘要 `05c3da9a95102bb437f3ca1746c97eb7404b3ba223f17cb0be1e0bcbcb1e5f8b`。 [返回条文索引](#条文索引)
+复核摘要 `36dd12948d217f3d81a2ce97b21d7d186558dc51990c5ce33c2ca807366e9849`。 [返回条文索引](#条文索引)
 
 <a id="ca-41007-4"></a>
 

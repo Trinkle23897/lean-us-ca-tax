@@ -331,6 +331,19 @@ run_cmd do
       | throwError "Invalid facts in independent review at {r.id.key}"
     unless result == r.site.calculate r.site.rule.sample false do
       throwError "Different public result at {r.id.key}"
+  let mut followUps : Std.HashSet String := {}
+  for s in TaxLaw.ReviewQuestions.sites do
+    let some review := TaxLaw.SectionReviews.lookup s.anchor.key
+      | throwError "Missing parent review at {s.anchor.key}"
+    unless review.id == s.anchor && review.opinion.lemmas.contains s.lemma &&
+        !followUps.contains s.anchor.key do
+      throwError "Unmatched or duplicate review question at {s.anchor.key}"
+    followUps := followUps.insert s.anchor.key
+    let request := s.input s.rule.sample
+    let .ok proof := TaxLaw.SectionReviews.evaluate request true
+      | throwError "Invalid review question at {s.anchor.key}"
+    unless proof == s.calculate s.rule.sample true do
+      throwError "Different public witness at {s.anchor.key}"
   for e in TaxLaw.SectionReviews.endorsements do
     unless sectionReviews.any (e.matches ·) do
       throwError "Stale endorsement for {e.version.key}"
